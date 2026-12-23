@@ -1,0 +1,28 @@
+<?php
+// The encoding of the input strings will be guessed, from the list specified
+// via mbstring.http_input
+// All of them will be converted to UTF-8
+
+$queries = array(
+  // UTF-8
+  "テスト=abc",
+  // SJIS
+  "\x82\xA0\x82\xA2\x82\xA4=\x93V",
+  "foo=\xE6&bar=\x97&baz=\xA5",
+  // invalid ISO-2022-JP
+  "a\x1F$(@=123",
+  "abc=a\x1F$(@"
+);
+
+foreach ($queries as $query) {
+  echo "Query: " . bin2hex($query) . "\n";
+
+  $array = [];
+  mb_parse_str($query, $array);
+
+  foreach ($array as $key => $value) {
+    echo bin2hex($key) . "=>" . bin2hex($value) . "\n";
+  }
+}
+
+?>

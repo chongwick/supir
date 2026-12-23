@@ -1,0 +1,20 @@
+    assert_include("a".."z", "c")
+    assert_not_include("a".."z", "5")
+    assert_include("a"..."z", "y")
+    assert_not_include("a"..."z", "z")
+    assert_not_include("a".."z", "cc")
+    assert_not_include("z".."a", "a")
+    assert_not_include("z".."a", "z")
+    assert_not_include("z".."a", "m")
+    assert_include("a".."a", "a")
+    assert_not_include("a"..."a", "a")
+    assert_raise(TypeError) {("a"..).include?("c")}
+    assert_raise(TypeError) {("a"..).include?("5")}
+
+    assert_include(0...10, 5)
+    assert_include(5..., 10)
+    assert_not_include(5..., 0)
+    assert_raise(TypeError) {(.."z").include?("z")}
+    assert_raise(TypeError) {(..."z").include?("z")}
+    assert_include(..10, 10)
+    assert_not_include(...10, 10)

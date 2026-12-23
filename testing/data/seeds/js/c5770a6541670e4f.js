@@ -1,0 +1,3 @@
+if ((y = 1) << y !== 2) {
+  throw new Test262Error('#1: (y = 1) << y === 2. Actual: ' + ((y = 1) << y));
+}

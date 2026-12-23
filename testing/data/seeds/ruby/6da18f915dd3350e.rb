@@ -1,0 +1,2 @@
+    -> { "hello".tr_s(100, "a") }.should.raise(TypeError)
+    -> { "hello".tr_s("a", [])  }.should.raise(TypeError)

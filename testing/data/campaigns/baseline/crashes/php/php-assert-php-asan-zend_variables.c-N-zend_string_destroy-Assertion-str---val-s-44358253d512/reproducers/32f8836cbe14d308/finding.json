@@ -1,0 +1,16 @@
+{
+  "kind": "assertion",
+  "signature": "php:assert:php-asan: zend_variables.c:N: zend_string_destroy: Assertion `(str)->val[(str)->len] == '\\N' && \"String is not null-terminated\"' failed.",
+  "summary": "php-asan: /tmp/build/Zend/zend_variables.c:63: zend_string_destroy: Assertion `(str)->val[(str)->len] == '\\0' && \"String is not null-terminated\"' failed.",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.037242959000025166,
+  "size": 4551
+}

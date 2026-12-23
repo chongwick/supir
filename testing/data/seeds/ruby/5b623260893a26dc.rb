@@ -1,0 +1,2 @@
+    $\ = nil
+    $\.should == nil

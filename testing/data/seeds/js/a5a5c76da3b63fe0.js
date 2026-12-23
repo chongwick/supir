@@ -1,0 +1,17 @@
+var y;
+function f() {
+  var a = [];
+  a[20] = 0;
+  y = 3;
+  var i = 7 * (y + -0);
+  a[i] = 1/y;
+  assertFalse(isNaN(a[i]));
+}
+__native_PrepareFunctionForOptimization(f);
+
+__native_PrepareFunctionForOptimization(f);
+f();
+f();
+f();
+__native_OptimizeFunctionOnNextCall(f);
+f();

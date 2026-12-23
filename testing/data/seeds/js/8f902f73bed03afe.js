@@ -1,0 +1,14 @@
+class C {
+  set #f(v) {
+    throw new Test262Error();
+  }
+
+  getAccess() {
+    return this.#f;
+  }
+}
+
+let c = new C();
+assert.throws(TypeError, function() {
+  c.getAccess();
+}, 'get operation on private accessor without getter should throw TypeError');

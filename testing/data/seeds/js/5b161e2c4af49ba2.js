@@ -1,0 +1,8 @@
+var re = /./;
+
+verifyProperty(re, "lastIndex", {
+  value: 0,
+  writable: true,
+  enumerable: false,
+  configurable: false,
+});

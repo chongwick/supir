@@ -1,0 +1,103 @@
+{
+  "test": 8688,
+  "campaign": "smoke-1",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "199a85041d4b3347"
+    },
+    {
+      "language": "php",
+      "id": "b2827d2bd9dba393"
+    },
+    {
+      "language": "php",
+      "id": "40dc758830e2a0c8"
+    },
+    {
+      "language": "php",
+      "id": "173cb9a196564160"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:8688",
+  "target": {
+    "id": "199a85041d4b3347",
+    "language": "php",
+    "source": "php/Zend"
+  },
+  "donors": [
+    {
+      "id": "b2827d2bd9dba393",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "40dc758830e2a0c8",
+      "language": "php",
+      "source": "php/ext/spl"
+    },
+    {
+      "id": "173cb9a196564160",
+      "language": "php",
+      "source": "php/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 6,
+          "kind": "Call",
+          "operand": 0,
+          "value": 1,
+          "value_kind": "Class",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "php"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 4,
+          "kind": "Call",
+          "operand": 0,
+          "value": 8,
+          "value_kind": "MethodCall",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 4,
+          "kind": "Call",
+          "operand": 0,
+          "value": 2,
+          "value_kind": "Opaque",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 13,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 13,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 13,
+  "in_seed": false
+}

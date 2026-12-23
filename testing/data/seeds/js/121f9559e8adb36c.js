@@ -1,0 +1,4 @@
+var y = { cl\u0061ss: x } = { class: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['class'], 42, 'assignment successful');

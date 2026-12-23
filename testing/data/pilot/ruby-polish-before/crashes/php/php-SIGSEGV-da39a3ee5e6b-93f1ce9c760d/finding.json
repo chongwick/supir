@@ -1,0 +1,13 @@
+{
+  "kind": "crash",
+  "signature": "php:SIGSEGV:da39a3ee5e6b",
+  "summary": "killed by SIGSEGV",
+  "count": 1,
+  "language": "php",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.02589399999988018,
+  "size": 3377
+}

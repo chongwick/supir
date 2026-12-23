@@ -1,0 +1,113 @@
+{
+  "test": 13890,
+  "campaign": "smoke-1",
+  "generation": 1,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "849d6255b6d9f1d6"
+    },
+    {
+      "language": "js",
+      "id": "bd96bcebdf9cc9ee"
+    },
+    {
+      "language": "js",
+      "id": "4d864eca7fdea1e9"
+    },
+    {
+      "language": "js",
+      "id": "e77b55abaa70b9d7"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "0:13890",
+  "target": {
+    "id": "849d6255b6d9f1d6",
+    "language": "js",
+    "source": "js/v8"
+  },
+  "donors": [
+    {
+      "id": "bd96bcebdf9cc9ee",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "4d864eca7fdea1e9",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "e77b55abaa70b9d7",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 23,
+          "kind": "Return",
+          "operand": 0,
+          "value": 25,
+          "value_kind": "UpdateOp",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 7,
+          "kind": "BinaryOp",
+          "from": "bit_or",
+          "to": "ushr",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 50,
+          "kind": "Literal",
+          "from": "int",
+          "to": "int",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 6,
+          "kind": "Literal",
+          "from": "int",
+          "to": "bytes",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 32,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 32,
+    "ruby": 0
+  },
+  "nodes": 32,
+  "in_seed": false
+}

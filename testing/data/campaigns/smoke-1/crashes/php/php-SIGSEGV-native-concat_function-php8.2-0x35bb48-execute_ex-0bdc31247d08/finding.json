@@ -1,0 +1,30 @@
+{
+  "kind": "crash",
+  "signature": "php:SIGSEGV:native:concat_function|php8.2+0x35bb48|execute_ex",
+  "summary": "killed by SIGSEGV in concat_function",
+  "bare": true,
+  "backtrace": [
+    "concat_function",
+    "php8.2+0x35bb48",
+    "execute_ex",
+    "zend_execute",
+    "zend_execute_scripts",
+    "php_execute_script",
+    "php8.2+0x3f4c9c",
+    "php8.2+0x110ad4",
+    "libc.so.6+0x27744",
+    "__libc_start_main",
+    "_start"
+  ],
+  "reproduced": "3 of 3",
+  "survived_big_stack": true,
+  "language": "php",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.04047233300025255,
+  "size": 4690,
+  "count": 2,
+  "distinct": 2
+}

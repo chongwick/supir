@@ -1,0 +1,60 @@
+{
+  "options": {
+    "targets": [
+      "php",
+      "js",
+      "ruby"
+    ],
+    "arms": {
+      "pooled": 1.0,
+      "native": 1.0
+    },
+    "modes": {
+      "php": [
+        "interp",
+        "jit"
+      ],
+      "js": [
+        "default",
+        "jit",
+        "interp"
+      ],
+      "ruby": [
+        "interp",
+        "jit"
+      ]
+    },
+    "jobs": 11,
+    "timeout": 5.0,
+    "duration": 900.0,
+    "max_tests": null,
+    "seed": 0,
+    "queue_share": 0.5,
+    "own_share": 0.0,
+    "queue_size": 500,
+    "queue_nodes": 800,
+    "slow_ms": 1000.0,
+    "interval": 30.0,
+    "disk_limit_mb": 2048,
+    "min_free_mb": 1024,
+    "memory_limit_mb": 1536,
+    "corpus": "/corpus/ir",
+    "pool_size": 400
+  },
+  "binaries": {
+    "php": {
+      "binary": "/usr/bin/php",
+      "flags": []
+    },
+    "js": {
+      "binary": "/usr/local/bin/node",
+      "flags": []
+    },
+    "ruby": {
+      "binary": "/usr/local/bin/ruby",
+      "flags": []
+    }
+  },
+  "started": 1797974122.380079,
+  "token": "1ba010599eca4adaafe253883fefd79d"
+}

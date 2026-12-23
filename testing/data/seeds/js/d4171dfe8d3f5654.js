@@ -1,0 +1,9 @@
+if ((true) !== true) {
+  throw new Test262Error('#1: (true) === true');
+}
+
+//CHECK#2
+var x = new Boolean(true);
+if ((x) !== x) {
+  throw new Test262Error('#2: var x = new Boolean(true); (x) === x. Actual: ' + ((x)));
+}

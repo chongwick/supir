@@ -1,0 +1,4 @@
+var y = { sw\u0069tch: x } = { switch: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['switch'], 42, 'assignment successful');

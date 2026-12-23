@@ -1,0 +1,7 @@
+function* g() {}
+
+verifyProperty(g, "prototype", {
+  writable: true,
+  enumerable: false,
+  configurable: false,
+});

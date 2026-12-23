@@ -1,0 +1,116 @@
+{
+  "test": 10098,
+  "campaign": "smoke-1",
+  "generation": 2,
+  "origin_mix": "js+php+ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "7b86b513f4ba3f69"
+    },
+    {
+      "language": "php",
+      "id": "f760148ec3553f11"
+    },
+    {
+      "language": "js",
+      "id": "90c8b05355d840d4"
+    },
+    {
+      "language": "ruby",
+      "id": "cd76c5383bff3d29"
+    },
+    {
+      "language": "php",
+      "id": "43659f0c644af33f"
+    },
+    {
+      "language": "js",
+      "id": "2b9eb042b2b63504"
+    },
+    {
+      "language": "ruby",
+      "id": "33303639e70d3c4f"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "0:10098",
+  "target": {
+    "id": "queue:1697",
+    "language": "ruby",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "43659f0c644af33f",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "2b9eb042b2b63504",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "33303639e70d3c4f",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "wrap_in_loop",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "statement": 8,
+          "loop": 29,
+          "rewired": 0,
+          "loop_kind": "ForEach",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 56,
+          "kind": "ForEach",
+          "index": 9,
+          "construct": 2,
+          "rewired": 0,
+          "construct_kind": "For",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 43,
+          "kind": "Literal",
+          "from": "str",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 10,
+      "js": 58,
+      "ruby": 7
+    }
+  },
+  "origins": {
+    "php": 10,
+    "js": 58,
+    "ruby": 7
+  },
+  "nodes": 75,
+  "in_seed": false
+}

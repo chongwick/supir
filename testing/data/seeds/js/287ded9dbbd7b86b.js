@@ -1,0 +1,3 @@
+if (delete this.x !== true) {
+  throw new Test262Error('#1: delete this.x === true');
+}

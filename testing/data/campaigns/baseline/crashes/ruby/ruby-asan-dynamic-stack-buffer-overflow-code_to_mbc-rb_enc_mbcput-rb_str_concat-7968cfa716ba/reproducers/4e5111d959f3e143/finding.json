@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "ruby:asan:dynamic-stack-buffer-overflow:code_to_mbc|rb_enc_mbcput|rb_str_concat",
+  "summary": "AddressSanitizer: dynamic-stack-buffer-overflow in code_to_mbc",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.12575916599996617,
+  "size": 832
+}

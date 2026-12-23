@@ -1,0 +1,2 @@
+str = 'xxxhogexxx'
+str =~ /hoge/

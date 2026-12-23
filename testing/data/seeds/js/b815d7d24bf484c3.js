@@ -1,0 +1,10 @@
+var x1 = "abc";
+if (x1 + "" !== x1) {
+  throw new Test262Error('#1: "abc" + "" === "abc". Actual: ' + ("abc" + ""));
+}
+
+// CHECK#2
+var x2 = "abc";
+if (typeof x2 + "" !== typeof x2) { 
+  throw new Test262Error('#2: typeof "abc" + "" === "string". Actual: ' + (typeof "abc" + ""));
+}

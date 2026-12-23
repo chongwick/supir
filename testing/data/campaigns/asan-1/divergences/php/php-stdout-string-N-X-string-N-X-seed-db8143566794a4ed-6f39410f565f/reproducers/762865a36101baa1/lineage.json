@@ -1,0 +1,100 @@
+{
+  "test": 9125,
+  "campaign": "asan-1",
+  "generation": 2,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "db8143566794a4ed"
+    },
+    {
+      "language": "php",
+      "id": "81ea681f1250c826"
+    },
+    {
+      "language": "php",
+      "id": "f1bd52767afbd787"
+    },
+    {
+      "language": "php",
+      "id": "c07f327f8b442ba2"
+    },
+    {
+      "language": "php",
+      "id": "bbde5e9ee9dc6152"
+    },
+    {
+      "language": "php",
+      "id": "bf65c2d842e5c34e"
+    },
+    {
+      "language": "php",
+      "id": "0daa5526ce8bb72d"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "1:9125",
+  "target": {
+    "id": "queue:2404",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "bbde5e9ee9dc6152",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "bf65c2d842e5c34e",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "0daa5526ce8bb72d",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 8,
+          "kind": "Literal",
+          "from": "str",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 85,
+          "kind": "Method",
+          "statement": 87,
+          "statement_kind": "Print",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 38,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 38,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 38,
+  "in_seed": true
+}

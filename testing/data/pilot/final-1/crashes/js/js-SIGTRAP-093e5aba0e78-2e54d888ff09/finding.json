@@ -1,0 +1,13 @@
+{
+  "kind": "crash",
+  "signature": "js:SIGTRAP:093e5aba0e78",
+  "summary": "killed by SIGTRAP",
+  "count": 1,
+  "language": "js",
+  "mode": "default",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGTRAP",
+  "duration": 0.019731332999981532,
+  "size": 2249
+}

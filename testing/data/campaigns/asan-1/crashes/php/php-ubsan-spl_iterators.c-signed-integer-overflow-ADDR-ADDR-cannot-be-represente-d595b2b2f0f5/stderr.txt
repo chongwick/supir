@@ -1,0 +1,20 @@
+/tmp/build/ext/spl/spl_iterators.c:2247:36: runtime error: signed integer overflow: 9223372036854775807 + 9223372036854775807 cannot be represented in type 'long int'
+    #0 0xaaaac7b0587c in spl_limit_it_seek /tmp/build/ext/spl/spl_iterators.c:2247
+    #1 0xaaaac7b06198 in zim_LimitIterator_rewind /tmp/build/ext/spl/spl_iterators.c:2293
+    #2 0xaaaac80c6ad4 in zend_call_function /tmp/build/Zend/zend_execute_API.c:982
+    #3 0xaaaac80c7e50 in zend_call_known_function /tmp/build/Zend/zend_execute_API.c:1066
+    #4 0xaaaac84a3264 in zend_call_known_instance_method /tmp/build/Zend/zend_API.h:791
+    #5 0xaaaac84a329c in zend_call_known_instance_method_with_0_params /tmp/build/Zend/zend_API.h:797
+    #6 0xaaaac84a58a8 in zend_user_it_rewind /tmp/build/Zend/zend_interfaces.c:180
+    #7 0xaaaac8219b90 in zend_fe_reset_iterator /tmp/build/Zend/zend_execute.c:4866
+    #8 0xaaaac83db8b8 in ZEND_FE_RESET_R_SPEC_CV_HANDLER /tmp/build/Zend/zend_vm_execute.h:39166
+    #9 0xaaaac8484374 in execute_ex /tmp/build/Zend/zend_vm_execute.h:59506
+    #10 0xaaaac848aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #11 0xaaaac812a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #12 0xaaaac7eda6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #13 0xaaaac87b180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #14 0xaaaac87b3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #15 0xffffa5fb7740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #16 0xffffa5fb7814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #17 0xaaaac72c2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+

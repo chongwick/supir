@@ -1,0 +1,16 @@
+{
+  "kind": "assertion",
+  "signature": "php:assert:php-asan: zend_objects.c:N: zend_objects_clone_members: Assertion `!(((__ht)->u.flags & (N<<N)) != N)' failed.",
+  "summary": "php-asan: /tmp/build/Zend/zend_objects.c:257: zend_objects_clone_members: Assertion `!(((__ht)->u.flags & (1<<2)) != 0)' failed.",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.03618862500002251,
+  "size": 4630
+}

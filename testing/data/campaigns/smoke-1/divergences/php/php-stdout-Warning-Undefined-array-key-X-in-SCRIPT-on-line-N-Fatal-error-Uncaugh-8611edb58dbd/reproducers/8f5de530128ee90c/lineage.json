@@ -1,0 +1,126 @@
+{
+  "test": 564,
+  "campaign": "smoke-1",
+  "generation": 4,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "d9976529a50f584a"
+    },
+    {
+      "language": "php",
+      "id": "77e8b7bf602b5a4a"
+    },
+    {
+      "language": "php",
+      "id": "f265c082348b874c"
+    },
+    {
+      "language": "php",
+      "id": "b4945a5d7595d363"
+    },
+    {
+      "language": "php",
+      "id": "05171736c297a099"
+    },
+    {
+      "language": "php",
+      "id": "52a716938fed27ef"
+    },
+    {
+      "language": "php",
+      "id": "452a4446d8a047f0"
+    },
+    {
+      "language": "php",
+      "id": "6aecabbcfed437a8"
+    },
+    {
+      "language": "php",
+      "id": "5331b981d57e3d32"
+    },
+    {
+      "language": "php",
+      "id": "1ad87c1a09abfe5d"
+    },
+    {
+      "language": "php",
+      "id": "06e9556b33e4f0fe"
+    },
+    {
+      "language": "php",
+      "id": "fbfeea1ae8a4cc5f"
+    },
+    {
+      "language": "php",
+      "id": "f86772292da3854f"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:564",
+  "target": {
+    "id": "queue:97",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "06e9556b33e4f0fe",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "fbfeea1ae8a4cc5f",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "f86772292da3854f",
+      "language": "php",
+      "source": "php/ext/date"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 34,
+          "kind": "For",
+          "index": 4,
+          "statement": 38,
+          "rewired": 0,
+          "statement_kind": "For",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 37,
+          "kind": "BinaryOp",
+          "from": "le",
+          "to": "shr",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 127,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 127,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 127,
+  "in_seed": true
+}

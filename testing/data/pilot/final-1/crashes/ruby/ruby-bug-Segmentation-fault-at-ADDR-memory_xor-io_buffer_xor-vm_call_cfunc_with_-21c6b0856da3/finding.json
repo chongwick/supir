@@ -1,0 +1,13 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:memory_xor|io_buffer_xor|vm_call_cfunc_with_frame_",
+  "summary": "[BUG] Segmentation fault at 0x0000ffffa82a0000 in memory_xor",
+  "count": 1,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.2245869580000317,
+  "size": 9856
+}

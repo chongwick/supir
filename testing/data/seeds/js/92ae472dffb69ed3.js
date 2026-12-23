@@ -1,0 +1,12 @@
+var initial = null;
+
+eval('initial = x; var x;');
+
+verifyProperty(this, 'x', {
+  value: undefined,
+  writable: true,
+  enumerable: true,
+  configurable: true,
+});
+
+assert.sameValue(initial, undefined);

@@ -1,0 +1,2 @@
+      -> { -> {}.refined(42) }.should.raise(TypeError)
+      -> { -> {}.refined(String) }.should.raise(TypeError)

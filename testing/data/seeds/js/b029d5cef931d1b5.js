@@ -1,0 +1,11 @@
+class C {
+  #field;
+
+  m() {
+    [this.#field] = [1];
+  }
+}
+
+assert.throws(TypeError, function() {
+  C.prototype.m.call({});
+});

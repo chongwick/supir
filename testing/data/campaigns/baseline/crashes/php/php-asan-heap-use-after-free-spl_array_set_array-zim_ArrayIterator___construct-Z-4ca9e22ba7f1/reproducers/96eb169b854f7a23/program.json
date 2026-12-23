@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Literal",
+      "nid": 1,
+      "origin": "php",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 2,
+      "origin": "php",
+      "var": 2,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [
+        1
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 4,
+      "origin": "php",
+      "var": 4,
+      "operands": [
+        2
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "RecursiveArrayIterator",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 5,
+      "origin": "php",
+      "var": 5,
+      "operands": [
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getChildren",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Unset",
+      "nid": 6,
+      "origin": "php",
+      "var": 6,
+      "operands": [
+        4
+      ],
+      "structural": [],
+      "attrs": {
+        "name": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 7,
+      "origin": "php",
+      "var": 7,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 8,
+      "origin": "php",
+      "var": 8,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 3
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 9,
+      "origin": "php",
+      "var": 9,
+      "operands": [
+        5,
+        6
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 10,
+      "origin": "php",
+      "var": 10,
+      "operands": [
+        7,
+        8
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "__construct",
+        "safe": false
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 11,
+      "origin": "php",
+      "var": 11,
+      "operands": [
+        9
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getArrayCopy",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 12,
+      "origin": "php",
+      "var": 12,
+      "operands": [
+        10
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    }
+  ],
+  "slots": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    7,
+    8,
+    5,
+    9,
+    5,
+    11
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      4,
+      5,
+      6,
+      10,
+      12
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

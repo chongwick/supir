@@ -1,0 +1,5 @@
+var obj = {};
+
+obj.\u0064elete = 42;
+
+assert.sameValue(obj['delete'], 42, 'property exists');

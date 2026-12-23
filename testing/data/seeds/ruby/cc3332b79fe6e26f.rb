@@ -1,0 +1,3 @@
+  Thread.new{
+  }.join
+  :ok

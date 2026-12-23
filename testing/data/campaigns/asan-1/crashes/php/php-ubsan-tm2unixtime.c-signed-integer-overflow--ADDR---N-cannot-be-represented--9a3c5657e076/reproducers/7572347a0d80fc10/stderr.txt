@@ -1,0 +1,16 @@
+/tmp/build/ext/date/lib/tm2unixtime.c:458:4: runtime error: signed integer overflow: -9223372036854775808 - 1 cannot be represented in type 'long long int'
+    #0 0xaaaabc5a573c in timelib_epoch_days_from_time /tmp/build/ext/date/lib/tm2unixtime.c:458
+    #1 0xaaaabc5a5d54 in timelib_update_ts /tmp/build/ext/date/lib/tm2unixtime.c:480
+    #2 0xaaaabc4cc22c in php_date_isodate_set /tmp/build/ext/date/php_date.c:3573
+    #3 0xaaaabc4cc578 in zif_date_isodate_set /tmp/build/ext/date/php_date.c:3586
+    #4 0xaaaabd3fbac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #5 0xaaaabd63d870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #6 0xaaaabd65aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #7 0xaaaabd2fa8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #8 0xaaaabd0aa6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #9 0xaaaabd98180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #10 0xaaaabd983ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #11 0xffff99d27740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #12 0xffff99d27814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #13 0xaaaabc492bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+

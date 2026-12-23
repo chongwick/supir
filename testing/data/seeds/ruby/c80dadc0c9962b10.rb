@@ -1,0 +1,5 @@
+    assert_syntax_error("def foo(a=1, *a) end", /duplicated argument name/)
+    assert_valid_syntax("def foo(_=1, *_) end")
+    (obj = Object.new).instance_eval("def foo(_, x=42, *_) x end")
+    assert_equal(42, obj.foo(1))
+    assert_equal(2, obj.foo(1, 2))

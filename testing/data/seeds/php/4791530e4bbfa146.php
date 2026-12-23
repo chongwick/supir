@@ -1,0 +1,3 @@
+<?php
+var_dump(password_verify("foo", '$2'));
+?>

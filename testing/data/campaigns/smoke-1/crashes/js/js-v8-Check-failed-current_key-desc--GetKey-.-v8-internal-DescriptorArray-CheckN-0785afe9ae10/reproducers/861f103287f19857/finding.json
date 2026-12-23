@@ -1,0 +1,16 @@
+{
+  "kind": "assertion",
+  "signature": "js:v8:Check failed: current_key != *desc->GetKey().:v8::internal::DescriptorArray::CheckNameCollisionDuringInsertion|v8::internal::Map::ShareDescriptor|v8::internal::Map::CopyWithField",
+  "summary": "Check failed: current_key != *desc->GetKey() in v8::internal::DescriptorArray::CheckNameCollisionDuringInsertion",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "js",
+  "mode": "jit",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGTRAP",
+  "duration": 0.03559825000047567,
+  "size": 2368
+}

@@ -1,0 +1,4 @@
+var y = { \u{65}xtends: x } = { extends: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['extends'], 42, 'assignment successful');

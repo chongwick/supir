@@ -1,0 +1,90 @@
+{
+  "test": 4172,
+  "campaign": "asan-1",
+  "generation": 1,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "b2ecd89866d12540"
+    },
+    {
+      "language": "js",
+      "id": "1784daa6a4155e5b"
+    },
+    {
+      "language": "js",
+      "id": "fc9bdac15d7cd19c"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:4172",
+  "target": {
+    "id": "08ac1b05ce9c66a1",
+    "language": "js",
+    "source": "js/v8"
+  },
+  "donors": [
+    {
+      "id": "b2ecd89866d12540",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "1784daa6a4155e5b",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "fc9bdac15d7cd19c",
+      "language": "js",
+      "source": "js/webkit"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 80,
+          "kind": "Closure",
+          "index": 0,
+          "construct": 13,
+          "rewired": 0,
+          "construct_kind": "For",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 55,
+          "kind": "BinaryOp",
+          "from": "sub",
+          "to": "strict_ne",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 91,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 91,
+    "ruby": 0
+  },
+  "nodes": 91,
+  "in_seed": true
+}

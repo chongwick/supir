@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Literal",
+      "nid": 1,
+      "origin": "php",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "O"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 2,
+      "origin": "php",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "+9999"
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [
+        0,
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "DateTime",
+        "name": "createFromFormat"
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 4,
+      "origin": "php",
+      "var": 4,
+      "operands": [
+        2
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getTimezone",
+        "safe": false
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 5,
+      "origin": "php",
+      "var": 5,
+      "operands": [
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getName",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 6,
+      "origin": "php",
+      "var": 6,
+      "operands": [
+        4
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    }
+  ],
+  "slots": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      6
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

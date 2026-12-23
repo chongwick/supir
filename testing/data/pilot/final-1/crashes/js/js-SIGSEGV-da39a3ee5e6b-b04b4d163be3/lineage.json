@@ -1,0 +1,18 @@
+{
+  "id": "1:seed:1555",
+  "arm": "seed:js",
+  "rng_seed": "1:seed:1555",
+  "target": {
+    "id": "2e406aa381a039cb",
+    "language": "js",
+    "source": "js/v8"
+  },
+  "donors": [],
+  "mutation": null,
+  "origins": {
+    "php": 0,
+    "js": 14,
+    "ruby": 0
+  },
+  "nodes": 14
+}

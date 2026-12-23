@@ -1,0 +1,3093 @@
+{
+  "version": 1,
+  "origin": "js",
+  "nodes": [
+    {
+      "kind": "For",
+      "nid": 1,
+      "origin": "js",
+      "var": 1,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 2,
+      "origin": "js",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 5,
+      "origin": "js",
+      "var": 5,
+      "operands": [
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "post_inc"
+      }
+    },
+    {
+      "kind": "For",
+      "nid": 6,
+      "origin": "js",
+      "var": 6,
+      "operands": [
+        2
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 7,
+      "origin": "js",
+      "var": 7,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 8,
+      "origin": "js",
+      "var": 8,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 100
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 9,
+      "origin": "js",
+      "var": 9,
+      "operands": [
+        3,
+        4
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "lt"
+      }
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 10,
+      "origin": "js",
+      "var": 10,
+      "operands": [
+        5
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "post_inc"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 12,
+      "origin": "js",
+      "var": 12,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 33519
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 13,
+      "origin": "js",
+      "var": 13,
+      "operands": [
+        6,
+        7,
+        8
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "array_fill",
+        "dynamic": false,
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "For",
+      "nid": 14,
+      "origin": "js",
+      "var": 14,
+      "operands": [
+        9
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 15,
+      "origin": "js",
+      "var": 15,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 16,
+      "origin": "js",
+      "var": 16,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 100
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 17,
+      "origin": "js",
+      "var": 17,
+      "operands": [
+        10,
+        11
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "le"
+      }
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 18,
+      "origin": "js",
+      "var": 18,
+      "operands": [
+        12
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "post_dec"
+      }
+    },
+    {
+      "kind": "Func",
+      "nid": 19,
+      "origin": "js",
+      "var": 19,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "async": false,
+        "by_ref": false,
+        "generator": false,
+        "name": "F8"
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 20,
+      "origin": "js",
+      "var": 20,
+      "operands": [],
+      "structural": [
+        19
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 21,
+      "origin": "js",
+      "var": 21,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "UnaryOp",
+      "nid": 22,
+      "origin": "js",
+      "var": 22,
+      "operands": [
+        13
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "not"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 23,
+      "origin": "js",
+      "var": 23,
+      "operands": [
+        14
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 24,
+      "origin": "js",
+      "var": 24,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "must be called with new"
+      }
+    },
+    {
+      "kind": "Throw",
+      "nid": 25,
+      "origin": "js",
+      "var": 25,
+      "operands": [
+        15
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 26,
+      "origin": "js",
+      "var": 26,
+      "operands": [
+        16
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "pre_inc"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 27,
+      "origin": "js",
+      "var": 27,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": -1000000
+      }
+    },
+    {
+      "kind": "UnaryOp",
+      "nid": 28,
+      "origin": "js",
+      "var": 28,
+      "operands": [
+        17
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "neg"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 29,
+      "origin": "js",
+      "var": 29,
+      "operands": [
+        18,
+        19
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": null,
+        "dynamic": true
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 30,
+      "origin": "js",
+      "var": 30,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 31,
+      "origin": "js",
+      "var": 31,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 32,
+      "origin": "js",
+      "var": 32,
+      "operands": [
+        20
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 33,
+      "origin": "js",
+      "var": 33,
+      "operands": [
+        21
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "ForEach",
+      "nid": 34,
+      "origin": "js",
+      "var": 34,
+      "operands": [
+        22
+      ],
+      "structural": [],
+      "attrs": {
+        "by_ref": false
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 35,
+      "origin": "js",
+      "var": 35,
+      "operands": [],
+      "structural": [
+        34
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "value",
+        "type": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 36,
+      "origin": "js",
+      "var": 36,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "Destructure",
+      "nid": 37,
+      "origin": "js",
+      "var": 37,
+      "operands": [
+        23,
+        24
+      ],
+      "structural": [],
+      "attrs": {
+        "keys": [],
+        "rest": true
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 39,
+      "origin": "js",
+      "var": 39,
+      "operands": [
+        25
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "is_array",
+        "dynamic": false,
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 40,
+      "origin": "js",
+      "var": 40,
+      "operands": [
+        26
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "__assert"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 41,
+      "origin": "js",
+      "var": 41,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 42,
+      "origin": "js",
+      "var": 42,
+      "operands": [
+        27
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 43,
+      "origin": "js",
+      "var": 43,
+      "operands": [
+        28,
+        29
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "__assert"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 44,
+      "origin": "js",
+      "var": 44,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 45,
+      "origin": "js",
+      "var": 30,
+      "operands": [
+        30,
+        31
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "add"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 48,
+      "origin": "js",
+      "var": 48,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 49,
+      "origin": "js",
+      "var": 49,
+      "operands": [
+        32
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "pre_inc"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 50,
+      "origin": "js",
+      "var": 50,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1000
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 51,
+      "origin": "js",
+      "var": 51,
+      "operands": [
+        33,
+        34
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "gt"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 52,
+      "origin": "js",
+      "var": 52,
+      "operands": [
+        35
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Break",
+      "nid": 53,
+      "origin": "js",
+      "var": 53,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "level": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 58,
+      "origin": "ruby",
+      "var": 58,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "C0_m"
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 59,
+      "origin": "ruby",
+      "var": 59,
+      "operands": [
+        36,
+        37
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 74,
+      "origin": "js",
+      "var": 74,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 75,
+      "origin": "js",
+      "var": 75,
+      "operands": [
+        38
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "pre_inc"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 76,
+      "origin": "js",
+      "var": 76,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1000
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 77,
+      "origin": "js",
+      "var": 77,
+      "operands": [
+        39,
+        40
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "gt"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 78,
+      "origin": "js",
+      "var": 78,
+      "operands": [
+        41
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Break",
+      "nid": 79,
+      "origin": "js",
+      "var": 79,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "level": 1
+      }
+    },
+    {
+      "kind": "Func",
+      "nid": 81,
+      "origin": "js",
+      "var": 81,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "async": false,
+        "by_ref": false,
+        "generator": false,
+        "name": "foo"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 82,
+      "origin": "js",
+      "var": 82,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 83,
+      "origin": "js",
+      "var": 83,
+      "operands": [],
+      "structural": [
+        81
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 84,
+      "origin": "js",
+      "var": 84,
+      "operands": [
+        42
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "count",
+        "dynamic": false,
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 85,
+      "origin": "js",
+      "var": 85,
+      "operands": [
+        43
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "count",
+        "dynamic": false,
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 86,
+      "origin": "js",
+      "var": 86,
+      "operands": [
+        44,
+        45
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "ge"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 87,
+      "origin": "js",
+      "var": 87,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 33545217
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 88,
+      "origin": "js",
+      "var": 88,
+      "operands": [
+        46,
+        47
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "sub"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 89,
+      "origin": "js",
+      "var": 89,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 90,
+      "origin": "js",
+      "var": 90,
+      "operands": [
+        48,
+        49
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "lt"
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 91,
+      "origin": "js",
+      "var": 91,
+      "operands": [
+        50,
+        51
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "or"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 92,
+      "origin": "js",
+      "var": 92,
+      "operands": [
+        52
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Return",
+      "nid": 93,
+      "origin": "js",
+      "var": 93,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 94,
+      "origin": "js",
+      "var": 94,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 33545217
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 95,
+      "origin": "js",
+      "var": 95,
+      "operands": [
+        53,
+        54
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "sub"
+      }
+    },
+    {
+      "kind": "Index",
+      "nid": 96,
+      "origin": "js",
+      "var": 96,
+      "operands": [
+        55,
+        56
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Return",
+      "nid": 97,
+      "origin": "js",
+      "var": 97,
+      "operands": [
+        57
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Try",
+      "nid": 140,
+      "origin": "js",
+      "var": 140,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 142,
+      "origin": "js",
+      "var": 142,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 143,
+      "origin": "js",
+      "var": 143,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "initial"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 144,
+      "origin": "js",
+      "var": 144,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 4096
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 145,
+      "origin": "js",
+      "var": 145,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "maximum"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 146,
+      "origin": "js",
+      "var": 146,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 147,
+      "origin": "js",
+      "var": 147,
+      "operands": [
+        58,
+        59
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "add"
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 148,
+      "origin": "js",
+      "var": 148,
+      "operands": [
+        60,
+        61,
+        62,
+        63
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 149,
+      "origin": "js",
+      "var": 126,
+      "operands": [
+        64,
+        65
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": null,
+        "dynamic": true
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 154,
+      "origin": "js",
+      "var": 154,
+      "operands": [
+        66
+      ],
+      "structural": [],
+      "attrs": {
+        "op": null
+      }
+    },
+    {
+      "kind": "PropGet",
+      "nid": 155,
+      "origin": "js",
+      "var": 155,
+      "operands": [
+        67
+      ],
+      "structural": [],
+      "attrs": {
+        "member": "instance",
+        "name": "buffer",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Convert",
+      "nid": 156,
+      "origin": "js",
+      "var": 156,
+      "operands": [
+        68
+      ],
+      "structural": [],
+      "attrs": {
+        "to": "array"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 157,
+      "origin": "js",
+      "var": 132,
+      "operands": [
+        69
+      ],
+      "structural": [
+        81
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "foo"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 158,
+      "origin": "js",
+      "var": 139,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "TRUE"
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 159,
+      "origin": "js",
+      "var": 159,
+      "operands": [],
+      "structural": [
+        140
+      ],
+      "attrs": {
+        "types": []
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 160,
+      "origin": "js",
+      "var": 160,
+      "operands": [],
+      "structural": [
+        159
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 161,
+      "origin": "js",
+      "var": 161,
+      "operands": [
+        70
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "strval",
+        "dynamic": false,
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 162,
+      "origin": "js",
+      "var": 162,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "RangeError: WebAssembly.Memory 'maximum' page count is too large"
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 163,
+      "origin": "js",
+      "var": 163,
+      "operands": [
+        71,
+        72
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "ne"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 164,
+      "origin": "js",
+      "var": 164,
+      "operands": [
+        73
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Throw",
+      "nid": 165,
+      "origin": "js",
+      "var": 165,
+      "operands": [
+        74
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 197,
+      "origin": "js",
+      "var": 197,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 198,
+      "origin": "js",
+      "var": 198,
+      "operands": [
+        75
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 199,
+      "origin": "js",
+      "var": 199,
+      "operands": [
+        76
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "ForEach",
+      "nid": 200,
+      "origin": "js",
+      "var": 200,
+      "operands": [
+        77
+      ],
+      "structural": [],
+      "attrs": {
+        "by_ref": false
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 201,
+      "origin": "js",
+      "var": 201,
+      "operands": [],
+      "structural": [
+        200
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "value",
+        "type": null
+      }
+    },
+    {
+      "kind": "Func",
+      "nid": 287,
+      "origin": "js",
+      "var": 287,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "async": false,
+        "by_ref": false,
+        "generator": false,
+        "name": "F8"
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 288,
+      "origin": "js",
+      "var": 288,
+      "operands": [],
+      "structural": [
+        287
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 289,
+      "origin": "js",
+      "var": 289,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "UnaryOp",
+      "nid": 290,
+      "origin": "js",
+      "var": 290,
+      "operands": [
+        78
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "not"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 291,
+      "origin": "js",
+      "var": 291,
+      "operands": [
+        79
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 292,
+      "origin": "js",
+      "var": 292,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "must be called with new"
+      }
+    },
+    {
+      "kind": "Throw",
+      "nid": 293,
+      "origin": "js",
+      "var": 293,
+      "operands": [
+        80
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 294,
+      "origin": "js",
+      "var": 294,
+      "operands": [
+        81
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "pre_inc"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 295,
+      "origin": "js",
+      "var": 295,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": -1000000
+      }
+    },
+    {
+      "kind": "UnaryOp",
+      "nid": 296,
+      "origin": "js",
+      "var": 296,
+      "operands": [
+        82
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "neg"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 297,
+      "origin": "js",
+      "var": 297,
+      "operands": [
+        83,
+        84
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": null,
+        "dynamic": true
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 298,
+      "origin": "js",
+      "var": 298,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 299,
+      "origin": "js",
+      "var": 299,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 300,
+      "origin": "js",
+      "var": 300,
+      "operands": [
+        85
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 301,
+      "origin": "js",
+      "var": 301,
+      "operands": [
+        86
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "ForEach",
+      "nid": 302,
+      "origin": "js",
+      "var": 302,
+      "operands": [
+        87
+      ],
+      "structural": [],
+      "attrs": {
+        "by_ref": false
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 303,
+      "origin": "js",
+      "var": 303,
+      "operands": [],
+      "structural": [
+        302
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "value",
+        "type": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 304,
+      "origin": "js",
+      "var": 304,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "Destructure",
+      "nid": 305,
+      "origin": "js",
+      "var": 305,
+      "operands": [
+        88,
+        89
+      ],
+      "structural": [],
+      "attrs": {
+        "keys": [],
+        "rest": true
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 307,
+      "origin": "js",
+      "var": 307,
+      "operands": [
+        90
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "is_array",
+        "dynamic": false,
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 308,
+      "origin": "js",
+      "var": 308,
+      "operands": [
+        91
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "__assert"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 309,
+      "origin": "js",
+      "var": 309,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 310,
+      "origin": "js",
+      "var": 310,
+      "operands": [
+        92
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 311,
+      "origin": "js",
+      "var": 311,
+      "operands": [
+        93,
+        94
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "__assert"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 312,
+      "origin": "js",
+      "var": 312,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 313,
+      "origin": "js",
+      "var": 298,
+      "operands": [
+        95,
+        96
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "add"
+      }
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 315,
+      "origin": "js",
+      "var": 315,
+      "operands": [
+        97
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "pre_inc"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 316,
+      "origin": "js",
+      "var": 316,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1000
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 317,
+      "origin": "js",
+      "var": 317,
+      "operands": [
+        98,
+        99
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "gt"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 318,
+      "origin": "js",
+      "var": 318,
+      "operands": [
+        100
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Break",
+      "nid": 319,
+      "origin": "js",
+      "var": 319,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "level": 1
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 345,
+      "origin": "js",
+      "var": 345,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 347,
+      "origin": "js",
+      "var": 347,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 348,
+      "origin": "js",
+      "var": 348,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "initial"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 349,
+      "origin": "js",
+      "var": 349,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 4096
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 350,
+      "origin": "js",
+      "var": 350,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "maximum"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 351,
+      "origin": "js",
+      "var": 351,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 352,
+      "origin": "js",
+      "var": 352,
+      "operands": [
+        101,
+        102
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "add"
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 353,
+      "origin": "js",
+      "var": 353,
+      "operands": [
+        103,
+        104,
+        105,
+        106
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 354,
+      "origin": "js",
+      "var": 417,
+      "operands": [
+        107,
+        108
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": null,
+        "dynamic": true
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 359,
+      "origin": "js",
+      "var": 359,
+      "operands": [
+        109
+      ],
+      "structural": [],
+      "attrs": {
+        "op": null
+      }
+    },
+    {
+      "kind": "PropGet",
+      "nid": 360,
+      "origin": "js",
+      "var": 360,
+      "operands": [
+        110
+      ],
+      "structural": [],
+      "attrs": {
+        "member": "instance",
+        "name": "buffer",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Convert",
+      "nid": 361,
+      "origin": "js",
+      "var": 361,
+      "operands": [
+        111
+      ],
+      "structural": [],
+      "attrs": {
+        "to": "array"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 362,
+      "origin": "js",
+      "var": 418,
+      "operands": [
+        112
+      ],
+      "structural": [
+        81
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "foo"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 363,
+      "origin": "js",
+      "var": 419,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "TRUE"
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 364,
+      "origin": "js",
+      "var": 364,
+      "operands": [],
+      "structural": [
+        345
+      ],
+      "attrs": {
+        "types": []
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 365,
+      "origin": "js",
+      "var": 365,
+      "operands": [],
+      "structural": [
+        364
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 366,
+      "origin": "js",
+      "var": 366,
+      "operands": [
+        113
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "strval",
+        "dynamic": false,
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 367,
+      "origin": "js",
+      "var": 367,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "RangeError: WebAssembly.Memory 'maximum' page count is too large"
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 368,
+      "origin": "js",
+      "var": 368,
+      "operands": [
+        114,
+        115
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "ne"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 369,
+      "origin": "js",
+      "var": 369,
+      "operands": [
+        116
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Throw",
+      "nid": 370,
+      "origin": "js",
+      "var": 370,
+      "operands": [
+        117
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 371,
+      "origin": "js",
+      "var": 371,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "UnaryOp",
+      "nid": 372,
+      "origin": "js",
+      "var": 372,
+      "operands": [
+        118
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "not"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 373,
+      "origin": "js",
+      "var": 373,
+      "operands": [
+        119
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 374,
+      "origin": "js",
+      "var": 374,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "must be called with new"
+      }
+    },
+    {
+      "kind": "Throw",
+      "nid": 375,
+      "origin": "js",
+      "var": 375,
+      "operands": [
+        120
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 376,
+      "origin": "js",
+      "var": 376,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 377,
+      "origin": "js",
+      "var": 377,
+      "operands": [
+        121
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 378,
+      "origin": "js",
+      "var": 378,
+      "operands": [
+        122
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "ForEach",
+      "nid": 379,
+      "origin": "js",
+      "var": 379,
+      "operands": [
+        123
+      ],
+      "structural": [],
+      "attrs": {
+        "by_ref": false
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 380,
+      "origin": "js",
+      "var": 380,
+      "operands": [],
+      "structural": [
+        379
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "value",
+        "type": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 381,
+      "origin": "js",
+      "var": 381,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "Destructure",
+      "nid": 382,
+      "origin": "js",
+      "var": 382,
+      "operands": [
+        124,
+        125
+      ],
+      "structural": [],
+      "attrs": {
+        "keys": [],
+        "rest": true
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 384,
+      "origin": "js",
+      "var": 384,
+      "operands": [
+        126
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "is_array",
+        "dynamic": false,
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 385,
+      "origin": "js",
+      "var": 385,
+      "operands": [
+        127
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "__assert"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 386,
+      "origin": "js",
+      "var": 386,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 387,
+      "origin": "js",
+      "var": 387,
+      "operands": [
+        128
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 388,
+      "origin": "js",
+      "var": 388,
+      "operands": [
+        129,
+        130
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "__assert"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 389,
+      "origin": "js",
+      "var": 389,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 390,
+      "origin": "js",
+      "var": 298,
+      "operands": [
+        131,
+        132
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "add"
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 391,
+      "origin": "js",
+      "var": 391,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 393,
+      "origin": "js",
+      "var": 393,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 394,
+      "origin": "js",
+      "var": 394,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "initial"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 395,
+      "origin": "js",
+      "var": 395,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 4096
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 396,
+      "origin": "js",
+      "var": 396,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "maximum"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 397,
+      "origin": "js",
+      "var": 397,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 398,
+      "origin": "js",
+      "var": 398,
+      "operands": [
+        133,
+        134
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "add"
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 399,
+      "origin": "js",
+      "var": 399,
+      "operands": [
+        135,
+        136,
+        137,
+        138
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 400,
+      "origin": "js",
+      "var": 420,
+      "operands": [
+        139,
+        140
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": null,
+        "dynamic": true
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 405,
+      "origin": "js",
+      "var": 405,
+      "operands": [
+        141
+      ],
+      "structural": [],
+      "attrs": {
+        "op": null
+      }
+    },
+    {
+      "kind": "PropGet",
+      "nid": 406,
+      "origin": "js",
+      "var": 406,
+      "operands": [
+        142
+      ],
+      "structural": [],
+      "attrs": {
+        "member": "instance",
+        "name": "buffer",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Convert",
+      "nid": 407,
+      "origin": "js",
+      "var": 407,
+      "operands": [
+        143
+      ],
+      "structural": [],
+      "attrs": {
+        "to": "array"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 408,
+      "origin": "js",
+      "var": 421,
+      "operands": [
+        144
+      ],
+      "structural": [
+        81
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "foo"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 409,
+      "origin": "js",
+      "var": 422,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "TRUE"
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 410,
+      "origin": "js",
+      "var": 410,
+      "operands": [],
+      "structural": [
+        391
+      ],
+      "attrs": {
+        "types": []
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 411,
+      "origin": "js",
+      "var": 411,
+      "operands": [],
+      "structural": [
+        410
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 412,
+      "origin": "js",
+      "var": 412,
+      "operands": [
+        145
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "strval",
+        "dynamic": false,
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 413,
+      "origin": "js",
+      "var": 413,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "RangeError: WebAssembly.Memory 'maximum' page count is too large"
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 414,
+      "origin": "js",
+      "var": 414,
+      "operands": [
+        146,
+        147
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "ne"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 415,
+      "origin": "js",
+      "var": 415,
+      "operands": [
+        148
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Throw",
+      "nid": 416,
+      "origin": "js",
+      "var": 416,
+      "operands": [
+        149
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 423,
+      "origin": "js",
+      "var": 423,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 424,
+      "origin": "js",
+      "var": 424,
+      "operands": [
+        150
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "pre_inc"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 425,
+      "origin": "js",
+      "var": 425,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1000
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 426,
+      "origin": "js",
+      "var": 426,
+      "operands": [
+        151,
+        152
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "gt"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 427,
+      "origin": "js",
+      "var": 427,
+      "operands": [
+        153
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Break",
+      "nid": 428,
+      "origin": "js",
+      "var": 428,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "level": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 429,
+      "origin": "js",
+      "var": 429,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 430,
+      "origin": "js",
+      "var": 430,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Convert",
+      "nid": 431,
+      "origin": "js",
+      "var": 431,
+      "operands": [
+        154
+      ],
+      "structural": [],
+      "attrs": {
+        "to": "array"
+      }
+    },
+    {
+      "kind": "Convert",
+      "nid": 432,
+      "origin": "js",
+      "var": 432,
+      "operands": [
+        155
+      ],
+      "structural": [],
+      "attrs": {
+        "to": "array"
+      }
+    }
+  ],
+  "slots": [
+    59,
+    2,
+    9,
+    7,
+    8,
+    7,
+    429,
+    12,
+    430,
+    17,
+    15,
+    16,
+    15,
+    21,
+    22,
+    24,
+    20,
+    27,
+    19,
+    28,
+    31,
+    32,
+    33,
+    35,
+    36,
+    36,
+    39,
+    41,
+    36,
+    42,
+    44,
+    30,
+    48,
+    48,
+    50,
+    51,
+    58,
+    2,
+    74,
+    74,
+    76,
+    77,
+    431,
+    432,
+    84,
+    85,
+    84,
+    87,
+    88,
+    89,
+    86,
+    90,
+    91,
+    84,
+    94,
+    82,
+    95,
+    96,
+    48,
+    146,
+    143,
+    144,
+    145,
+    147,
+    142,
+    148,
+    149,
+    149,
+    155,
+    156,
+    160,
+    161,
+    162,
+    163,
+    160,
+    197,
+    198,
+    199,
+    289,
+    290,
+    292,
+    288,
+    295,
+    287,
+    296,
+    299,
+    300,
+    301,
+    303,
+    304,
+    304,
+    307,
+    309,
+    304,
+    310,
+    312,
+    298,
+    48,
+    48,
+    316,
+    317,
+    48,
+    351,
+    348,
+    349,
+    350,
+    352,
+    347,
+    353,
+    354,
+    354,
+    360,
+    361,
+    365,
+    366,
+    367,
+    368,
+    365,
+    371,
+    372,
+    374,
+    376,
+    377,
+    378,
+    380,
+    381,
+    381,
+    384,
+    386,
+    381,
+    387,
+    389,
+    298,
+    48,
+    397,
+    394,
+    395,
+    396,
+    398,
+    393,
+    399,
+    400,
+    400,
+    406,
+    407,
+    411,
+    412,
+    413,
+    414,
+    411,
+    423,
+    423,
+    425,
+    426,
+    83,
+    82
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      74,
+      {
+        "head": 1,
+        "items": [
+          {
+            "head": 1,
+            "items": [
+              2
+            ],
+            "isolated": false,
+            "role": "init"
+          },
+          {
+            "head": 1,
+            "items": [
+              59
+            ],
+            "isolated": false,
+            "role": "cond"
+          },
+          {
+            "head": 1,
+            "items": [
+              5
+            ],
+            "isolated": false,
+            "role": "step"
+          },
+          75,
+          {
+            "head": 78,
+            "items": [
+              79
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          {
+            "head": 6,
+            "items": [
+              {
+                "head": 6,
+                "items": [
+                  7
+                ],
+                "isolated": false,
+                "role": "init"
+              },
+              {
+                "head": 6,
+                "items": [],
+                "isolated": false,
+                "role": "cond"
+              },
+              {
+                "head": 6,
+                "items": [
+                  10
+                ],
+                "isolated": false,
+                "role": "step"
+              },
+              13
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          48,
+          423,
+          {
+            "head": 14,
+            "items": [
+              {
+                "head": 14,
+                "items": [
+                  15
+                ],
+                "isolated": false,
+                "role": "init"
+              },
+              {
+                "head": 14,
+                "items": [],
+                "isolated": false,
+                "role": "cond"
+              },
+              {
+                "head": 14,
+                "items": [
+                  18
+                ],
+                "isolated": false,
+                "role": "step"
+              },
+              424,
+              {
+                "head": 427,
+                "items": [
+                  428
+                ],
+                "isolated": false,
+                "role": "body"
+              },
+              49,
+              {
+                "head": 52,
+                "items": [
+                  53
+                ],
+                "isolated": false,
+                "role": "body"
+              },
+              {
+                "head": 19,
+                "items": [
+                  20,
+                  30,
+                  {
+                    "head": 34,
+                    "items": [
+                      35,
+                      {
+                        "head": 23,
+                        "items": [
+                          {
+                            "head": 140,
+                            "items": [
+                              149,
+                              154,
+                              157,
+                              158
+                            ],
+                            "isolated": false,
+                            "role": "body"
+                          },
+                          {
+                            "head": 159,
+                            "items": [
+                              160,
+                              {
+                                "head": 164,
+                                "items": [
+                                  {
+                                    "head": 200,
+                                    "items": [
+                                      201,
+                                      315,
+                                      {
+                                        "head": 318,
+                                        "items": [
+                                          319
+                                        ],
+                                        "isolated": false,
+                                        "role": "body"
+                                      },
+                                      {
+                                        "head": 287,
+                                        "items": [
+                                          288,
+                                          298,
+                                          {
+                                            "head": 302,
+                                            "items": [
+                                              303,
+                                              {
+                                                "head": 291,
+                                                "items": [
+                                                  {
+                                                    "head": 345,
+                                                    "items": [
+                                                      354,
+                                                      359,
+                                                      362,
+                                                      363
+                                                    ],
+                                                    "isolated": false,
+                                                    "role": "body"
+                                                  },
+                                                  {
+                                                    "head": 364,
+                                                    "items": [
+                                                      365,
+                                                      {
+                                                        "head": 369,
+                                                        "items": [
+                                                          {
+                                                            "head": 379,
+                                                            "items": [
+                                                              380,
+                                                              {
+                                                                "head": 373,
+                                                                "items": [
+                                                                  {
+                                                                    "head": 391,
+                                                                    "items": [
+                                                                      400,
+                                                                      405,
+                                                                      408,
+                                                                      409
+                                                                    ],
+                                                                    "isolated": false,
+                                                                    "role": "body"
+                                                                  },
+                                                                  {
+                                                                    "head": 410,
+                                                                    "items": [
+                                                                      411,
+                                                                      {
+                                                                        "head": 415,
+                                                                        "items": [
+                                                                          416
+                                                                        ],
+                                                                        "isolated": false,
+                                                                        "role": "body"
+                                                                      }
+                                                                    ],
+                                                                    "isolated": false,
+                                                                    "role": "body"
+                                                                  },
+                                                                  375
+                                                                ],
+                                                                "isolated": false,
+                                                                "role": "body"
+                                                              },
+                                                              381,
+                                                              382,
+                                                              385,
+                                                              388,
+                                                              390
+                                                            ],
+                                                            "isolated": false,
+                                                            "role": "body"
+                                                          },
+                                                          370
+                                                        ],
+                                                        "isolated": false,
+                                                        "role": "body"
+                                                      }
+                                                    ],
+                                                    "isolated": false,
+                                                    "role": "body"
+                                                  },
+                                                  293
+                                                ],
+                                                "isolated": false,
+                                                "role": "body"
+                                              },
+                                              304,
+                                              305,
+                                              308,
+                                              311,
+                                              313
+                                            ],
+                                            "isolated": false,
+                                            "role": "body"
+                                          },
+                                          294
+                                        ],
+                                        "isolated": false,
+                                        "role": "body"
+                                      },
+                                      297
+                                    ],
+                                    "isolated": false,
+                                    "role": "body"
+                                  },
+                                  165
+                                ],
+                                "isolated": false,
+                                "role": "body"
+                              }
+                            ],
+                            "isolated": false,
+                            "role": "body"
+                          },
+                          25
+                        ],
+                        "isolated": false,
+                        "role": "body"
+                      },
+                      36,
+                      37,
+                      40,
+                      43,
+                      45
+                    ],
+                    "isolated": false,
+                    "role": "body"
+                  },
+                  26
+                ],
+                "isolated": false,
+                "role": "body"
+              },
+              29
+            ],
+            "isolated": false,
+            "role": "body"
+          }
+        ],
+        "isolated": false,
+        "role": "body"
+      }
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": [
+    {
+      "head": 81,
+      "items": [
+        83,
+        84,
+        {
+          "head": 92,
+          "items": [
+            93
+          ],
+          "isolated": false,
+          "role": "body"
+        },
+        97
+      ],
+      "isolated": false,
+      "role": "body"
+    }
+  ]
+}

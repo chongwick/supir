@@ -1,0 +1,3 @@
+var obj = ({ \u0063ontinue: 42 });
+
+assert.sameValue(obj['continue'], 42, 'property exists');

@@ -1,0 +1,136 @@
+{
+  "test": 9214,
+  "campaign": "asan-1",
+  "generation": 5,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "b2ecd89866d12540"
+    },
+    {
+      "language": "js",
+      "id": "1784daa6a4155e5b"
+    },
+    {
+      "language": "js",
+      "id": "fc9bdac15d7cd19c"
+    },
+    {
+      "language": "js",
+      "id": "5d9b966ee198d06d"
+    },
+    {
+      "language": "js",
+      "id": "92d2df7f9b501eb1"
+    },
+    {
+      "language": "js",
+      "id": "70370da6942ba872"
+    },
+    {
+      "language": "js",
+      "id": "0e10a397f76063ab"
+    },
+    {
+      "language": "js",
+      "id": "fb4ef6b30c2550f3"
+    },
+    {
+      "language": "js",
+      "id": "cc88abdc05f43761"
+    },
+    {
+      "language": "js",
+      "id": "c8fb37d4979081e1"
+    },
+    {
+      "language": "js",
+      "id": "2094331376e3d97d"
+    },
+    {
+      "language": "js",
+      "id": "5e62496dbc89dce0"
+    },
+    {
+      "language": "js",
+      "id": "e37a3163cb1fac5c"
+    },
+    {
+      "language": "js",
+      "id": "c949b65cc7faaa37"
+    },
+    {
+      "language": "js",
+      "id": "a2afd98d24aad108"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:9214",
+  "target": {
+    "id": "queue:3048",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "e37a3163cb1fac5c",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "c949b65cc7faaa37",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "a2afd98d24aad108",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 54,
+          "kind": "Literal",
+          "from": "int",
+          "to": "int",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "statement": 13,
+          "statement_kind": "For",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 99,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 99,
+    "ruby": 0
+  },
+  "nodes": 99,
+  "in_seed": true
+}

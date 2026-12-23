@@ -1,0 +1,10 @@
+var result;
+var obj = {
+  *g() {
+    ({ get yield() { return 1 } });
+  }
+};
+
+result = obj.g().next();
+assert.sameValue(result.value, undefined);
+assert.sameValue(result.done, true);

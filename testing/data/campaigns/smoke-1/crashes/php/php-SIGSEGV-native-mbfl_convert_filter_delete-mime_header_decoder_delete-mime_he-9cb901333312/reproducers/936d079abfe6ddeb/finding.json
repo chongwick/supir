@@ -1,0 +1,31 @@
+{
+  "kind": "crash",
+  "signature": "php:SIGSEGV:native:mbfl_convert_filter_delete|mime_header_decoder_delete|mime_header_decoder_new",
+  "summary": "killed by SIGSEGV in mbfl_convert_filter_delete",
+  "bare": true,
+  "backtrace": [
+    "mbfl_convert_filter_delete",
+    "mime_header_decoder_delete",
+    "mime_header_decoder_new",
+    "mbfl_mime_header_decode",
+    "mbstring.so+0x163ac",
+    "execute_ex",
+    "zend_execute",
+    "zend_execute_scripts",
+    "php_execute_script",
+    "php8.2+0x3f4c9c",
+    "php8.2+0x110ad4",
+    "libc.so.6+0x27744",
+    "__libc_start_main",
+    "_start"
+  ],
+  "reproduced": "3 of 3",
+  "survived_big_stack": true,
+  "language": "php",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.019579124999836495,
+  "size": 4820
+}

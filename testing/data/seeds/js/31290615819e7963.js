@@ -1,0 +1,15 @@
+Object.defineProperty(Object.prototype, "callee", {
+    value: 1,
+    writable: false,
+    configurable: true
+});
+
+var argObj = (function () { return arguments })();
+
+assert.sameValue(typeof argObj.callee, "function");
+
+verifyProperty(argObj, "callee", {
+    writable: true,
+    enumerable: false,
+    configurable: true,
+});

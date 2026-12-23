@@ -1,0 +1,5 @@
+var obj = {
+  t\u0068row() { return 42; }
+};
+
+assert.sameValue(obj['throw'](), 42, 'property exists');

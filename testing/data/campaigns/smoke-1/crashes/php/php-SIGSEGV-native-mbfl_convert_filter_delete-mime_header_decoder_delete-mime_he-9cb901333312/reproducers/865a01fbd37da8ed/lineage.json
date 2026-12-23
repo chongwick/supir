@@ -1,0 +1,115 @@
+{
+  "test": 10188,
+  "campaign": "smoke-1",
+  "generation": 1,
+  "origin_mix": "js+php+ruby",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "77e3adb868abdf27"
+    },
+    {
+      "language": "php",
+      "id": "a781d653672932a8"
+    },
+    {
+      "language": "js",
+      "id": "4c459c866d770f5a"
+    },
+    {
+      "language": "ruby",
+      "id": "ca489b5bd38a385f"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "0:10188",
+  "target": {
+    "id": "77e3adb868abdf27",
+    "language": "php",
+    "source": "php/ext/mbstring"
+  },
+  "donors": [
+    {
+      "id": "a781d653672932a8",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "4c459c866d770f5a",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "ca489b5bd38a385f",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 2,
+          "construct": 20,
+          "rewired": 3,
+          "construct_kind": "For",
+          "guards": 1
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 26,
+          "kind": "For",
+          "statement": 81,
+          "statement_kind": "If",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 11,
+          "kind": "If",
+          "value": 20,
+          "rewired": 0,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 86,
+          "kind": "BinaryOp",
+          "from": "gt",
+          "to": "ne",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 6,
+      "js": 43,
+      "ruby": 11
+    }
+  },
+  "origins": {
+    "php": 6,
+    "js": 43,
+    "ruby": 11
+  },
+  "nodes": 60,
+  "in_seed": true
+}

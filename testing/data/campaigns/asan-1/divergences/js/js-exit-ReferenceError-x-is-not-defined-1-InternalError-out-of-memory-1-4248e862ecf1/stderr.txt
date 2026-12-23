@@ -1,0 +1,2 @@
+InternalError: out of memory
+    at <eval> (/tmp/seqfuzz-work/source-jbcp4da0/program.js:45:26)

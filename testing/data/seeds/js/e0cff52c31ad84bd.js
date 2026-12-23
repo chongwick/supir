@@ -1,0 +1,9 @@
+var result;
+var obj = {
+  *foo(a) {}
+};
+
+result = obj.foo(3).next();
+
+assert.sameValue(result.value, undefined);
+assert.sameValue(result.done, true);

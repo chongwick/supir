@@ -1,0 +1,82 @@
+(function() {
+  function add(x, y) {
+    return x + y;
+  }
+
+  __native_PrepareFunctionForOptimization(add);
+  assertEquals(4.2, add(2.1, 2.1));
+
+  __native_OptimizeMaglevOnNextCall(add);
+  assertEquals(4.2, add(2.1, 2.1));
+  assertMaglevved(add);
+
+  // We don't deopt if we use smis.
+  assertEquals(42, add(22, 20));
+  assertMaglevved(add);
+
+  // We deopt if not a number.
+  assertEquals("42", add("4", "2"));
+  assertNotMaglevved(add);
+})();
+
+// Deopt in the second Float64Unbox when the first argument is a Smi.
+(function() {
+  function add(x, y) {
+    return x + y;
+  }
+
+  __native_PrepareFunctionForOptimization(add);
+  assertEquals(4.2, add(2.1, 2.1));
+
+  __native_OptimizeMaglevOnNextCall(add);
+  assertEquals(4.2, add(2.1, 2.1));
+  assertMaglevved(add);
+
+  // We deopt if not a number.
+  assertEquals("42", add(4, "2"));
+  assertNotMaglevved(add);
+})();
+
+// Deopt in the second Float64Unbox when the first argument is a double.
+(function() {
+  function add(x, y) {
+    return x + y;
+  }
+
+  __native_PrepareFunctionForOptimization(add);
+  assertEquals(4.2, add(2.1, 2.1));
+
+  __native_OptimizeMaglevOnNextCall(add);
+  assertEquals(4.2, add(2.1, 2.1));
+  assertMaglevved(add);
+
+  // We deopt if not a number.
+  assertEquals("4.2!", add(4.2, "!"));
+  assertNotMaglevved(add);
+})();
+
+// Emit FloatAdd through SmiAdd bytecode.
+(function() {
+  function inc(x) {
+    return x + 1
+  }
+
+  __native_PrepareFunctionForOptimization(inc);
+  assertEquals(4.2, inc(3.2));
+
+  __native_OptimizeMaglevOnNextCall(inc);
+  assertEquals(4.2, inc(3.2));
+})();
+
+// Force the input of FloatAdd to be int32.
+(function() {
+  function add(x, y, z) {
+    return (x + y) + z;
+  }
+
+  __native_PrepareFunctionForOptimization(add);
+  assertEquals(4.2, add(1, 3, 0.2));
+
+  __native_OptimizeMaglevOnNextCall(add);
+  assertEquals(4.2, add(1, 3, 0.2));
+})();

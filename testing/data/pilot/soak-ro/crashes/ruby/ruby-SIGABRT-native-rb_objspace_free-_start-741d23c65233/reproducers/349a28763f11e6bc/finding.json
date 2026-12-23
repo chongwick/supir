@@ -1,0 +1,29 @@
+{
+  "kind": "crash",
+  "signature": "ruby:SIGABRT:native:rb_objspace_free|_start",
+  "summary": "killed by SIGABRT in rb_objspace_free",
+  "bare": true,
+  "backtrace": [
+    "libc.so.6+0x83638",
+    "libc.so.6+0x83624",
+    "gsignal",
+    "abort",
+    "libc.so.6+0x77abc",
+    "libc.so.6+0x8dbdc",
+    "libc.so.6+0x8fc1c",
+    "__libc_free",
+    "rb_objspace_free",
+    "[anon]",
+    "__libc_start_main",
+    "_start"
+  ],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.07493420899982084,
+  "size": 1040
+}

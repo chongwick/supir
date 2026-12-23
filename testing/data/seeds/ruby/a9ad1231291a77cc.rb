@@ -1,0 +1,2 @@
+          -> { Float("0x1 0#{p}10") }.should.raise(ArgumentError)
+          -> { Float("0x10#{p}1 0") }.should.raise(ArgumentError)

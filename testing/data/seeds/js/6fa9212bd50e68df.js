@@ -1,0 +1,17 @@
+var FACTORY;
+FACTORY = new Function;
+
+FACTORY.prototype = undefined;
+
+var obj;
+obj={};
+
+//CHECK#1
+try {
+  obj instanceof  FACTORY;
+  throw new Test262Error('#1: O is not an object, throw a TypeError exception');
+} catch (e) {
+  if (!(e instanceof TypeError)) {
+  	throw new Test262Error('#1.1: O is not an object, throw a TypeError exception');
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "origin": "js",
+  "nodes": [
+    {
+      "kind": "Try",
+      "nid": 1,
+      "origin": "js",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 2,
+      "origin": "js",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NEG_INF"
+      }
+    },
+    {
+      "kind": "NativeHint",
+      "nid": 3,
+      "origin": "js",
+      "var": 3,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "RuntimeEvaluateREPL"
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 4,
+      "origin": "js",
+      "var": 4,
+      "operands": [],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "types": []
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 5,
+      "origin": "js",
+      "var": 5,
+      "operands": [],
+      "structural": [
+        4
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    }
+  ],
+  "slots": [
+    2
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 1,
+        "items": [
+          3
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 4,
+        "items": [
+          5
+        ],
+        "isolated": false,
+        "role": "body"
+      }
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

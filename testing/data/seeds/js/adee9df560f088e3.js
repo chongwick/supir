@@ -1,0 +1,6 @@
+var value = 0;
+
+assert.throws(ReferenceError, function() {
+  value ||= unresolved;
+});
+assert.sameValue(value, 0, "value");

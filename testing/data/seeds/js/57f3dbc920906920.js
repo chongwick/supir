@@ -1,0 +1,13 @@
+class C extends class {} {
+  constructor() {
+    try {
+      return 0;
+    } catch(e) {
+      super();
+    }
+  }
+}
+
+assert.throws(TypeError, function() {
+  new C();
+});

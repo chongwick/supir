@@ -1,0 +1,5 @@
+var obj = {};
+
+obj.whil\u0065 = 42;
+
+assert.sameValue(obj['while'], 42, 'property exists');

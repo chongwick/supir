@@ -1,0 +1,41 @@
+$262.evalScript('var brandNew;');
+
+verifyProperty(this, 'brandNew', {
+  value: undefined,
+  writable: true,
+  enumerable: true,
+  configurable: false,
+});
+
+Object.defineProperty(
+  this,
+  'configurable',
+  { configurable: true, writable: false, enumerable: false, value: 0 }
+);
+Object.defineProperty(
+  this,
+  'nonConfigurable',
+  { configurable: false, writable: false, enumerable: false, value: 0 }
+);
+
+// Prevent extensions on the global object to ensure that detail is not
+// considered by any of the declarations which follow.
+Object.preventExtensions(this);
+
+$262.evalScript('var configurable;');
+
+verifyProperty(this, 'configurable', {
+  value: 0,
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});
+
+$262.evalScript('var nonConfigurable;');
+
+verifyProperty(this, 'nonConfigurable', {
+  value: 0,
+  writable: false,
+  enumerable: false,
+  configurable: false,
+});

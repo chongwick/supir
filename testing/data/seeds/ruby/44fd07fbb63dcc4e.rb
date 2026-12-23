@@ -1,0 +1,2 @@
+      -> { "\xF0".bitwise_and("") }.should.raise(ArgumentError)
+      -> { "\xF0".bitwise_and("\x00\x00") }.should.raise(ArgumentError)

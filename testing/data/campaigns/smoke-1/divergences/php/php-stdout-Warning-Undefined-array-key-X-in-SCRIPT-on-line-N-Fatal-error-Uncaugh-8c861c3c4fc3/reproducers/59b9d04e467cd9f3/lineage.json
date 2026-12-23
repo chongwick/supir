@@ -1,0 +1,113 @@
+{
+  "test": 2458,
+  "campaign": "smoke-1",
+  "generation": 4,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "d9976529a50f584a"
+    },
+    {
+      "language": "php",
+      "id": "77e8b7bf602b5a4a"
+    },
+    {
+      "language": "php",
+      "id": "f265c082348b874c"
+    },
+    {
+      "language": "php",
+      "id": "b4945a5d7595d363"
+    },
+    {
+      "language": "php",
+      "id": "05171736c297a099"
+    },
+    {
+      "language": "php",
+      "id": "52a716938fed27ef"
+    },
+    {
+      "language": "php",
+      "id": "452a4446d8a047f0"
+    },
+    {
+      "language": "php",
+      "id": "6aecabbcfed437a8"
+    },
+    {
+      "language": "php",
+      "id": "5331b981d57e3d32"
+    },
+    {
+      "language": "php",
+      "id": "1ad87c1a09abfe5d"
+    },
+    {
+      "language": "php",
+      "id": "c87a731620a56cb0"
+    },
+    {
+      "language": "php",
+      "id": "18c7c3e2891d2826"
+    },
+    {
+      "language": "php",
+      "id": "30bfb878bcc03601"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:2458",
+  "target": {
+    "id": "queue:97",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "c87a731620a56cb0",
+      "language": "php",
+      "source": "php/ext/spl"
+    },
+    {
+      "id": "18c7c3e2891d2826",
+      "language": "php",
+      "source": "php/ext/spl"
+    },
+    {
+      "id": "30bfb878bcc03601",
+      "language": "php",
+      "source": "php/ext/pcre"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 55,
+          "kind": "Assign",
+          "operand": 0,
+          "value": 27,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 101,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 101,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 101,
+  "in_seed": true
+}

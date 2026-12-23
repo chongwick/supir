@@ -1,0 +1,9 @@
+if (isNaN(-NaN) !== true) {
+  throw new Test262Error('#1: -NaN === Not-a-Number. Actual: ' + (-NaN));
+}
+
+//CHECK#2
+var x = NaN; 
+if (isNaN(-x) != true) {
+  throw new Test262Error('#2: var x = NaN; -x === Not-a-Number. Actual: ' + (-x));
+}

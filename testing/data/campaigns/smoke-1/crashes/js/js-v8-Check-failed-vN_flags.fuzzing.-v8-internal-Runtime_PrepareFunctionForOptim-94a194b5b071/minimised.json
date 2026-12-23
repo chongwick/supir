@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "origin": "js",
+  "nodes": [
+    {
+      "kind": "Closure",
+      "nid": 1,
+      "origin": "js",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arrow": false,
+        "async": false,
+        "by_ref": false,
+        "generator": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 24,
+      "origin": "js",
+      "var": 24,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": true,
+        "name": null
+      }
+    },
+    {
+      "kind": "NativeHint",
+      "nid": 25,
+      "origin": "js",
+      "var": 25,
+      "operands": [
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "PrepareFunctionForOptimization"
+      }
+    }
+  ],
+  "slots": [
+    1,
+    24
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 1,
+        "items": [],
+        "isolated": false,
+        "role": "body"
+      },
+      25
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

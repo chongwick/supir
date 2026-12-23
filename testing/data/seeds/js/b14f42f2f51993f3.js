@@ -1,0 +1,15 @@
+function boom(x) {
+  switch (x) {
+    case 1:
+      return 'one';
+    case 1500000000:
+      return 'non-smi int32';
+    default:
+      return 'default';
+  }
+};
+__native_PrepareFunctionForOptimization(boom);
+assertEquals("one", boom(1));
+assertEquals("one", boom(1));
+__native_OptimizeFunctionOnNextCall(boom);
+assertEquals("non-smi int32", boom(1500000000));

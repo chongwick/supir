@@ -1,0 +1,2 @@
+    -> { "hello".tr_s("e".encode("UTF-16LE"), "a") }.should.raise(Encoding::CompatibilityError)
+    -> { "hello".encode("UTF-16LE").tr_s("e", "a") }.should.raise(Encoding::CompatibilityError)

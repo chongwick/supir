@@ -1,0 +1,3 @@
+var result = eval('function fn() {}{}');
+
+assert.sameValue(result, undefined);

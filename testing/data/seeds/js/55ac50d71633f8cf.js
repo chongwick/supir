@@ -1,0 +1,13 @@
+let count = 0;
+let obj = {
+  [Symbol.toPrimitive](hint) {
+    count += 1;
+    assert.sameValue(hint, "default");
+    return 1;
+  }
+};
+
+assert.sameValue(true == obj, true);
+assert.sameValue(count, 1);
+assert.sameValue(obj == true, true);
+assert.sameValue(count, 2);

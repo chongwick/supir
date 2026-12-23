@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "origin": "js",
+  "nodes": [
+    {
+      "kind": "Class",
+      "nid": 1,
+      "origin": "js",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "abstract": false,
+        "final": false,
+        "interfaces": [],
+        "name": "B",
+        "parent": null,
+        "props": []
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 3,
+      "origin": "js",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "Error",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Method",
+      "nid": 4,
+      "origin": "js",
+      "var": 4,
+      "operands": [],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "abstract": false,
+        "async": false,
+        "generator": false,
+        "name": "m",
+        "role": "method",
+        "static": false,
+        "visibility": "public"
+      }
+    },
+    {
+      "kind": "Opaque",
+      "nid": 5,
+      "origin": "js",
+      "var": 5,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "is_expr": true,
+        "lang": "js",
+        "names": [],
+        "text": "super.stack"
+      }
+    },
+    {
+      "kind": "Return",
+      "nid": 6,
+      "origin": "js",
+      "var": 6,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "VarRef",
+      "nid": 7,
+      "origin": "js",
+      "var": 7,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "name": "Object",
+        "scope": "global"
+      }
+    },
+    {
+      "kind": "PropGet",
+      "nid": 8,
+      "origin": "js",
+      "var": 8,
+      "operands": [
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "member": "instance",
+        "name": "prototype",
+        "safe": false
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 9,
+      "origin": "js",
+      "var": 9,
+      "operands": [
+        2,
+        3,
+        4
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "setPrototypeOf",
+        "safe": false
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 10,
+      "origin": "js",
+      "var": 10,
+      "operands": [],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "B",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "PropGet",
+      "nid": 11,
+      "origin": "js",
+      "var": 11,
+      "operands": [
+        5
+      ],
+      "structural": [],
+      "attrs": {
+        "member": "instance",
+        "name": "m",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 12,
+      "origin": "js",
+      "var": 12,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 68424724
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 13,
+      "origin": "js",
+      "var": 13,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 14,
+      "origin": "js",
+      "var": 14,
+      "operands": [
+        6,
+        7
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "shr"
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 15,
+      "origin": "js",
+      "var": 15,
+      "operands": [
+        8,
+        9
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "call",
+        "safe": false
+      }
+    }
+  ],
+  "slots": [
+    5,
+    1,
+    7,
+    8,
+    3,
+    10,
+    12,
+    13,
+    11,
+    14
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      3,
+      {
+        "head": 1,
+        "items": [
+          {
+            "head": 4,
+            "items": [
+              6
+            ],
+            "isolated": false,
+            "role": "body"
+          }
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      9,
+      10,
+      15
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

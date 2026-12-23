@@ -1,0 +1,9 @@
+Object.defineProperty(Object.prototype, '__proto__', {
+  set: function() {
+    throw new Test262Error('should not be called');
+  },
+});
+
+class A extends Array {}
+
+assert.sameValue(new A(1).length, 1);

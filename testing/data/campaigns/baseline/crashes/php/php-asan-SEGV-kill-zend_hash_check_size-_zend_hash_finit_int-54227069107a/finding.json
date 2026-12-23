@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:asan:SEGV:kill|zend_hash_check_size|_zend_hash_finit_int",
+  "summary": "AddressSanitizer: SEGV in kill",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.06776575000000662,
+  "size": 4805,
+  "count": 1,
+  "distinct": 1
+}

@@ -1,0 +1,5 @@
+var obj = {};
+
+obj.\u0066unction = 42;
+
+assert.sameValue(obj['function'], 42, 'property exists');

@@ -1,0 +1,16 @@
+{
+  "kind": "assertion",
+  "signature": "php:assert:php-asan: zend_operators.c:N: zendi_try_get_long: Assertion `N' failed.",
+  "summary": "php-asan: /tmp/build/Zend/zend_operators.c:401: zendi_try_get_long: Assertion `0' failed.",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.03678750000000264,
+  "size": 4716
+}

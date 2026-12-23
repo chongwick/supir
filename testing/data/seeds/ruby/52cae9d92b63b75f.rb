@@ -1,0 +1,5 @@
+    s = "\x80".force_encoding("ASCII-8BIT")
+    r = Regexp.new("\x80".force_encoding("ASCII-8BIT"))
+    s2 = s.sub(r, "")
+    assert_empty(s2)
+    assert_predicate(s2, :ascii_only?)

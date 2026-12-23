@@ -1,0 +1,8 @@
+var count = 0;
+var base = null;
+
+assert.throws(TypeError, function() {
+  base.prop = count += 1;
+});
+
+assert.sameValue(count, 1);

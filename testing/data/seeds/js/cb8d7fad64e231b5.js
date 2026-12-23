@@ -1,0 +1,3 @@
+if ((true || x) !== true) {
+  throw new Test262Error('#1: (true || x) === true');
+}

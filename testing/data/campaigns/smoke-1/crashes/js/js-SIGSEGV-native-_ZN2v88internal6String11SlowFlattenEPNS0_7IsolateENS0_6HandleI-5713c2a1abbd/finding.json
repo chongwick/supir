@@ -1,0 +1,33 @@
+{
+  "kind": "crash",
+  "signature": "js:SIGSEGV:native:_ZN2v88internal6String11SlowFlattenEPNS0_7IsolateENS0_6HandleINS0_10ConsStringEEENS0_14AllocationTypeE|_ZN2v88internal21Runtime_FlattenStringEiPmPNS0_7IsolateE|Builtins_CEntry_Return1_ArgvInRegister_NoBuiltinExit",
+  "summary": "killed by SIGSEGV in _ZN2v88internal6String11SlowFlattenEPNS0_7IsolateENS0_6HandleINS0_10ConsStringEEENS0_14AllocationTypeE",
+  "bare": true,
+  "backtrace": [
+    "_ZN2v88internal6String11SlowFlattenEPNS0_7IsolateENS0_6HandleINS0_10ConsStringEEENS0_14AllocationTypeE",
+    "_ZN2v88internal21Runtime_FlattenStringEiPmPNS0_7IsolateE",
+    "Builtins_CEntry_Return1_ArgvInRegister_NoBuiltinExit",
+    "Builtins_CallRuntimeHandler",
+    "Builtins_InterpreterEntryTrampoline",
+    "Builtins_JSEntryTrampoline",
+    "Builtins_JSEntry",
+    "_ZN2v88internal12_GLOBAL__N_16InvokeEPNS0_7IsolateERKNS1_12InvokeParamsE",
+    "_ZN2v88internal9Execution4CallEPNS0_7IsolateENS0_6HandleINS0_6ObjectEEES6_iPS6_",
+    "_ZN2v86Object14CallAsFunctionENS_5LocalINS_7ContextEEENS1_INS_5ValueEEEiPS5_",
+    "_ZN4node8builtins13BuiltinLoader14CompileAndCallEN2v85LocalINS2_7ContextEEEPKcPNS_5RealmE",
+    "[anon]",
+    "__libc_start_main",
+    "node+0xe5a370"
+  ],
+  "reproduced": "3 of 3",
+  "survived_big_stack": false,
+  "language": "js",
+  "mode": "jit",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.018620582999574253,
+  "size": 1898,
+  "count": 1,
+  "distinct": 1
+}

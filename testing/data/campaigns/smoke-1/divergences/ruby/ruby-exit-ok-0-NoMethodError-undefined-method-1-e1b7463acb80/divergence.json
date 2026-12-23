@@ -1,0 +1,18 @@
+{
+  "kind": "exit",
+  "signature": "ruby:exit:ok 0 <> NoMethodError: undefined method 1",
+  "summary": "exit: ok 0 against NoMethodError: undefined method 1",
+  "reproduced": "4 of 4",
+  "language": "ruby",
+  "reference": "interp",
+  "mode": "jit",
+  "deviating_modes": [
+    "jit"
+  ],
+  "root_seed": "eb7bb1a385845ecf",
+  "in_seed": true,
+  "status": {
+    "interp": "ok",
+    "jit": "NoMethodError: undefined method"
+  }
+}

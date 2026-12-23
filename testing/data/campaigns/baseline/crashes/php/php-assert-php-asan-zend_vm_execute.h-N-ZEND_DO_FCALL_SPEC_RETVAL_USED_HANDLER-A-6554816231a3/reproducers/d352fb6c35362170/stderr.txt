@@ -1,0 +1,1 @@
+php-asan: /tmp/build/Zend/zend_vm_execute.h:1963: ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER: Assertion `(call->func->common.fn_flags & (1 << 12)) ? (zval_get_type(&(*(ret))) == 10) : !(zval_get_type(&(*(ret))) == 10)' failed.

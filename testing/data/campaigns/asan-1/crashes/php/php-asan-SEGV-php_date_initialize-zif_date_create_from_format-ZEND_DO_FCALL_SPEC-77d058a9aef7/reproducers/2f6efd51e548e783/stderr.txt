@@ -1,0 +1,20 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==367==ERROR: AddressSanitizer: SEGV on unknown address 0xfffffffffffffff8 (pc 0xaaaabf736d8c bp 0xffffed28e790 sp 0xffffed28e790 T0)
+==367==The signal is caused by a READ memory access.
+    #0 0xaaaabf736d8c in php_date_initialize /tmp/build/ext/date/php_date.c:2377
+    #1 0xaaaabf739820 in zif_date_create_from_format /tmp/build/ext/date/php_date.c:2538
+    #2 0xaaaac0682d88 in ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1951
+    #3 0xaaaac08bdc3c in execute_ex /tmp/build/Zend/zend_vm_execute.h:56175
+    #4 0xaaaac08daa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #5 0xaaaac057a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #6 0xaaaac032a6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #7 0xaaaac0c0180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #8 0xaaaac0c03ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #9 0xffffa2227740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #10 0xffffa2227814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #11 0xaaaabf712bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /tmp/build/ext/date/php_date.c:2377 in php_date_initialize
+==367==ABORTING

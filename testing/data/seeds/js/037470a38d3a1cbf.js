@@ -1,0 +1,4 @@
+var y = { privat\u0065: x } = { private: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['private'], 42, 'assignment successful');

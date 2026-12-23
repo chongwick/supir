@@ -1,0 +1,9 @@
+var value = null;
+
+class C {
+  static {
+    value = new.target;
+  }
+}
+
+assert.sameValue(value, undefined);

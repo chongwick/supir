@@ -1,0 +1,1 @@
+__native_VerifyGetJSBuiltinState(false);

@@ -1,0 +1,7 @@
+class C {
+  ge\u0074
+}
+
+var c = new C();
+assert.compareArray(Object.keys(c), ["get"]);
+assert.compareArray(Object.keys(C), []);

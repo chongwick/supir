@@ -1,0 +1,14 @@
+var C = class {
+  static get #f() {
+    return 'Test262';
+  }
+
+  static access() {
+    return this.#f;
+  }
+}
+
+assert.sameValue(C.access(), 'Test262');
+assert.throws(TypeError, function() {
+  C.access.call({});
+}, 'Accessed static private getter from an arbitrary object');

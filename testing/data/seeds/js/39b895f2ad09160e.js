@@ -1,0 +1,5 @@
+var obj = {};
+
+obj.def\u{61}ult = 42;
+
+assert.sameValue(obj['default'], 42, 'property exists');

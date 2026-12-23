@@ -1,0 +1,16 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:RVALUE_MARKED|gc_mark_set|gc_mark",
+  "summary": "[BUG] Segmentation fault at 0x00000000000001b0 in RVALUE_MARKED",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": true,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.27233733400044,
+  "size": 483
+}

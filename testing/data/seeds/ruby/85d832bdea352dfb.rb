@@ -1,0 +1,5 @@
+    :rubinius.to_s.should == "rubinius"
+    :squash.to_s.should == "squash"
+    :[].to_s.should == "[]"
+    :@ruby.to_s.should == "@ruby"
+    :@@ruby.to_s.should == "@@ruby"

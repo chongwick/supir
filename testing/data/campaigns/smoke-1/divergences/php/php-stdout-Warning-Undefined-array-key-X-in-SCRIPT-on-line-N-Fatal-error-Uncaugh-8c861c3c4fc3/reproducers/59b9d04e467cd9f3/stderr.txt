@@ -1,0 +1,7 @@
+PHP Warning:  Undefined array key "jit" in /tmp/seqfuzz-work/source-wljc8h20/program.php on line 153
+PHP Fatal error:  Uncaught TypeError: Unsupported operand types: float + array in /tmp/seqfuzz-work/source-wljc8h20/program.php:210
+Stack trace:
+#0 /tmp/seqfuzz-work/source-wljc8h20/program.php(222): f()
+#1 /tmp/seqfuzz-work/source-wljc8h20/program.php(228): foo->bar()
+#2 {main}
+  thrown in /tmp/seqfuzz-work/source-wljc8h20/program.php on line 210

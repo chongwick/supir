@@ -1,0 +1,8 @@
+try {
+  x = x;
+  throw new Test262Error('#1.1: x = x throw ReferenceError. Actual: ' + (x = x));
+} catch(e) {
+  if ((e instanceof ReferenceError) !== true) {
+    throw new Test262Error('#1.2: x = x throw ReferenceError. Actual: ' + (e));  
+  }
+}

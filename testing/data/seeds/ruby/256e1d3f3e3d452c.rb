@@ -1,0 +1,6 @@
+    assert_equal(Encoding::US_ASCII, [].to_s.encoding)
+    assert_equal(Encoding::US_ASCII, [nil].to_s.encoding)
+    assert_equal(Encoding::US_ASCII, [1].to_s.encoding)
+    assert_equal("".inspect.encoding, [""].to_s.encoding)
+    assert_equal("a".inspect.encoding, ["a"].to_s.encoding)
+    assert_equal(Encoding::US_ASCII, [nil,1,"","a","\x20",[]].to_s.encoding)

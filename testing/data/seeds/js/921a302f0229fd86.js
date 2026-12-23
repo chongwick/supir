@@ -1,0 +1,9 @@
+try {
+  x ? true : false;
+  throw new Test262Error('#1.1: x ? true : false throw ReferenceError. Actual: ' + (x ? true : false));  
+}
+catch (e) {
+  if ((e instanceof ReferenceError) !== true) {
+    throw new Test262Error('#1.2: x ? true : false throw ReferenceError. Actual: ' + (e));  
+  }
+}

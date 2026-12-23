@@ -1,0 +1,9 @@
+try{
+	({}) instanceof this;
+	throw new Test262Error('#1: Only Function objects implement [[HasInstance]] and consequently can be proper ShiftExpression for The instanceof operator');
+}
+catch(e){
+  if (e instanceof TypeError !== true) {
+    throw new Test262Error('#1: Only Function objects implement [[HasInstance]] and consequently can be proper ShiftExpression for The instanceof operator');
+  }
+}

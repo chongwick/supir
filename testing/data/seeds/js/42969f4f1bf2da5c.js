@@ -1,0 +1,4 @@
+var y = { \u0065xport: x } = { export: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['export'], 42, 'assignment successful');

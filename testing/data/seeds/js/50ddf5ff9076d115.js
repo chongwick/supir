@@ -1,0 +1,6 @@
+assert.throws(SyntaxError, function() {
+    eval("\
+          var o = {};\
+          with (o) {}\
+       ");
+});

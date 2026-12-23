@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:asan:heap-use-after-free:spl_array_set_array|zim_ArrayIterator___construct|ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER",
+  "summary": "AddressSanitizer: heap-use-after-free in spl_array_set_array",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.07043949999996357,
+  "size": 4643
+}

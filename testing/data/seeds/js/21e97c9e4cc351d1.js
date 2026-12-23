@@ -1,0 +1,8 @@
+var arrow = () => {};
+
+verifyProperty(arrow, 'name', {
+  value: 'arrow',
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});

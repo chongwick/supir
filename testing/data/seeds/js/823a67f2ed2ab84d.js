@@ -1,0 +1,4 @@
+var y = { st\u0061tic: x } = { static: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['static'], 42, 'assignment successful');

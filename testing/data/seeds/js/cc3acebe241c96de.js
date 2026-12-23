@@ -1,0 +1,5 @@
+var obj = {};
+
+obj.\u0065num = 42;
+
+assert.sameValue(obj['enum'], 42, 'property exists');

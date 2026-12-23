@@ -1,0 +1,4 @@
+var y = { th\u0069s: x } = { this: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['this'], 42, 'assignment successful');

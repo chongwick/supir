@@ -1,0 +1,18 @@
+{
+  "kind": "assertion",
+  "signature": "php:assert:php-asan: php_reflection.c:N: format_default_value: Assertion `class->ce_flags & (N << N)' failed.",
+  "summary": "php-asan: /tmp/build/ext/reflection/php_reflection.c:651: format_default_value: Assertion `class->ce_flags & (1 << 28)' failed.",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.037904708999974446,
+  "size": 4597,
+  "count": 1,
+  "distinct": 1
+}

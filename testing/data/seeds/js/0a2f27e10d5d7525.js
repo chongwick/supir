@@ -1,0 +1,12 @@
+var C = class {
+  static = "foo";
+}
+
+let c = new C();
+
+verifyProperty(c, "static", {
+  value: "foo",
+  enumerable: true,
+  writable: true,
+  configurable: true
+});

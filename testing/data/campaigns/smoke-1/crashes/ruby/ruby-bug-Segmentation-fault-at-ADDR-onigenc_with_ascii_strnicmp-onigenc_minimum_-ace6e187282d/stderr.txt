@@ -1,0 +1,289 @@
+/tmp/seqfuzz-work/source-n8_t1wza/program.rb:13: [BUG] Segmentation fault at 0x0000ffff14ebccba
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+
+-- Control frame information -----------------------------------------------
+c:0006 p:---- s:0039 e:000038 CFUNC  :initialize
+c:0005 p:---- s:0036 e:000035 CFUNC  :new
+c:0004 p:0007 s:0031 e:000030 BLOCK  /tmp/seqfuzz-work/source-n8_t1wza/program.rb:13 [FINISH]
+c:0003 p:---- s:0025 e:000024 CFUNC  :each
+c:0002 p:0070 s:0021 E:001bd8 EVAL   /tmp/seqfuzz-work/source-n8_t1wza/program.rb:11 [FINISH]
+c:0001 p:0000 s:0003 E:001710 DUMMY  [FINISH]
+
+-- Ruby level backtrace information ----------------------------------------
+/tmp/seqfuzz-work/source-n8_t1wza/program.rb:11:in '<main>'
+/tmp/seqfuzz-work/source-n8_t1wza/program.rb:11:in 'each'
+/tmp/seqfuzz-work/source-n8_t1wza/program.rb:13:in 'block in <main>'
+/tmp/seqfuzz-work/source-n8_t1wza/program.rb:13:in 'new'
+/tmp/seqfuzz-work/source-n8_t1wza/program.rb:13:in 'initialize'
+
+-- Threading information ---------------------------------------------------
+Total ractor count: 1
+Ruby thread count for this ractor: 1
+
+-- Machine register context ------------------------------------------------
+  x0: 0x0000ffff77dbfec3  x1: 0x0000ffff77dbfecb  x2: 0x0000aaab0896d100
+  x3: 0x0000000000000004  x4: 0x0000000081309032  x5: 0x0000000000000032
+  x6: 0x0000000000000004  x7: 0x0000ffff93d50000 x18: 0x0000ffff77e400d0
+ x19: 0x0000ffff77dbfec3 x20: 0x0000aaab0896d100 x21: 0x0000ffff93bb36e2
+ x22: 0x0000ffff77dbfecb x23: 0x0000ffff93bb36e7 x24: 0x0000ffff93bb3c88
+ x25: 0x0000ffff93bb3000 x26: 0x0000ffff77dbfecc x27: 0x0000ffff77dbfec0
+ x28: 0x0000ffffda5bc400 x29: 0x0000ffffda5bc130  sp: 0x0000ffffda5bc130
+ fau: 0x0000ffff14ebccba
+
+-- C level backtrace information -------------------------------------------
+/usr/local/lib/libruby.so.3.4(fprintf+0x0) [0xffff93a082d0] /usr/src/ruby/vm_dump.c:827
+/usr/local/lib/libruby.so.3.4(rb_vm_bugreport) /usr/src/ruby/vm_dump.c:1162
+/usr/local/lib/libruby.so.3.4(rb_bug_for_fatal_signal+0xd8) [0xffff937f36d8] /usr/src/ruby/error.c:1130
+/usr/local/lib/libruby.so.3.4(sigsegv+0x58) [0xffff9394b828] /usr/src/ruby/signal.c:935
+linux-vdso.so.1(__kernel_rt_sigreturn+0x0) [0xffff93db37e8]
+/usr/local/lib/libruby.so.3.4(onigenc_with_ascii_strnicmp+0x9c) [0xffff93928190] /usr/src/ruby/regenc.c:908
+/usr/local/lib/libruby.so.3.4(onigenc_minimum_property_name_to_ctype+0x84) [0xffff93928294] /usr/src/ruby/regenc.c:842
+/usr/local/lib/libruby.so.3.4(fetch_char_property_to_ctype+0x114) [0xffff93939064] /usr/src/ruby/regparse.c:4504
+/usr/local/lib/libruby.so.3.4(parse_char_property+0x10) [0xffff9393d548] /usr/src/ruby/regparse.c:4528
+/usr/local/lib/libruby.so.3.4(parse_exp) /usr/src/ruby/regparse.c:6480
+/usr/local/lib/libruby.so.3.4(parse_branch+0x60) [0xffff9393e9b0] /usr/src/ruby/regparse.c:6659
+/usr/local/lib/libruby.so.3.4(parse_subexp+0x78) [0xffff9393eb4c] /usr/src/ruby/regparse.c:6705
+/usr/local/lib/libruby.so.3.4(parse_regexp+0x24) [0xffff9393eda8] /usr/src/ruby/regparse.c:6762
+/usr/local/lib/libruby.so.3.4(onig_parse_make_tree) /usr/src/ruby/regparse.c:6807
+/usr/local/lib/libruby.so.3.4(onig_compile_ruby+0x180) [0xffff939266b4] /usr/src/ruby/regcomp.c:5943
+/usr/local/lib/libruby.so.3.4(onig_new_with_source+0x50) [0xffff939129c8] /usr/src/ruby/re.c:900
+/usr/local/lib/libruby.so.3.4(make_regexp) /usr/src/ruby/re.c:924
+/usr/local/lib/libruby.so.3.4(rb_reg_initialize) /usr/src/ruby/re.c:3359
+/usr/local/lib/libruby.so.3.4(rb_reg_initialize_str+0x3c) [0xffff93916b74] /usr/src/ruby/re.c:3393
+/usr/local/lib/libruby.so.3.4(rb_reg_init_str) /usr/src/ruby/re.c:3428
+/usr/local/lib/libruby.so.3.4(reg_init_args+0x104) [0xffff93916db8] /usr/src/ruby/re.c:4089
+/usr/local/lib/libruby.so.3.4(rb_reg_initialize_m+0xec) [0xffff9391898c] /usr/src/ruby/re.c:4027
+/usr/local/lib/libruby.so.3.4(vm_call0_cfunc_with_frame+0x80) [0xffff939f6020] /usr/src/ruby/vm_eval.c:164
+/usr/local/lib/libruby.so.3.4(vm_call0_cfunc) /usr/src/ruby/vm_eval.c:178
+/usr/local/lib/libruby.so.3.4(vm_call0_body) /usr/src/ruby/vm_eval.c:229
+/usr/local/lib/libruby.so.3.4(vm_call0_cc+0xc0) [0xffff939f67b0] /usr/src/ruby/vm_eval.c:101
+/usr/local/lib/libruby.so.3.4(rb_call0+0x174) [0xffff939f8f84] /usr/src/ruby/vm_eval.c:554
+/usr/local/lib/libruby.so.3.4(rb_class_new_instance_pass_kw+0x70) [0xffff9389e524] /usr/src/ruby/object.c:2179
+/usr/local/lib/libruby.so.3.4(vm_call_cfunc_with_frame_+0xfc) [0xffff939d898c] /usr/src/ruby/vm_insnhelper.c:3803
+/usr/local/lib/libruby.so.3.4(vm_sendish+0x84) [0xffff939e9ad0] /usr/src/ruby/vm_insnhelper.c:5970
+/usr/local/lib/libruby.so.3.4(vm_exec_core) /usr/src/ruby/insns.def:901
+/usr/local/lib/libruby.so.3.4(rb_vm_exec+0x154) [0xffff939f0c24] /usr/src/ruby/vm.c:2620
+/usr/local/lib/libruby.so.3.4(vm_yield_with_cref+0x3c) [0xffff939f5680] /usr/src/ruby/vm.c:1700
+/usr/local/lib/libruby.so.3.4(vm_yield) /usr/src/ruby/vm.c:1708
+/usr/local/lib/libruby.so.3.4(rb_yield_0) /usr/src/ruby/vm_eval.c:1343
+/usr/local/lib/libruby.so.3.4(rb_yield) /usr/src/ruby/vm_eval.c:1359
+/usr/local/lib/libruby.so.3.4(RB_FL_TEST_RAW+0x0) [0xffff93734df4] /usr/src/ruby/array.c:2642
+/usr/local/lib/libruby.so.3.4(RB_FL_ANY_RAW) ./include/ruby/internal/fl_type.h:520
+/usr/local/lib/libruby.so.3.4(rb_array_len) ./include/ruby/internal/core/rarray.h:259
+/usr/local/lib/libruby.so.3.4(rb_ary_each) /usr/src/ruby/array.c:2641
+/usr/local/lib/libruby.so.3.4(vm_call_cfunc_with_frame_+0x98) [0xffff939dac7c] /usr/src/ruby/vm_insnhelper.c:3803
+/usr/local/lib/libruby.so.3.4(vm_call_cfunc_with_frame) /usr/src/ruby/vm_insnhelper.c:3849
+/usr/local/lib/libruby.so.3.4(vm_sendish+0xc4) [0xffff939dedf4] /usr/src/ruby/vm_insnhelper.c:5970
+/usr/local/lib/libruby.so.3.4(vm_exec_core+0x129c) [0xffff939eac4c] /usr/src/ruby/insns.def:854
+/usr/local/lib/libruby.so.3.4(rb_vm_exec+0x154) [0xffff939f0c24] /usr/src/ruby/vm.c:2620
+/usr/local/lib/libruby.so.3.4(rb_ec_exec_node+0x90) [0xffff937fcf30] /usr/src/ruby/eval.c:292
+/usr/local/lib/libruby.so.3.4(ruby_run_node+0x9c) [0xffff93800e10] /usr/src/ruby/eval.c:330
+/usr/local/bin/ruby(main+0x70) [0xaaaae8850b30] ./main.c:43
+
+-- Other runtime information -----------------------------------------------
+
+* Loaded script: /tmp/seqfuzz-work/source-n8_t1wza/program.rb
+
+* Loaded features:
+
+    0 enumerator.so
+    1 thread.rb
+    2 fiber.so
+    3 rational.so
+    4 complex.so
+    5 ruby2_keywords.rb
+    6 /usr/local/lib/ruby/3.4.0/aarch64-linux/enc/encdb.so
+    7 /usr/local/lib/ruby/3.4.0/aarch64-linux/enc/trans/transdb.so
+    8 /usr/local/lib/ruby/3.4.0/aarch64-linux/rbconfig.rb
+    9 /usr/local/lib/ruby/3.4.0/rubygems/compatibility.rb
+   10 /usr/local/lib/ruby/3.4.0/rubygems/defaults.rb
+   11 /usr/local/lib/ruby/3.4.0/rubygems/deprecate.rb
+   12 /usr/local/lib/ruby/3.4.0/rubygems/errors.rb
+   13 /usr/local/lib/ruby/3.4.0/rubygems/target_rbconfig.rb
+   14 /usr/local/lib/ruby/3.4.0/rubygems/unknown_command_spell_checker.rb
+   15 /usr/local/lib/ruby/3.4.0/rubygems/exceptions.rb
+   16 /usr/local/lib/ruby/3.4.0/rubygems/basic_specification.rb
+   17 /usr/local/lib/ruby/3.4.0/rubygems/stub_specification.rb
+   18 /usr/local/lib/ruby/3.4.0/rubygems/platform.rb
+   19 /usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb
+   20 /usr/local/lib/ruby/3.4.0/rubygems/util/list.rb
+   21 /usr/local/lib/ruby/3.4.0/rubygems/version.rb
+   22 /usr/local/lib/ruby/3.4.0/rubygems/requirement.rb
+   23 /usr/local/lib/ruby/3.4.0/rubygems/specification.rb
+   24 /usr/local/lib/ruby/3.4.0/rubygems/util.rb
+   25 /usr/local/lib/ruby/3.4.0/rubygems/dependency.rb
+   26 /usr/local/lib/ruby/3.4.0/rubygems/core_ext/kernel_gem.rb
+   27 /usr/local/lib/ruby/3.4.0/aarch64-linux/monitor.so
+   28 /usr/local/lib/ruby/3.4.0/monitor.rb
+   29 /usr/local/lib/ruby/3.4.0/rubygems.rb
+   30 /usr/local/lib/ruby/3.4.0/bundled_gems.rb
+   31 /usr/local/lib/ruby/3.4.0/rubygems/path_support.rb
+   32 /usr/local/lib/ruby/3.4.0/error_highlight/version.rb
+   33 /usr/local/lib/ruby/3.4.0/error_highlight/base.rb
+   34 /usr/local/lib/ruby/3.4.0/error_highlight/formatter.rb
+   35 /usr/local/lib/ruby/3.4.0/error_highlight/core_ext.rb
+   36 /usr/local/lib/ruby/3.4.0/error_highlight.rb
+   37 /usr/local/lib/ruby/3.4.0/did_you_mean/version.rb
+   38 /usr/local/lib/ruby/3.4.0/did_you_mean/core_ext/name_error.rb
+   39 /usr/local/lib/ruby/3.4.0/did_you_mean/levenshtein.rb
+   40 /usr/local/lib/ruby/3.4.0/did_you_mean/jaro_winkler.rb
+   41 /usr/local/lib/ruby/3.4.0/did_you_mean/spell_checker.rb
+   42 /usr/local/lib/ruby/3.4.0/did_you_mean/spell_checkers/name_error_checkers/class_name_checker.rb
+   43 /usr/local/lib/ruby/3.4.0/did_you_mean/spell_checkers/name_error_checkers/variable_name_checker.rb
+   44 /usr/local/lib/ruby/3.4.0/did_you_mean/spell_checkers/name_error_checkers.rb
+   45 /usr/local/lib/ruby/3.4.0/did_you_mean/spell_checkers/method_name_checker.rb
+   46 /usr/local/lib/ruby/3.4.0/did_you_mean/spell_checkers/key_error_checker.rb
+   47 /usr/local/lib/ruby/3.4.0/did_you_mean/spell_checkers/null_checker.rb
+   48 /usr/local/lib/ruby/3.4.0/did_you_mean/tree_spell_checker.rb
+   49 /usr/local/lib/ruby/3.4.0/did_you_mean/spell_checkers/require_path_checker.rb
+   50 /usr/local/lib/ruby/3.4.0/did_you_mean/spell_checkers/pattern_key_name_checker.rb
+   51 /usr/local/lib/ruby/3.4.0/did_you_mean/formatter.rb
+   52 /usr/local/lib/ruby/3.4.0/did_you_mean.rb
+   53 /usr/local/lib/ruby/3.4.0/syntax_suggest/core_ext.rb
+   54 /usr/local/lib/ruby/3.4.0/aarch64-linux/enc/gb18030.so
+
+* Process memory map:
+
+aaaae8850000-aaaae8851000 r-xp 00000000 00:3e 41097                      /usr/local/bin/ruby
+aaaae886f000-aaaae8870000 r--p 0000f000 00:3e 41097                      /usr/local/bin/ruby
+aaaae8870000-aaaae8871000 rw-p 00010000 00:3e 41097                      /usr/local/bin/ruby
+aaab088cd000-aaab08be9000 rw-p 00000000 00:00 0                          [heap]
+ffff74ffd000-ffff7695c000 rw-p 00000000 00:00 0 
+ffff7695c000-ffff77d6b000 r--s 00000000 00:3e 41317                      /usr/local/lib/libruby.so.3.4.13
+ffff77d6b000-ffff77db0000 r--s 00000000 00:3e 41097                      /usr/local/bin/ruby
+ffff77db0000-ffff77dc0000 rw-p 00000000 00:00 0 
+ffff77dc0000-ffff77dc2000 r-xp 00000000 00:3e 41345                      /usr/local/lib/ruby/3.4.0/aarch64-linux/enc/gb18030.so
+ffff77dc2000-ffff77ddf000 ---p 00002000 00:3e 41345                      /usr/local/lib/ruby/3.4.0/aarch64-linux/enc/gb18030.so
+ffff77ddf000-ffff77de0000 r--p 0000f000 00:3e 41345                      /usr/local/lib/ruby/3.4.0/aarch64-linux/enc/gb18030.so
+ffff77de0000-ffff77de1000 rw-p 00010000 00:3e 41345                      /usr/local/lib/ruby/3.4.0/aarch64-linux/enc/gb18030.so
+ffff77df0000-ffff77e00000 rw-p 00000000 00:00 0 
+ffff77e0f000-ffff77e50000 rw-p 00000000 00:00 0 
+ffff77e50000-ffff77e52000 r-xp 00000000 00:3e 41412                      /usr/local/lib/ruby/3.4.0/aarch64-linux/monitor.so
+ffff77e52000-ffff77e6f000 ---p 00002000 00:3e 41412                      /usr/local/lib/ruby/3.4.0/aarch64-linux/monitor.so
+ffff77e6f000-ffff77e70000 r--p 0000f000 00:3e 41412                      /usr/local/lib/ruby/3.4.0/aarch64-linux/monitor.so
+ffff77e70000-ffff77e71000 rw-p 00010000 00:3e 41412                      /usr/local/lib/ruby/3.4.0/aarch64-linux/monitor.so
+ffff77e80000-ffff77fb0000 rw-p 00000000 00:00 0 
+ffff77fb0000-ffff77fb1000 ---p 00000000 00:00 0 
+ffff77fb1000-ffff78052000 rw-p 00000000 00:00 0 
+ffff78052000-ffff78053000 ---p 00000000 00:00 0 
+ffff78053000-ffff780f4000 rw-p 00000000 00:00 0 
+ffff780f4000-ffff780f5000 ---p 00000000 00:00 0 
+ffff780f5000-ffff78196000 rw-p 00000000 00:00 0 
+ffff78196000-ffff78197000 ---p 00000000 00:00 0 
+ffff78197000-ffff78238000 rw-p 00000000 00:00 0 
+ffff78238000-ffff78239000 ---p 00000000 00:00 0 
+ffff78239000-ffff782da000 rw-p 00000000 00:00 0 
+ffff782da000-ffff782db000 ---p 00000000 00:00 0 
+ffff782db000-ffff7837c000 rw-p 00000000 00:00 0 
+ffff7837c000-ffff7837d000 ---p 00000000 00:00 0 
+ffff7837d000-ffff7841e000 rw-p 00000000 00:00 0 
+ffff7841e000-ffff7841f000 ---p 00000000 00:00 0 
+ffff7841f000-ffff784c0000 rw-p 00000000 00:00 0 
+ffff784c0000-ffff784c1000 ---p 00000000 00:00 0 
+ffff784c1000-ffff78562000 rw-p 00000000 00:00 0 
+ffff78562000-ffff78563000 ---p 00000000 00:00 0 
+ffff78563000-ffff78604000 rw-p 00000000 00:00 0 
+ffff78604000-ffff78605000 ---p 00000000 00:00 0 
+ffff78605000-ffff786a6000 rw-p 00000000 00:00 0 
+ffff786a6000-ffff786a7000 ---p 00000000 00:00 0 
+ffff786a7000-ffff78748000 rw-p 00000000 00:00 0 
+ffff78748000-ffff78749000 ---p 00000000 00:00 0 
+ffff78749000-ffff787ea000 rw-p 00000000 00:00 0 
+ffff787ea000-ffff787eb000 ---p 00000000 00:00 0 
+ffff787eb000-ffff7888c000 rw-p 00000000 00:00 0 
+ffff7888c000-ffff7888d000 ---p 00000000 00:00 0 
+ffff7888d000-ffff7892e000 rw-p 00000000 00:00 0 
+ffff7892e000-ffff7892f000 ---p 00000000 00:00 0 
+ffff7892f000-ffff789d0000 rw-p 00000000 00:00 0 
+ffff789d0000-ffff789d1000 ---p 00000000 00:00 0 
+ffff789d1000-ffff78a72000 rw-p 00000000 00:00 0 
+ffff78a72000-ffff78a73000 ---p 00000000 00:00 0 
+ffff78a73000-ffff78b14000 rw-p 00000000 00:00 0 
+ffff78b14000-ffff78b15000 ---p 00000000 00:00 0 
+ffff78b15000-ffff78bb6000 rw-p 00000000 00:00 0 
+ffff78bb6000-ffff78bb7000 ---p 00000000 00:00 0 
+ffff78bb7000-ffff78c58000 rw-p 00000000 00:00 0 
+ffff78c58000-ffff78c59000 ---p 00000000 00:00 0 
+ffff78c59000-ffff78cfa000 rw-p 00000000 00:00 0 
+ffff78cfa000-ffff78cfb000 ---p 00000000 00:00 0 
+ffff78cfb000-ffff78d9c000 rw-p 00000000 00:00 0 
+ffff78d9c000-ffff78d9d000 ---p 00000000 00:00 0 
+ffff78d9d000-ffff78e3e000 rw-p 00000000 00:00 0 
+ffff78e3e000-ffff78e3f000 ---p 00000000 00:00 0 
+ffff78e3f000-ffff78ee0000 rw-p 00000000 00:00 0 
+ffff78ee0000-ffff78ee1000 ---p 00000000 00:00 0 
+ffff78ee1000-ffff78f82000 rw-p 00000000 00:00 0 
+ffff78f82000-ffff78f83000 ---p 00000000 00:00 0 
+ffff78f83000-ffff79024000 rw-p 00000000 00:00 0 
+ffff79024000-ffff79025000 ---p 00000000 00:00 0 
+ffff79025000-ffff790c6000 rw-p 00000000 00:00 0 
+ffff790c6000-ffff790c7000 ---p 00000000 00:00 0 
+ffff790c7000-ffff79168000 rw-p 00000000 00:00 0 
+ffff79168000-ffff79169000 ---p 00000000 00:00 0 
+ffff79169000-ffff7920a000 rw-p 00000000 00:00 0 
+ffff7920a000-ffff7920b000 ---p 00000000 00:00 0 
+ffff7920b000-ffff792ac000 rw-p 00000000 00:00 0 
+ffff792ac000-ffff792ad000 ---p 00000000 00:00 0 
+ffff792ad000-ffff7934e000 rw-p 00000000 00:00 0 
+ffff7934e000-ffff7934f000 ---p 00000000 00:00 0 
+ffff7934f000-ffff793f0000 rw-p 00000000 00:00 0 
+ffff793f0000-ffff79400000 ---p 00000000 00:00 0 
+ffff79400000-ffff79c00000 rw-p 00000000 00:00 0 
+ffff79c00000-ffff93000000 rw-p 00000000 00:00 0 
+ffff93010000-ffff93020000 rw-p 00000000 00:00 0 
+ffff93020000-ffff93060000 rw-p 00000000 00:00 0 
+ffff93060000-ffff93062000 r-xp 00000000 00:3e 41385                      /usr/local/lib/ruby/3.4.0/aarch64-linux/enc/trans/transdb.so
+ffff93062000-ffff9307f000 ---p 00002000 00:3e 41385                      /usr/local/lib/ruby/3.4.0/aarch64-linux/enc/trans/transdb.so
+ffff9307f000-ffff93080000 r--p 0000f000 00:3e 41385                      /usr/local/lib/ruby/3.4.0/aarch64-linux/enc/trans/transdb.so
+ffff93080000-ffff93081000 rw-p 00010000 00:3e 41385                      /usr/local/lib/ruby/3.4.0/aarch64-linux/enc/trans/transdb.so
+ffff93090000-ffff930a0000 rw-p 00000000 00:00 0 
+ffff930a0000-ffff930a2000 r-xp 00000000 00:3e 41341                      /usr/local/lib/ruby/3.4.0/aarch64-linux/enc/encdb.so
+ffff930a2000-ffff930bf000 ---p 00002000 00:3e 41341                      /usr/local/lib/ruby/3.4.0/aarch64-linux/enc/encdb.so
+ffff930bf000-ffff930c0000 r--p 0000f000 00:3e 41341                      /usr/local/lib/ruby/3.4.0/aarch64-linux/enc/encdb.so
+ffff930c0000-ffff930c1000 rw-p 00010000 00:3e 41341                      /usr/local/lib/ruby/3.4.0/aarch64-linux/enc/encdb.so
+ffff930d0000-ffff93120000 rw-p 00000000 00:00 0 
+ffff9312f000-ffff931a0000 rw-p 00000000 00:00 0 
+ffff931a8000-ffff932a9000 rw-p 00000000 00:00 0 
+ffff932a9000-ffff93300000 r--p 00000000 00:3e 1846                       /usr/lib/locale/C.utf8/LC_CTYPE
+ffff93300000-ffff93314000 r-xp 00000000 00:3e 975                        /usr/lib/aarch64-linux-gnu/libgcc_s.so.1
+ffff93314000-ffff9332f000 ---p 00014000 00:3e 975                        /usr/lib/aarch64-linux-gnu/libgcc_s.so.1
+ffff9332f000-ffff93330000 r--p 0001f000 00:3e 975                        /usr/lib/aarch64-linux-gnu/libgcc_s.so.1
+ffff93330000-ffff93331000 rw-p 00020000 00:3e 975                        /usr/lib/aarch64-linux-gnu/libgcc_s.so.1
+ffff93340000-ffff934cc000 r-xp 00000000 00:3e 953                        /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff934cc000-ffff934dc000 ---p 0018c000 00:3e 953                        /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff934dc000-ffff934e0000 r--p 0018c000 00:3e 953                        /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff934e0000-ffff934e2000 rw-p 00190000 00:3e 953                        /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff934e2000-ffff934ef000 rw-p 00000000 00:00 0 
+ffff934f0000-ffff93572000 r-xp 00000000 00:3e 992                        /usr/lib/aarch64-linux-gnu/libm.so.6
+ffff93572000-ffff9358f000 ---p 00082000 00:3e 992                        /usr/lib/aarch64-linux-gnu/libm.so.6
+ffff9358f000-ffff93590000 r--p 0008f000 00:3e 992                        /usr/lib/aarch64-linux-gnu/libm.so.6
+ffff93590000-ffff93591000 rw-p 00090000 00:3e 992                        /usr/lib/aarch64-linux-gnu/libm.so.6
+ffff935a0000-ffff935ce000 r-xp 00000000 00:3e 962                        /usr/lib/aarch64-linux-gnu/libcrypt.so.1.1.0
+ffff935ce000-ffff935df000 ---p 0002e000 00:3e 962                        /usr/lib/aarch64-linux-gnu/libcrypt.so.1.1.0
+ffff935df000-ffff935e0000 r--p 0002f000 00:3e 962                        /usr/lib/aarch64-linux-gnu/libcrypt.so.1.1.0
+ffff935e0000-ffff935e1000 rw-p 00030000 00:3e 962                        /usr/lib/aarch64-linux-gnu/libcrypt.so.1.1.0
+ffff935e1000-ffff935e9000 rw-p 00000000 00:00 0 
+ffff935f0000-ffff93665000 r-xp 00000000 00:3e 979                        /usr/lib/aarch64-linux-gnu/libgmp.so.10.4.1
+ffff93665000-ffff9367f000 ---p 00075000 00:3e 979                        /usr/lib/aarch64-linux-gnu/libgmp.so.10.4.1
+ffff9367f000-ffff93680000 r--p 0007f000 00:3e 979                        /usr/lib/aarch64-linux-gnu/libgmp.so.10.4.1
+ffff93680000-ffff93681000 rw-p 00080000 00:3e 979                        /usr/lib/aarch64-linux-gnu/libgmp.so.10.4.1
+ffff93690000-ffff936aa000 r-xp 00000000 00:3e 1046                       /usr/lib/aarch64-linux-gnu/libz.so.1.2.13
+ffff936aa000-ffff936bf000 ---p 0001a000 00:3e 1046                       /usr/lib/aarch64-linux-gnu/libz.so.1.2.13
+ffff936bf000-ffff936c0000 r--p 0001f000 00:3e 1046                       /usr/lib/aarch64-linux-gnu/libz.so.1.2.13
+ffff936c0000-ffff936c1000 rw-p 00020000 00:3e 1046                       /usr/lib/aarch64-linux-gnu/libz.so.1.2.13
+ffff936d0000-ffff93d28000 r-xp 00000000 00:3e 41317                      /usr/local/lib/libruby.so.3.4.13
+ffff93d28000-ffff93d32000 ---p 00658000 00:3e 41317                      /usr/local/lib/libruby.so.3.4.13
+ffff93d32000-ffff93d50000 r--p 00662000 00:3e 41317                      /usr/local/lib/libruby.so.3.4.13
+ffff93d50000-ffff93d52000 rw-p 00680000 00:3e 41317                      /usr/local/lib/libruby.so.3.4.13
+ffff93d52000-ffff93d67000 rw-p 00000000 00:00 0 
+ffff93d77000-ffff93d9e000 r-xp 00000000 00:3e 935                        /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+ffff93da1000-ffff93da8000 r--s 00000000 00:3e 926                        /usr/lib/aarch64-linux-gnu/gconv/gconv-modules.cache
+ffff93da8000-ffff93dac000 rw-p 00000000 00:00 0 
+ffff93daf000-ffff93db1000 rw-p 00000000 00:00 0 
+ffff93db1000-ffff93db3000 r--p 00000000 00:00 0                          [vvar]
+ffff93db3000-ffff93db5000 r-xp 00000000 00:00 0                          [vdso]
+ffff93db5000-ffff93db7000 r--p 0002e000 00:3e 935                        /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+ffff93db7000-ffff93db9000 rw-p 00030000 00:3e 935                        /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+ffffda59d000-ffffda5be000 rw-p 00000000 00:00 0                          [stack]
+
+

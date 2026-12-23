@@ -1,0 +1,6 @@
+    assert_equal "2", "#{1+1}"
+    s = "OK"
+    assert_equal "OK", "#{s}"
+    assert_equal "OKx", "#{s}x"
+    assert_equal "xOK", "x#{s}"
+    assert_equal "xOKx", "x#{s}x"

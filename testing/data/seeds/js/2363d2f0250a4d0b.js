@@ -1,0 +1,8 @@
+function* g() {}
+
+verifyProperty(g, "name", {
+  value: "g",
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});

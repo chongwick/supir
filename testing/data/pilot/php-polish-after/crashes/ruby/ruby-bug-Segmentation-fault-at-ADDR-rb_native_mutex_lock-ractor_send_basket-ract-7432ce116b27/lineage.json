@@ -1,0 +1,54 @@
+{
+  "id": "7:native:ruby:99",
+  "arm": "native:ruby",
+  "rng_seed": "7:native:ruby:99",
+  "target": {
+    "id": "c11f3e87c199da08",
+    "language": "ruby",
+    "source": "ruby/bootstraptest"
+  },
+  "donors": [
+    {
+      "id": "a4d6860c699ee024",
+      "language": "ruby",
+      "source": "ruby/bootstraptest"
+    },
+    {
+      "id": "0daf97dbddbcb654",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "f100a44d4c29bc2c",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 35,
+          "kind": "Literal",
+          "from": "int",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 69
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 69
+  },
+  "nodes": 69
+}

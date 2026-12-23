@@ -1,0 +1,16 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:objspace_malloc_size|rb_gc_impl_realloc|handle_malloc_failure",
+  "summary": "[BUG] Segmentation fault at 0x007923234276c1fd in objspace_malloc_size",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": true,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.3366602919995785,
+  "size": 746
+}

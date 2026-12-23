@@ -1,0 +1,5 @@
+var obj = {
+  \u0066or() { return 42; }
+};
+
+assert.sameValue(obj['for'](), 42, 'property exists');

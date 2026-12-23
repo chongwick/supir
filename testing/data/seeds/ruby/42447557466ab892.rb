@@ -1,0 +1,7 @@
+    assert_equal((1..3), (1..3))
+    assert_equal((1...3), (1...3))
+    assert_not_equal((1...3), (1..3))
+    assert_not_equal((1..3), (1...3))
+    assert_equal((1..3), (1..2+1))
+    assert_equal((1...3), (1...2+1))
+    assert_equal(('a'..'z'), ('a'..'z'))

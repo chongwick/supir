@@ -1,0 +1,162 @@
+{
+  "test": 1871,
+  "campaign": "smoke-1",
+  "generation": 5,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "d9976529a50f584a"
+    },
+    {
+      "language": "php",
+      "id": "77e8b7bf602b5a4a"
+    },
+    {
+      "language": "php",
+      "id": "f265c082348b874c"
+    },
+    {
+      "language": "php",
+      "id": "b4945a5d7595d363"
+    },
+    {
+      "language": "php",
+      "id": "05171736c297a099"
+    },
+    {
+      "language": "php",
+      "id": "52a716938fed27ef"
+    },
+    {
+      "language": "php",
+      "id": "452a4446d8a047f0"
+    },
+    {
+      "language": "php",
+      "id": "6aecabbcfed437a8"
+    },
+    {
+      "language": "php",
+      "id": "5331b981d57e3d32"
+    },
+    {
+      "language": "php",
+      "id": "1ad87c1a09abfe5d"
+    },
+    {
+      "language": "php",
+      "id": "0d59b40fc72134c2"
+    },
+    {
+      "language": "php",
+      "id": "2de53b51800292a9"
+    },
+    {
+      "language": "php",
+      "id": "cfeef1f6d8f60ce6"
+    },
+    {
+      "language": "php",
+      "id": "1fa9994f890bb796"
+    },
+    {
+      "language": "php",
+      "id": "0d89369cb2e52363"
+    },
+    {
+      "language": "php",
+      "id": "8c4dc485b1c9281f"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:1871",
+  "target": {
+    "id": "queue:380",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "1fa9994f890bb796",
+      "language": "php",
+      "source": "php/tests"
+    },
+    {
+      "id": "0d89369cb2e52363",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "8c4dc485b1c9281f",
+      "language": "php",
+      "source": "php/ext/opcache"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 95,
+          "kind": "For",
+          "statement": 126,
+          "statement_kind": "UpdateOp",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 217,
+          "kind": "Literal",
+          "from": "int",
+          "to": "bytes",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 158,
+          "kind": "Return",
+          "operand": 0,
+          "value": 204,
+          "value_kind": "BinaryOp",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 69,
+          "kind": "Call",
+          "operand": 1,
+          "value": 13,
+          "value_kind": "UpdateOp",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 200,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 200,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 200,
+  "in_seed": false
+}

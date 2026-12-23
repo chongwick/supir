@@ -1,0 +1,3 @@
+var result = eval('{}() => 42;');
+
+assert.sameValue(result(), 42);

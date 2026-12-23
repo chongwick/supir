@@ -1,0 +1,5 @@
+class C {
+  static f = () => this;
+}
+
+assert.sameValue(C.f(), C);

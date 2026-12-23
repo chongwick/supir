@@ -1,0 +1,18 @@
+{
+  "kind": "divergence",
+  "signature": "js:exit:TypeError: cannot convert bigint to number 1 <> InternalError: out of memory 1",
+  "summary": "exit: TypeError: cannot convert bigint to number 1 against InternalError: out of memory 1",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "4 of 4",
+  "survived_big_stack": null,
+  "language": "js",
+  "mode": "lowmem",
+  "status": "error",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.010137165999822173,
+  "size": 3790,
+  "count": 13,
+  "distinct": 5
+}

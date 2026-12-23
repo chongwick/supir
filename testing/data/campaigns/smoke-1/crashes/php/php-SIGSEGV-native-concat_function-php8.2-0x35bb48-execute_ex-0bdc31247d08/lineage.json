@@ -1,0 +1,76 @@
+{
+  "test": 1817,
+  "campaign": "smoke-1",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "20001916320f9995"
+    },
+    {
+      "language": "php",
+      "id": "ba0790361e30f400"
+    },
+    {
+      "language": "php",
+      "id": "a3d3c041b1f31e4f"
+    },
+    {
+      "language": "php",
+      "id": "ed26796f6e555549"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:1817",
+  "target": {
+    "id": "20001916320f9995",
+    "language": "php",
+    "source": "php/Zend"
+  },
+  "donors": [
+    {
+      "id": "ba0790361e30f400",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "a3d3c041b1f31e4f",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "ed26796f6e555549",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "statement": 2,
+          "statement_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 18,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 18,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 18,
+  "in_seed": true
+}

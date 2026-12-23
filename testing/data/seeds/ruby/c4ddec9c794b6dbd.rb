@@ -1,0 +1,15 @@
+    s1 = [67305985, -50462977].pack("l*")
+    s2 = [67305985, 4244504319].pack("L*")
+    assert_equal(s1, s2)
+    assert_equal([67305985, -50462977], s2.unpack("l*"))
+    assert_equal([67305985, 4244504319], s1.unpack("L*"))
+
+    s1 = [67305985, -50462977].pack("l!*")
+    s2 = [67305985, 4244504319].pack("L!*")
+    assert_equal([67305985, -50462977], s1.unpack("l!*"))
+    assert_equal([67305985, 4244504319], s2.unpack("L!*"))
+
+    assert_equal(4, [1].pack("l").bytesize)
+    assert_equal(4, [1].pack("L").bytesize)
+    assert_operator(4, :<=, [1].pack("l!").bytesize)
+    assert_operator(4, :<=, [1].pack("L!").bytesize)

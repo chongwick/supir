@@ -1,0 +1,80 @@
+{
+  "id": "1:pooled:161",
+  "arm": "pooled",
+  "rng_seed": "1:pooled:161",
+  "target": {
+    "id": "ca5aba0958fd3973",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "c9f07347c43511f1",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "b65f5ba65542257a",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "5e9f34635cdd6f9a",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 13,
+          "kind": "Block",
+          "statement": 19,
+          "statement_kind": "Continue",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 13,
+          "kind": "Block",
+          "index": 2,
+          "statement": 20,
+          "rewired": 0,
+          "statement_kind": "MethodCall",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 23,
+          "kind": "Literal",
+          "from": "int",
+          "to": "bytes",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 48
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 48
+  },
+  "nodes": 48
+}

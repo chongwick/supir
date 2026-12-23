@@ -1,0 +1,18 @@
+{
+  "id": "7:seed:465",
+  "arm": "seed:php",
+  "rng_seed": "7:seed:465",
+  "target": {
+    "id": "3cac5587ae6159de",
+    "language": "php",
+    "source": "php/ext/json"
+  },
+  "donors": [],
+  "mutation": null,
+  "origins": {
+    "php": 22,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 22
+}

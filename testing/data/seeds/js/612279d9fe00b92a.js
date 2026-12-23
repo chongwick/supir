@@ -1,0 +1,8 @@
+var fun = function (x, y) { };
+
+verifyProperty(fun, "length", {
+  value: 2,
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});

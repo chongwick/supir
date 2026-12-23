@@ -1,0 +1,94 @@
+{
+  "id": "7:native:ruby:96",
+  "arm": "native:ruby",
+  "rng_seed": "7:native:ruby:96",
+  "target": {
+    "id": "5ca8bde381f61dbe",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "17e91f52d2fa1bc4",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "28d13fe407633dd2",
+      "language": "ruby",
+      "source": "ruby/benchmark"
+    },
+    {
+      "id": "5865fa28c94f8d93",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 12,
+          "kind": "Continue",
+          "operand": 0,
+          "value": 3,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 19,
+          "kind": "Catch",
+          "body_of": 9,
+          "rewired": 0,
+          "body_of_kind": "Block",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 14,
+          "kind": "Block",
+          "index": 0,
+          "construct": 7,
+          "rewired": 1,
+          "construct_kind": "Closure",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 51,
+          "kind": "BinaryOp",
+          "from": "mod",
+          "to": "ushr",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 35
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 35
+  },
+  "nodes": 35
+}

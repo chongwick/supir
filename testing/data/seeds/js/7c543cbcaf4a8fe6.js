@@ -1,0 +1,7 @@
+var C = class {
+  r\u0065turn() { return 42; }
+}
+
+var obj = new C();
+
+assert.sameValue(obj['return'](), 42, 'property exists');

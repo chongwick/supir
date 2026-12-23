@@ -1,0 +1,15 @@
+var enumed;
+
+//////////////////////////////////////////////////////////////////////////////
+//CHECK#1
+for (var __prop in this){
+    if (__prop === "__declared__var")
+        enumed=true;
+}
+if (!(enumed)) {
+	throw new Test262Error('#1: When using property attributes, {DontEnum} not used');
+}
+//
+//////////////////////////////////////////////////////////////////////////////
+
+var __declared__var;

@@ -1,0 +1,5 @@
+    ec = Encoding::Converter.new("UTF-8", "EUC-JP", invalid: :replace)
+    ret = ec.primitive_convert(src="abc\x80def", dst="", nil, 100)
+    assert_equal(:finished, ret)
+    assert_equal("", src)
+    assert_equal("abc?def", dst)

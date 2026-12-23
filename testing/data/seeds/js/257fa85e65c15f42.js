@@ -1,0 +1,10 @@
+class Fn extends Function {}
+
+var fn = new Fn('a', 'b', 'return a + b');
+
+verifyProperty(fn, 'length', {
+  value: 2,
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});

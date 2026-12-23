@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "origin": "js",
+  "nodes": [
+    {
+      "kind": "Func",
+      "nid": 1,
+      "origin": "js",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "async": false,
+        "by_ref": false,
+        "generator": false,
+        "name": "f1"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 25,
+      "origin": "js",
+      "var": 25,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "float",
+        "value": 10.0
+      }
+    },
+    {
+      "kind": "NativeHint",
+      "nid": 26,
+      "origin": "js",
+      "var": 26,
+      "operands": [
+        0,
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "OptimizeFunctionOnNextCall"
+      }
+    }
+  ],
+  "slots": [
+    1,
+    25
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 1,
+        "items": [],
+        "isolated": false,
+        "role": "body"
+      },
+      26
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

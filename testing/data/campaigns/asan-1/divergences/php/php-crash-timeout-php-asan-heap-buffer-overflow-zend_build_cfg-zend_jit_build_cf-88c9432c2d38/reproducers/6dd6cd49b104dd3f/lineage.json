@@ -1,0 +1,130 @@
+{
+  "test": 2895,
+  "campaign": "asan-1",
+  "generation": 2,
+  "origin_mix": "js+ruby",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "7cdd56338495be00"
+    },
+    {
+      "language": "php",
+      "id": "f66c78836a326edf"
+    },
+    {
+      "language": "js",
+      "id": "7a45f1a227631e9b"
+    },
+    {
+      "language": "ruby",
+      "id": "4e1728ea398b64e2"
+    },
+    {
+      "language": "php",
+      "id": "b58c74f0887ae7df"
+    },
+    {
+      "language": "js",
+      "id": "e664539afde4acb4"
+    },
+    {
+      "language": "ruby",
+      "id": "4045ac370eb53e6d"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "1:2895",
+  "target": {
+    "id": "queue:483",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "b58c74f0887ae7df",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "e664539afde4acb4",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "4045ac370eb53e6d",
+      "language": "ruby",
+      "source": "ruby/bootstraptest"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 1,
+          "kind": "For",
+          "value": 6,
+          "rewired": 1,
+          "value_kind": "ArrayLit",
+          "guards": 1
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 23,
+          "kind": "If",
+          "index": 0,
+          "construct": 66,
+          "rewired": 1,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 164,
+          "kind": "If",
+          "index": 0,
+          "construct": 34,
+          "rewired": 0,
+          "construct_kind": "ForEach",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 200,
+          "kind": "ForEach",
+          "body_of": 14,
+          "rewired": 0,
+          "body_of_kind": "For",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 212,
+      "ruby": 2
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 212,
+    "ruby": 2
+  },
+  "nodes": 214,
+  "in_seed": false
+}

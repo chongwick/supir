@@ -1,0 +1,19 @@
+{
+  "kind": "exit",
+  "signature": "js:exit:ReferenceError: x is not defined 1 <> InternalError: out of memory 1",
+  "summary": "exit: ReferenceError: x is not defined 1 against InternalError: out of memory 1",
+  "reproduced": "4 of 4",
+  "language": "js",
+  "reference": "default",
+  "mode": "lowmem",
+  "deviating_modes": [
+    "lowmem"
+  ],
+  "root_seed": "08ac1b05ce9c66a1",
+  "in_seed": null,
+  "status": {
+    "default": "ReferenceError: x is not defined",
+    "lowmem": "InternalError: out of memory",
+    "smallstack": "ReferenceError: x is not defined"
+  }
+}

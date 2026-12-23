@@ -1,0 +1,1 @@
+assertThrows("(label):42;");

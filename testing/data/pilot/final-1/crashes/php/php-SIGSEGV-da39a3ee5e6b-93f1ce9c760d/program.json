@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Func",
+      "nid": 1,
+      "origin": "php",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "async": false,
+        "by_ref": false,
+        "generator": true,
+        "name": "gen"
+      }
+    },
+    {
+      "kind": "GenYield",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "delegate": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 4,
+      "origin": "php",
+      "var": 4,
+      "operands": [],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "gen"
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 5,
+      "origin": "php",
+      "var": 5,
+      "operands": [
+        1,
+        2
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "send",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 6,
+      "origin": "php",
+      "var": 6,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "===DONE===\n"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 7,
+      "origin": "php",
+      "var": 7,
+      "operands": [
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    }
+  ],
+  "slots": [
+    5,
+    4,
+    4,
+    6
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 1,
+        "items": [
+          3
+        ],
+        "isolated": true,
+        "role": "body"
+      },
+      4,
+      5,
+      7
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

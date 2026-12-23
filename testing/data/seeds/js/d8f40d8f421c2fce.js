@@ -1,0 +1,1 @@
+assertEquals([], "abc".split(undefined, 0));

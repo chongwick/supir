@@ -1,0 +1,29 @@
+<?php
+
+enum E1: string {
+    case C = 'hello world!';
+}
+
+enum E2: int {
+    case C = 42;
+}
+
+enum E3 {
+    case C;
+}
+
+echo http_build_query(['e1' => E1::C, 'e2' => E2::C]), "\n";
+
+try {
+    echo http_build_query(['e3' => E3::C]);
+} catch (Throwable $e) {
+    echo $e::class, ': ', $e->getMessage(), "\n";
+}
+
+try {
+    echo http_build_query(E1::C);
+} catch (Throwable $e) {
+    echo $e::class, ': ', $e->getMessage(), "\n";
+}
+
+?>

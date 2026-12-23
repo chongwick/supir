@@ -1,0 +1,103 @@
+{
+  "test": 575,
+  "campaign": "asan-1",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "7b2dcfb70d4b6eee"
+    },
+    {
+      "language": "php",
+      "id": "d7b932f561ced84c"
+    },
+    {
+      "language": "php",
+      "id": "521e15f9fd8104c9"
+    },
+    {
+      "language": "php",
+      "id": "0bca8a69a5af95e9"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "1:575",
+  "target": {
+    "id": "7b2dcfb70d4b6eee",
+    "language": "php",
+    "source": "php/ext/pcre"
+  },
+  "donors": [
+    {
+      "id": "d7b932f561ced84c",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "521e15f9fd8104c9",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "0bca8a69a5af95e9",
+      "language": "php",
+      "source": "php/ext/date"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 3,
+          "statement": 3,
+          "rewired": 0,
+          "statement_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 5,
+          "kind": "Call",
+          "operand": 1,
+          "value": 10,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 3,
+          "kind": "Literal",
+          "from": "special",
+          "to": "int",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 7,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 7,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 7,
+  "in_seed": true
+}

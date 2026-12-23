@@ -1,0 +1,16 @@
+{
+  "kind": "assertion",
+  "signature": "php:assert:php-asan: zend_execute_API.c:N: shutdown_executor: Assertion `(executor_globals.trampoline).common.function_name == ((void *)N) || (compiler_globals.unclean_shutdown)' failed.",
+  "summary": "php-asan: /tmp/build/Zend/zend_execute_API.c:504: shutdown_executor: Assertion `(executor_globals.trampoline).common.function_name == ((void *)0) || (compiler_globals.unclean_shutdown)' failed.",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.03620633299999554,
+  "size": 4733
+}

@@ -1,0 +1,96 @@
+=================================================================
+==2723==ERROR: AddressSanitizer: heap-use-after-free on address 0xffff9d62780c at pc 0xaaaabeb94460 bp 0xfffff22aa510 sp 0xfffff22aa528
+READ of size 4 at 0xffff9d62780c thread T0
+    #0 0xaaaabeb9445c in spl_dllist_it_helper_move_forward /tmp/build/ext/spl/spl_dllist.c:869
+    #1 0xaaaabeb94bc8 in spl_dllist_it_move_forward /tmp/build/ext/spl/spl_dllist.c:919
+    #2 0xaaaabf2538a0 in zend_fe_fetch_object_helper_SPEC /tmp/build/Zend/zend_vm_execute.h:2848
+    #3 0xaaaabf332b34 in ZEND_FE_FETCH_R_SPEC_VAR_HANDLER /tmp/build/Zend/zend_vm_execute.h:22105
+    #4 0xaaaabf48c920 in execute_ex /tmp/build/Zend/zend_vm_execute.h:58368
+    #5 0xaaaabf49aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #6 0xaaaabf13a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #7 0xaaaabeeea6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #8 0xaaaabf7c180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #9 0xaaaabf7c3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #10 0xffff9f567740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #11 0xffff9f567814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #12 0xaaaabe2d2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+0xffff9d62780c is located 28 bytes inside of 32-byte region [0xffff9d6277f0,0xffff9d627810)
+freed by thread T0 here:
+    #0 0xffff9ff8a5a0 in __interceptor_free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0xaaaabf038ef8 in _efree_custom /tmp/build/Zend/zend_alloc.c:2636
+    #2 0xaaaabf039270 in _efree /tmp/build/Zend/zend_alloc.c:2756
+    #3 0xaaaabeb93430 in zim_SplDoublyLinkedList_offsetUnset /tmp/build/ext/spl/spl_dllist.c:807
+    #4 0xaaaabf0d6ad4 in zend_call_function /tmp/build/Zend/zend_execute_API.c:982
+    #5 0xaaaabf0d7e50 in zend_call_known_function /tmp/build/Zend/zend_execute_API.c:1066
+    #6 0xaaaabf55322c in zend_call_known_instance_method /tmp/build/Zend/zend_API.h:791
+    #7 0xaaaabf5532a0 in zend_call_known_instance_method_with_1_params /tmp/build/Zend/zend_API.h:803
+    #8 0xaaaabf561674 in zend_std_unset_dimension /tmp/build/Zend/zend_object_handlers.c:1204
+    #9 0xaaaabf4768b8 in ZEND_UNSET_DIM_SPEC_CV_CV_HANDLER /tmp/build/Zend/zend_vm_execute.h:52022
+    #10 0xaaaabf49a260 in execute_ex /tmp/build/Zend/zend_vm_execute.h:60406
+    #11 0xaaaabf49aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #12 0xaaaabf13a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #13 0xaaaabeeea6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #14 0xaaaabf7c180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #15 0xaaaabf7c3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #16 0xffff9f567740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #17 0xffff9f567814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #18 0xaaaabe2d2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+previously allocated by thread T0 here:
+    #0 0xffff9ff8b734 in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaaaabf0405ac in __zend_malloc /tmp/build/Zend/zend_alloc.c:3538
+    #2 0xaaaabf038d70 in _malloc_custom /tmp/build/Zend/zend_alloc.c:2627
+    #3 0xaaaabf03916c in _emalloc /tmp/build/Zend/zend_alloc.c:2746
+    #4 0xaaaabeb8a6c0 in spl_ptr_llist_push /tmp/build/ext/spl/spl_dllist.c:185
+    #5 0xaaaabeb91e34 in zim_SplDoublyLinkedList_offsetSet /tmp/build/ext/spl/spl_dllist.c:728
+    #6 0xaaaabf0d6ad4 in zend_call_function /tmp/build/Zend/zend_execute_API.c:982
+    #7 0xaaaabf0d7e50 in zend_call_known_function /tmp/build/Zend/zend_execute_API.c:1066
+    #8 0xaaaabf0c993c in zend_call_known_instance_method /tmp/build/Zend/zend_API.h:791
+    #9 0xaaaabf0d8598 in zend_call_known_instance_method_with_2_params /tmp/build/Zend/zend_execute_API.c:1086
+    #10 0xaaaabf55e0ac in zend_std_write_dimension /tmp/build/Zend/zend_object_handlers.c:999
+    #11 0xaaaabf202aa8 in zend_assign_to_object_dim /tmp/build/Zend/zend_execute.c:1437
+    #12 0xaaaabf44e864 in ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CV_HANDLER /tmp/build/Zend/zend_vm_execute.h:48003
+    #13 0xaaaabf498544 in execute_ex /tmp/build/Zend/zend_vm_execute.h:60130
+    #14 0xaaaabf49aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #15 0xaaaabf13a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #16 0xaaaabeeea6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #17 0xaaaabf7c180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #18 0xaaaabf7c3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #19 0xffff9f567740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #20 0xffff9f567814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #21 0xaaaabe2d2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /tmp/build/ext/spl/spl_dllist.c:869 in spl_dllist_it_helper_move_forward
+Shadow bytes around the buggy address:
+  0x200ff3ac4eb0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff3ac4ec0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff3ac4ed0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff3ac4ee0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff3ac4ef0: fa fa fa fa fa fa fa fa fd fd fd fd fa fa fd fd
+=>0x200ff3ac4f00: fd[fd]fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa
+  0x200ff3ac4f10: fd fd fd fa fa fa fd fd fd fa fa fa 00 00 00 fa
+  0x200ff3ac4f20: fa fa 00 00 00 fa fa fa 00 00 00 00 fa fa 00 00
+  0x200ff3ac4f30: 00 fa fa fa fd fd fd fd fa fa 00 00 00 00 fa fa
+  0x200ff3ac4f40: fd fd fd fa fa fa 00 00 00 00 fa fa fd fd fd fd
+  0x200ff3ac4f50: fa fa 00 00 00 00 fa fa 00 00 00 00 fa fa 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==2723==ABORTING

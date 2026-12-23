@@ -1,0 +1,170 @@
+{
+  "test": 4652,
+  "campaign": "smoke-1",
+  "generation": 9,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "d9976529a50f584a"
+    },
+    {
+      "language": "php",
+      "id": "52a716938fed27ef"
+    },
+    {
+      "language": "php",
+      "id": "452a4446d8a047f0"
+    },
+    {
+      "language": "php",
+      "id": "6aecabbcfed437a8"
+    },
+    {
+      "language": "php",
+      "id": "5331b981d57e3d32"
+    },
+    {
+      "language": "php",
+      "id": "1ad87c1a09abfe5d"
+    },
+    {
+      "language": "php",
+      "id": "c87a731620a56cb0"
+    },
+    {
+      "language": "php",
+      "id": "18c7c3e2891d2826"
+    },
+    {
+      "language": "php",
+      "id": "30bfb878bcc03601"
+    },
+    {
+      "language": "php",
+      "id": "c5ff9af54aaa9dd1"
+    },
+    {
+      "language": "php",
+      "id": "6cb83061ddff00e1"
+    },
+    {
+      "language": "php",
+      "id": "b58266f9552b37ec"
+    },
+    {
+      "language": "php",
+      "id": "d8492e802ffecf71"
+    },
+    {
+      "language": "php",
+      "id": "166936712bfc12dd"
+    },
+    {
+      "language": "php",
+      "id": "97dc73c7e73c6e3b"
+    },
+    {
+      "language": "php",
+      "id": "5ff18f0c6e4dd1ba"
+    },
+    {
+      "language": "php",
+      "id": "c8765ab6098f04b7"
+    },
+    {
+      "language": "php",
+      "id": "f98ecc2173ea0963"
+    },
+    {
+      "language": "php",
+      "id": "4efdf770858019a0"
+    },
+    {
+      "language": "php",
+      "id": "cdc77e0ebb0c6b97"
+    },
+    {
+      "language": "php",
+      "id": "00c8c12a112e29e8"
+    },
+    {
+      "language": "php",
+      "id": "7f489129b0d60cc5"
+    },
+    {
+      "language": "php",
+      "id": "53163cd5d9f745ef"
+    },
+    {
+      "language": "php",
+      "id": "d0329e935794ac0c"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:4652",
+  "target": {
+    "id": "queue:1333",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "7f489129b0d60cc5",
+      "language": "php",
+      "source": "php/ext/spl"
+    },
+    {
+      "id": "53163cd5d9f745ef",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "d0329e935794ac0c",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 484,
+          "kind": "If",
+          "index": 0,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 1
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 666,
+          "kind": "Literal",
+          "from": "int",
+          "to": "int",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 401,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 401,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 401,
+  "in_seed": false
+}

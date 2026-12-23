@@ -1,0 +1,2 @@
+        -> { "hello".strip("h-e") }.should.raise(ArgumentError)
+        -> { "hello".strip("^h-e") }.should.raise(ArgumentError)

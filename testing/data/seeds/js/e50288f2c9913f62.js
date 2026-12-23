@@ -1,0 +1,4 @@
+var y = { \u0064ebugger: x } = { debugger: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['debugger'], 42, 'assignment successful');

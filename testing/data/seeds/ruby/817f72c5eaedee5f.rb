@@ -1,0 +1,2 @@
+    -> { [1,2].inject }.should.raise(ArgumentError)
+    -> { {one: 1, two: 2}.inject }.should.raise(ArgumentError)

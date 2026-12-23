@@ -1,0 +1,13 @@
+var executed = false;
+class C {
+  x = () => {
+    var t = () => { eval('executed = true; arguments;'); };
+    t();
+  }
+}
+
+assert.throws(SyntaxError, function() {
+  new C().x();
+});
+
+assert.sameValue(executed, false);

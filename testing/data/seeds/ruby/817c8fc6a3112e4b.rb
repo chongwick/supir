@@ -1,0 +1,9 @@
+    begin
+      assert(true)
+      raise
+      assert(false)
+    rescue
+      assert(true)
+    else
+      assert(false)
+    end

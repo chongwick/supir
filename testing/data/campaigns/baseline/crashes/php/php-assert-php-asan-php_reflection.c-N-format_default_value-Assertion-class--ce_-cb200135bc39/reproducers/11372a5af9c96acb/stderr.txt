@@ -1,0 +1,1 @@
+php-asan: /tmp/build/ext/reflection/php_reflection.c:651: format_default_value: Assertion `class->ce_flags & (1 << 28)' failed.

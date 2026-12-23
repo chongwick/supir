@@ -1,0 +1,4 @@
+var that = (function() { return this; })();
+if (that !== undefined) {
+  throw new Test262Error('#1: "this" leaked as: ' + that);
+}

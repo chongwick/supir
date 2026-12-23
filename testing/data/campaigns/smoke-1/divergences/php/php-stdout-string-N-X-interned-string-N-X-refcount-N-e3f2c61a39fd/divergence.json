@@ -1,0 +1,18 @@
+{
+  "kind": "stdout",
+  "signature": "php:stdout:string(N) X interned <> string(N) X refcount(N)",
+  "summary": "stdout: 'string(6) \"father\" interned' against 'string(6) \"father\" refcount(2)'",
+  "reproduced": "4 of 4",
+  "language": "php",
+  "reference": "interp",
+  "mode": "jit",
+  "deviating_modes": [
+    "jit"
+  ],
+  "root_seed": "199a85041d4b3347",
+  "in_seed": false,
+  "status": {
+    "interp": "ok",
+    "jit": "ok"
+  }
+}

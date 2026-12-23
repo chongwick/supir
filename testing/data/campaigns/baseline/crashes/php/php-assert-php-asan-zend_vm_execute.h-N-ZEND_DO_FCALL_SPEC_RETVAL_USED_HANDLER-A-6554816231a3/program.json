@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "New",
+      "nid": 1,
+      "origin": "php",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "stdClass",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 2,
+      "origin": "php",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "WeakMap",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 4,
+      "origin": "php",
+      "var": 4,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "IndexStore",
+      "nid": 5,
+      "origin": "php",
+      "var": 5,
+      "operands": [
+        0,
+        1,
+        2
+      ],
+      "structural": [],
+      "attrs": {
+        "append": false,
+        "op": null
+      }
+    },
+    {
+      "kind": "Opaque",
+      "nid": 6,
+      "origin": "php",
+      "var": 6,
+      "operands": [
+        3,
+        4,
+        5
+      ],
+      "structural": [],
+      "attrs": {
+        "is_expr": true,
+        "lang": "php",
+        "names": [
+          "map",
+          "obj",
+          "integer"
+        ],
+        "text": "$map[$obj] =& $integer"
+      }
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 7,
+      "origin": "php",
+      "var": 7,
+      "operands": [
+        6
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "post_inc"
+      }
+    },
+    {
+      "kind": "Index",
+      "nid": 8,
+      "origin": "php",
+      "var": 8,
+      "operands": [
+        7,
+        8
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 9,
+      "origin": "php",
+      "var": 9,
+      "operands": [
+        9,
+        10
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "offsetGet",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 10,
+      "origin": "php",
+      "var": 10,
+      "operands": [
+        11,
+        12
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    }
+  ],
+  "slots": [
+    2,
+    4,
+    1,
+    2,
+    1,
+    3,
+    3,
+    2,
+    1,
+    2,
+    1,
+    8,
+    9
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      10
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

@@ -1,0 +1,7 @@
+var C = class {
+  \u0066unction() { return 42; }
+}
+
+var obj = new C();
+
+assert.sameValue(obj['function'](), 42, 'property exists');

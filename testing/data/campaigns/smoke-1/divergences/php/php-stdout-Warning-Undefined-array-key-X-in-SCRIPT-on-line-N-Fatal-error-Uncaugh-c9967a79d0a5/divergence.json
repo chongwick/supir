@@ -1,0 +1,18 @@
+{
+  "kind": "stdout",
+  "signature": "php:stdout:Warning: Undefined array key X in SCRIPT on line N <> Fatal error: Uncaught Error: Call to a member function getMessage() on null in SCRIPT",
+  "summary": "stdout: 'Warning: Undefined array key \"jit\" in SCRIPT on line 161' against 'Fatal error: Uncaught Error: Call to a member function getMessage() on null in SCRIPT'",
+  "reproduced": "4 of 4",
+  "language": "php",
+  "reference": "interp",
+  "mode": "jit",
+  "deviating_modes": [
+    "jit"
+  ],
+  "root_seed": "d9976529a50f584a",
+  "in_seed": true,
+  "status": {
+    "interp": "Error: Call to a member function on null",
+    "jit": "Error: Call to a member function on null"
+  }
+}

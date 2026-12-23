@@ -1,0 +1,35 @@
+var m1 = class { static m(x = 42) {} }.m;
+
+verifyProperty(m1, "length", {
+  value: 0,
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});
+
+var m2 = class { static m(x = 42, y) {} }.m;
+
+verifyProperty(m2, "length", {
+  value: 0,
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});
+
+var m3 = class { static m(x, y = 42) {} }.m;
+
+verifyProperty(m3, "length", {
+  value: 1,
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});
+
+var m4 = class { static m(x, y = 42, z) {} }.m;
+
+verifyProperty(m4, "length", {
+  value: 1,
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});

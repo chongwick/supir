@@ -1,0 +1,10 @@
+assertTrue(__native_SetIteratorProtector());
+assertTrue(__native_MapIteratorProtector());
+assertTrue(__native_StringIteratorProtector());
+assertTrue(__native_ArrayIteratorProtector());
+const mapIterator = new Map().values();
+Object.defineProperty(mapIterator, Symbol.iterator, { value: {} });
+assertTrue(__native_SetIteratorProtector());
+assertFalse(__native_MapIteratorProtector());
+assertTrue(__native_StringIteratorProtector());
+assertTrue(__native_ArrayIteratorProtector());

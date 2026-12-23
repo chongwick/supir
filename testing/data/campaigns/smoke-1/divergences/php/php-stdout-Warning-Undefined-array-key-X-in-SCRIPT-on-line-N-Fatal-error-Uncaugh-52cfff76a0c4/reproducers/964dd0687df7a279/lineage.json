@@ -1,0 +1,137 @@
+{
+  "test": 3246,
+  "campaign": "smoke-1",
+  "generation": 5,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "d9976529a50f584a"
+    },
+    {
+      "language": "php",
+      "id": "77e8b7bf602b5a4a"
+    },
+    {
+      "language": "php",
+      "id": "f265c082348b874c"
+    },
+    {
+      "language": "php",
+      "id": "b4945a5d7595d363"
+    },
+    {
+      "language": "php",
+      "id": "05171736c297a099"
+    },
+    {
+      "language": "php",
+      "id": "52a716938fed27ef"
+    },
+    {
+      "language": "php",
+      "id": "452a4446d8a047f0"
+    },
+    {
+      "language": "php",
+      "id": "6aecabbcfed437a8"
+    },
+    {
+      "language": "php",
+      "id": "5331b981d57e3d32"
+    },
+    {
+      "language": "php",
+      "id": "1ad87c1a09abfe5d"
+    },
+    {
+      "language": "php",
+      "id": "c87a731620a56cb0"
+    },
+    {
+      "language": "php",
+      "id": "18c7c3e2891d2826"
+    },
+    {
+      "language": "php",
+      "id": "30bfb878bcc03601"
+    },
+    {
+      "language": "php",
+      "id": "c5ff9af54aaa9dd1"
+    },
+    {
+      "language": "php",
+      "id": "6cb83061ddff00e1"
+    },
+    {
+      "language": "php",
+      "id": "b58266f9552b37ec"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:3246",
+  "target": {
+    "id": "queue:752",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "c5ff9af54aaa9dd1",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "6cb83061ddff00e1",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "b58266f9552b37ec",
+      "language": "php",
+      "source": "php/ext/spl"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 41,
+          "kind": "BinaryOp",
+          "operand": 1,
+          "value": 18,
+          "value_kind": "New",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "php"
+      },
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 91,
+          "kind": "For",
+          "statement": 123,
+          "statement_kind": "If",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 106,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 106,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 106,
+  "in_seed": true
+}

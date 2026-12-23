@@ -1,0 +1,289 @@
+"use strict";
+const mathAbs = Math.abs;
+const mathImul = Math.imul;
+
+
+// Testing: FunctionPrototypeApply
+function TestFunctionPrototypeApplyHelper() {
+  return mathAbs.apply(undefined, arguments);
+}
+
+function TestFunctionPrototypeApply(x) {
+  return TestFunctionPrototypeApplyHelper(x);
+}
+
+__native_PrepareFunctionForOptimization(TestFunctionPrototypeApplyHelper);
+__native_PrepareFunctionForOptimization(TestFunctionPrototypeApply);
+assertEquals(TestFunctionPrototypeApply(-13), 13);
+assertEquals(TestFunctionPrototypeApply(42), 42);
+__native_OptimizeFunctionOnNextCall(TestFunctionPrototypeApply);
+assertEquals(TestFunctionPrototypeApply(-13), 13);
+assertOptimized(TestFunctionPrototypeApply);
+TestFunctionPrototypeApply("abc");
+assertUnoptimized(TestFunctionPrototypeApply);
+
+// Testing: FunctionPrototypeApply with non-HeapConstant Receiver
+var MathMin = (function() { return Math.min.apply(null, arguments); })
+
+function TestFunctionPrototypeApplyReceiver(func, x, y) {
+  return func(x, y);
+}
+
+__native_PrepareFunctionForOptimization(MathMin);
+__native_PrepareFunctionForOptimization(TestFunctionPrototypeApplyReceiver);
+assertEquals(-13, TestFunctionPrototypeApplyReceiver(MathMin, -13, 42));
+assertEquals(-4, TestFunctionPrototypeApplyReceiver(MathMin, 3, -4));
+__native_OptimizeFunctionOnNextCall(TestFunctionPrototypeApplyReceiver);
+assertEquals(7, TestFunctionPrototypeApplyReceiver(MathMin, 7, 9));
+assertOptimized(TestFunctionPrototypeApplyReceiver);
+TestFunctionPrototypeApplyReceiver(MathMin, "abc");
+assertUnoptimized(TestFunctionPrototypeApplyReceiver);
+
+// Testing: FunctionPrototypeApply with non-HeapConstant Receiver won't cause
+// deopt loop
+(function() {
+
+  var F;
+  function foo() {
+    return F.apply(null, arguments);
+  }
+  function test(x, y) {
+    return foo(x, y);
+  }
+  F = Math.min;
+  __native_PrepareFunctionForOptimization(foo);
+  __native_PrepareFunctionForOptimization(test);
+  assertEquals(-13, test(-13, 42));
+  __native_OptimizeFunctionOnNextCall(test);
+  assertEquals(-13, test(-13, 42));
+  assertOptimized(test);
+  __native_PrepareFunctionForOptimization(test);
+  F = Math.max;
+  assertEquals(42, test(-13, 42));
+  assertUnoptimized(test);
+  __native_OptimizeFunctionOnNextCall(test);
+  assertEquals(42, test(-13, 42));
+  F = Math.min;
+  assertEquals(-13, test(-13, 42));
+  assertOptimized(test);
+})();
+
+// Testing: FunctionPrototypeCall
+function TestFunctionPrototypeCall(x) {
+  return mathAbs.call(undefined, x);
+}
+
+__native_PrepareFunctionForOptimization(TestFunctionPrototypeCall);
+TestFunctionPrototypeCall(42);
+TestFunctionPrototypeCall(52);
+__native_OptimizeFunctionOnNextCall(TestFunctionPrototypeCall);
+TestFunctionPrototypeCall(12);
+assertOptimized(TestFunctionPrototypeCall);
+TestFunctionPrototypeCall("abc");
+assertUnoptimized(TestFunctionPrototypeCall);
+
+
+// Testing: ArrayForEach
+function TestArrayForEach(x) {
+  x.forEach(mathAbs);
+}
+
+__native_PrepareFunctionForOptimization(TestArrayForEach);
+TestArrayForEach([1, 3, -4]);
+TestArrayForEach([-9, 9, 0]);
+__native_OptimizeFunctionOnNextCall(TestArrayForEach);
+TestArrayForEach([1, 3, -4]);
+assertOptimized(TestArrayForEach);
+TestArrayForEach(["abc", "xy"]);
+assertUnoptimized(TestArrayForEach);
+
+
+// Testing: ArrayReduce
+function TestArrayReduce(x) {
+  return x.reduce(mathImul);
+}
+
+__native_PrepareFunctionForOptimization(TestArrayReduce);
+assertEquals(TestArrayReduce([1, 2, -3, 4]), -24);
+assertEquals(TestArrayReduce([3, 5, 7]), 105);
+__native_OptimizeFunctionOnNextCall(TestArrayReduce);
+assertEquals(TestArrayReduce([1, 2, -3, 4]), -24);
+assertOptimized(TestArrayReduce);
+TestArrayReduce(["abc", "xy"]);
+assertUnoptimized(TestArrayReduce);
+
+
+// Testing: ArrayReduceRight
+function TestArrayReduceRight(x) {
+  return x.reduceRight(mathImul);
+}
+
+__native_PrepareFunctionForOptimization(TestArrayReduceRight);
+assertEquals(TestArrayReduceRight([1, 2, -3, 4]), -24);
+assertEquals(TestArrayReduceRight([3, 5, 7]), 105);
+__native_OptimizeFunctionOnNextCall(TestArrayReduceRight);
+assertEquals(TestArrayReduceRight([1, 2, -3, 4]), -24);
+assertOptimized(TestArrayReduceRight);
+TestArrayReduceRight(["abc", "xy"]);
+assertUnoptimized(TestArrayReduceRight);
+
+
+// Testing: ArrayMap
+function TestArrayMap(x) {
+  return x.map(mathAbs);
+}
+
+__native_PrepareFunctionForOptimization(TestArrayMap);
+assertEquals(TestArrayMap([1, -2, -3, 4]), [1, 2, 3, 4]);
+assertEquals(TestArrayMap([5, -5, 5, -5]), [5, 5, 5, 5]);
+__native_OptimizeFunctionOnNextCall(TestArrayMap);
+assertEquals(TestArrayMap([1, -2, 3, -4]), [1, 2, 3, 4]);
+assertOptimized(TestArrayMap);
+TestArrayMap(["abc", "xy"]);
+assertUnoptimized(TestArrayMap);
+
+
+// Testing: ArrayFilter
+function TestArrayFilter(x) {
+  return x.filter(mathAbs);
+}
+
+__native_PrepareFunctionForOptimization(TestArrayFilter);
+assertEquals(TestArrayFilter([-2, 0, 3, -4]), [-2, 3, -4]);
+assertEquals(TestArrayFilter([0, 1, 1, 0]), [1, 1]);
+__native_OptimizeFunctionOnNextCall(TestArrayFilter);
+assertEquals(TestArrayFilter([-2, 0, 3, -4]), [-2, 3, -4]);
+assertOptimized(TestArrayFilter);
+TestArrayFilter(["abc", "xy"]);
+assertUnoptimized(TestArrayFilter);
+
+
+// Testing: ArrayFind
+function TestArrayFind(x) {
+  return x.find(mathAbs);
+}
+
+__native_PrepareFunctionForOptimization(TestArrayFind);
+assertEquals(TestArrayFind([0, 0, -3, 12]), -3);
+assertEquals(TestArrayFind([0, -18]), -18);
+__native_OptimizeFunctionOnNextCall(TestArrayFind);
+assertEquals(TestArrayFind([0, 0, -3, 12]), -3);
+assertOptimized(TestArrayFind);
+TestArrayFind(["", "abc", "xy"]);
+assertUnoptimized(TestArrayFind);
+
+
+// Testing: ArrayFindIndex
+function TestArrayFindIndex(x) {
+  return x.findIndex(mathAbs);
+}
+
+__native_PrepareFunctionForOptimization(TestArrayFindIndex);
+assertEquals(TestArrayFindIndex([0, 0, -3, 12]), 2);
+assertEquals(TestArrayFindIndex([0, -18]), 1);
+__native_OptimizeFunctionOnNextCall(TestArrayFindIndex);
+assertEquals(TestArrayFindIndex([0, 0, -3, 12]), 2);
+assertOptimized(TestArrayFindIndex);
+TestArrayFindIndex(["", "abc", "xy"]);
+assertUnoptimized(TestArrayFindIndex);
+
+
+// Testing: ArrayEvery
+function TestArrayEvery(x) {
+  return x.every(mathAbs);
+}
+
+__native_PrepareFunctionForOptimization(TestArrayEvery);
+assertEquals(TestArrayEvery([3, 0, -9]), false);
+assertEquals(TestArrayEvery([2, 12, -1]), true);
+__native_OptimizeFunctionOnNextCall(TestArrayEvery);
+assertEquals(TestArrayEvery([3, 0, -9]), false);
+assertOptimized(TestArrayEvery);
+TestArrayEvery(["abc", "xy"]);
+assertUnoptimized(TestArrayEvery);
+
+
+// Testing: ArraySome
+function TestArraySome(x) {
+  return x.some(mathAbs);
+}
+
+__native_PrepareFunctionForOptimization(TestArraySome);
+assertEquals(TestArraySome([3, 0, -9]), true);
+assertEquals(TestArraySome([0, 0]), false);
+__native_OptimizeFunctionOnNextCall(TestArraySome);
+assertEquals(TestArraySome([3, 0, -9]), true);
+assertOptimized(TestArraySome);
+TestArraySome(["abc", "xy"]);
+assertUnoptimized(TestArraySome);
+
+
+// Testing: JSCall (JSFunction)
+const boundMathImul = mathImul.bind(undefined, -3);
+function TestJSCallWithJSFunction(x) {
+  return boundMathImul(x);
+}
+
+__native_PrepareFunctionForOptimization(TestJSCallWithJSFunction);
+assertEquals(TestJSCallWithJSFunction(-14), 42);
+assertEquals(TestJSCallWithJSFunction(14), -42);
+__native_OptimizeFunctionOnNextCall(TestJSCallWithJSFunction);
+assertEquals(TestJSCallWithJSFunction(-14), 42);
+assertOptimized(TestJSCallWithJSFunction);
+TestJSCallWithJSFunction("abc");
+assertUnoptimized(TestJSCallWithJSFunction);
+
+
+// Testing: JSCall (JSBoundFunction)
+function TestJSCallWithJSBoundFunction(x) {
+  return mathImul.bind(undefined, -3)(x);
+}
+
+__native_PrepareFunctionForOptimization(TestJSCallWithJSBoundFunction);
+assertEquals(TestJSCallWithJSBoundFunction(-14), 42);
+assertEquals(TestJSCallWithJSBoundFunction(14), -42);
+__native_OptimizeFunctionOnNextCall(TestJSCallWithJSBoundFunction);
+assertEquals(TestJSCallWithJSBoundFunction(-14), 42);
+assertOptimized(TestJSCallWithJSBoundFunction);
+TestJSCallWithJSBoundFunction("abc");
+assertUnoptimized(TestJSCallWithJSBoundFunction);
+
+
+// Testing: ReflectApply
+function TestReflectApplyHelper() {
+  return Reflect.apply(mathAbs, undefined, arguments);
+}
+
+function TestReflectApply(x) {
+  return TestReflectApplyHelper(x);
+}
+
+__native_PrepareFunctionForOptimization(TestReflectApplyHelper);
+__native_PrepareFunctionForOptimization(TestReflectApply);
+assertEquals(TestReflectApply(-9), 9);
+assertEquals(TestReflectApply(7), 7);
+__native_OptimizeFunctionOnNextCall(TestReflectApply);
+assertEquals(TestReflectApply(-9), 9);
+assertOptimized(TestReflectApply);
+TestReflectApply("abc");
+assertUnoptimized(TestReflectApply);
+
+
+// Testing: CallWithSpread
+function TestCallWithSpreadHelper() {
+  return mathImul(...arguments);
+}
+
+function TestCallWithSpread(x) {
+  return TestCallWithSpreadHelper(x, x);
+}
+
+__native_PrepareFunctionForOptimization(TestCallWithSpreadHelper);
+__native_PrepareFunctionForOptimization(TestCallWithSpread);
+assertEquals(TestCallWithSpread(-13), 169);
+assertEquals(TestCallWithSpread(7), 49);
+__native_OptimizeFunctionOnNextCall(TestCallWithSpread);
+assertEquals(TestCallWithSpread(-13), 169);
+assertOptimized(TestCallWithSpread);
+TestCallWithSpread("abc");
+assertUnoptimized(TestCallWithSpread);

@@ -1,0 +1,4 @@
+var y = { \u0066unction: x } = { function: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['function'], 42, 'assignment successful');

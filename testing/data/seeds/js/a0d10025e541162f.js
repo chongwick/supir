@@ -1,0 +1,4 @@
+var y = { \u0064elete: x } = { delete: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['delete'], 42, 'assignment successful');

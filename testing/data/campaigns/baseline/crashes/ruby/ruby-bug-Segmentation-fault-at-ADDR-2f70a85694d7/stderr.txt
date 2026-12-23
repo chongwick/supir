@@ -1,0 +1,49 @@
+/tmp/seqfuzz-work/source-52ho5gxu/program.rb:1: warning: Ractor is experimental, and the behavior may change in future versions of Ruby! Also there are many implementation issues.
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/prism/node.rb: [BUG] Segmentation fault at 0x0000000000630000
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+
+-- Control frame information -----------------------------------------------
+c:0013 p:---- s:0076 e:000075 DUMMY  [FINISH]
+c:0012 p:---- s:0073 e:000072 CFUNC  :require_relative
+c:0011 p:0025 s:0068 e:000067 TOP    /opt/seqfuzz/ruby/lib/ruby/3.4.0/prism.rb:73 [FINISH]
+c:0010 p:---- s:0065 e:000064 CFUNC  :require
+c:0009 p:0023 s:0060 e:000059 METHOD <internal:/opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/core_ext/kernel_require.rb>:136
+c:0008 p:0012 s:0054 e:000053 METHOD <internal:ractor>:912
+c:0007 p:0005 s:0049 e:000048 METHOD /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:87
+c:0006 p:0031 s:0042 e:000041 RESCUE /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:65
+c:0005 p:0160 s:0038 e:000037 METHOD /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:58
+c:0004 p:0005 s:0027 e:000026 METHOD /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/core_ext.rb:6
+c:0003 p:0028 s:0022 e:000021 METHOD /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/core_ext.rb:14
+c:0002 p:0020 s:0013 e:000012 METHOD /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/core_ext/name_error.rb:11 [FINISH]
+c:0001 p:0000 s:0003 E:001e70 DUMMY  [FINISH]
+
+-- Ruby level backtrace information ----------------------------------------
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/core_ext/name_error.rb:11:in 'detailed_message'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/core_ext.rb:14:in 'detailed_message'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/core_ext.rb:6:in 'generate_snippet'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:58:in 'spot'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:65:in 'rescue in spot'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:87:in 'prism_find'
+<internal:ractor>:912:in 'require'
+<internal:/opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/core_ext/kernel_require.rb>:136:in 'require'
+<internal:/opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/core_ext/kernel_require.rb>:136:in 'require'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/prism.rb:73:in '<top (required)>'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/prism.rb:73:in 'require_relative'
+
+-- Threading information ---------------------------------------------------
+Total ractor count: 1
+Ruby thread count for this ractor: 1
+
+-- Machine register context ------------------------------------------------
+  x0: 0x0000ffff96003280  x1: 0x0000ffff9875a3e8  x2: 0x0000000000632d20
+  x3: 0x0000000000002d20  x4: 0x0000000000630000  x5: 0x00000000000c6000
+  x6: 0x0000000000000001  x7: 0x00001ffff29c0be1 x18: 0x0000000000000004
+ x19: 0x0000000000632d20 x20: 0x0000ffff96003280 x21: 0x00001ffffd57d4e2
+ x22: 0x0000ffff96400100 x23: 0x0000ffffeabea710 x24: 0x0000000000000000
+ x25: 0x0000ffff96400630 x26: 0x0000ffffeabea7e0 x27: 0x0000200ffd57d52c
+ x28: 0x0000ffff96003294 x29: 0x0000ffffeabea6c0  sp: 0x0000ffffeabea6c0
+ fau: 0x0000000000630000
+
+-- Other runtime information -----------------------------------------------
+
+AddressSanitizer:DEADLYSIGNAL

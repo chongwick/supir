@@ -1,0 +1,5 @@
+    ec = Encoding::Converter.new("", "")
+    ec.insert_output("xyz")
+    ret = ec.primitive_convert(src="abc", dst="", nil, 20)
+    assert_equal(:finished, ret)
+    assert_equal(["xyzabc", ""], [dst, src])

@@ -1,0 +1,13 @@
+function argumentsAndSetMutableBinding(a) {
+  Object.defineProperty(arguments, "0", {configurable: false});
+
+  a = 2;
+
+  verifyProperty(arguments, "0", {
+    value: 2,
+    writable: true,
+    enumerable: true,
+    configurable: false,
+  });
+}
+argumentsAndSetMutableBinding(1);

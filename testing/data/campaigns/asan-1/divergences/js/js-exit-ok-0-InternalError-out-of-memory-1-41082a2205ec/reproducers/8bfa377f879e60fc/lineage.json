@@ -1,0 +1,127 @@
+{
+  "test": 4666,
+  "campaign": "asan-1",
+  "generation": 3,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "b2ecd89866d12540"
+    },
+    {
+      "language": "js",
+      "id": "1784daa6a4155e5b"
+    },
+    {
+      "language": "js",
+      "id": "fc9bdac15d7cd19c"
+    },
+    {
+      "language": "js",
+      "id": "5d9b966ee198d06d"
+    },
+    {
+      "language": "js",
+      "id": "92d2df7f9b501eb1"
+    },
+    {
+      "language": "js",
+      "id": "70370da6942ba872"
+    },
+    {
+      "language": "js",
+      "id": "4abcc8cef8c8fc6f"
+    },
+    {
+      "language": "js",
+      "id": "837937a2b8b513c9"
+    },
+    {
+      "language": "js",
+      "id": "2ee17fc72d411674"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:4666",
+  "target": {
+    "id": "queue:1321",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "4abcc8cef8c8fc6f",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "837937a2b8b513c9",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "2ee17fc72d411674",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "wrap_in_loop",
+        "target": {
+          "nid": 13,
+          "kind": "For",
+          "statement": 377,
+          "loop": 385,
+          "rewired": 1,
+          "loop_kind": "For",
+          "guards": 2
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 43,
+          "kind": "Call",
+          "operand": 1,
+          "value": 103,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 378,
+          "kind": "Closure",
+          "statement": 392,
+          "statement_kind": "Literal",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 153,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 153,
+    "ruby": 0
+  },
+  "nodes": 153,
+  "in_seed": true
+}

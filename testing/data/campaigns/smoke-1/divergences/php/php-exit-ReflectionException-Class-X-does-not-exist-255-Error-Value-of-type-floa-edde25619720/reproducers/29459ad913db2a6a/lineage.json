@@ -1,0 +1,152 @@
+{
+  "test": 1103,
+  "campaign": "smoke-1",
+  "generation": 4,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "d9976529a50f584a"
+    },
+    {
+      "language": "php",
+      "id": "77e8b7bf602b5a4a"
+    },
+    {
+      "language": "php",
+      "id": "f265c082348b874c"
+    },
+    {
+      "language": "php",
+      "id": "b4945a5d7595d363"
+    },
+    {
+      "language": "php",
+      "id": "05171736c297a099"
+    },
+    {
+      "language": "php",
+      "id": "52a716938fed27ef"
+    },
+    {
+      "language": "php",
+      "id": "452a4446d8a047f0"
+    },
+    {
+      "language": "php",
+      "id": "6aecabbcfed437a8"
+    },
+    {
+      "language": "php",
+      "id": "5331b981d57e3d32"
+    },
+    {
+      "language": "php",
+      "id": "1ad87c1a09abfe5d"
+    },
+    {
+      "language": "php",
+      "id": "0d59b40fc72134c2"
+    },
+    {
+      "language": "php",
+      "id": "2de53b51800292a9"
+    },
+    {
+      "language": "php",
+      "id": "cfeef1f6d8f60ce6"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:1103",
+  "target": {
+    "id": "queue:97",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "0d59b40fc72134c2",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "2de53b51800292a9",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "cfeef1f6d8f60ce6",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 1,
+          "statement": 101,
+          "rewired": 0,
+          "statement_kind": "If",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 101,
+          "kind": "If",
+          "value": 15,
+          "rewired": 0,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "php"
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 13,
+          "kind": "Literal",
+          "from": "str",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 195,
+          "kind": "If",
+          "operand": 0,
+          "value": 3,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 194,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 194,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 194,
+  "in_seed": false
+}

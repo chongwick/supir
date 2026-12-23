@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:asan:heap-use-after-free:php_var_unserialize|php_unserialize_with_options|zif_unserialize",
+  "summary": "AddressSanitizer: heap-use-after-free in php_var_unserialize",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.07240483300000733,
+  "size": 4780,
+  "count": 2,
+  "distinct": 1
+}

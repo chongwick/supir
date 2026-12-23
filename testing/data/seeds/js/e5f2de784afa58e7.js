@@ -1,0 +1,8 @@
+if (-false !== 0) {
+  throw new Test262Error('#1: -false === 0. Actual: ' + (-false));
+}
+
+//CHECK#2
+if (-new Boolean(true) !== -1) {
+  throw new Test262Error('#2: -new Boolean(true) === -1. Actual: ' + (-new Boolean(true)));
+}

@@ -1,0 +1,4 @@
+var [x = 23] = [,];
+
+assert.sameValue(x, 23);
+// another statement

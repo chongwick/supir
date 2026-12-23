@@ -1,0 +1,9 @@
+try{
+	1 instanceof Math;
+	throw new Test262Error('#1: 1 instanceof Math throw TypeError');
+}
+catch(e){
+  if (e  instanceof TypeError !== true) { 
+    throw new Test262Error('#1: 1 instanceof Math throw TypeError');
+  }  
+}

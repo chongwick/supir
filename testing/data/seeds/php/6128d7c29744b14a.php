@@ -1,0 +1,4 @@
+<?php
+var_dump(ini_get('internal_encoding'));
+var_dump(mb_internal_encoding());
+?>

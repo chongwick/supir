@@ -1,0 +1,5 @@
+var obj = {
+  \u0064ebugger() { return 42; }
+};
+
+assert.sameValue(obj['debugger'](), 42, 'property exists');

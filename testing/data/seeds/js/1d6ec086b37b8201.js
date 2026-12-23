@@ -1,0 +1,17 @@
+var xGen, gen;
+
+var result;
+var vals = {};
+
+result = { x: xGen = function* x() {}, x: gen = function*() {} } = vals;
+
+assert.notSameValue(xGen.name, 'xGen');
+
+verifyProperty(gen, 'name', {
+  enumerable: false,
+  writable: false,
+  configurable: true,
+  value: 'gen'
+});
+
+assert.sameValue(result, vals);

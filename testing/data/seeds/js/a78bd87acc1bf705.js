@@ -1,0 +1,11 @@
+function argumentsNonConfigurable(a) {
+  Object.defineProperty(arguments, "0", {configurable: false});
+
+  verifyProperty(arguments, "0", {
+    value: 1,
+    writable: true,
+    enumerable: true,
+    configurable: false,
+  });
+}
+argumentsNonConfigurable(1);

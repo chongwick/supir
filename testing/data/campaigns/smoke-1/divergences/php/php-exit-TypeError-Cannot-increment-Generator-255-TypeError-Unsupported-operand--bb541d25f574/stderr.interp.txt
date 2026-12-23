@@ -1,0 +1,7 @@
+PHP Warning:  Undefined array key "jit" in /tmp/seqfuzz-work/source-68gwu5bb/program.php on line 155
+PHP Fatal error:  Uncaught TypeError: Cannot increment Generator in /tmp/seqfuzz-work/source-68gwu5bb/program.php:163
+Stack trace:
+#0 /tmp/seqfuzz-work/source-68gwu5bb/program.php(260): f()
+#1 /tmp/seqfuzz-work/source-68gwu5bb/program.php(266): foo->bar()
+#2 {main}
+  thrown in /tmp/seqfuzz-work/source-68gwu5bb/program.php on line 163

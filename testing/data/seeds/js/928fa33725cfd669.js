@@ -1,0 +1,11 @@
+function testcase() {
+        "use strict";
+        function fun() {
+            test262unresolvable = null;
+        }
+
+        assert.throws(ReferenceError, function() {
+            fun();
+        });
+    }
+testcase();

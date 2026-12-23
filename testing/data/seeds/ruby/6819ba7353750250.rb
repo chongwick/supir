@@ -1,0 +1,6 @@
+    t = Time.at(946684800, 123456.789)
+    assert_equal("123", t.strftime("%3N"))
+    assert_equal("123456", t.strftime("%6N"))
+    assert_equal("123456789", t.strftime("%9N"))
+    assert_equal("1234567890", t.strftime("%10N"))
+    assert_equal("123456789", t.strftime("%0N"))

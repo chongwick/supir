@@ -1,0 +1,13 @@
+{
+  "kind": "crash",
+  "signature": "php:SIGABRT:3b145116ebdc",
+  "summary": "killed by SIGABRT",
+  "count": 1,
+  "language": "php",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.010553832999903534,
+  "size": 3107
+}

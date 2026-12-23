@@ -1,0 +1,6 @@
+PHP Warning:  Undefined array key "jit" in /tmp/seqfuzz-work/source-cr7od0x7/program.php on line 153
+PHP Fatal error:  Uncaught Error: Value of type float is not callable in /tmp/seqfuzz-work/source-cr7od0x7/program.php:252
+Stack trace:
+#0 /tmp/seqfuzz-work/source-cr7od0x7/program.php(256): foo->bar()
+#1 {main}
+  thrown in /tmp/seqfuzz-work/source-cr7od0x7/program.php on line 252

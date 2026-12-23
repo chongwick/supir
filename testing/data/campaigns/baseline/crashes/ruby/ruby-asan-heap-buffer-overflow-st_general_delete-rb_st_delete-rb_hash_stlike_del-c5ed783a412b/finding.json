@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "ruby:asan:heap-buffer-overflow:st_general_delete|rb_st_delete|rb_hash_stlike_delete",
+  "summary": "AddressSanitizer: heap-buffer-overflow in st_general_delete",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.12346970900000542,
+  "size": 1133,
+  "count": 2,
+  "distinct": 1
+}

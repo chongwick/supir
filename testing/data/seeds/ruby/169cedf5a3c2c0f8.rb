@@ -1,0 +1,5 @@
+        "  hello  ".strip(" ").should == "hello"
+        "llo".strip("lo", "l").should == "o"
+        "llo".strip("o", "lo").should == "ll"
+        "hello".strip("ho", "h").should == "ello"
+        "hell yeah".strip("").should == "hell yeah"

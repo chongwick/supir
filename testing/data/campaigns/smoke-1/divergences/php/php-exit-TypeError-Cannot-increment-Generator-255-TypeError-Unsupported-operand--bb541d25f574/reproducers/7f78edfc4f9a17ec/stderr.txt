@@ -1,0 +1,7 @@
+PHP Warning:  Undefined array key "jit" in /tmp/seqfuzz-work/source-_exj2xh1/program.php on line 155
+PHP Fatal error:  Uncaught TypeError: Unsupported operand types: int + MySplObjectStorage in /tmp/seqfuzz-work/source-_exj2xh1/program.php:206
+Stack trace:
+#0 /tmp/seqfuzz-work/source-_exj2xh1/program.php(268): f()
+#1 /tmp/seqfuzz-work/source-_exj2xh1/program.php(274): foo->bar()
+#2 {main}
+  thrown in /tmp/seqfuzz-work/source-_exj2xh1/program.php on line 206

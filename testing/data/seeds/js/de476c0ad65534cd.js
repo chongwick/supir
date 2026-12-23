@@ -1,0 +1,5 @@
+function f1() {
+  assert.sameValue(delete arguments, false);
+}
+
+f1();

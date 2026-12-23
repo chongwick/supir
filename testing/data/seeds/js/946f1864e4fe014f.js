@@ -1,0 +1,5 @@
+var obj = {};
+
+obj.\u{65}xtends = 42;
+
+assert.sameValue(obj['extends'], 42, 'property exists');

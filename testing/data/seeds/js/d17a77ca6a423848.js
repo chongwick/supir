@@ -1,0 +1,5 @@
+var obj = {
+  typ\u0065of() { return 42; }
+};
+
+assert.sameValue(obj['typeof'](), 42, 'property exists');

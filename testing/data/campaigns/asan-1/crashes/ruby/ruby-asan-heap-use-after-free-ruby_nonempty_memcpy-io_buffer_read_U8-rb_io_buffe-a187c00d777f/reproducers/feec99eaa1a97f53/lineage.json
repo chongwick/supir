@@ -1,0 +1,103 @@
+{
+  "test": 8503,
+  "campaign": "asan-1",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "8404514ae4051531"
+    },
+    {
+      "language": "ruby",
+      "id": "92df6e47481caf9a"
+    },
+    {
+      "language": "ruby",
+      "id": "35fcaf453ddccee0"
+    },
+    {
+      "language": "ruby",
+      "id": "6fbaa42135486fa9"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "1:8503",
+  "target": {
+    "id": "8404514ae4051531",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "92df6e47481caf9a",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "35fcaf453ddccee0",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "6fbaa42135486fa9",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 12,
+          "kind": "Literal",
+          "from": "str",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 14,
+          "kind": "Call",
+          "operand": 1,
+          "value": 24,
+          "value_kind": "ArrayLit",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 7,
+          "kind": "Block",
+          "index": 0,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Block",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 32
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 32
+  },
+  "nodes": 32,
+  "in_seed": true
+}

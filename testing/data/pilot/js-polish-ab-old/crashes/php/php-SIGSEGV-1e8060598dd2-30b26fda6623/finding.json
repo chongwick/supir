@@ -1,0 +1,18 @@
+{
+  "kind": "crash",
+  "signature": "php:SIGSEGV:1e8060598dd2",
+  "summary": "killed by SIGSEGV",
+  "bare": true,
+  "backtrace": [],
+  "reproduced": null,
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.02582129100005659,
+  "size": 4686,
+  "count": 2,
+  "distinct": 2
+}

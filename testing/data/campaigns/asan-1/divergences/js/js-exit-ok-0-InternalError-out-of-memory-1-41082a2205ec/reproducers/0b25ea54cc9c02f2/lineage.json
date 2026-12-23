@@ -1,0 +1,175 @@
+{
+  "test": 5846,
+  "campaign": "asan-1",
+  "generation": 6,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "b2ecd89866d12540"
+    },
+    {
+      "language": "js",
+      "id": "1784daa6a4155e5b"
+    },
+    {
+      "language": "js",
+      "id": "fc9bdac15d7cd19c"
+    },
+    {
+      "language": "js",
+      "id": "149ead0b8cc5a0eb"
+    },
+    {
+      "language": "js",
+      "id": "bde039b1382746ab"
+    },
+    {
+      "language": "js",
+      "id": "f2b9ee0f36ed228d"
+    },
+    {
+      "language": "js",
+      "id": "0968e6ddd841243c"
+    },
+    {
+      "language": "js",
+      "id": "3e93d0e692ea713c"
+    },
+    {
+      "language": "js",
+      "id": "6dc1a9e9520914e1"
+    },
+    {
+      "language": "js",
+      "id": "6763d8634064637f"
+    },
+    {
+      "language": "js",
+      "id": "90431ed5ab5cd94f"
+    },
+    {
+      "language": "js",
+      "id": "c4c0e024ef344454"
+    },
+    {
+      "language": "js",
+      "id": "d6e5b30dcff26aad"
+    },
+    {
+      "language": "js",
+      "id": "76c71da89ad12119"
+    },
+    {
+      "language": "js",
+      "id": "fbd1d93fa37a632f"
+    },
+    {
+      "language": "js",
+      "id": "3bde7014345e73c1"
+    },
+    {
+      "language": "js",
+      "id": "7dcf8b40b67ef907"
+    },
+    {
+      "language": "js",
+      "id": "428ae6887e21fe77"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:5846",
+  "target": {
+    "id": "queue:1893",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "3bde7014345e73c1",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "7dcf8b40b67ef907",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "428ae6887e21fe77",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 63,
+          "kind": "Literal",
+          "from": "special",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 110,
+          "kind": "If",
+          "index": 0,
+          "construct": 2,
+          "rewired": 0,
+          "construct_kind": "For",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 80,
+          "kind": "Closure",
+          "statement": 85,
+          "statement_kind": "Return",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 591,
+          "kind": "For",
+          "value": 6,
+          "rewired": 0,
+          "value_kind": "Call",
+          "guards": 1
+        },
+        "donor_index": 0,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 187,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 187,
+    "ruby": 0
+  },
+  "nodes": 187,
+  "in_seed": null
+}

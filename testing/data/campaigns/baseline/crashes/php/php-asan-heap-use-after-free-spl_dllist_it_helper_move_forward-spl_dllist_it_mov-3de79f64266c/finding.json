@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:asan:heap-use-after-free:spl_dllist_it_helper_move_forward|spl_dllist_it_move_forward|zend_fe_fetch_object_helper_SPEC",
+  "summary": "AddressSanitizer: heap-use-after-free in spl_dllist_it_helper_move_forward",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.07272470800000974,
+  "size": 4643,
+  "count": 1,
+  "distinct": 1
+}

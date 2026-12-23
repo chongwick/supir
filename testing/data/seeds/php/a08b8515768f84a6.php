@@ -1,0 +1,62 @@
+<?php
+/*
+ * Test how character classes match a multibyte string
+ */
+
+echo "*** Testing mb_ereg() : usage variations ***\n";
+
+mb_regex_encoding('utf-8');
+
+//contains japanese characters, ASCII digits and different, UTF-8 encoded digits
+$string_mb = base64_decode('5pel5pys6Kqe44OG44Kt44K544OI44Gn44GZMDEyMzTvvJXvvJbvvJfvvJjvvJnjgII=');
+
+$character_classes = array ('[[:alnum:]]+', /*1*/
+                            '[[:alpha:]]+',
+                            '[[:ascii:]]+',
+                            '[[:blank:]]+',
+                            '[[:cntrl:]]+',/*5*/
+                            '[[:digit:]]+',
+                            '[[:graph:]]+',
+                            '[[:lower:]]+',
+                            '[[:print:]]+',
+                            '[[:punct:]]+', /*10*/
+                            '[[:space:]]+',
+                            '[[:upper:]]+',
+                            '[[:xdigit:]]+'); /*13*/
+
+$iterator = 1;
+foreach ($character_classes as $pattern) {
+    if (is_array(@$regs)) {
+        $regs = null;
+    }
+    echo "\n-- Iteration $iterator --\n";
+    var_dump(mb_ereg($pattern, $string_mb, $regs));
+    if ($regs) {
+        base64_encode_var_dump($regs);
+    }
+    $iterator++;
+}
+/**
+ * replicate a var dump of an array but outputted string values are base64 encoded
+ *
+ * @param array $regs
+ */
+function base64_encode_var_dump($regs) {
+    if ($regs) {
+        echo "array(" . count($regs) . ") {\n";
+        foreach ($regs as $key => $value) {
+            echo "  [$key]=>\n  ";
+            if (is_string($value)) {
+                var_dump(base64_encode($value));
+            } else {
+                var_dump($value);
+            }
+        }
+        echo "}\n";
+    } else {
+        echo "NULL\n";
+    }
+}
+echo "Done";
+
+?>

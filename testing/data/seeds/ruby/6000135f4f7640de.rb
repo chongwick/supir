@@ -1,0 +1,5 @@
+      -> { Float("1.") }.should.raise(ArgumentError)
+      -> { Float("+1.") }.should.raise(ArgumentError)
+      -> { Float("-1.") }.should.raise(ArgumentError)
+      -> { Float("1.e+0") }.should.raise(ArgumentError)
+      -> { Float("1.e-2") }.should.raise(ArgumentError)

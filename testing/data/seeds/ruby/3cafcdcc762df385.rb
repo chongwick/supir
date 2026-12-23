@@ -1,0 +1,3 @@
+      -> { (nil..nil).include?("a") }.should.raise(TypeError)
+      -> { (nil..nil).include?(:a) }.should.raise(TypeError)
+      -> { (nil..nil).include?([]) }.should.raise(TypeError)

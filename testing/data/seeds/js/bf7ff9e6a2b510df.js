@@ -1,0 +1,3 @@
+var obj = ({ \u0063onst: 42 });
+
+assert.sameValue(obj['const'], 42, 'property exists');

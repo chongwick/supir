@@ -1,0 +1,281 @@
+Stacktrace:
+    ptr1=0x3bd059dc0c69
+    ptr2=(nil)
+    ptr3=(nil)
+    ptr4=(nil)
+    ptr5=(nil)
+    ptr6=(nil)
+    failure_message_object=0xffffc7065718
+
+==== JS stack trace =========================================
+
+    0: ExitFrame [pc: 0x1cd5cd4]
+    1: StubFrame [pc: 0x1dacef8]
+    2: new C(aka C) [0x208465c652d1] [/tmp/seqfuzz-work/source-rrq1yz6h/program.js:78] [bytecode=0xa6d0d282251 offset=74](this=0x3bd059dc0c69 <the_hole_value>)
+    3: FastConstructFrame [pc: 0x1c40b3c]
+    4: StubFrame [pc: 0x1db8990]
+    5: v33 [0x208465c65401] [/tmp/seqfuzz-work/source-rrq1yz6h/program.js:92] [bytecode=0xa6d0d282161 offset=3](this=0x072c589c1189 <JSGlobalProxy>)
+    6: /* anonymous */ [0x208465c64671] [/tmp/seqfuzz-work/source-rrq1yz6h/program.js:94] [bytecode=0xa6d0d281e79 offset=130](this=0x208465c62729 <Object map = 0x72c589cdc69>,0x208465c62729 <Object map = 0x72c589cdc69>,0x208465c648c9 <JSFunction require (sfi = 0x2c6d7b2f6049)>,0x208465c624d9 <Module map = 0x3df4651c4d9>,0x208465c603c1 <String[44]: >"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">,0x208465c64851 <String[33]: "/tmp/seqfuzz-work/source-rrq1yz6h">)
+    7: _compile [0x72c589f4cb1] [node:internal/modules/cjs/loader:1781] [bytecode=0x762091ccef1 offset=359](this=0x208465c624d9 <Module map = 0x3df4651c4d9>,0x208465c63c41 <String[2249]: "...<truncated>>">,0x208465c603c1 <String[44]: >"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">,0x3bd059dc0069 <undefined>)
+    8: .js [0x72c589f4049] [node:internal/modules/cjs/loader:1913] [bytecode=0x762091cd7d9 offset=338](this=0x072c589f3ee1 <Object map = 0x72c589c4439>,0x208465c624d9 <Module map = 0x3df4651c4d9>,0x208465c603c1 <String[44]: >"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">)
+    9: load [0x72c589f4d21] [node:internal/modules/cjs/loader:1505] [bytecode=0x762091cc3a9 offset=146](this=0x208465c624d9 <Module map = 0x3df4651c4d9>,0x208465c603c1 <String[44]: >"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">)
+   10: _load [0x72c589f47f1] [node:internal/modules/cjs/loader:1309] [bytecode=0x762091cb341 offset=714](this=0x072c589f3c91 <JSFunction Module (sfi = 0x12df4fcc7581)>,0x208465c4fe01 <String[44]: c"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">,0x3bd059dc0099 <null>,0x3bd059dc0109 <true>,0x3bd059dc0069 <undefined>)
+   11: wrapModuleLoad(aka wrapModuleLoad) [0x72c589f3611] [node:internal/modules/cjs/loader:254] [bytecode=0x762091c7ba1 offset=184](this=0x3bd059dc0069 <undefined>,0x208465c4fe01 <String[44]: c"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">,0x3bd059dc0099 <null>,0x3bd059dc0109 <true>,0x3bd059dc0069 <undefined>)
+   12: runMain(aka executeUserEntryPoint) [0x178cfa557611] [node:internal/modules/run_main:171] [bytecode=0x762091d68a9 offset=87](this=0x072c589f3c91 <JSFunction Module (sfi = 0x12df4fcc7581)>,0x208465c4fe01 <String[44]: c"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">)
+   13: /* anonymous */(aka /* anonymous */) [0x208465c46221] [node:internal/main/run_main_module:36] [bytecode=0xa6d0d281259 offset=147](this=0x3bd059dc0069 <undefined>,0x072c589c2a41 <process map = 0x3df46518e01>,0x03df465013a1 <JSFunction requireBuiltin (sfi = 0x1e77bf449c01)>,0x03df465013f9 <JSFunction internalBinding (sfi = 0x1e77bf448c21)>,0x178cfa56b3c9 <Object map = 0x178cfa56b381>)
+   14: InternalFrame [pc: 0x1c3dc0c]
+   15: EntryFrame [pc: 0x1c3d8f4]
+
+==== Details ================================================
+
+[0]: ExitFrame [pc: 0x1cd5cd4]
+[1]: StubFrame [pc: 0x1dacef8]
+[2]: new C(aka C) [0x208465c652d1] [/tmp/seqfuzz-work/source-rrq1yz6h/program.js:78] [bytecode=0xa6d0d282251 offset=74](this=0x3bd059dc0c69 <the_hole_value>) {
+  // expression stack (top to bottom)
+  [09] : 0
+  [08] : 0x208465c64fe1 <JSFunction inner (sfi = 0x3df4651bc59)>
+  [07] : 0x3bd059dc0069 <undefined>
+  [06] : 0x3bd059dc0069 <undefined>
+  [05] : 0x3bd059dc0069 <undefined>
+  [04] : 0x3bd059dc0069 <undefined>
+  [03] : 0x3bd059dc0069 <undefined>
+  [02] : 0x3bd059dc0c69 <the_hole_value>
+  [01] : 0x3bd059dc0099 <null>
+  [00] : 0
+--------- s o u r c e   c o d e ---------
+function C() {\x0a        var v4 = 0;\x0a        switch (0) {\x0a            case 0:\x0a            case 1:\x0a            case 2:\x0a            case (-3):\x0a            case 4:\x0a            case 5:\x0a            case 6:\x0a            case 7:\x0a                var v64 = inner();\x0a                var v75 = this;\x0a                var v76 ...
+
+-----------------------------------------
+}
+
+[3]: FastConstructFrame [pc: 0x1c40b3c]
+[4]: StubFrame [pc: 0x1db8990]
+[5]: v33 [0x208465c65401] [/tmp/seqfuzz-work/source-rrq1yz6h/program.js:92] [bytecode=0xa6d0d282161 offset=3](this=0x072c589c1189 <JSGlobalProxy>) {
+  // expression stack (top to bottom)
+  [01] : 0x208465c652d1 <JSFunction C (sfi = 0x3df4651bdd9)>
+  [00] : 0x3bd059dc0069 <undefined>
+--------- s o u r c e   c o d e ---------
+function v33() => {\x0a        var v34 = (new C());\x0a    }
+-----------------------------------------
+}
+
+[6]: /* anonymous */ [0x208465c64671] [/tmp/seqfuzz-work/source-rrq1yz6h/program.js:94] [bytecode=0xa6d0d281e79 offset=130](this=0x208465c62729 <Object map = 0x72c589cdc69>,0x208465c62729 <Object map = 0x72c589cdc69>,0x208465c648c9 <JSFunction require (sfi = 0x2c6d7b2f6049)>,0x208465c624d9 <Module map = 0x3df4651c4d9>,0x208465c603c1 <String[44]: >"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">,0x208465c64851 <String[33]: "/tmp/seqfuzz-work/source-rrq1yz6h">) {
+  // heap-allocated locals
+  var __assert = 0x208465c64f61 <JSFunction __assert (sfi = 0x3df4651bba9)>
+  var inner = 0x208465c64fe1 <JSFunction inner (sfi = 0x3df4651bc59)>
+  var C = 0x208465c652d1 <JSFunction C (sfi = 0x3df4651bdd9)>
+  // expression stack (top to bottom)
+  [11] : 0x072c589c1189 <JSGlobalProxy>
+  [10] : 0
+  [09] : 0x208465c65041 <JSFunction B (sfi = 0x3df4651bd81)>
+  [08] : 0x208465c652d1 <JSFunction C (sfi = 0x3df4651bdd9)>
+  [07] : 0x03df4651c0d9 <ClassBoilerplate>
+  [06] : 0x208465c652d1 <JSFunction C (sfi = 0x3df4651bdd9)>
+  [05] : 0x208465c64f29 <FunctionContext[5]>
+  [04] : 0x072c589c1231 <NativeContext[287]>
+  [03] : 0x3bd059dc0069 <undefined>
+  [02] : 0x208465c65401 <JSFunction v33 (sfi = 0x3df4651be31)>
+  [01] : 0x208465c65041 <JSFunction B (sfi = 0x3df4651bd81)>
+  [00] : 0x208465c64fa1 <JSFunction __parent (sfi = 0x3df4651bc01)>
+--------- s o u r c e   c o d e ---------
+function if (typeof console === "undefined") {\x0a    globalThis.console = { log: typeof print === "function" ? print : function () {} };\x0a}\x0afunction __assert(actual, expected) {\x0a    try {\x0a        if (arguments.length < 2) {\x0a            return !!actual;\x0a        }\x0a        return Object.is(actual, expected) || act...
+
+-----------------------------------------
+}
+
+[7]: _compile [0x72c589f4cb1] [node:internal/modules/cjs/loader:1781] [bytecode=0x762091ccef1 offset=359](this=0x208465c624d9 <Module map = 0x3df4651c4d9>,0x208465c63c41 <String[2249]: "...<truncated>>">,0x208465c603c1 <String[44]: >"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">,0x3bd059dc0069 <undefined>) {
+  // expression stack (top to bottom)
+  [23] : 0x208465c62729 <Object map = 0x72c589cdc69>
+  [22] : 0x208465c62729 <Object map = 0x72c589cdc69>
+  [21] : 0x208465c648c9 <JSFunction require (sfi = 0x2c6d7b2f6049)>
+  [20] : 0x208465c624d9 <Module map = 0x3df4651c4d9>
+  [19] : 0x208465c603c1 <String[44]: >"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">
+  [18] : 0x208465c64851 <String[33]: "/tmp/seqfuzz-work/source-rrq1yz6h">
+  [17] : 0x3bd059dc0069 <undefined>
+  [16] : 0x3bd059dc0069 <undefined>
+  [15] : 0x3bd059dc0069 <undefined>
+  [14] : 4
+  [13] : 0x208465c64f09 <JSArray[5]>
+  [12] : 0x208465c62729 <Object map = 0x72c589cdc69>
+  [11] : 0x208465c64671 <JSFunction (sfi = 0x3df4651bb41)>
+  [10] : 0x178cfa57fef1 <JSFunction apply (sfi = 0x3bd059debe29)>
+  [09] : 0x208465c647f9 <Object map = 0x3df4651c211>
+  [08] : 0x3bd059dc0069 <undefined>
+  [07] : 0x208465c624d9 <Module map = 0x3df4651c4d9>
+  [06] : 0x208465c62729 <Object map = 0x72c589cdc69>
+  [05] : 0x208465c62729 <Object map = 0x72c589cdc69>
+  [04] : 0x3bd059dc0069 <undefined>
+  [03] : 0x208465c648c9 <JSFunction require (sfi = 0x2c6d7b2f6049)>
+  [02] : 0x208465c64851 <String[33]: "/tmp/seqfuzz-work/source-rrq1yz6h">
+  [01] : 0x208465c64671 <JSFunction (sfi = 0x3df4651bb41)>
+  [00] : 0x3bd059dc0069 <undefined>
+--------- s o u r c e   c o d e ---------
+function (content, filename, format) {\x0a  if (format === 'commonjs-typescript' || format === 'module-typescript' || format === 'typescript') {\x0a    content = stripTypeScriptModuleTypes(content, filename);\x0a    switch (format) {\x0a      case 'commonjs-typescript': {\x0a        format = 'commonjs';\x0a        break;\x0a    ...
+
+-----------------------------------------
+}
+
+[8]: .js [0x72c589f4049] [node:internal/modules/cjs/loader:1913] [bytecode=0x762091cd7d9 offset=338](this=0x072c589f3ee1 <Object map = 0x72c589c4439>,0x208465c624d9 <Module map = 0x3df4651c4d9>,0x208465c603c1 <String[44]: >"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">) {
+  // expression stack (top to bottom)
+  [17] : 0x208465c624d9 <Module map = 0x3df4651c4d9>
+  [16] : 0x208465c63c41 <String[2249]: "...<truncated>>">
+  [15] : 0x208465c603c1 <String[44]: >"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">
+  [14] : 0x3bd059dc0069 <undefined>
+  [13] : 0x3bd059dc0069 <undefined>
+  [12] : 0x3bd059dc0069 <undefined>
+  [11] : 0x208465c603c1 <String[44]: >"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">
+  [10] : 0x208465c63c41 <String[2249]: "...<truncated>>">
+  [09] : 0x208465c624d9 <Module map = 0x3df4651c4d9>
+  [08] : 0x072c589f4cb1 <JSFunction (sfi = 0x12df4fcc9f29)>
+  [07] : 0x3bd059dc0069 <undefined>
+  [06] : 0x3bd059dc0069 <undefined>
+  [05] : 0x3bd059dc0069 <undefined>
+  [04] : 0x3bd059dc0069 <undefined>
+  [03] : 0x208465c63c41 <String[2249]: "...<truncated>>">
+  [02] : 0x3bd059dc0109 <true>
+  [01] : 0x3bd059dc0069 <undefined>
+  [00] : 0x3bd059dc0069 <undefined>
+--------- s o u r c e   c o d e ---------
+function (module, filename) {\x0a  let format, pkg;\x0a  const tsEnabled = getOptionValue('--experimental-strip-types');\x0a  if (StringPrototypeEndsWith(filename, '.cjs')) {\x0a    format = 'commonjs';\x0a  } else if (StringPrototypeEndsWith(filename, '.mjs')) {\x0a    format = 'module';\x0a  } else if (StringPrototypeEndsWith(...
+
+-----------------------------------------
+}
+
+[9]: load [0x72c589f4d21] [node:internal/modules/cjs/loader:1505] [bytecode=0x762091cc3a9 offset=146](this=0x208465c624d9 <Module map = 0x3df4651c4d9>,0x208465c603c1 <String[44]: >"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">) {
+  // expression stack (top to bottom)
+  [11] : 0x072c589f3ee1 <Object map = 0x72c589c4439>
+  [10] : 0x208465c624d9 <Module map = 0x3df4651c4d9>
+  [09] : 0x208465c603c1 <String[44]: >"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">
+  [08] : 0
+  [07] : 0x3bd059dc0069 <undefined>
+  [06] : 0x072c589c60f9 <Object map = 0x72c589c60b1>
+  [05] : 0x208465c63191 <String[33]: "/tmp/seqfuzz-work/source-rrq1yz6h">
+  [04] : 0x072c589f3c91 <JSFunction Module (sfi = 0x12df4fcc7581)>
+  [03] : 0x072c589f3ee1 <Object map = 0x72c589c4439>
+  [02] : 0x072c589f4049 <JSFunction (sfi = 0x12df4fcca391)>
+  [01] : 0x3bd059dc0069 <undefined>
+  [00] : 0x208465c63741 <String[3]: >".js">
+--------- s o u r c e   c o d e ---------
+function (filename) {\x0a  debug('load %j for module %j', filename, this.id);\x0a\x0a  assert(!this.loaded);\x0a  this.filename ??= filename;\x0a  this.paths ??= Module._nodeModulePaths(path.dirname(filename));\x0a\x0a  // If the format is already overridden by hooks, convert that back to extension.\x0a  let extension;\x0a  if (this[k...
+
+-----------------------------------------
+}
+
+[10]: _load [0x72c589f47f1] [node:internal/modules/cjs/loader:1309] [bytecode=0x762091cb341 offset=714](this=0x072c589f3c91 <JSFunction Module (sfi = 0x12df4fcc7581)>,0x208465c4fe01 <String[44]: c"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">,0x3bd059dc0099 <null>,0x3bd059dc0109 <true>,0x3bd059dc0069 <undefined>) {
+  // expression stack (top to bottom)
+  [31] : 0x208465c624d9 <Module map = 0x3df4651c4d9>
+  [30] : 0x208465c603c1 <String[44]: >"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">
+  [29] : 0x3bd059dc0069 <undefined>
+  [28] : 0x3bd059dc0069 <undefined>
+  [27] : 0x3bd059dc0069 <undefined>
+  [26] : 0x3bd059dc0069 <undefined>
+  [25] : 0x072c589f4d21 <JSFunction (sfi = 0x12df4fcc9a09)>
+  [24] : 0x072c589db041 <FunctionContext[162]>
+  [23] : 0x12df4fceb911 <Symbol: kFormat>
+  [22] : 0x072c589f3559 <Object map = 0x72c589c4439>
+  [21] : 0x3bd059dc0069 <undefined>
+  [20] : 0x3bd059dc0069 <undefined>
+  [19] : 0x3bd059dc0069 <undefined>
+  [18] : 0x3bd059dc0069 <undefined>
+  [17] : 0x3bd059dc0069 <undefined>
+  [16] : 0x3bd059dc0069 <undefined>
+  [15] : 0x3bd059dc0069 <undefined>
+  [14] : 0x3bd059dc0069 <undefined>
+  [13] : 0x3bd059dc0069 <undefined>
+  [12] : 0x3bd059dc0109 <true>
+  [11] : 0x208465c624d9 <Module map = 0x3df4651c4d9>
+  [10] : 0x3bd059dc0069 <undefined>
+  [09] : 0x3bd059dc0069 <undefined>
+  [08] : 0x208465c603c1 <String[44]: >"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">
+  [07] : 0x3bd059dc0069 <undefined>
+  [06] : 0x3bd059dc0069 <undefined>
+  [05] : 0x208465c624c1 <Object map = 0x72c589c4439>
+  [04] : 0x3bd059dc0069 <undefined>
+  [03] : 0x072c589dbca9 <Object map = 0x72c589dbc61>
+  [02] : 0x3bd059dc0109 <true>
+  [01] : 0x3bd059dc0099 <null>
+  [00] : 0x208465c4fe01 <String[44]: c"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">
+--------- s o u r c e   c o d e ---------
+function (request, parent, isMain, options = kEmptyObject) {\x0a  let relResolveCacheIdentifier;\x0a  if (parent) {\x0a    debug('Module._load REQUEST %s parent: %s', request, parent.id);\x0a    // Fast path for (lazy loaded) modules in the same directory. The indirect\x0a    // caching is required to allow cache invalidat...
+
+-----------------------------------------
+}
+
+[11]: wrapModuleLoad(aka wrapModuleLoad) [0x72c589f3611] [node:internal/modules/cjs/loader:254] [bytecode=0x762091c7ba1 offset=184](this=0x3bd059dc0069 <undefined>,0x208465c4fe01 <String[44]: c"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">,0x3bd059dc0099 <null>,0x3bd059dc0109 <true>,0x3bd059dc0069 <undefined>) {
+  // expression stack (top to bottom)
+  [21] : 0x072c589f3c91 <JSFunction Module (sfi = 0x12df4fcc7581)>
+  [20] : 0x208465c4fe01 <String[44]: c"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">
+  [19] : 0x3bd059dc0099 <null>
+  [18] : 0x3bd059dc0109 <true>
+  [17] : 0x3bd059dc0069 <undefined>
+  [16] : 0
+  [15] : 0x3bd059dc0069 <undefined>
+  [14] : 0x3bd059dc0069 <undefined>
+  [13] : 0x3bd059dc0069 <undefined>
+  [12] : 0x3bd059dc0069 <undefined>
+  [11] : 0x3bd059dc0069 <undefined>
+  [10] : 0x3bd059dc0109 <true>
+  [09] : 0x3bd059dc0099 <null>
+  [08] : 0x208465c4fe01 <String[44]: c"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">
+  [07] : 0x072c589f3c91 <JSFunction Module (sfi = 0x12df4fcc7581)>
+  [06] : 0x072c589f47f1 <JSFunction (sfi = 0x12df4fcc9559)>
+  [05] : 0x072c589db041 <FunctionContext[162]>
+  [04] : 0x3bd059dc0099 <null>
+  [03] : 0x072c589ee281 <JSFunction startTimer (sfi = 0x1e77bf46ac79)>
+  [02] : 0x208465c60bd9 <TracingChannel map = 0x3df4651a951>
+  [01] : 0x208465c60bb9 <String[55]: c"require('/tmp/seqfuzz-work/source-rrq1yz6h/program.js')">
+  [00] : 0x208465c60b79 <String[49]: c"[] [/tmp/seqfuzz-work/source-rrq1yz6h/program.js]">
+--------- s o u r c e   c o d e ---------
+function wrapModuleLoad(request, parent, isMain, options) {\x0a  const logLabel = `[${parent?.id || ''}] [${request}]`;\x0a  const traceLabel = `require('${request}')`;\x0a  const channel = onRequire();\x0a\x0a  startTimer(logLabel, traceLabel);\x0a\x0a  try {\x0a    if (channel.hasSubscribers) {\x0a      return onRequire().traceSync(Module._load, ...
+
+-----------------------------------------
+}
+
+[12]: runMain(aka executeUserEntryPoint) [0x178cfa557611] [node:internal/modules/run_main:171] [bytecode=0x762091d68a9 offset=87](this=0x072c589f3c91 <JSFunction Module (sfi = 0x12df4fcc7581)>,0x208465c4fe01 <String[44]: c"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">) {
+  // expression stack (top to bottom)
+  [15] : 0x3bd059dc0069 <undefined>
+  [14] : 0x208465c4fe01 <String[44]: c"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">
+  [13] : 0x3bd059dc0099 <null>
+  [12] : 0x3bd059dc0109 <true>
+  [11] : 0x3bd059dc0069 <undefined>
+  [10] : 0
+  [09] : 0x3bd059dc0109 <true>
+  [08] : 0x3bd059dc0099 <null>
+  [07] : 0x208465c4fe01 <String[44]: c"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">
+  [06] : 0x03df465013a1 <JSFunction requireBuiltin (sfi = 0x1e77bf449c01)>
+  [05] : 0x072c589f3611 <JSFunction wrapModuleLoad (sfi = 0x12df4fcc6ea1)>
+  [04] : 0x178cfa554d29 <Object map = 0x2515052ef899>
+  [03] : 0x3bd059dc0069 <undefined>
+  [02] : 0x208465c603c1 <String[44]: >"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">
+  [01] : 0x3bd059dc00d9 <false>
+  [00] : 0x208465c4fe01 <String[44]: c"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">
+--------- s o u r c e   c o d e ---------
+function executeUserEntryPoint(main = process.argv[1]) {\x0a  let useESMLoader;\x0a  let resolvedMain;\x0a  if (getOptionValue('--entry-url')) {\x0a    useESMLoader = true;\x0a  } else {\x0a    resolvedMain = resolveMainPath(main);\x0a    useESMLoader = shouldUseESMLoader(resolvedMain);\x0a  }\x0a  // Unless we know we should use the ESM loader to handle ...
+
+-----------------------------------------
+}
+
+[13]: /* anonymous */(aka /* anonymous */) [0x208465c46221] [node:internal/main/run_main_module:36] [bytecode=0xa6d0d281259 offset=147](this=0x3bd059dc0069 <undefined>,0x072c589c2a41 <process map = 0x3df46518e01>,0x03df465013a1 <JSFunction requireBuiltin (sfi = 0x1e77bf449c01)>,0x03df465013f9 <JSFunction internalBinding (sfi = 0x1e77bf448c21)>,0x178cfa56b3c9 <Object map = 0x178cfa56b381>) {
+  // expression stack (top to bottom)
+  [11] : 0x072c589f3c91 <JSFunction Module (sfi = 0x12df4fcc7581)>
+  [10] : 0x208465c4fe01 <String[44]: c"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">
+  [09] : 0x32a12c412d09 <String[27]: #internal/modules/cjs/loader>
+  [08] : 0x072c589f3c91 <JSFunction Module (sfi = 0x12df4fcc7581)>
+  [07] : 0x178cfa557611 <JSFunction executeUserEntryPoint (sfi = 0x12df4fcd2619)>
+  [06] : 0x208465c4fe01 <String[44]: c"/tmp/seqfuzz-work/source-rrq1yz6h/program.js">
+  [05] : 0x3bd059dc00d9 <false>
+  [04] : 0x178cfa57d449 <JSFunction emitExperimentalWarning (sfi = 0x1e77bf45bef9)>
+  [03] : 0x178cfa544819 <JSFunction getOptionValue (sfi = 0x1e77bf45f939)>
+  [02] : 0x178cfa558a19 <JSFunction markBootstrapComplete (sfi = 0x12df4fcd1591)>
+  [01] : 0x178cfa558911 <JSFunction prepareMainThreadExecution (sfi = 0x12df4fcce621)>
+  [00] : 0x178cfa57fec1 <JSBoundFunction (BoundTargetFunction 0x178cfa543b01)>
+--------- s o u r c e   c o d e ---------
+function 'use strict';\x0a\x0aconst {\x0a  RegExpPrototypeExec,\x0a} = primordials;\x0a\x0aconst {\x0a  prepareMainThreadExecution,\x0a  markBootstrapComplete,\x0a} = require('internal/process/pre_execution');\x0aconst { getOptionValue } = require('internal/options');\x0aconst { emitExperimentalWarning } = require('internal/util');\x0a\x0aconst i...
+
+-----------------------------------------
+}
+
+[14]: InternalFrame [pc: 0x1c3dc0c]
+[15]: EntryFrame [pc: 0x1c3d8f4]
+=====================
+

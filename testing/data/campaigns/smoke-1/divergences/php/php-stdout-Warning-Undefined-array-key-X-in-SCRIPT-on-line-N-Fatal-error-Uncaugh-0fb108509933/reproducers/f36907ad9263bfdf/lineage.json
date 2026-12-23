@@ -1,0 +1,138 @@
+{
+  "test": 2657,
+  "campaign": "smoke-1",
+  "generation": 5,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "d9976529a50f584a"
+    },
+    {
+      "language": "php",
+      "id": "77e8b7bf602b5a4a"
+    },
+    {
+      "language": "php",
+      "id": "f265c082348b874c"
+    },
+    {
+      "language": "php",
+      "id": "b4945a5d7595d363"
+    },
+    {
+      "language": "php",
+      "id": "05171736c297a099"
+    },
+    {
+      "language": "php",
+      "id": "52a716938fed27ef"
+    },
+    {
+      "language": "php",
+      "id": "452a4446d8a047f0"
+    },
+    {
+      "language": "php",
+      "id": "6aecabbcfed437a8"
+    },
+    {
+      "language": "php",
+      "id": "5331b981d57e3d32"
+    },
+    {
+      "language": "php",
+      "id": "1ad87c1a09abfe5d"
+    },
+    {
+      "language": "php",
+      "id": "c87a731620a56cb0"
+    },
+    {
+      "language": "php",
+      "id": "18c7c3e2891d2826"
+    },
+    {
+      "language": "php",
+      "id": "30bfb878bcc03601"
+    },
+    {
+      "language": "php",
+      "id": "05c551c8fb727ae6"
+    },
+    {
+      "language": "php",
+      "id": "019531e85ce6d106"
+    },
+    {
+      "language": "php",
+      "id": "ac416423973571bc"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:2657",
+  "target": {
+    "id": "queue:752",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "05c551c8fb727ae6",
+      "language": "php",
+      "source": "php/ext/opcache"
+    },
+    {
+      "id": "019531e85ce6d106",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "ac416423973571bc",
+      "language": "php",
+      "source": "php/ext/date"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 33,
+          "kind": "Literal",
+          "from": "special",
+          "to": "int",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 80,
+          "kind": "Func",
+          "index": 2,
+          "construct": 33,
+          "rewired": 2,
+          "construct_kind": "ForEach",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 110,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 110,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 110,
+  "in_seed": true
+}

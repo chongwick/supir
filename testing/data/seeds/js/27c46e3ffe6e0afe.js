@@ -1,0 +1,7 @@
+if(function __func(){return 0;}()){
+    throw new Test262Error('#1: Function expession inside the if expression is allowed');
+}else {
+    ;
+}
+//
+//////////////////////////////////////////////////////////////////////////////

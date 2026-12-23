@@ -1,0 +1,12 @@
+    assert_nothing_raised { 'a'.downcase :fold }
+    assert_raise(ArgumentError) { 'a'.upcase :fold }
+    assert_raise(ArgumentError) { 'a'.capitalize :fold }
+    assert_raise(ArgumentError) { 'a'.swapcase :fold }
+    assert_nothing_raised { 'a'.dup.downcase! :fold }
+    assert_raise(ArgumentError) { 'a'.dup.upcase! :fold }
+    assert_raise(ArgumentError) { 'a'.dup.capitalize! :fold }
+    assert_raise(ArgumentError) { 'a'.dup.swapcase! :fold }
+    assert_nothing_raised { :a.downcase :fold }
+    assert_raise(ArgumentError) { :a.upcase :fold }
+    assert_raise(ArgumentError) { :a.capitalize :fold }
+    assert_raise(ArgumentError) { :a.swapcase :fold }

@@ -1,0 +1,18 @@
+{
+  "kind": "divergence",
+  "signature": "php:crash:timeout <> php:asan:heap-buffer-overflow:zend_build_cfg|zend_jit_build_cfg|zend_jit_setup_hot_trace_counters",
+  "summary": "crash: timeout against php:asan:heap-buffer-overflow:zend_build_cfg|zend_jit_build_cfg|zend_jit_setup_hot_trace_counters",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "4 of 4",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.0808417499999905,
+  "size": 11810,
+  "count": 1,
+  "distinct": 1
+}

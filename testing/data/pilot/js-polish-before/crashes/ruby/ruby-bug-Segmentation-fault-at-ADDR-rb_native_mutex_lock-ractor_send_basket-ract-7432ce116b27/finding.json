@@ -1,0 +1,13 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:rb_native_mutex_lock|ractor_send_basket|ractor_send",
+  "summary": "[BUG] Segmentation fault at 0x0000000000000038 in rb_native_mutex_lock",
+  "count": 1,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.6883174160000181,
+  "size": 10967
+}

@@ -1,0 +1,5 @@
+var obj = {
+  \u0064o: 42
+};
+
+assert.sameValue(obj['do'], 42, 'property exists');

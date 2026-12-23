@@ -1,0 +1,3 @@
+TypeError: value is not iterable
+    at counter (/tmp/seqfuzz-work/source-3ishsprn/program.js:163:19)
+    at <eval> (/tmp/seqfuzz-work/source-3ishsprn/program.js:183:20)

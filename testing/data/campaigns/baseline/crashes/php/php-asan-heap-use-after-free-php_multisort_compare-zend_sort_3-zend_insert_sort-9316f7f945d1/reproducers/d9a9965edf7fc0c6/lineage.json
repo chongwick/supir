@@ -1,0 +1,18 @@
+{
+  "id": "1:baseline:php:jit:1007",
+  "arm": "seed:php",
+  "rng_seed": "1:baseline:php:jit:1007",
+  "target": {
+    "id": "a5d5e5b2246adebd",
+    "language": "php",
+    "source": "php/ext/standard"
+  },
+  "donors": [],
+  "mutation": null,
+  "origins": {
+    "php": 27,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 27
+}

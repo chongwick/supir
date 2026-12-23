@@ -1,0 +1,150 @@
+{
+  "test": 3884,
+  "campaign": "smoke-1",
+  "generation": 6,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "d9976529a50f584a"
+    },
+    {
+      "language": "php",
+      "id": "77e8b7bf602b5a4a"
+    },
+    {
+      "language": "php",
+      "id": "f265c082348b874c"
+    },
+    {
+      "language": "php",
+      "id": "b4945a5d7595d363"
+    },
+    {
+      "language": "php",
+      "id": "05171736c297a099"
+    },
+    {
+      "language": "php",
+      "id": "52a716938fed27ef"
+    },
+    {
+      "language": "php",
+      "id": "452a4446d8a047f0"
+    },
+    {
+      "language": "php",
+      "id": "6aecabbcfed437a8"
+    },
+    {
+      "language": "php",
+      "id": "5331b981d57e3d32"
+    },
+    {
+      "language": "php",
+      "id": "1ad87c1a09abfe5d"
+    },
+    {
+      "language": "php",
+      "id": "8455dfd6850642da"
+    },
+    {
+      "language": "php",
+      "id": "1fd0ea5005e21c9a"
+    },
+    {
+      "language": "php",
+      "id": "b86f73f78a1999a0"
+    },
+    {
+      "language": "php",
+      "id": "57e22b73d8ba3d23"
+    },
+    {
+      "language": "php",
+      "id": "993a173744296666"
+    },
+    {
+      "language": "php",
+      "id": "6cedadc1081022cd"
+    },
+    {
+      "language": "php",
+      "id": "edf9b19aa5fb79c8"
+    },
+    {
+      "language": "php",
+      "id": "1c11bf60bc6b2ba1"
+    },
+    {
+      "language": "php",
+      "id": "631ddb1ec9ffafcf"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:3884",
+  "target": {
+    "id": "queue:1161",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "edf9b19aa5fb79c8",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "1c11bf60bc6b2ba1",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "631ddb1ec9ffafcf",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 95,
+          "kind": "For",
+          "body_of": 123,
+          "rewired": 0,
+          "body_of_kind": "If",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 38,
+          "kind": "For",
+          "value": 16,
+          "rewired": 0,
+          "value_kind": "BinaryOp",
+          "guards": 1
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 103,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 103,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 103,
+  "in_seed": true
+}

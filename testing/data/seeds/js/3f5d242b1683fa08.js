@@ -1,0 +1,3 @@
+if (eval("if (false) ;") !== undefined) {
+  throw new Test262Error('#1: eval("if (false) ;") === undefined. Actual: ' + eval("if (false) ;"));
+}

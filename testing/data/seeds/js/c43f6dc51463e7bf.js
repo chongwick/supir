@@ -1,0 +1,11 @@
+var x = 1;
+var y = 1;
+x
+--y
+if (x !== 1) {
+  throw new Test262Error('#1: Check Prefix Decrement Operator for automatic semicolon insertion');
+} else {
+  if (y !== 0) {
+    throw new Test262Error('#1: Check Prefix Decrement Operator for automatic semicolon insertion');
+  }
+}

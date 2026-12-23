@@ -1,0 +1,16 @@
+{
+  "kind": "crash",
+  "signature": "php:SIGABRT:95ba23057d00:shape:f6b204c08b4a",
+  "summary": "killed by SIGABRT",
+  "bare": true,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.9922871670000291,
+  "size": 4600
+}

@@ -1,0 +1,2 @@
+/tmp/seqfuzz-work/source-7j6utoam/program.rb:20: warning: Ractor is experimental, and the behavior may change in future versions of Ruby! Also there are many implementation issues.
+free(): double free detected in tcache 2

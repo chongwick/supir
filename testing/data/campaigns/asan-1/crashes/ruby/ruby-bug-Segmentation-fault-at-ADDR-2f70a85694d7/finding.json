@@ -1,0 +1,18 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR",
+  "summary": "[BUG] Segmentation fault at 0x0000ffffb11ab910",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "1 of 3",
+  "survived_big_stack": true,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.11991341699990699,
+  "size": 6002,
+  "count": 1,
+  "distinct": 1
+}

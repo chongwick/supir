@@ -1,0 +1,25 @@
+class Foo extends Promise {};
+
+function f() {
+  return new Promise(r => 88).then(x => 88);
+}
+
+__native_PrepareFunctionForOptimization(f);
+
+let y;
+
+y = f();
+assertFalse(y instanceof Foo);
+
+y = f();
+assertFalse(y instanceof Foo);
+
+__native_OptimizeFunctionOnNextCall(f);
+
+y = f();
+assertFalse(y instanceof Foo);
+
+assertTrue(Reflect.defineProperty(Promise, Symbol.species, {value: Foo}));
+
+y = f();
+assertInstanceof(y, Foo);

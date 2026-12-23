@@ -1,0 +1,3 @@
+if (eval("switch(1){}") !== undefined) {
+  throw new Test262Error('#1: eval("switch(1){}") === undefined. Actual: ' + (eval("switch(1){}")));
+}

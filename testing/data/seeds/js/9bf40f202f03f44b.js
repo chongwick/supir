@@ -1,0 +1,8 @@
+class A {}
+class C extends A {
+  x = (0, eval)('() => super();');
+}
+
+assert.throws(SyntaxError, function() {
+  new C().x();
+});

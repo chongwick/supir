@@ -1,0 +1,4 @@
+var y = { w\u0069th: x } = { with: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['with'], 42, 'assignment successful');

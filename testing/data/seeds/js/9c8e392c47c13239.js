@@ -1,0 +1,1 @@
+assertThrows("async(...x=e)()=>");

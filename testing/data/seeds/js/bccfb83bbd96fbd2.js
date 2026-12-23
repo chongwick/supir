@@ -1,0 +1,11 @@
+var executed = false;
+
+function f() {
+  eval("executed = true; this.#x;");
+}
+
+assert.throws(SyntaxError, function() {
+  f();
+});
+
+assert.sameValue(executed, false);

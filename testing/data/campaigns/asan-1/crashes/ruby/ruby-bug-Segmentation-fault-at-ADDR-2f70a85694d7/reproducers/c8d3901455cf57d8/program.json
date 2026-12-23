@@ -1,0 +1,846 @@
+{
+  "version": 1,
+  "origin": "ruby",
+  "nodes": [
+    {
+      "kind": "Literal",
+      "nid": 1,
+      "origin": "ruby",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 64
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 2,
+      "origin": "ruby",
+      "var": 2,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "IO::Buffer",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 3,
+      "origin": "ruby",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 4,
+      "origin": "ruby",
+      "var": 4,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 8
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 5,
+      "origin": "ruby",
+      "var": 5,
+      "operands": [
+        1,
+        2,
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "slice",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 6,
+      "origin": "ruby",
+      "var": 6,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 7,
+      "origin": "ruby",
+      "var": 7,
+      "operands": [
+        4,
+        5
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "resize",
+        "safe": false
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 8,
+      "origin": "ruby",
+      "var": 8,
+      "operands": [
+        6
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "null?",
+        "safe": false
+      }
+    },
+    {
+      "kind": "UnaryOp",
+      "nid": 9,
+      "origin": "ruby",
+      "var": 9,
+      "operands": [
+        7
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "not"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 10,
+      "origin": "ruby",
+      "var": 10,
+      "operands": [
+        8
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "__assert"
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 11,
+      "origin": "ruby",
+      "var": 11,
+      "operands": [
+        9
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "empty?",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 12,
+      "origin": "ruby",
+      "var": 12,
+      "operands": [
+        10
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "__assert"
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 13,
+      "origin": "ruby",
+      "var": 13,
+      "operands": [
+        11
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "valid?",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 14,
+      "origin": "ruby",
+      "var": 14,
+      "operands": [
+        12
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "__assert"
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 16,
+      "origin": "ruby",
+      "var": 16,
+      "operands": [
+        13
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "size",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 17,
+      "origin": "ruby",
+      "var": 17,
+      "operands": [
+        14,
+        15
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "__assert"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 18,
+      "origin": "ruby",
+      "var": 18,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 19,
+      "origin": "ruby",
+      "var": 19,
+      "operands": [
+        16,
+        17
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "resize",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 20,
+      "origin": "ruby",
+      "var": 20,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 21,
+      "origin": "ruby",
+      "var": 21,
+      "operands": [
+        18
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "size",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 22,
+      "origin": "ruby",
+      "var": 22,
+      "operands": [
+        19,
+        20
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "__assert"
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 23,
+      "origin": "ruby",
+      "var": 23,
+      "operands": [
+        21
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "valid?",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 24,
+      "origin": "ruby",
+      "var": 24,
+      "operands": [
+        22
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "__assert"
+      }
+    },
+    {
+      "kind": "Closure",
+      "nid": 25,
+      "origin": "js",
+      "var": 25,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arrow": false,
+        "async": false,
+        "by_ref": false,
+        "generator": false
+      }
+    },
+    {
+      "kind": "Func",
+      "nid": 26,
+      "origin": "js",
+      "var": 26,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "async": false,
+        "by_ref": false,
+        "generator": false,
+        "name": "slice"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 27,
+      "origin": "js",
+      "var": 27,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 28,
+      "origin": "js",
+      "var": 28,
+      "operands": [
+        23,
+        24,
+        25
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "slice",
+        "safe": false,
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "Return",
+      "nid": 29,
+      "origin": "js",
+      "var": 29,
+      "operands": [
+        26
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 30,
+      "origin": "js",
+      "var": 30,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 31,
+      "origin": "js",
+      "var": 31,
+      "operands": [
+        27
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 32,
+      "origin": "js",
+      "var": 32,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Unset",
+      "nid": 33,
+      "origin": "js",
+      "var": 33,
+      "operands": [
+        28,
+        29
+      ],
+      "structural": [],
+      "attrs": {
+        "name": null
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 34,
+      "origin": "js",
+      "var": 27,
+      "operands": [
+        30
+      ],
+      "structural": [],
+      "attrs": {
+        "op": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 35,
+      "origin": "js",
+      "var": 35,
+      "operands": [],
+      "structural": [
+        26
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "slice"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 36,
+      "origin": "js",
+      "var": 36,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 37,
+      "origin": "js",
+      "var": 37,
+      "operands": [
+        31
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 38,
+      "origin": "js",
+      "var": 38,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Unset",
+      "nid": 39,
+      "origin": "js",
+      "var": 39,
+      "operands": [
+        32,
+        33
+      ],
+      "structural": [],
+      "attrs": {
+        "name": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 40,
+      "origin": "js",
+      "var": 40,
+      "operands": [
+        34,
+        35
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "__assert"
+      }
+    },
+    {
+      "kind": "PropGet",
+      "nid": 41,
+      "origin": "js",
+      "var": 41,
+      "operands": [
+        36
+      ],
+      "structural": [],
+      "attrs": {
+        "member": "instance",
+        "name": "__proto__",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 42,
+      "origin": "js",
+      "var": 42,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 5
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 43,
+      "origin": "js",
+      "var": 43,
+      "operands": [
+        37,
+        38
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "push",
+        "safe": false,
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 44,
+      "origin": "js",
+      "var": 44,
+      "operands": [],
+      "structural": [
+        26
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "slice"
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 47,
+      "origin": "js",
+      "var": 47,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 48,
+      "origin": "js",
+      "var": 48,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 49,
+      "origin": "js",
+      "var": 49,
+      "operands": [
+        39,
+        40
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "ne"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 50,
+      "origin": "js",
+      "var": 50,
+      "operands": [
+        41
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "__assert"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 51,
+      "origin": "js",
+      "var": 51,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Index",
+      "nid": 52,
+      "origin": "js",
+      "var": 52,
+      "operands": [
+        42,
+        43
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 53,
+      "origin": "js",
+      "var": 53,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 5
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 54,
+      "origin": "js",
+      "var": 54,
+      "operands": [
+        44,
+        45
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "__assert"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 56,
+      "origin": "js",
+      "var": 56,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 57,
+      "origin": "js",
+      "var": 57,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1073741824
+      }
+    }
+  ],
+  "slots": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    5,
+    8,
+    9,
+    5,
+    11,
+    5,
+    13,
+    2,
+    16,
+    18,
+    5,
+    18,
+    5,
+    21,
+    20,
+    5,
+    23,
+    27,
+    56,
+    57,
+    28,
+    30,
+    31,
+    32,
+    31,
+    36,
+    37,
+    38,
+    37,
+    35,
+    34,
+    41,
+    42,
+    47,
+    48,
+    49,
+    44,
+    51,
+    53,
+    52
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      2,
+      5,
+      {
+        "head": 25,
+        "items": [
+          27,
+          {
+            "head": 26,
+            "items": [
+              29
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          31,
+          33,
+          35,
+          37,
+          39,
+          40,
+          43,
+          44,
+          50,
+          54
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      7,
+      10,
+      12,
+      14,
+      17,
+      19,
+      22,
+      24
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

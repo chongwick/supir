@@ -1,0 +1,10 @@
+var x = {}; 
+if (isNaN(--x) !== true) {
+  throw new Test262Error('#1: var x = {}; --x === Not-a-Number. Actual: ' + (--x));
+}
+
+//CHECK#2
+var x = function(){return 1}; 
+if (isNaN(--x) !== true) {
+  throw new Test262Error('#2: var x = function(){return 1}; --x === Not-a-Number. Actual: ' + (--x));
+}

@@ -1,0 +1,8 @@
+    assert_equal(4, "xxx\n\0".index(/^.*\0/m, 1))
+    assert_equal(4, "aaaa \0".index(/\b.*\0/m, 1))
+    assert_equal(4, "aaaa bx".index(/\b.*x/, 1))
+    assert_equal(3, "aa\nb\0".index(/(?=b).*\0/m))
+    assert_equal(2, "ab\n\0".index(/$.*\0/m))
+    assert_equal(2, "aa\0".index(/(?!a).*\0/m))
+    assert_equal(3, "xxx \0".index(/(?:^|\b).*\0/m, 1))
+    assert_equal(2, "x\nyx".index(/^.*x/, 1))

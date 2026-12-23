@@ -1,0 +1,13 @@
+function fn() {
+  throw new Test262Error();
+}
+
+
+
+function evaluate() {
+  var C = class {
+    [noRef] = fn();
+  };
+}
+
+assert.throws(ReferenceError, evaluate);

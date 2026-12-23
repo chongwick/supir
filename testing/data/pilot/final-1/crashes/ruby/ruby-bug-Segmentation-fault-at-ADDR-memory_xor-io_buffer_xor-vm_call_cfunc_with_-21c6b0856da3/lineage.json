@@ -1,0 +1,55 @@
+{
+  "id": "1:native:ruby:1085",
+  "arm": "native:ruby",
+  "rng_seed": "1:native:ruby:1085",
+  "target": {
+    "id": "52750de7ecd1bffe",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "e780d5b4bd3e8f10",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "54f539ee9698ac78",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "28e6c65fae2ebda8",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 14,
+          "kind": "BinaryOp",
+          "operand": 0,
+          "value": 8,
+          "value_kind": "BinaryOp",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 39
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 39
+  },
+  "nodes": 39
+}

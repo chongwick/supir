@@ -1,0 +1,14 @@
+var obj = {
+  [Symbol.toPrimitive]: {}
+};
+
+
+
+function evaluate() {
+  class C {
+    [obj] = refErrorIfEvaluated;
+  }
+}
+
+assert.throws(TypeError
+, evaluate);

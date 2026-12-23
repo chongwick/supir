@@ -1,0 +1,102 @@
+{
+  "test": 1264,
+  "campaign": "asan-1",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "293ef4fe98d1811b"
+    },
+    {
+      "language": "php",
+      "id": "a7626ebd2ddda085"
+    },
+    {
+      "language": "php",
+      "id": "afd12c065379f780"
+    },
+    {
+      "language": "php",
+      "id": "5364ac45411078c8"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "1:1264",
+  "target": {
+    "id": "293ef4fe98d1811b",
+    "language": "php",
+    "source": "php/ext/date"
+  },
+  "donors": [
+    {
+      "id": "a7626ebd2ddda085",
+      "language": "php",
+      "source": "php/ext/date"
+    },
+    {
+      "id": "afd12c065379f780",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "5364ac45411078c8",
+      "language": "php",
+      "source": "php/ext/reflection"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 15,
+          "kind": "Literal",
+          "from": "str",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 24,
+          "kind": "MethodCall",
+          "operand": 0,
+          "value": 1,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 24,
+          "kind": "MethodCall",
+          "operand": 1,
+          "value": 1,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 31,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 31,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 31,
+  "in_seed": true
+}

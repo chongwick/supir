@@ -1,0 +1,18 @@
+{
+  "kind": "crash",
+  "signature": "ruby:SIGABRT:ec56f8540b7e",
+  "summary": "killed by SIGABRT",
+  "bare": true,
+  "backtrace": [],
+  "reproduced": null,
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.12493441599986,
+  "size": 1040,
+  "count": 1,
+  "distinct": 1
+}

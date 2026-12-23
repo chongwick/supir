@@ -1,0 +1,4 @@
+var y = { v\u0061r: x } = { var: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['var'], 42, 'assignment successful');

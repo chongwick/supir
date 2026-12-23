@@ -1,0 +1,13 @@
+var xCover, cover;
+
+xCover = (0, function() {});
+cover = (function() {});
+
+assert(xCover.name !== 'xCover');
+
+verifyProperty(cover, 'name', {
+  value: 'cover',
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});

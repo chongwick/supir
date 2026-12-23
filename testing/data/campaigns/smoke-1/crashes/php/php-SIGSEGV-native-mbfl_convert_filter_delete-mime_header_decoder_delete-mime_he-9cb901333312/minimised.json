@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Literal",
+      "nid": 1,
+      "origin": "php",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "UUENCODE"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 2,
+      "origin": "php",
+      "var": 2,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "mb_internal_encoding"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "bytes",
+        "value": "\u0089\u00a3\u0097\u009e\u008d\u008c\u009a\u008b\u00c2\u0000\u00ff\u00ff\u0000\nG\n\u0000\u009f\nK\u0000\n\u009fs/\u0000\u0000\u0000\u00ff\u00ff\u0000\u0087G\u0000\n\u009f\nK\u0000\n\u009f"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 4,
+      "origin": "php",
+      "var": 4,
+      "operands": [
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "mb_decode_mimeheader"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 5,
+      "origin": "php",
+      "var": 5,
+      "operands": [
+        2
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "strlen"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 6,
+      "origin": "php",
+      "var": 6,
+      "operands": [
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    }
+  ],
+  "slots": [
+    1,
+    3,
+    4,
+    5
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      2,
+      6
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

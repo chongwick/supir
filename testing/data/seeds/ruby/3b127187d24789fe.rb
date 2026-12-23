@@ -1,0 +1,5 @@
+    assert_equal({}, {})
+    assert_equal({1=>2}, {1=>2})
+    assert_equal({1=>2, 3=>4}, {1=>2, 3=>4})
+    assert_equal({1=>2, 3=>4}, {3=>4, 1=>2})
+    assert_equal({"key"=>"val"}, {"key"=>"val"})

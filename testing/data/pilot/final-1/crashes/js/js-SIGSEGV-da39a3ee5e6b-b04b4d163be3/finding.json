@@ -1,0 +1,13 @@
+{
+  "kind": "crash",
+  "signature": "js:SIGSEGV:da39a3ee5e6b",
+  "summary": "killed by SIGSEGV",
+  "count": 1,
+  "language": "js",
+  "mode": "default",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.017693208999958188,
+  "size": 1270
+}

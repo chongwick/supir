@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "origin": "js",
+  "nodes": [
+    {
+      "kind": "MapLit",
+      "nid": 6,
+      "origin": "js",
+      "var": 6,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "NativeHint",
+      "nid": 7,
+      "origin": "js",
+      "var": 7,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "NeverOptimizeFunction"
+      }
+    }
+  ],
+  "slots": [
+    6
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      7
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

@@ -1,0 +1,8 @@
+var private = 1;
+var priv\u0061te = 2;
+
+{ let private = 3; }
+{ let priv\u0061te = 4; }
+
+{ const private = 5; }
+{ const priv\u0061te = 6; }

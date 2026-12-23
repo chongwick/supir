@@ -1,0 +1,9 @@
+var AsyncGenerator = async function*(){}.constructor;
+
+assert.throws(SyntaxError, function() {
+    AsyncGenerator("import.meta");
+}, "import.meta in AsyncGeneratorBody");
+
+assert.throws(SyntaxError, function() {
+    AsyncGenerator("a = import.meta", "");
+}, "import.meta in FormalParameters");

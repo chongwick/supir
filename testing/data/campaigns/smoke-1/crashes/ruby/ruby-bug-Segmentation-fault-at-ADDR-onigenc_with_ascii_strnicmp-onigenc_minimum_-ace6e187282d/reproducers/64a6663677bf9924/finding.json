@@ -1,0 +1,16 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:onigenc_with_ascii_strnicmp|onigenc_minimum_property_name_to_ctype|fetch_char_property_to_ctype",
+  "summary": "[BUG] Segmentation fault at 0x0000ffff14ebccba in onigenc_with_ascii_strnicmp",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": true,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.27309162499932427,
+  "size": 564
+}

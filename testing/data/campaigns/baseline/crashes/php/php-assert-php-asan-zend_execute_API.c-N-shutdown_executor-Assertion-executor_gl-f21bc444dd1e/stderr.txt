@@ -1,0 +1,1 @@
+php-asan: /tmp/build/Zend/zend_execute_API.c:504: shutdown_executor: Assertion `(executor_globals.trampoline).common.function_name == ((void *)0) || (compiler_globals.unclean_shutdown)' failed.

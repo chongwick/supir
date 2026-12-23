@@ -1,0 +1,154 @@
+{
+  "test": 2513,
+  "campaign": "smoke-1",
+  "generation": 4,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "d9976529a50f584a"
+    },
+    {
+      "language": "php",
+      "id": "77e8b7bf602b5a4a"
+    },
+    {
+      "language": "php",
+      "id": "f265c082348b874c"
+    },
+    {
+      "language": "php",
+      "id": "b4945a5d7595d363"
+    },
+    {
+      "language": "php",
+      "id": "05171736c297a099"
+    },
+    {
+      "language": "php",
+      "id": "52a716938fed27ef"
+    },
+    {
+      "language": "php",
+      "id": "452a4446d8a047f0"
+    },
+    {
+      "language": "php",
+      "id": "6aecabbcfed437a8"
+    },
+    {
+      "language": "php",
+      "id": "5331b981d57e3d32"
+    },
+    {
+      "language": "php",
+      "id": "1ad87c1a09abfe5d"
+    },
+    {
+      "language": "php",
+      "id": "8455dfd6850642da"
+    },
+    {
+      "language": "php",
+      "id": "1fd0ea5005e21c9a"
+    },
+    {
+      "language": "php",
+      "id": "b86f73f78a1999a0"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:2513",
+  "target": {
+    "id": "queue:97",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "8455dfd6850642da",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "1fd0ea5005e21c9a",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "b86f73f78a1999a0",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 48,
+          "kind": "If",
+          "operand": 0,
+          "value": 13,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "php"
+      },
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 101,
+          "kind": "If",
+          "index": 0,
+          "statement": 115,
+          "rewired": 1,
+          "statement_kind": "Return",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 1,
+          "kind": "Func",
+          "body_of": 3,
+          "rewired": 0,
+          "body_of_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      },
+      {
+        "name": "swap_operands",
+        "target": {
+          "nid": 53,
+          "kind": "BinaryOp",
+          "operands": [
+            0,
+            1
+          ],
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 104,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 104,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 104,
+  "in_seed": false
+}

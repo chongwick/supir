@@ -1,0 +1,5 @@
+var obj = {
+  pu\u0062lic() { return 42; }
+};
+
+assert.sameValue(obj['public'](), 42, 'property exists');

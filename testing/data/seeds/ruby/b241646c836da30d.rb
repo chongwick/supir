@@ -1,0 +1,3 @@
+    -> {
+      Regexp.union("a".encode("UTF-16LE"), "b".encode("UTF-8"))
+    }.should.raise(ArgumentError, /ASCII incompatible encoding: UTF-16LE|incompatible encodings: UTF-16LE and US-ASCII/)

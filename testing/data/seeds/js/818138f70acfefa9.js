@@ -1,0 +1,1 @@
+assert.sameValue(eval("'\u2029'"), "\u2029");

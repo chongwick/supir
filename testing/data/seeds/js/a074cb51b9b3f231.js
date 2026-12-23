@@ -1,0 +1,13 @@
+var xFn, fn;
+
+xFn = function x() {};
+fn = function() {};
+
+assert(xFn.name !== 'xFn');
+
+verifyProperty(fn, 'name', {
+  value: 'fn',
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});

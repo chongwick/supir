@@ -1,0 +1,18 @@
+/tmp/build/main/streams/streams.c:1297:12: runtime error: member access within null pointer of type 'struct php_stream'
+    #0 0xaaaadd09b4c4 in _php_stream_write /tmp/build/main/streams/streams.c:1297
+    #1 0xaaaadce2596c in php_fputcsv /tmp/build/ext/standard/file.c:1834
+    #2 0xaaaadcca763c in zim_SplFileObject_fputcsv /tmp/build/ext/spl/spl_directory.c:2407
+    #3 0xaaaadd216ad4 in zend_call_function /tmp/build/Zend/zend_execute_API.c:982
+    #4 0xaaaadcbd6d1c in reflection_method_invoke /tmp/build/ext/reflection/php_reflection.c:3453
+    #5 0xaaaadcbd7184 in zim_ReflectionMethod_invoke /tmp/build/ext/reflection/php_reflection.c:3473
+    #6 0xaaaadd382d88 in ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1951
+    #7 0xaaaadd5bdc3c in execute_ex /tmp/build/Zend/zend_vm_execute.h:56175
+    #8 0xaaaadd5daa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #9 0xaaaadd27a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #10 0xaaaadd02a6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #11 0xaaaadd90180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #12 0xaaaadd903ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #13 0xffff8e697740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #14 0xffff8e697814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #15 0xaaaadc412bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+

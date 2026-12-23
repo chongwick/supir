@@ -1,0 +1,15 @@
+function testCompoundAssignment() {
+  var x = 3;
+  var innerX = (function() {
+    x += (eval("var x = 2;"), 1);
+    return x;
+  })();
+
+  if (innerX !== 2) {
+    throw new Test262Error('#1: innerX === 2. Actual: ' + (innerX));
+  }
+  if (x !== 4) {
+    throw new Test262Error('#2: x === 4. Actual: ' + (x));
+  }
+}
+testCompoundAssignment();

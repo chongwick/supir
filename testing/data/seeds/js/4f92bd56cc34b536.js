@@ -1,0 +1,5 @@
+var obj = {
+  th\u0069s: 42
+};
+
+assert.sameValue(obj['this'], 42, 'property exists');

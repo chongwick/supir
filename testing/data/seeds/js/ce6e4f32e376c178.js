@@ -1,0 +1,12 @@
+let o = {
+  ['1']: '2'
+};
+
+assert.sameValue(
+  o['1'],
+  '2'
+);
+assert.sameValue(
+  o[String('1')],
+  '2'
+);

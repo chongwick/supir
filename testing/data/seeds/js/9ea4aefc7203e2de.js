@@ -1,0 +1,22 @@
+function f1(){
+  return arguments.hasOwnProperty("callee");
+}
+try{
+  if(f1() !== true){
+    throw new Test262Error("#1: arguments object doesn't contains property 'callee'");
+  }
+}
+catch(e){
+  throw new Test262Error("#1: arguments object doesn't exists");
+}
+
+//CHECK#2
+var f2 = function(){return arguments.hasOwnProperty("callee");};
+try{
+  if(f2() !== true){
+    throw new Test262Error("#2: arguments object doesn't contains property 'callee'");
+  }
+}
+catch(e){
+  throw new Test262Error("#2: arguments object doesn't exists");
+}

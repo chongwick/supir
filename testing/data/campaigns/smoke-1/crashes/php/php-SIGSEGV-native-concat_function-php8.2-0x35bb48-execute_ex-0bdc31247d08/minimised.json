@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Literal",
+      "nid": 2,
+      "origin": "php",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "Closure",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arrow": false,
+        "async": false,
+        "by_ref": false,
+        "generator": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 5,
+      "origin": "php",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 9,
+      "origin": "php",
+      "var": 9,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 10,
+      "origin": "php",
+      "var": 10,
+      "operands": [
+        0,
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "ob_start"
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 11,
+      "origin": "php",
+      "var": 11,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Assign",
+      "nid": 12,
+      "origin": "php",
+      "var": 2,
+      "operands": [
+        2,
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "concat"
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 13,
+      "origin": "php",
+      "var": 13,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Assign",
+      "nid": 14,
+      "origin": "php",
+      "var": 2,
+      "operands": [
+        4,
+        5
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "concat"
+      }
+    }
+  ],
+  "slots": [
+    3,
+    9,
+    11,
+    2,
+    13,
+    12
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 3,
+        "items": [
+          5
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      10,
+      12,
+      14
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

@@ -1,0 +1,137 @@
+{
+  "test": 5827,
+  "campaign": "asan-1",
+  "generation": 6,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "b2ecd89866d12540"
+    },
+    {
+      "language": "js",
+      "id": "1784daa6a4155e5b"
+    },
+    {
+      "language": "js",
+      "id": "fc9bdac15d7cd19c"
+    },
+    {
+      "language": "js",
+      "id": "149ead0b8cc5a0eb"
+    },
+    {
+      "language": "js",
+      "id": "bde039b1382746ab"
+    },
+    {
+      "language": "js",
+      "id": "f2b9ee0f36ed228d"
+    },
+    {
+      "language": "js",
+      "id": "0968e6ddd841243c"
+    },
+    {
+      "language": "js",
+      "id": "3e93d0e692ea713c"
+    },
+    {
+      "language": "js",
+      "id": "6dc1a9e9520914e1"
+    },
+    {
+      "language": "js",
+      "id": "6763d8634064637f"
+    },
+    {
+      "language": "js",
+      "id": "90431ed5ab5cd94f"
+    },
+    {
+      "language": "js",
+      "id": "c4c0e024ef344454"
+    },
+    {
+      "language": "js",
+      "id": "d6e5b30dcff26aad"
+    },
+    {
+      "language": "js",
+      "id": "76c71da89ad12119"
+    },
+    {
+      "language": "js",
+      "id": "fbd1d93fa37a632f"
+    },
+    {
+      "language": "js",
+      "id": "abf03044fae83198"
+    },
+    {
+      "language": "js",
+      "id": "767016437a903d9a"
+    },
+    {
+      "language": "js",
+      "id": "f9210ad4b9a99388"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:5827",
+  "target": {
+    "id": "queue:1893",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "abf03044fae83198",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "767016437a903d9a",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "f9210ad4b9a99388",
+      "language": "js",
+      "source": "js/webkit"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 540,
+          "kind": "For",
+          "body_of": 5,
+          "rewired": 1,
+          "body_of_kind": "Method",
+          "guards": 1
+        },
+        "donor_index": 0,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 155,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 155,
+    "ruby": 0
+  },
+  "nodes": 155,
+  "in_seed": null
+}

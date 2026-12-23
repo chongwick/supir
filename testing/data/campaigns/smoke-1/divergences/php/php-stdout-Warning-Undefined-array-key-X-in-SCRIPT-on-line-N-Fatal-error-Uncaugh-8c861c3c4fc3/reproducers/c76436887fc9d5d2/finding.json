@@ -1,0 +1,16 @@
+{
+  "kind": "divergence",
+  "signature": "php:stdout:Warning: Undefined array key X in SCRIPT on line N <> Fatal error: Uncaught TypeError: Unsupported operand types: float + array in SCRIPT",
+  "summary": "stdout: 'Warning: Undefined array key \"jit\" in SCRIPT on line 153' against 'Fatal error: Uncaught TypeError: Unsupported operand types: float + array in SCRIPT'",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "4 of 4",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "error",
+  "exit_code": 255,
+  "signal": null,
+  "duration": 0.019024082999749226,
+  "size": 7438
+}

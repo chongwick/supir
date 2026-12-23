@@ -1,0 +1,5 @@
+var method = { *method() {} }.method;
+
+assert.throws(TypeError, function() {
+  var instance = new method();
+});

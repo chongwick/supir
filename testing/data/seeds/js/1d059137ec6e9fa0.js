@@ -1,0 +1,16 @@
+var data = "data";
+
+assert.throws(ReferenceError, function() {
+            var obj = {};
+            Object.defineProperty(obj, "accProperty", {
+                set: function (value) {
+                    "use strict";
+                    test262unresolvable = null;
+                    data = value;
+                }
+            });
+
+            obj.accProperty = "overrideData";
+});
+
+assert.sameValue(data, "data", 'data unchanged');

@@ -1,0 +1,136 @@
+{
+  "test": 3981,
+  "campaign": "smoke-1",
+  "generation": 6,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "d9976529a50f584a"
+    },
+    {
+      "language": "php",
+      "id": "77e8b7bf602b5a4a"
+    },
+    {
+      "language": "php",
+      "id": "f265c082348b874c"
+    },
+    {
+      "language": "php",
+      "id": "b4945a5d7595d363"
+    },
+    {
+      "language": "php",
+      "id": "05171736c297a099"
+    },
+    {
+      "language": "php",
+      "id": "52a716938fed27ef"
+    },
+    {
+      "language": "php",
+      "id": "452a4446d8a047f0"
+    },
+    {
+      "language": "php",
+      "id": "6aecabbcfed437a8"
+    },
+    {
+      "language": "php",
+      "id": "5331b981d57e3d32"
+    },
+    {
+      "language": "php",
+      "id": "1ad87c1a09abfe5d"
+    },
+    {
+      "language": "php",
+      "id": "8455dfd6850642da"
+    },
+    {
+      "language": "php",
+      "id": "1fd0ea5005e21c9a"
+    },
+    {
+      "language": "php",
+      "id": "b86f73f78a1999a0"
+    },
+    {
+      "language": "php",
+      "id": "57e22b73d8ba3d23"
+    },
+    {
+      "language": "php",
+      "id": "993a173744296666"
+    },
+    {
+      "language": "php",
+      "id": "6cedadc1081022cd"
+    },
+    {
+      "language": "php",
+      "id": "5b91ecb094a54aa3"
+    },
+    {
+      "language": "php",
+      "id": "5e15d49a86228215"
+    },
+    {
+      "language": "php",
+      "id": "f8c62fc73f3dee4a"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:3981",
+  "target": {
+    "id": "queue:1161",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "5b91ecb094a54aa3",
+      "language": "php",
+      "source": "php/ext/date"
+    },
+    {
+      "id": "5e15d49a86228215",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "f8c62fc73f3dee4a",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 27,
+          "kind": "BinaryOp",
+          "from": "lt",
+          "to": "eq",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 102,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 102,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 102,
+  "in_seed": true
+}

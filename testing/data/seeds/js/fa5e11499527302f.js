@@ -1,0 +1,10 @@
+var C = class {
+  static #method(a, b, c) {};
+
+  static getPrivateMethod() {
+    return this.#method;
+  }
+
+}
+
+assert.sameValue(C.getPrivateMethod().length, 3);

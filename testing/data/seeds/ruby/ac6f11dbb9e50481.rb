@@ -1,0 +1,2 @@
+      -> { (1..3).clamp(2, 1) }.should.raise(ArgumentError)
+      -> { (1..3).clamp(2..1) }.should.raise(ArgumentError)

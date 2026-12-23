@@ -1,0 +1,8 @@
+
+Warning: Undefined array key "jit" in /tmp/seqfuzz-work/source-x6azv5sf/program.php on line 153
+
+Fatal error: Uncaught Error: Value of type int is not callable in /tmp/seqfuzz-work/source-x6azv5sf/program.php:227
+Stack trace:
+#0 /tmp/seqfuzz-work/source-x6azv5sf/program.php(231): foo->bar()
+#1 {main}
+  thrown in /tmp/seqfuzz-work/source-x6azv5sf/program.php on line 227

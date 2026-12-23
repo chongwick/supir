@@ -1,0 +1,9 @@
+var result;
+var g = function*() {
+  (function yield() {});
+};
+
+result = g().next();
+
+assert.sameValue(result.value, undefined);
+assert.sameValue(result.done, true);

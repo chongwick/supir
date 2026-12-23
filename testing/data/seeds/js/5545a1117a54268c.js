@@ -1,0 +1,4 @@
+var y = { \u0065num: x } = { enum: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['enum'], 42, 'assignment successful');

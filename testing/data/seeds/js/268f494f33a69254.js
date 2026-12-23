@@ -1,0 +1,7 @@
+var C = class {
+  \u0063ontinue() { return 42; }
+}
+
+var obj = new C();
+
+assert.sameValue(obj['continue'](), 42, 'property exists');

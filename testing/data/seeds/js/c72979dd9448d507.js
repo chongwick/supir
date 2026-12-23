@@ -1,0 +1,10 @@
+var C = class {
+  #x = eval('() => arguments;');
+  x() {
+    this.#x();
+  }
+}
+
+assert.throws(SyntaxError, function() {
+  new C().x();
+});

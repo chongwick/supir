@@ -1,0 +1,1 @@
+php-asan: /tmp/build/Zend/zend_hash.c:999: _zend_hash_str_add_or_update_i: Assertion `(zend_gc_refcount(&(ht)->gc) == 1) || ((ht)->u.flags & (1<<6))' failed.

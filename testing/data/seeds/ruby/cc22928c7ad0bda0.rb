@@ -1,0 +1,6 @@
+    "!@".to_sym.should.equal? :"!@"
+    "~@".to_sym.should.equal? :"~@"
+    "!(unary)".to_sym.should.equal? :"!(unary)"
+    "~(unary)".to_sym.should.equal? :"~(unary)"
+    "+(unary)".to_sym.should.equal? :"+(unary)"
+    "-(unary)".to_sym.should.equal? :"-(unary)"

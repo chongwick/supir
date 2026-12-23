@@ -1,0 +1,76 @@
+{
+  "test": 450,
+  "campaign": "asan-1",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "7cd70fedd4a0bcef"
+    },
+    {
+      "language": "ruby",
+      "id": "8a91351b75a91724"
+    },
+    {
+      "language": "ruby",
+      "id": "c70fd669a0ae70dd"
+    },
+    {
+      "language": "ruby",
+      "id": "cda7c576a199164c"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "1:450",
+  "target": {
+    "id": "7cd70fedd4a0bcef",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "8a91351b75a91724",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "c70fd669a0ae70dd",
+      "language": "ruby",
+      "source": "ruby/benchmark"
+    },
+    {
+      "id": "cda7c576a199164c",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 31,
+          "kind": "Literal",
+          "from": "special",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 44
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 44
+  },
+  "nodes": 44,
+  "in_seed": true
+}

@@ -1,0 +1,13 @@
+let executed = false;
+let C = class {
+  x = () => {
+    let f = eval('executed = true; arguments;');
+    f();
+  }
+}
+
+assert.throws(SyntaxError, function() {
+  new C().x();
+});
+
+assert.sameValue(executed, false);

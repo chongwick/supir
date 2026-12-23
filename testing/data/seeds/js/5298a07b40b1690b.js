@@ -1,0 +1,5 @@
+var result = eval('{}/1/;');
+
+assert.sameValue(Object.getPrototypeOf(result), RegExp.prototype);
+assert.sameValue(result.flags, '');
+assert.sameValue(result.toString(), '/1/');

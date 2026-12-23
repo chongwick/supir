@@ -1,0 +1,24 @@
+function f1(){
+  return arguments.callee;
+}
+
+try{
+  if(f1 !== f1()){
+    throw new Test262Error('#1: arguments.callee === f1');
+  }
+}
+catch(e){
+  throw new Test262Error("#1: arguments object doesn't exists");
+}
+
+//CHECK#2
+var f2 = function(){return arguments.callee;};
+
+try{
+  if(f2 !== f2()){
+    throw new Test262Error('#2: arguments.callee === f2');
+  }
+}
+catch(e){
+  throw new Test262Error("#1: arguments object doesn't exists");
+}

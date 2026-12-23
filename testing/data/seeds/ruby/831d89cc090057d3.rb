@@ -1,0 +1,5 @@
+    Set[].to_s.should.is_a?(String)
+    Set[nil, false, true].to_s.should.is_a?(String)
+    Set[1, 2, 3].to_s.should.is_a?(String)
+    Set["1", "2", "3"].to_s.should.is_a?(String)
+    Set[:a, "b", Set[?c]].to_s.should.is_a?(String)

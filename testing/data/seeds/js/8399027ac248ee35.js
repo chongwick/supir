@@ -1,0 +1,3 @@
+var obj = ({ privat\u0065: 42 });
+
+assert.sameValue(obj['private'], 42, 'property exists');

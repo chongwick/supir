@@ -1,0 +1,200 @@
+=================================================================
+==37113==ERROR: AddressSanitizer: global-buffer-overflow on address 0xffffaa5b2e04 at pc 0xffffaa5b2120 bp 0xffffe574d060 sp 0xffffe574d078
+READ of size 1 at 0xffffaa5b2e04 thread T0
+    #0 0xffffaa5b211c in onig_jis_property_hash enc/jis/props.kwd:123
+    #1 0xffffaa5b211c in onig_jis_property enc/jis/props.kwd:56
+    #2 0xffffaa5b211c in property_name_to_ctype enc/shift_jis.h:497
+    #3 0xaaaad648435c in fetch_char_property_to_ctype /tmp/build/regparse.c:4504
+    #4 0xaaaad6497570 in parse_char_property /tmp/build/regparse.c:4528
+    #5 0xaaaad6497570 in parse_exp /tmp/build/regparse.c:6480
+    #6 0xaaaad6499458 in parse_branch /tmp/build/regparse.c:6659
+    #7 0xaaaad6499808 in parse_subexp /tmp/build/regparse.c:6705
+    #8 0xaaaad6499fd8 in parse_regexp /tmp/build/regparse.c:6762
+    #9 0xaaaad6499fd8 in onig_parse_make_tree /tmp/build/regparse.c:6807
+    #10 0xaaaad6459388 in onig_compile_ruby /tmp/build/regcomp.c:5943
+    #11 0xaaaad643a030 in onig_new_with_source /tmp/build/re.c:900
+    #12 0xaaaad643a030 in make_regexp /tmp/build/re.c:924
+    #13 0xaaaad643a030 in rb_reg_initialize /tmp/build/re.c:3359
+    #14 0xaaaad643a20c in rb_reg_initialize_str /tmp/build/re.c:3393
+    #15 0xaaaad644111c in rb_reg_init_str /tmp/build/re.c:3428
+    #16 0xaaaad644140c in reg_init_args /tmp/build/re.c:4089
+    #17 0xaaaad6444448 in rb_reg_initialize_m /tmp/build/re.c:4027
+    #18 0xaaaad6579180 in ractor_safe_call_cfunc_m1 /tmp/build/vm_insnhelper.c:3612
+    #19 0xaaaad65d4f28 in vm_call0_cfunc_with_frame /tmp/build/vm_eval.c:164
+    #20 0xaaaad65d4f28 in vm_call0_cfunc /tmp/build/vm_eval.c:178
+    #21 0xaaaad65d4f28 in vm_call0_body /tmp/build/vm_eval.c:229
+    #22 0xaaaad65da1e8 in vm_call0_cc /tmp/build/vm_eval.c:101
+    #23 0xaaaad65da1e8 in rb_call0 /tmp/build/vm_eval.c:554
+    #24 0xaaaad65db0d0 in rb_call /tmp/build/vm_eval.c:872
+    #25 0xaaaad65db0d0 in rb_funcallv_kw /tmp/build/vm_eval.c:1069
+    #26 0xaaaad62ca59c in rb_obj_call_init_kw /tmp/build/eval.c:1763
+    #27 0xaaaad63ce444 in rb_class_new_instance_pass_kw /tmp/build/object.c:2179
+    #28 0xaaaad6579180 in ractor_safe_call_cfunc_m1 /tmp/build/vm_insnhelper.c:3612
+    #29 0xaaaad6599598 in vm_call_cfunc_with_frame_ /tmp/build/vm_insnhelper.c:3803
+    #30 0xaaaad6599c00 in vm_call_cfunc_with_frame /tmp/build/vm_insnhelper.c:3849
+    #31 0xaaaad659e298 in vm_call_cfunc_other /tmp/build/vm_insnhelper.c:3875
+    #32 0xaaaad659e950 in vm_call_cfunc /tmp/build/vm_insnhelper.c:3957
+    #33 0xaaaad65cb5a4 in vm_call_method_each_type /tmp/build/vm_insnhelper.c:4781
+    #34 0xaaaad65cfaec in vm_call_method /tmp/build/vm_insnhelper.c:4907
+    #35 0xaaaad65cfaec in vm_call_general /tmp/build/vm_insnhelper.c:4951
+    #36 0xaaaad65be164 in vm_sendish /tmp/build/vm_insnhelper.c:5970
+    #37 0xaaaad65be164 in vm_exec_core /tmp/build/insns.def:901
+    #38 0xaaaad65c9214 in rb_vm_exec /tmp/build/vm.c:2620
+    #39 0xaaaad65d1538 in invoke_iseq_block_from_c /tmp/build/vm.c:1649
+    #40 0xaaaad65d1538 in invoke_block_from_c_bh /tmp/build/vm.c:1663
+    #41 0xaaaad65d35ac in vm_yield_with_cref /tmp/build/vm.c:1700
+    #42 0xaaaad65d35ac in vm_yield /tmp/build/vm.c:1708
+    #43 0xaaaad65d35ac in rb_yield_0 /tmp/build/vm_eval.c:1343
+    #44 0xaaaad65d35ac in rb_yield /tmp/build/vm_eval.c:1359
+    #45 0xaaaad66366bc in rb_ary_each /tmp/build/array.c:2642
+    #46 0xaaaad657919c in ractor_safe_call_cfunc_0 /tmp/build/vm_insnhelper.c:3619
+    #47 0xaaaad6599598 in vm_call_cfunc_with_frame_ /tmp/build/vm_insnhelper.c:3803
+    #48 0xaaaad6599c00 in vm_call_cfunc_with_frame /tmp/build/vm_insnhelper.c:3849
+    #49 0xaaaad65b340c in vm_sendish /tmp/build/vm_insnhelper.c:5970
+    #50 0xaaaad65c5b38 in vm_exec_core /tmp/build/insns.def:854
+    #51 0xaaaad65c9214 in rb_vm_exec /tmp/build/vm.c:2620
+    #52 0xaaaad65d1538 in invoke_iseq_block_from_c /tmp/build/vm.c:1649
+    #53 0xaaaad65d1538 in invoke_block_from_c_bh /tmp/build/vm.c:1663
+    #54 0xaaaad65d35ac in vm_yield_with_cref /tmp/build/vm.c:1700
+    #55 0xaaaad65d35ac in vm_yield /tmp/build/vm.c:1708
+    #56 0xaaaad65d35ac in rb_yield_0 /tmp/build/vm_eval.c:1343
+    #57 0xaaaad65d35ac in rb_yield /tmp/build/vm_eval.c:1359
+    #58 0xaaaad66366bc in rb_ary_each /tmp/build/array.c:2642
+    #59 0xaaaad657919c in ractor_safe_call_cfunc_0 /tmp/build/vm_insnhelper.c:3619
+    #60 0xaaaad6599598 in vm_call_cfunc_with_frame_ /tmp/build/vm_insnhelper.c:3803
+    #61 0xaaaad6599c00 in vm_call_cfunc_with_frame /tmp/build/vm_insnhelper.c:3849
+    #62 0xaaaad65b340c in vm_sendish /tmp/build/vm_insnhelper.c:5970
+    #63 0xaaaad65c5b38 in vm_exec_core /tmp/build/insns.def:854
+    #64 0xaaaad65c9214 in rb_vm_exec /tmp/build/vm.c:2620
+    #65 0xaaaad65e94bc in rb_iseq_eval_main /tmp/build/vm.c:2887
+    #66 0xaaaad62c2ab4 in rb_ec_exec_node /tmp/build/eval.c:292
+    #67 0xaaaad62ca400 in ruby_run_node /tmp/build/eval.c:330
+    #68 0xaaaad62be3c8 in rb_main main.c:43
+    #69 0xaaaad62be3c8 in main main.c:68
+    #70 0xffffad9b7740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #71 0xffffad9b7814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #72 0xaaaad62be1ec in _start (/opt/seqfuzz/ruby/bin/ruby+0x14e1ec)
+
+0xffffaa5b2e04 is located 28 bytes to the left of global variable 'onig_jis_property_pool_contents' defined in 'enc/jis/props.kwd:135:46' (0xffffaa5b2e20) of size 43
+0xffffaa5b2e04 is located 10 bytes to the right of global variable 'wordlist' defined in 'enc/jis/props.kwd:148:36' (0xffffaa5b2de0) of size 26
+SUMMARY: AddressSanitizer: global-buffer-overflow enc/jis/props.kwd:123 in onig_jis_property_hash
+Shadow bytes around the buggy address:
+  0x200ff54b6570: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200ff54b6580: f9 f9 f9 f9 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200ff54b6590: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200ff54b65a0: 00 00 00 00 f9 f9 f9 f9 00 00 00 00 00 00 00 00
+  0x200ff54b65b0: 00 00 00 00 00 00 00 00 f9 f9 f9 f9 00 00 00 02
+=>0x200ff54b65c0:[f9]f9 f9 f9 00 00 00 00 00 03 f9 f9 f9 f9 f9 f9
+  0x200ff54b65d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200ff54b65e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200ff54b65f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200ff54b6600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200ff54b6610: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==37113==ABORTING
+/tmp/seqfuzz-work/source-o0dlerfe/program.rb:13: [BUG] ASAN error
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+
+-- Control frame information -----------------------------------------------
+c:0008 p:---- s:0041 e:000040 CFUNC  :initialize
+c:0007 p:---- s:0038 e:000037 CFUNC  :new
+c:0006 p:0021 s:0033 e:000032 BLOCK  /tmp/seqfuzz-work/source-o0dlerfe/program.rb:13 [FINISH]
+c:0005 p:---- s:0025 e:000024 CFUNC  :each
+c:0004 p:0022 s:0021 e:000020 BLOCK  /tmp/seqfuzz-work/source-o0dlerfe/program.rb:9 [FINISH]
+c:0003 p:---- s:0012 e:000011 CFUNC  :each
+c:0002 p:0018 s:0008 E:002040 EVAL   /tmp/seqfuzz-work/source-o0dlerfe/program.rb:7 [FINISH]
+c:0001 p:0000 s:0003 E:000290 DUMMY  [FINISH]
+
+-- Ruby level backtrace information ----------------------------------------
+/tmp/seqfuzz-work/source-o0dlerfe/program.rb:7:in '<main>'
+/tmp/seqfuzz-work/source-o0dlerfe/program.rb:7:in 'each'
+/tmp/seqfuzz-work/source-o0dlerfe/program.rb:9:in 'block in <main>'
+/tmp/seqfuzz-work/source-o0dlerfe/program.rb:9:in 'each'
+/tmp/seqfuzz-work/source-o0dlerfe/program.rb:13:in 'block (2 levels) in <main>'
+/tmp/seqfuzz-work/source-o0dlerfe/program.rb:13:in 'new'
+/tmp/seqfuzz-work/source-o0dlerfe/program.rb:13:in 'initialize'
+
+-- Threading information ---------------------------------------------------
+Total ractor count: 1
+Ruby thread count for this ractor: 1
+
+-- Other runtime information -----------------------------------------------
+
+* Loaded script: /tmp/seqfuzz-work/source-o0dlerfe/program.rb
+
+* Loaded features:
+
+    0 enumerator.so
+    1 thread.rb
+    2 fiber.so
+    3 rational.so
+    4 complex.so
+    5 ruby2_keywords.rb
+    6 /opt/seqfuzz/ruby/lib/ruby/3.4.0/aarch64-linux/enc/encdb.so
+    7 /opt/seqfuzz/ruby/lib/ruby/3.4.0/aarch64-linux/enc/trans/transdb.so
+    8 /opt/seqfuzz/ruby/lib/ruby/3.4.0/aarch64-linux/rbconfig.rb
+    9 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/compatibility.rb
+   10 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/defaults.rb
+   11 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/deprecate.rb
+   12 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/errors.rb
+   13 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/target_rbconfig.rb
+   14 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/unknown_command_spell_checker.rb
+   15 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/exceptions.rb
+   16 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/basic_specification.rb
+   17 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/stub_specification.rb
+   18 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/platform.rb
+   19 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/specification_record.rb
+   20 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/util/list.rb
+   21 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/version.rb
+   22 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/requirement.rb
+   23 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/specification.rb
+   24 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/util.rb
+   25 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/dependency.rb
+   26 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/core_ext/kernel_gem.rb
+   27 /opt/seqfuzz/ruby/lib/ruby/3.4.0/aarch64-linux/monitor.so
+   28 /opt/seqfuzz/ruby/lib/ruby/3.4.0/monitor.rb
+   29 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems.rb
+   30 /opt/seqfuzz/ruby/lib/ruby/3.4.0/bundled_gems.rb
+   31 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/path_support.rb
+   32 /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/version.rb
+   33 /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb
+   34 /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/formatter.rb
+   35 /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/core_ext.rb
+   36 /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight.rb
+   37 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/version.rb
+   38 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/core_ext/name_error.rb
+   39 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/levenshtein.rb
+   40 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/jaro_winkler.rb
+   41 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checker.rb
+   42 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/name_error_checkers/class_name_checker.rb
+   43 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/name_error_checkers/variable_name_checker.rb
+   44 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/name_error_checkers.rb
+   45 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/method_name_checker.rb
+   46 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/key_error_checker.rb
+   47 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/null_checker.rb
+   48 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/tree_spell_checker.rb
+   49 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/require_path_checker.rb
+   50 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/pattern_key_name_checker.rb
+   51 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/formatter.rb
+   52 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean.rb
+   53 /opt/seqfuzz/ruby/lib/ruby/3.4.0/syntax_suggest/core_ext.rb
+   54 /opt/seqfuzz/ruby/lib/ruby/3.4.0/aarch64-linux/enc/shift_jis.so
+

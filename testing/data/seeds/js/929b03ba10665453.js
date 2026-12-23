@@ -1,0 +1,7 @@
+var C = class {
+  \u0064o() { return 42; }
+}
+
+var obj = new C();
+
+assert.sameValue(obj['do'](), 42, 'property exists');

@@ -1,0 +1,18 @@
+var initial;
+
+Object.defineProperty(this, 'f', {
+  enumerable: true,
+  writable: true,
+  configurable: false
+});
+
+eval('initial = f; function f() { return 2222; }');
+
+verifyProperty(this, 'f', {
+  writable: true,
+  enumerable: true,
+  configurable: false,
+});
+
+assert.sameValue(typeof initial, 'function');
+assert.sameValue(initial(), 2222);

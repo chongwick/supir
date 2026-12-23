@@ -1,0 +1,18 @@
+{
+  "kind": "divergence",
+  "signature": "js:exit:Error: PlainDate.from(X): expected RangeError but got stop 1 <> InternalError: out of memory 1",
+  "summary": "exit: Error: PlainDate.from(X): expected RangeError but got stop 1 against InternalError: out of memory 1",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "4 of 4",
+  "survived_big_stack": null,
+  "language": "js",
+  "mode": "lowmem",
+  "status": "error",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.009610584000256495,
+  "size": 8009,
+  "count": 8,
+  "distinct": 5
+}

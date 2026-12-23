@@ -1,0 +1,16 @@
+{
+  "kind": "assertion",
+  "signature": "php:assert:php-asan: mbstring.c:N: zif_mb_substr_count: Assertion `(__builtin_expect(!!((executor_globals.delayed_oom).state != ZEND_OOM_STATE_NONE), N))' failed.",
+  "summary": "php-asan: /tmp/build/ext/mbstring/mbstring.c:2177: zif_mb_substr_count: Assertion `(__builtin_expect(!!((executor_globals.delayed_oom).state != ZEND_OOM_STATE_NONE), 0))' failed.",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.03795100000002094,
+  "size": 6734
+}

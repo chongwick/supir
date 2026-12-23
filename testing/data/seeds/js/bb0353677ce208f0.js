@@ -1,0 +1,1 @@
+assertThrows("(this) , this =>", SyntaxError);

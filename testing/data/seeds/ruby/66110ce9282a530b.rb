@@ -1,0 +1,16 @@
+    s1 = [513, -514].pack("s*")
+    s2 = [513, 65022].pack("S*")
+    assert_equal(s1, s2)
+    assert_equal([513, -514], s2.unpack("s*"))
+    assert_equal([513, 65022], s1.unpack("S*"))
+
+    s1 = [513, -514].pack("s!*")
+    s2 = [513, 65022].pack("S!*")
+    assert_equal(s1, s2)
+    assert_equal([513, -514], s2.unpack("s!*"))
+    assert_equal([513, 65022], s1.unpack("S!*"))
+
+    assert_equal(2, [1].pack("s").bytesize)
+    assert_equal(2, [1].pack("S").bytesize)
+    assert_operator(2, :<=, [1].pack("s!").bytesize)
+    assert_operator(2, :<=, [1].pack("S!").bytesize)

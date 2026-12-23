@@ -1,0 +1,10 @@
+function ReturnThis() {return this}
+if (ReturnThis() !== this) {
+  throw new Test262Error('#1: function ReturnThis() {return this} ReturnThis() === this. Actual: ' + (ReturnThis()));
+}
+
+//CHECK#2
+function ReturnEvalThis() {return eval("this")}
+if (ReturnEvalThis() !== this) {
+  throw new Test262Error('#2: function ReturnEvalThis() {return eval("this")} ReturnEvalThis() === this. Actual: ' + (ReturnEvalThis()));
+}

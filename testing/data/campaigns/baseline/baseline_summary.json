@@ -1,0 +1,98 @@
+{
+ "elapsed_s": 459.6,
+ "tasks": 15000,
+ "lost": 0,
+ "per_cell": {
+  "js:default": {
+   "runs": 2500,
+   "findings": 0,
+   "dropped": 0,
+   "lost": 0,
+   "syntax_invalid": 0,
+   "stage_fail": 0
+  },
+  "js:lowmem": {
+   "runs": 2500,
+   "findings": 0,
+   "dropped": 0,
+   "lost": 0,
+   "syntax_invalid": 4,
+   "stage_fail": 0
+  },
+  "js:smallstack": {
+   "runs": 2500,
+   "findings": 0,
+   "dropped": 0,
+   "lost": 0,
+   "syntax_invalid": 4,
+   "stage_fail": 0
+  },
+  "php:interp": {
+   "runs": 2500,
+   "findings": 16,
+   "dropped": 0,
+   "lost": 0,
+   "syntax_invalid": 0,
+   "stage_fail": 0
+  },
+  "php:jit": {
+   "runs": 2500,
+   "findings": 20,
+   "dropped": 0,
+   "lost": 0,
+   "syntax_invalid": 0,
+   "stage_fail": 0
+  },
+  "ruby:interp": {
+   "runs": 2500,
+   "findings": 8,
+   "dropped": 0,
+   "lost": 0,
+   "syntax_invalid": 0,
+   "stage_fail": 0
+  }
+ },
+ "distinct_signatures": {
+  "php": [
+   "php:SIGABRT:95ba23057d00:shape:f6b204c08b4a",
+   "php:asan:SEGV:kill|zend_hash_check_size|_zend_hash_finit_int",
+   "php:asan:SEGV:kill|zend_string_safe_falloc|zend_string_finit",
+   "php:asan:SEGV:php_date_initialize|zif_date_create_from_format|ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER",
+   "php:asan:heap-use-after-free:filter_item_dtor|zend_hash_destroy|zm_deactivate_user_filters",
+   "php:asan:heap-use-after-free:php_multisort_compare|zend_sort_3|zend_insert_sort",
+   "php:asan:heap-use-after-free:php_var_unserialize|php_unserialize_with_options|zif_unserialize",
+   "php:asan:heap-use-after-free:spl_array_set_array|zim_ArrayIterator___construct|ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER",
+   "php:asan:heap-use-after-free:spl_dllist_it_helper_move_forward|spl_dllist_it_move_forward|zend_fe_fetch_object_helper_SPEC",
+   "php:asan:heap-use-after-free:zend_call_function|php_array_user_compare_unstable|php_array_user_compare",
+   "php:asan:heap-use-after-free:zend_gc_delref|i_zval_ptr_dtor|zval_ptr_dtor",
+   "php:assert:php-asan: mbstring.c:N: zif_mb_substr_count: Assertion `(__builtin_expect(!!((executor_globals.delayed_oom).state != ZEND_OOM_STATE_NONE), N))' failed.",
+   "php:assert:php-asan: php_reflection.c:N: format_default_value: Assertion `class->ce_flags & (N << N)' failed.",
+   "php:assert:php-asan: spl_array.c:N: spl_array_object_new_ex: Assertion `parent' failed.",
+   "php:assert:php-asan: zend_execute_API.c:N: shutdown_executor: Assertion `(executor_globals.trampoline).common.function_name == ((void *)N) || (compiler_globals.unclean_shutdown)' failed.",
+   "php:assert:php-asan: zend_hash.c:N: _zend_hash_str_add_or_update_i: Assertion `(zend_gc_refcount(&(ht)->gc) == N) || ((ht)->u.flags & (N<<N))' failed.",
+   "php:assert:php-asan: zend_objects.c:N: zend_objects_clone_members: Assertion `!(((__ht)->u.flags & (N<<N)) != N)' failed.",
+   "php:assert:php-asan: zend_operators.c:N: _zendi_try_convert_scalar_to_number: Assertion `N' failed.",
+   "php:assert:php-asan: zend_operators.c:N: zendi_try_get_long: Assertion `N' failed.",
+   "php:assert:php-asan: zend_variables.c:N: zend_string_destroy: Assertion `(str)->val[(str)->len] == '\\N' && \"String is not null-terminated\"' failed.",
+   "php:assert:php-asan: zend_vm_execute.h:N: ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER: Assertion `(call->func->common.fn_flags & (N << N)) ? (zval_get_type(&(*(ret))) == N) : !(zval_get_type(&(*(ret))) == N)' failed.",
+   "php:ubsan:array.c:signed integer overflow: -ADDR * -N cannot be represented in type 'long int':zif_array_product|ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER|execute_ex",
+   "php:ubsan:pack.c:signed integer overflow: ADDR + N cannot be represented in type 'int':zif_pack|ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER|execute_ex",
+   "php:ubsan:spl_iterators.c:signed integer overflow: ADDR + ADDR cannot be represented in type 'long int':spl_limit_it_seek|zim_LimitIterator_rewind|zend_call_function",
+   "php:ubsan:streams.c:member access within null pointer of type 'struct php_stream':_php_stream_write|php_fputcsv|zim_SplFileObject_fputcsv",
+   "php:ubsan:zend_operators.c:member access within null pointer of type 'struct zend_string':concat_function|zend_binary_op|ZEND_ASSIGN_OP_SPEC_CV_CV_HANDLER"
+  ],
+  "ruby": [
+   "ruby:asan:dynamic-stack-buffer-overflow:code_to_mbc|rb_enc_mbcput|rb_str_concat",
+   "ruby:asan:heap-buffer-overflow",
+   "ruby:asan:heap-buffer-overflow:get_bin|rb_st_shift|rb_hash_shift",
+   "ruby:asan:heap-buffer-overflow:st_general_delete|rb_st_delete|rb_hash_stlike_delete",
+   "ruby:asan:heap-use-after-free",
+   "ruby:asan:to call malloc_usable_size() for pointer which is not owned:objspace_malloc_size|rb_gc_impl_realloc|ruby_sized_xrealloc2_body",
+   "ruby:bug:Segmentation fault at ADDR"
+  ]
+ },
+ "distinct_counts": {
+  "php": 26,
+  "ruby": 7
+ }
+}

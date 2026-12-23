@@ -1,0 +1,1 @@
+php-asan: /tmp/build/ext/spl/spl_array.c:199: spl_array_object_new_ex: Assertion `parent' failed.

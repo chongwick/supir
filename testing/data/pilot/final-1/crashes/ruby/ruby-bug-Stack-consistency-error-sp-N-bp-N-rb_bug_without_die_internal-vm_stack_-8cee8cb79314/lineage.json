@@ -1,0 +1,56 @@
+{
+  "id": "1:native:ruby:524",
+  "arm": "native:ruby",
+  "rng_seed": "1:native:ruby:524",
+  "target": {
+    "id": "970206237357b113",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "2c5c367cd5492596",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "7172ef8454412a99",
+      "language": "ruby",
+      "source": "ruby/bootstraptest"
+    },
+    {
+      "id": "b27adabad3608d09",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 14,
+          "kind": "Block",
+          "index": 2,
+          "construct": 14,
+          "rewired": 0,
+          "construct_kind": "Block",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 31
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 31
+  },
+  "nodes": 31
+}

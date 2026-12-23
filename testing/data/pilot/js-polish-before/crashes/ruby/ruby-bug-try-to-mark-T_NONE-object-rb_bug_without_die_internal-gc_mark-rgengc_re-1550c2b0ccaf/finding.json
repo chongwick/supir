@@ -1,0 +1,13 @@
+{
+  "kind": "internal_error",
+  "signature": "ruby:bug:try to mark T_NONE object:rb_bug_without_die_internal|gc_mark|rgengc_remembersetbits_set",
+  "summary": "[BUG] try to mark T_NONE object in rb_bug_without_die_internal",
+  "count": 1,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.7473411660000693,
+  "size": 9833
+}

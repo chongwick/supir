@@ -1,0 +1,5 @@
+    ec = Encoding::Converter.new("UTF-8", "EUC-JP")
+    dst = "".force_encoding("ASCII-8BIT")
+    assert_equal(Encoding::ASCII_8BIT, dst.encoding)
+    ec.primitive_convert("\u{3042}", dst, nil, 10)
+    assert_equal(Encoding::EUC_JP, dst.encoding)

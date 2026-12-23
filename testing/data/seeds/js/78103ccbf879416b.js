@@ -1,0 +1,3 @@
+if ((false && x) !== false) {
+  throw new Test262Error('#1: (false && x) === false');
+}

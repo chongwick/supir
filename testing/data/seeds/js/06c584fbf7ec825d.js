@@ -1,0 +1,7 @@
+var C = class {
+  sw\u0069tch() { return 42; }
+}
+
+var obj = new C();
+
+assert.sameValue(obj['switch'](), 42, 'property exists');

@@ -1,0 +1,5 @@
+var obj = {};
+
+obj.cl\u0061ss = 42;
+
+assert.sameValue(obj['class'], 42, 'property exists');

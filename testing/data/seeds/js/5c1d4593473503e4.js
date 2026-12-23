@@ -1,0 +1,1 @@
+assertEquals(this.toString(), eval("this.toString()"));

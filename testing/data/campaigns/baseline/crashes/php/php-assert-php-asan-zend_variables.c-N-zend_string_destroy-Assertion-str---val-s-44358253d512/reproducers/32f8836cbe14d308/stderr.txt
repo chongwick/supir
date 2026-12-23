@@ -1,0 +1,1 @@
+php-asan: /tmp/build/Zend/zend_variables.c:63: zend_string_destroy: Assertion `(str)->val[(str)->len] == '\0' && "String is not null-terminated"' failed.

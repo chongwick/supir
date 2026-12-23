@@ -1,0 +1,2 @@
+Object.prototype.__defineGetter__(0, function(){});
+assertThrows("x");

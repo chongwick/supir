@@ -1,0 +1,24 @@
+let o = {
+    get a() {
+        return 42;
+    }
+};
+
+
+var callCount = 0;
+
+(function(obj) {
+  assert.sameValue(obj.c, 4);
+  assert.sameValue(obj.d, 5);
+  assert.sameValue(Object.keys(obj).length, 3);
+
+  verifyProperty(obj, "a", {
+    enumerable: true,
+    writable: true,
+    configurable: true,
+    value: 42
+  });
+  callCount += 1;
+}.apply(null, [{...o, c: 4, d: 5}]));
+
+assert.sameValue(callCount, 1);

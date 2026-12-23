@@ -1,0 +1,97 @@
+(async () => {
+  // Primitive values.
+  {
+    function foo(v) {
+      return Promise.resolve(v);
+    }
+    __native_PrepareFunctionForOptimization(foo);
+    assertEquals(42, await foo(42));
+    assertEquals("s", await foo("s"));
+    __native_OptimizeMaglevOnNextCall(foo);
+    assertEquals(42, await foo(42));
+    assertEquals(undefined, await Promise.resolve());
+    assertMaglevved(foo);
+    const p = foo(42);
+    assertInstanceof(p, Promise);
+    assertEquals(42, await p);
+  }
+
+  // Map-inference path: maps known and fresh from a preceding access.
+  {
+    function foo(o) {
+      o.x;
+      return Promise.resolve(o);
+    }
+    __native_PrepareFunctionForOptimization(foo);
+    const obj = {x: 1, y: 2};
+    assertEquals(obj, await foo(obj));
+    assertEquals(obj, await foo(obj));
+    __native_OptimizeMaglevOnNextCall(foo);
+    assertEquals(obj, await foo(obj));
+    assertMaglevved(foo);
+  }
+
+  // A thenable must not be reduced: chaining runs, so we observe 42.
+  {
+    function foo(t) {
+      t.marker;
+      return Promise.resolve(t);
+    }
+    __native_PrepareFunctionForOptimization(foo);
+    const thenable = {marker: 1, then(resolve) { resolve(42); }};
+    assertEquals(42, await foo(thenable));
+    assertEquals(42, await foo(thenable));
+    __native_OptimizeMaglevOnNextCall(foo);
+    assertEquals(42, await foo(thenable));
+    assertMaglevved(foo);
+  }
+
+  // A promise value keeps its identity (promise maps have "then", so the
+  // reduction never fires and the builtin returns the input unchanged).
+  {
+    function foo(p) {
+      return Promise.resolve(p);
+    }
+    __native_PrepareFunctionForOptimization(foo);
+    const p = Promise.resolve(1);
+    assertSame(p, foo(p));
+    assertSame(p, foo(p));
+    __native_OptimizeMaglevOnNextCall(foo);
+    assertSame(p, foo(p));
+    assertMaglevved(foo);
+  }
+
+  // A promise whose prototype chain was mutated to lack "then" but keep
+  // constructor === Promise must still be returned by identity
+  // (PromiseResolve step 1 checks the [[PromiseState]] slot, not "then").
+  {
+    function foo(x) {
+      x.marker;
+      return Promise.resolve(x);
+    }
+    __native_PrepareFunctionForOptimization(foo);
+    const weird = Promise.resolve(1);
+    Object.setPrototypeOf(weird, {constructor: Promise, marker: 1});
+    assertSame(weird, foo(weird));
+    assertSame(weird, foo(weird));
+    __native_OptimizeMaglevOnNextCall(foo);
+    assertSame(weird, foo(weird));
+    assertMaglevved(foo);
+  }
+
+  // Subclass receivers are not reduced: the species-less fast path only
+  // applies to %Promise% itself.
+  {
+    class MyPromise extends Promise {}
+    function foo(v) {
+      return MyPromise.resolve(v);
+    }
+    __native_PrepareFunctionForOptimization(foo);
+    assertInstanceof(foo(1), MyPromise);
+    assertInstanceof(foo(2), MyPromise);
+    __native_OptimizeMaglevOnNextCall(foo);
+    assertInstanceof(foo(3), MyPromise);
+    assertEquals(3, await foo(3));
+    assertMaglevved(foo);
+  }
+})();

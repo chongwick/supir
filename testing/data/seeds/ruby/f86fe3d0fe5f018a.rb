@@ -1,0 +1,7 @@
+    "hello".tr_s('a-y', 'b-z').should == "ifmp"
+    "123456789".tr_s("2-5", "abcdefg").should == "1abcd6789"
+    "hello ^--^".tr_s("e-", "__").should == "h_llo ^_^"
+    "hello ^--^".tr_s("---", "_").should == "hello ^_^"
+    "hello ^--^".tr_s("-e", "_a").should == "hallo ^_^"
+    "hel-001122".tr_s("--2", "a-f").should == "heladef"
+    "hel-(())".tr_s("(--", "a-f").should == "helfab"

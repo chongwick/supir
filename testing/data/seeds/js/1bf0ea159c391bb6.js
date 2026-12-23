@@ -1,0 +1,13 @@
+var GeneratorPrototype = Object.getPrototypeOf(function* () {}).prototype;
+var method = { *method() {} }.method;
+
+assert.sameValue(
+  Object.getPrototypeOf(method.prototype),
+  GeneratorPrototype
+);
+
+verifyProperty(method, "prototype", {
+  writable: true,
+  enumerable: false,
+  configurable: false,
+});

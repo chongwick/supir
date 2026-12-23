@@ -1,0 +1,3 @@
+    -> { Integer(1, exception: 0) }.should.raise ArgumentError, /expected true or false/
+    -> { Integer(1, exception: nil) }.should.raise ArgumentError, /expected true or false/
+    -> { Integer(1, exception: 'false') }.should.raise ArgumentError, /expected true or false/

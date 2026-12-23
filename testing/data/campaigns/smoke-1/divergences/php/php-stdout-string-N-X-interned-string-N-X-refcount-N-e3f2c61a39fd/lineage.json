@@ -1,0 +1,88 @@
+{
+  "test": 8778,
+  "campaign": "smoke-1",
+  "generation": 2,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "199a85041d4b3347"
+    },
+    {
+      "language": "php",
+      "id": "b2827d2bd9dba393"
+    },
+    {
+      "language": "php",
+      "id": "40dc758830e2a0c8"
+    },
+    {
+      "language": "php",
+      "id": "173cb9a196564160"
+    },
+    {
+      "language": "php",
+      "id": "165f27c374eba7c5"
+    },
+    {
+      "language": "php",
+      "id": "d435dfa35e027be8"
+    },
+    {
+      "language": "php",
+      "id": "c747726feed25064"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:8778",
+  "target": {
+    "id": "queue:2934",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "165f27c374eba7c5",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "d435dfa35e027be8",
+      "language": "php",
+      "source": "php/ext/opcache"
+    },
+    {
+      "id": "c747726feed25064",
+      "language": "php",
+      "source": "php/ext/standard"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 2,
+          "kind": "Method",
+          "statement": 4,
+          "statement_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 11,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 11,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 11,
+  "in_seed": false
+}

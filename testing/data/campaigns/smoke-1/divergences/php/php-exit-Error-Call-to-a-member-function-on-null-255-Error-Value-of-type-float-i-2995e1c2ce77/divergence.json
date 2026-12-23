@@ -1,0 +1,18 @@
+{
+  "kind": "exit",
+  "signature": "php:exit:Error: Call to a member function on null 255 <> Error: Value of type float is not callable 255",
+  "summary": "exit: Error: Call to a member function on null 255 against Error: Value of type float is not callable 255",
+  "reproduced": "4 of 4",
+  "language": "php",
+  "reference": "interp",
+  "mode": "jit",
+  "deviating_modes": [
+    "jit"
+  ],
+  "root_seed": "d9976529a50f584a",
+  "in_seed": false,
+  "status": {
+    "interp": "Error: Call to a member function on null",
+    "jit": "Error: Value of type float is not callable"
+  }
+}

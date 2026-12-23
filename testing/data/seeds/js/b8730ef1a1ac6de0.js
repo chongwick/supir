@@ -1,0 +1,8 @@
+if ((true || undefined) !== true) {
+  throw new Test262Error('#1: (true || undefined) === true');
+}
+
+//CHECK#2
+if ((true || null) !== true) {
+  throw new Test262Error('#2: (true || null) === true');
+}

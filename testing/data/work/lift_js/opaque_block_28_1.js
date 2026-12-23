@@ -1,0 +1,60 @@
+if (typeof console === "undefined") {
+    globalThis.console = { log: typeof print === "function" ? print : function () {} };
+}
+function __assert(actual, expected) {
+    try {
+        if (arguments.length < 2) {
+            return !!actual;
+        }
+        return Object.is(actual, expected) || actual == expected;
+    } catch (error) {
+        return false;
+    }
+}
+function __instanceof(value, cls) {
+    try {
+        return typeof cls === "function" && value instanceof cls;
+    } catch (error) {
+        return false;
+    }
+}
+function __clone(value) {
+    try {
+        if (Array.isArray(value)) {
+            return value.slice();
+        }
+        if (value instanceof Map || value instanceof Set) {
+            return new value.constructor(value);
+        }
+        if (typeof value === "object" && value !== null) {
+            return Object.assign(Object.create(Object.getPrototypeOf(value)), value);
+        }
+    } catch (error) {
+        return value;
+    }
+    return value;
+}
+var v1 = 1;
+var v2 = 1;
+var v3 = 1;
+var use = function use() {
+};
+if (true) {
+    function gen() {
+    }
+    function d() {
+    }
+    function more() {
+    }
+    var v4 = use;
+    var x = v1;
+var P = v2;
+var v10 = ('use strict');
+    v4 = use;
+    var x = v1;
+var P = v2;
+var v11 = ('use strict');
+    while (((x) => { try { return ('use strict'); } finally { } })(v1)) {
+        break;
+    }
+}

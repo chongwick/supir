@@ -1,0 +1,3 @@
+if (delete (x) !== true) {
+  throw new Test262Error('#1: delete (x) === true');
+}

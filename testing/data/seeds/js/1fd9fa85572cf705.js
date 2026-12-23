@@ -1,0 +1,10 @@
+delete Array.prototype[Symbol.iterator];
+
+
+async function* f([x, y, z] = [1, 2, 3]) {
+  
+};
+
+assert.throws(TypeError, function() {
+  f();
+});

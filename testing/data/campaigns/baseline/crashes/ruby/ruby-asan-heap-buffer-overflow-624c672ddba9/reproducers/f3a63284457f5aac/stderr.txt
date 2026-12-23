@@ -1,0 +1,32 @@
+/tmp/seqfuzz-work/source-x33pv15w/program.rb:1: warning: Ractor is experimental, and the behavior may change in future versions of Ruby! Also there are many implementation issues.
+=================================================================
+==42366==ERROR: AddressSanitizer: heap-buffer-overflow on address 0xffff85e00000 at pc 0xaaaabf967628 bp 0xffff65e00b50 sp 0xffff65e00b68
+READ of size 8 at 0xffff85e00000 thread T2
+/tmp/seqfuzz-work/source-x33pv15w/program.rb:4: [BUG] Illegal instruction at 0x0000ffffa9bbe388
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+
+-- Control frame information -----------------------------------------------
+c:0003 p:---- s:0013 e:000012 CFUNC  :compact
+c:0002 p:0011 s:0009 e:000008 BLOCK  /tmp/seqfuzz-work/source-x33pv15w/program.rb:4 [FINISH]
+c:0001 p:---- s:0003 e:000002 DUMMY  [FINISH]
+
+-- Ruby level backtrace information ----------------------------------------
+/tmp/seqfuzz-work/source-x33pv15w/program.rb:4:in 'block in <main>'
+/tmp/seqfuzz-work/source-x33pv15w/program.rb:4:in 'compact'
+
+-- Threading information ---------------------------------------------------
+Total ractor count: 2
+Ruby thread count for this ractor: 1
+
+-- Machine register context ------------------------------------------------
+  x0: 0x0000000000000000  x1: 0x0000aaaac00fdd7a  x2: 0x0000000000000000
+  x3: 0x000015555801fbaf  x4: 0x0000000000000000  x5: 0x000000000000000b
+  x6: 0x0000000000000000  x7: 0x7f7f7f7f7f7f7f7f x18: 0x0000000000000000
+ x19: 0x0000000000000000 x20: 0x0000ffff65dfeaa0 x21: 0x0000ffff65e02060
+ x22: 0x0000ffff65dff500 x23: 0x0000ffffaa0561a0 x24: 0x0000ffff65d02000
+ x25: 0x0000000000000000 x26: 0x0000ffff65e01ff0 x27: 0x0000000000000001
+ x28: 0x10000000000fffff x29: 0x0000ffff65dfe9d0  sp: 0x0000ffff65dfe9d0
+ fau: 0x0000000000000000
+
+-- Other runtime information -----------------------------------------------
+

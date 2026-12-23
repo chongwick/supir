@@ -1,0 +1,141 @@
+{
+  "test": 4869,
+  "campaign": "asan-1",
+  "generation": 3,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "b2ecd89866d12540"
+    },
+    {
+      "language": "js",
+      "id": "1784daa6a4155e5b"
+    },
+    {
+      "language": "js",
+      "id": "fc9bdac15d7cd19c"
+    },
+    {
+      "language": "js",
+      "id": "5d9b966ee198d06d"
+    },
+    {
+      "language": "js",
+      "id": "92d2df7f9b501eb1"
+    },
+    {
+      "language": "js",
+      "id": "70370da6942ba872"
+    },
+    {
+      "language": "js",
+      "id": "25015fc55d285922"
+    },
+    {
+      "language": "js",
+      "id": "4c68d9e7e09113cc"
+    },
+    {
+      "language": "js",
+      "id": "905802a901d29bd9"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:4869",
+  "target": {
+    "id": "queue:1321",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "25015fc55d285922",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "4c68d9e7e09113cc",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "905802a901d29bd9",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 377,
+          "kind": "Try",
+          "index": 2,
+          "construct": 79,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 68,
+          "kind": "BinaryOp",
+          "operand": 0,
+          "value": 176,
+          "value_kind": "PropGet",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 100,
+          "kind": "Literal",
+          "from": "int",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 99,
+          "kind": "For",
+          "index": 5,
+          "statement": 393,
+          "rewired": 1,
+          "statement_kind": "UpdateOp",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 154,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 154,
+    "ruby": 0
+  },
+  "nodes": 154,
+  "in_seed": false
+}

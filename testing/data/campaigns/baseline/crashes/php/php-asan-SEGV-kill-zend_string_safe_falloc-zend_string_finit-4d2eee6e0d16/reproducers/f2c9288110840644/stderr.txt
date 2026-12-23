@@ -1,0 +1,32 @@
+Possible integer overflow in memory allocation (18446744073709551615 * 1 + 32)
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==1387==ERROR: AddressSanitizer: SEGV on unknown address 0x01f50000056b (pc 0xffffadc0ab0c bp 0xffffd17bcc10 sp 0xffffd17bcc10 T0)
+==1387==The signal is caused by a UNKNOWN memory access.
+    #0 0xffffadc0ab0c in kill (/lib/aarch64-linux-gnu/libc.so.6+0x3ab0c)
+    #1 0xaaaac7da4e98 in zend_mm_panic /tmp/build/Zend/zend_alloc.c:378
+    #2 0xaaaac7da57cc in zend_mm_delayed_error_or_panic /tmp/build/Zend/zend_alloc.c:440
+    #3 0xaaaac7db9814 in _safe_emalloc /tmp/build/Zend/zend_alloc.c:2808
+    #4 0xaaaac73ac1ac in zend_string_safe_falloc /tmp/build/Zend/zend_string.h:174
+    #5 0xaaaac73ac534 in zend_string_finit /tmp/build/Zend/zend_string.h:202
+    #6 0xaaaac73ac6a8 in zend_string_finit_fast /tmp/build/Zend/zend_string.h:215
+    #7 0xaaaac73ac87c in zend_string_init_fast /tmp/build/Zend/zend_string.h:225
+    #8 0xaaaac73b47b8 in populate_match_value_str /tmp/build/ext/pcre/php_pcre.c:981
+    #9 0xaaaac73b4b34 in populate_match_value /tmp/build/ext/pcre/php_pcre.c:994
+    #10 0xaaaac73b8798 in php_pcre_match_impl /tmp/build/ext/pcre/php_pcre.c:1368
+    #11 0xaaaac73b7378 in php_do_pcre_match /tmp/build/ext/pcre/php_pcre.c:1169
+    #12 0xaaaac73b9aa8 in zif_preg_match_all /tmp/build/ext/pcre/php_pcre.c:1565
+    #13 0xaaaac7fbbac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #14 0xaaaac81fd870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #15 0xaaaac821aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #16 0xaaaac7eba8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #17 0xaaaac7c6a6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #18 0xaaaac854180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #19 0xaaaac8543ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #20 0xffffadbf7740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #21 0xffffadbf7814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #22 0xaaaac7052bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/lib/aarch64-linux-gnu/libc.so.6+0x3ab0c) in kill
+==1387==ABORTING

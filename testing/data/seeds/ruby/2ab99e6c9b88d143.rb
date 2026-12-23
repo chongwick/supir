@@ -1,0 +1,2 @@
+    -> { StandardError.new("").full_message(highlight: 0) }.should.raise ArgumentError, /expected true or false/
+    -> { StandardError.new("").full_message(highlight: 'false') }.should.raise ArgumentError, /expected true or false/

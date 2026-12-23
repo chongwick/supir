@@ -1,0 +1,18 @@
+{
+  "kind": "divergence",
+  "signature": "php:exit:TypeError: Cannot increment array 255 <> TypeError: Unsupported operand types 255",
+  "summary": "exit: TypeError: Cannot increment array 255 against TypeError: Unsupported operand types 255",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "4 of 4",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "error",
+  "exit_code": 255,
+  "signal": null,
+  "duration": 0.07618958300008671,
+  "size": 6916,
+  "count": 4,
+  "distinct": 4
+}

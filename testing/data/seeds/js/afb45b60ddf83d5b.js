@@ -1,0 +1,5 @@
+var x;
+eval("x = 1", "x = 2");
+if (x !== 1) {
+  throw new Test262Error('#1: eval("x = 1", "x = 2"); x === 1. Actual: ' + (x));
+}

@@ -1,0 +1,6 @@
+    assert_equal(Time.utc(2026, 3, 4, 4), Time.new(2026, 2, 31, 23, 0, 0, -18000))
+    assert_equal(Time.utc(2026, 3, 4, 4), Time.new(2026, 2, 31, 23, 0, 0, "-05:00"))
+    assert_equal(Time.utc(2024, 3, 3, 4), Time.new(2024, 2, 31, 23, 0, 0, "-05:00"))
+    assert_equal(Time.utc(2026, 5, 2, 4), Time.new(2026, 4, 31, 23, 0, 0, "-05:00"))
+    assert_equal(Time.utc(2026, 5, 2, 5), Time.new(2026, 4, 31, 24, 0, 0, "-05:00"))
+    assert_equal(Time.utc(2026, 3, 4, 4), Time.new("2026-02-31 23:00:00 -05:00"))

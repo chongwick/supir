@@ -1,0 +1,92 @@
+{
+  "test": 6492,
+  "campaign": "smoke-1",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "37f4121d36d4c5b5"
+    },
+    {
+      "language": "php",
+      "id": "b1b3a7ee2c380263"
+    },
+    {
+      "language": "php",
+      "id": "993d23cc8f525645"
+    },
+    {
+      "language": "php",
+      "id": "1a1b64c4dd98d67e"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:6492",
+  "target": {
+    "id": "37f4121d36d4c5b5",
+    "language": "php",
+    "source": "php/Zend"
+  },
+  "donors": [
+    {
+      "id": "b1b3a7ee2c380263",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "993d23cc8f525645",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "1a1b64c4dd98d67e",
+      "language": "php",
+      "source": "php/ext/opcache"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 3,
+          "kind": "Closure",
+          "index": 4,
+          "statement": 3,
+          "rewired": 0,
+          "statement_kind": "Closure",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 7,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Class",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 25,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 25,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 25,
+  "in_seed": true
+}

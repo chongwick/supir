@@ -1,0 +1,18 @@
+{
+  "kind": "exit",
+  "signature": "php:exit:TypeError: Cannot increment array 255 <> Error: Call to undefined function 255",
+  "summary": "exit: TypeError: Cannot increment array 255 against Error: Call to undefined function 255",
+  "reproduced": "4 of 4",
+  "language": "php",
+  "reference": "interp",
+  "mode": "jit",
+  "deviating_modes": [
+    "jit"
+  ],
+  "root_seed": "d9976529a50f584a",
+  "in_seed": false,
+  "status": {
+    "interp": "TypeError: Cannot increment array",
+    "jit": "Error: Call to undefined function"
+  }
+}

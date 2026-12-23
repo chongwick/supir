@@ -1,0 +1,11 @@
+function fn(a) {
+  Object.defineProperty(arguments, "0", {writable: false, enumerable: false, value: 2, configurable: false});
+
+  verifyProperty(arguments, "0", {
+    value: 2,
+    writable: false,
+    enumerable: false,
+    configurable: false,
+  });
+}
+fn(1);

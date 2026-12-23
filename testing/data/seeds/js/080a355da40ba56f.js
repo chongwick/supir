@@ -1,0 +1,9 @@
+var callCount = 0;
+var f;
+f = function*() {
+  assert.sameValue(f.hasOwnProperty("arguments"), false);
+  callCount++;
+};
+
+f().next();
+assert.sameValue(callCount, 1, 'generator function body evaluated');

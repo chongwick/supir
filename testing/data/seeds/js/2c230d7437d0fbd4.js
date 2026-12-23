@@ -1,0 +1,5 @@
+var obj = {
+  p\u0061ckage: 42
+};
+
+assert.sameValue(obj['package'], 42, 'property exists');

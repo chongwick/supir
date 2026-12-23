@@ -1,0 +1,2 @@
+    -> { File.fnmatch("*/place", "path/to/file", "flags") }.should.raise(TypeError)
+    -> { File.fnmatch("*/place", "path/to/file", nil) }.should.raise(TypeError)

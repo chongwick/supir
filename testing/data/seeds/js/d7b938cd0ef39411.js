@@ -1,0 +1,15 @@
+verifyProperty(class {}, "name", {
+  value: "", writable: false, enumerable: false, configurable: true
+});
+
+verifyProperty(class cls {}, "name", {
+  value: "cls", writable: false, enumerable: false, configurable: true
+});
+
+verifyProperty(class { constructor() {} }, "name", {
+  value: "", writable: false, enumerable: false, configurable: true
+});
+
+verifyProperty(class cls { constructor() {} }, "name", {
+  value: "cls", writable: false, enumerable: false, configurable: true
+});

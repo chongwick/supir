@@ -1,0 +1,32 @@
+try {
+  new Math;
+  throw new Test262Error('#1: new Math throw TypeError');	
+}
+catch (e) {
+  if ((e instanceof TypeError) !== true) {
+    throw new Test262Error('#1: new Math throw TypeError');	
+  }
+}
+
+//CHECK#2
+try {
+  new new Math();
+  throw new Test262Error('#2: new new Math() throw TypeError');	
+}
+catch (e) {
+  if ((e instanceof TypeError) !== true) {
+    throw new Test262Error('#2: new new Math() throw TypeError');	
+  }
+}
+
+//CHECK#3
+try {
+  var x = new Math();
+  new x();
+  throw new Test262Error('#3: var x = new Math(); new x() throw TypeError'); 
+}
+catch (e) {
+  if ((e instanceof TypeError) !== true) {
+    throw new Test262Error('#3: var x = new Math(); new x() throw TypeError'); 
+  }
+}

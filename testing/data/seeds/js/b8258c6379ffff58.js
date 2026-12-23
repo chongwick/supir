@@ -1,0 +1,13 @@
+class Base {
+  constructor() {
+    throw new Test262Error("base constructor");
+  }
+}
+
+class Derived extends Base {
+  constructor() {
+    return super[super()];
+  }
+}
+
+assert.throws(ReferenceError, () => new Derived);

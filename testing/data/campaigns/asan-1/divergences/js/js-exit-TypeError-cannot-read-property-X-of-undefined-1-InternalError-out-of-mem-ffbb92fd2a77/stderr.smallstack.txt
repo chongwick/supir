@@ -1,0 +1,5 @@
+TypeError: cannot read property 'length' of undefined
+    at g (/tmp/seqfuzz-work/source-qhnk2p15/program.js:45:26)
+    at f (/tmp/seqfuzz-work/source-qhnk2p15/program.js:38:18)
+    at apply (native)
+    at <eval> (/tmp/seqfuzz-work/source-qhnk2p15/program.js:133:24)

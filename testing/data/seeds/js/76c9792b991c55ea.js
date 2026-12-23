@@ -1,0 +1,8 @@
+var calls = 0;
+var usurper = {};
+[1].forEach(value => {
+  calls++;
+  assert.notSameValue(this, usurper);
+}, usurper);
+
+assert.sameValue(calls, 1);

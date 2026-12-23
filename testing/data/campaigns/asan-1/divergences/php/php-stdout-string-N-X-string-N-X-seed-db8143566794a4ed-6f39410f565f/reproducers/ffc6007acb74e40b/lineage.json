@@ -1,0 +1,129 @@
+{
+  "test": 7646,
+  "campaign": "asan-1",
+  "generation": 2,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "db8143566794a4ed"
+    },
+    {
+      "language": "php",
+      "id": "81ea681f1250c826"
+    },
+    {
+      "language": "php",
+      "id": "f1bd52767afbd787"
+    },
+    {
+      "language": "php",
+      "id": "c07f327f8b442ba2"
+    },
+    {
+      "language": "php",
+      "id": "1c11bf60bc6b2ba1"
+    },
+    {
+      "language": "php",
+      "id": "3630c0339b3058b4"
+    },
+    {
+      "language": "php",
+      "id": "ed29d4529c3b5c1f"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "1:7646",
+  "target": {
+    "id": "queue:2404",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "1c11bf60bc6b2ba1",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "3630c0339b3058b4",
+      "language": "php",
+      "source": "php/ext/opcache"
+    },
+    {
+      "id": "ed29d4529c3b5c1f",
+      "language": "php",
+      "source": "php/ext/standard"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 9,
+          "kind": "Literal",
+          "from": "str",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 10,
+          "kind": "Call",
+          "operand": 0,
+          "value": 1,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 85,
+          "kind": "Method",
+          "index": 0,
+          "construct": 32,
+          "rewired": 0,
+          "construct_kind": "Class",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 88,
+          "kind": "Method",
+          "index": 0,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Class",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 55,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 55,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 55,
+  "in_seed": true
+}

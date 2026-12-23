@@ -1,0 +1,2 @@
+    -> { (..1).min(2) }.should.raise(RangeError)
+    -> { (...1).min(2) }.should.raise(RangeError)

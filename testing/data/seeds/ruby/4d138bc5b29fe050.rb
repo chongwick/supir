@@ -1,0 +1,2 @@
+      -> { (..1.0).max(2) }.should.raise(TypeError)
+      -> { (..'f').max(2) }.should.raise(TypeError)

@@ -1,0 +1,9 @@
+if (("" || "1") !== "1") {
+  throw new Test262Error('#1: ("" || "1") === "1"');
+}
+
+//CHECK#2
+var y = new String("1");
+if (("" || y) !== y) {
+  throw new Test262Error('#2: (var y = new String("1"); "" || y) === y');
+}

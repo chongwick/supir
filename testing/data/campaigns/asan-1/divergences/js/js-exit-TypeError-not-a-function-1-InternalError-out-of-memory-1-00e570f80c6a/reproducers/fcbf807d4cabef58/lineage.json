@@ -1,0 +1,138 @@
+{
+  "test": 8316,
+  "campaign": "asan-1",
+  "generation": 5,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "b2ecd89866d12540"
+    },
+    {
+      "language": "js",
+      "id": "1784daa6a4155e5b"
+    },
+    {
+      "language": "js",
+      "id": "fc9bdac15d7cd19c"
+    },
+    {
+      "language": "js",
+      "id": "5d9b966ee198d06d"
+    },
+    {
+      "language": "js",
+      "id": "92d2df7f9b501eb1"
+    },
+    {
+      "language": "js",
+      "id": "70370da6942ba872"
+    },
+    {
+      "language": "js",
+      "id": "0e10a397f76063ab"
+    },
+    {
+      "language": "js",
+      "id": "fb4ef6b30c2550f3"
+    },
+    {
+      "language": "js",
+      "id": "cc88abdc05f43761"
+    },
+    {
+      "language": "js",
+      "id": "c8fb37d4979081e1"
+    },
+    {
+      "language": "js",
+      "id": "2094331376e3d97d"
+    },
+    {
+      "language": "js",
+      "id": "5e62496dbc89dce0"
+    },
+    {
+      "language": "js",
+      "id": "66aaffd22ed022d1"
+    },
+    {
+      "language": "js",
+      "id": "53ae00481a6038ac"
+    },
+    {
+      "language": "js",
+      "id": "eda473652937a7ab"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:8316",
+  "target": {
+    "id": "queue:3048",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "66aaffd22ed022d1",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "53ae00481a6038ac",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "eda473652937a7ab",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 429,
+          "kind": "While",
+          "statement": 448,
+          "statement_kind": "UpdateOp",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 631,
+          "kind": "If",
+          "index": 1,
+          "construct": 445,
+          "rewired": 0,
+          "construct_kind": "If",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 165,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 165,
+    "ruby": 0
+  },
+  "nodes": 165,
+  "in_seed": true
+}

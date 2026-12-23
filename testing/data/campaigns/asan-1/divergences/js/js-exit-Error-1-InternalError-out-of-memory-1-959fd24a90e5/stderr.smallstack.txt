@@ -1,0 +1,3 @@
+Error
+    at thrower (/tmp/seqfuzz-work/source-0_fq5xra/program.js:38:26)
+    at <eval> (/tmp/seqfuzz-work/source-0_fq5xra/program.js:78:23)

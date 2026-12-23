@@ -1,0 +1,5 @@
+    /(a)\k<01>/.match("aa").to_a.should == [ "aa", "a" ]
+    /(a)\g<01>/.match("aa").to_a.should == [ "aa", "a" ]
+    /(a)(?(01)a|b)/.match("aa").to_a.should == [ "aa", "a" ]
+    /(a)(?(<01>)a|b)/.match("aa").to_a.should == [ "aa", "a" ]
+    /(a)(?('01')a|b)/.match("aa").to_a.should == [ "aa", "a" ]

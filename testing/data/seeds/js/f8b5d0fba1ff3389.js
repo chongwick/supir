@@ -1,0 +1,3 @@
+var obj = ({ \u0069n: 42 });
+
+assert.sameValue(obj['in'], 42, 'property exists');

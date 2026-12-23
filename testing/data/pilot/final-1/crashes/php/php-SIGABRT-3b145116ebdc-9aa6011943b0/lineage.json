@@ -1,0 +1,56 @@
+{
+  "id": "1:pooled:1654",
+  "arm": "pooled",
+  "rng_seed": "1:pooled:1654",
+  "target": {
+    "id": "7b2dcfb70d4b6eee",
+    "language": "php",
+    "source": "php/ext/pcre"
+  },
+  "donors": [
+    {
+      "id": "b8b732096a38f05e",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "46a5d975241d0067",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "c697009019a1a255",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 1,
+          "statement": 4,
+          "rewired": 0,
+          "statement_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 8,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 8,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 8
+}

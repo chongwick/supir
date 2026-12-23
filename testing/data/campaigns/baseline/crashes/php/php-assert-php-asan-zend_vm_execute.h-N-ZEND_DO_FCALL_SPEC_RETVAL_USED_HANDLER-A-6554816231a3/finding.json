@@ -1,0 +1,18 @@
+{
+  "kind": "assertion",
+  "signature": "php:assert:php-asan: zend_vm_execute.h:N: ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER: Assertion `(call->func->common.fn_flags & (N << N)) ? (zval_get_type(&(*(ret))) == N) : !(zval_get_type(&(*(ret))) == N)' failed.",
+  "summary": "php-asan: /tmp/build/Zend/zend_vm_execute.h:1963: ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER: Assertion `(call->func->common.fn_flags & (1 << 12)) ? (zval_get_type(&(*(ret))) == 10) : !(zval_get_type(&(*(ret))) == 10)' failed.",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.03722437499999387,
+  "size": 4722,
+  "count": 1,
+  "distinct": 1
+}

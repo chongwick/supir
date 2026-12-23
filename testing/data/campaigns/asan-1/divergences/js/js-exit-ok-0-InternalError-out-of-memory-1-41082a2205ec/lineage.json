@@ -1,0 +1,77 @@
+{
+  "test": 8422,
+  "campaign": "asan-1",
+  "generation": 1,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "c963a6aef95481da"
+    },
+    {
+      "language": "js",
+      "id": "fa6a9d8f0650737f"
+    },
+    {
+      "language": "js",
+      "id": "20280c047221598d"
+    },
+    {
+      "language": "js",
+      "id": "dd3f451894f56cb9"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:8422",
+  "target": {
+    "id": "c963a6aef95481da",
+    "language": "js",
+    "source": "js/v8"
+  },
+  "donors": [
+    {
+      "id": "fa6a9d8f0650737f",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "20280c047221598d",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "dd3f451894f56cb9",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 5,
+          "kind": "MethodCall",
+          "operand": 0,
+          "value": 15,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 10,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 10,
+    "ruby": 0
+  },
+  "nodes": 10,
+  "in_seed": true
+}

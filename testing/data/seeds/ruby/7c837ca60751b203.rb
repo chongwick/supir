@@ -1,0 +1,4 @@
+    -> { File.fnmatch(nil, nil, 0, 0) }.should.raise(ArgumentError)
+    -> { File.fnmatch(1, 'some/thing') }.should.raise(TypeError)
+    -> { File.fnmatch('some/thing', 1) }.should.raise(TypeError)
+    -> { File.fnmatch(1, 1) }.should.raise(TypeError)

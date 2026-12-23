@@ -1,0 +1,8 @@
+function func() {}
+
+verifyProperty(func, "name", {
+  value: "func",
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});

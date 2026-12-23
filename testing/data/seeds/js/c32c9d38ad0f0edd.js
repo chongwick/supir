@@ -1,0 +1,22 @@
+var outerScope = {
+  x: 0
+};
+var innerScope = {
+  get x() {
+    delete this.x;
+    return 2;
+  }
+};
+
+with (outerScope) {
+  with (innerScope) {
+    x <<= 3;
+  }
+}
+
+if (innerScope.x !== 16) {
+  throw new Test262Error('#1: innerScope.x === 16. Actual: ' + (innerScope.x));
+}
+if (outerScope.x !== 0) {
+  throw new Test262Error('#2: outerScope.x === 0. Actual: ' + (outerScope.x));
+}

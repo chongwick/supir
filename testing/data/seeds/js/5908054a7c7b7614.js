@@ -1,0 +1,5 @@
+var obj = {};
+
+obj.\u0065lse = 42;
+
+assert.sameValue(obj['else'], 42, 'property exists');

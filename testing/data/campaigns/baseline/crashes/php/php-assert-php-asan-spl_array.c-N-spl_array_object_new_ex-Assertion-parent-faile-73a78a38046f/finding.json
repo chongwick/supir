@@ -1,0 +1,18 @@
+{
+  "kind": "assertion",
+  "signature": "php:assert:php-asan: spl_array.c:N: spl_array_object_new_ex: Assertion `parent' failed.",
+  "summary": "php-asan: /tmp/build/ext/spl/spl_array.c:199: spl_array_object_new_ex: Assertion `parent' failed.",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.03565270900000428,
+  "size": 4818,
+  "count": 2,
+  "distinct": 1
+}

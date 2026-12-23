@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "origin": "ruby",
+  "nodes": [
+    {
+      "kind": "Opaque",
+      "nid": 20,
+      "origin": "ruby",
+      "var": 20,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "is_expr": true,
+        "lang": "ruby",
+        "names": [],
+        "text": "Module.new do\n      def first = 0x6f56.instance_exec { super }\n\n      def itself = proc { super }\n    end"
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 21,
+      "origin": "ruby",
+      "var": 21,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Symbol",
+      "nid": 22,
+      "origin": "ruby",
+      "var": 22,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "name": "first"
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 23,
+      "origin": "ruby",
+      "var": 23,
+      "operands": [
+        0,
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "instance_method",
+        "safe": false
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 24,
+      "origin": "ruby",
+      "var": 24,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 25,
+      "origin": "ruby",
+      "var": 25,
+      "operands": [
+        2,
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "bind_call",
+        "safe": false
+      }
+    }
+  ],
+  "slots": [
+    20,
+    22,
+    23,
+    24
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 21,
+        "items": [
+          25
+        ],
+        "isolated": false,
+        "role": "body"
+      }
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

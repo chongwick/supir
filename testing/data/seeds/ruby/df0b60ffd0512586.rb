@@ -1,0 +1,6 @@
+    assert_equal([], ("a" ... "a").to_a)
+    assert_equal(["a"], ("a" .. "a").to_a)
+    assert_equal(["a"], ("a" ... "b").to_a)
+    assert_equal(["a", "b"], ("a" .. "b").to_a)
+    assert_equal([*"a".."z", "aa"], ("a"..).take(27))
+    assert_equal([*"a".."z"], eval("('a' || 'b')..'z'").to_a)

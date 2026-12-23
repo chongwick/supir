@@ -1,0 +1,9 @@
+var m = Symbol('method');
+var method = { [m]() {} }[m];
+
+verifyProperty(method, 'name', {
+  value: '[method]',
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});

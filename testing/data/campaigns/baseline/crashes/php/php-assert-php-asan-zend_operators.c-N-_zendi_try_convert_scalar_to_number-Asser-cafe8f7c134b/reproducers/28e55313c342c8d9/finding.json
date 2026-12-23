@@ -1,0 +1,16 @@
+{
+  "kind": "assertion",
+  "signature": "php:assert:php-asan: zend_operators.c:N: _zendi_try_convert_scalar_to_number: Assertion `N' failed.",
+  "summary": "php-asan: /tmp/build/Zend/zend_operators.c:312: _zendi_try_convert_scalar_to_number: Assertion `0' failed.",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.036715541000035046,
+  "size": 4712
+}

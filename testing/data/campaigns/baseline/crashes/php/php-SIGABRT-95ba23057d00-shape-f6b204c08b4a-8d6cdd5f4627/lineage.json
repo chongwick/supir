@@ -1,0 +1,18 @@
+{
+  "id": "1:baseline:php:jit:360",
+  "arm": "seed:php",
+  "rng_seed": "1:baseline:php:jit:360",
+  "target": {
+    "id": "5b11ad7dc68b0527",
+    "language": "php",
+    "source": "php/Zend"
+  },
+  "donors": [],
+  "mutation": null,
+  "origins": {
+    "php": 8,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 8
+}

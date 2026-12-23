@@ -1,0 +1,2 @@
+        -> { "hello".tr("hel" => "") }.should.raise(ArgumentError)
+        -> { "🤦🏼‍♂️".tr("🤦🏼‍♂️" => "") }.should.raise(ArgumentError)

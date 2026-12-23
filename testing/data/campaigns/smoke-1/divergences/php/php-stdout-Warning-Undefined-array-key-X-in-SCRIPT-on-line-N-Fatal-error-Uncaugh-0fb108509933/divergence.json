@@ -1,0 +1,18 @@
+{
+  "kind": "stdout",
+  "signature": "php:stdout:Warning: Undefined array key X in SCRIPT on line N <> Fatal error: Uncaught TypeError: Unsupported operand types: string + array in SCRIPT",
+  "summary": "stdout: 'Warning: Undefined array key \"jit\" in SCRIPT on line 153' against 'Fatal error: Uncaught TypeError: Unsupported operand types: string + array in SCRIPT'",
+  "reproduced": "4 of 4",
+  "language": "php",
+  "reference": "interp",
+  "mode": "jit",
+  "deviating_modes": [
+    "jit"
+  ],
+  "root_seed": "d9976529a50f584a",
+  "in_seed": true,
+  "status": {
+    "interp": "TypeError: Unsupported operand types",
+    "jit": "TypeError: Unsupported operand types"
+  }
+}

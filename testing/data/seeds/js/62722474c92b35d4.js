@@ -1,0 +1,21 @@
+try {
+	if ((function(){throw 1})()) abracadabra
+} catch (e) {
+	if (e !== 1) {
+		throw new Test262Error('#1: Exception === 1. Actual:  Exception ==='+ e);
+	}
+}
+//
+//////////////////////////////////////////////////////////////////////////////
+
+//////////////////////////////////////////////////////////////////////////////
+//CHECK#2
+try {
+	if ((function(){throw 1})()) abracadabra; else blablachat;
+} catch (e) {
+	if (e !== 1) {
+		throw new Test262Error('#2: Exception === 1. Actual:  Exception ==='+ e);
+	}
+}
+//
+//////////////////////////////////////////////////////////////////////////////

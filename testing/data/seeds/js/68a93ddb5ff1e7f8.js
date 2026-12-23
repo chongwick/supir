@@ -1,0 +1,17 @@
+function f(o) {
+  // The spread after the CloneObject IC shouldn't crash when trying to write a
+  // double value to a field created by CloneObject.
+  return {...o, ...{a:1.4}};
+}
+
+__native_EnsureFeedbackVectorForFunction(f);
+
+var o = {};
+// Train the CloneObject IC with a Double field.
+o.a = 1.5;
+f(o);
+f(o);
+f(o);
+// Change the source map to have a Tagged field.
+o.a = undefined;
+f(o);

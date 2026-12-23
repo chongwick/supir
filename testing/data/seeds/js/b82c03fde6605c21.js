@@ -1,0 +1,4 @@
+var value = 0;
+value ||= () => {};
+
+assert.sameValue(value.name, "value", "value");

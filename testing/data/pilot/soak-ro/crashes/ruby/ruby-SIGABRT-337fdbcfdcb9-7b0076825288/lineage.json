@@ -1,0 +1,55 @@
+{
+  "id": "1:pooled:76",
+  "arm": "pooled",
+  "rng_seed": "1:pooled:76",
+  "target": {
+    "id": "98d7b4956848526d",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "34070c46d5842b53",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "17202d87e2230541",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "1498bfe051cf3c99",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 50,
+          "kind": "Spread",
+          "operand": 0,
+          "value": 6,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 1,
+      "ruby": 55
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 1,
+    "ruby": 55
+  },
+  "nodes": 56
+}

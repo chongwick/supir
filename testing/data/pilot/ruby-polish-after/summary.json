@@ -1,0 +1,3983 @@
+{
+ "meta": {
+  "run": "ruby-polish-after",
+  "seed": 7,
+  "timeout": 5.0,
+  "modes": [
+   "default"
+  ],
+  "arms": [
+   "pooled",
+   "native:php",
+   "native:js",
+   "native:ruby",
+   "seed"
+  ],
+  "jobs": 12,
+  "corpus": {
+   "php": 9208,
+   "js": 25915,
+   "ruby": 10806
+  },
+  "weights": {
+   "ruby/spec": 0.2,
+   "js/webkit": 0.4
+  },
+  "lost": [],
+  "seconds": 103.3
+ },
+ "arms": [
+  {
+   "arm": "pooled",
+   "target": "php",
+   "mode": "default",
+   "candidates": 600,
+   "mutate_failures": 0,
+   "load_failures": 2,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 598,
+   "syntax_valid": 598,
+   "syntax_valid_percent": 100.0,
+   "runs": 598,
+   "status": {
+    "ok": 348,
+    "error": 247,
+    "timeout": 3,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 58.2,
+    "error": 41.3,
+    "timeout": 0.5,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 4.0,
+   "error_classes": 82,
+   "median_bytes": 5152.0
+  },
+  {
+   "arm": "pooled",
+   "target": "js",
+   "mode": "default",
+   "candidates": 600,
+   "mutate_failures": 0,
+   "load_failures": 2,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 598,
+   "syntax_valid": 598,
+   "syntax_valid_percent": 100.0,
+   "runs": 598,
+   "status": {
+    "ok": 486,
+    "error": 107,
+    "timeout": 5,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 81.3,
+    "error": 17.9,
+    "timeout": 0.8,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 3.1,
+   "error_classes": 54,
+   "median_bytes": 1957.0
+  },
+  {
+   "arm": "pooled",
+   "target": "ruby",
+   "mode": "default",
+   "candidates": 600,
+   "mutate_failures": 0,
+   "load_failures": 2,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 598,
+   "syntax_valid": 598,
+   "syntax_valid_percent": 100.0,
+   "runs": 598,
+   "status": {
+    "ok": 432,
+    "error": 160,
+    "timeout": 5,
+    "crash": 1,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 72.2,
+    "error": 26.8,
+    "timeout": 0.8,
+    "crash": 0.2,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 3.6,
+   "error_classes": 75,
+   "median_bytes": 4431.5
+  },
+  {
+   "arm": "native:php",
+   "target": "php",
+   "mode": "default",
+   "candidates": 200,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 200,
+   "syntax_valid": 200,
+   "syntax_valid_percent": 100.0,
+   "runs": 200,
+   "status": {
+    "ok": 125,
+    "error": 74,
+    "timeout": 1,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 62.5,
+    "error": 37.0,
+    "timeout": 0.5,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.7,
+   "error_classes": 30,
+   "median_bytes": 5015.0
+  },
+  {
+   "arm": "native:php",
+   "target": "js",
+   "mode": "default",
+   "candidates": 200,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 200,
+   "syntax_valid": 200,
+   "syntax_valid_percent": 100.0,
+   "runs": 200,
+   "status": {
+    "ok": 184,
+    "error": 15,
+    "timeout": 1,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 92.0,
+    "error": 7.5,
+    "timeout": 0.5,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 3.8,
+   "error_classes": 14,
+   "median_bytes": 2129.0
+  },
+  {
+   "arm": "native:php",
+   "target": "ruby",
+   "mode": "default",
+   "candidates": 200,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 200,
+   "syntax_valid": 200,
+   "syntax_valid_percent": 100.0,
+   "runs": 200,
+   "status": {
+    "ok": 185,
+    "error": 14,
+    "timeout": 1,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 92.5,
+    "error": 7.0,
+    "timeout": 0.5,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 3.7,
+   "error_classes": 10,
+   "median_bytes": 5264.0
+  },
+  {
+   "arm": "native:js",
+   "target": "php",
+   "mode": "default",
+   "candidates": 200,
+   "mutate_failures": 0,
+   "load_failures": 2,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 198,
+   "syntax_valid": 198,
+   "syntax_valid_percent": 100.0,
+   "runs": 198,
+   "status": {
+    "ok": 113,
+    "error": 85,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 57.1,
+    "error": 42.9,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.9,
+   "error_classes": 42,
+   "median_bytes": 5413.0
+  },
+  {
+   "arm": "native:js",
+   "target": "js",
+   "mode": "default",
+   "candidates": 200,
+   "mutate_failures": 0,
+   "load_failures": 2,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 198,
+   "syntax_valid": 198,
+   "syntax_valid_percent": 100.0,
+   "runs": 198,
+   "status": {
+    "ok": 115,
+    "error": 83,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 58.1,
+    "error": 41.9,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.9,
+   "error_classes": 41,
+   "median_bytes": 2024.0
+  },
+  {
+   "arm": "native:js",
+   "target": "ruby",
+   "mode": "default",
+   "candidates": 200,
+   "mutate_failures": 0,
+   "load_failures": 2,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 198,
+   "syntax_valid": 198,
+   "syntax_valid_percent": 100.0,
+   "runs": 198,
+   "status": {
+    "ok": 159,
+    "error": 38,
+    "timeout": 1,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 80.3,
+    "error": 19.2,
+    "timeout": 0.5,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 5.5,
+   "error_classes": 30,
+   "median_bytes": 5941.0
+  },
+  {
+   "arm": "native:ruby",
+   "target": "php",
+   "mode": "default",
+   "candidates": 200,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 200,
+   "syntax_valid": 200,
+   "syntax_valid_percent": 100.0,
+   "runs": 200,
+   "status": {
+    "ok": 130,
+    "error": 67,
+    "timeout": 2,
+    "crash": 1,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 65.0,
+    "error": 33.5,
+    "timeout": 1.0,
+    "crash": 0.5,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.6,
+   "error_classes": 24,
+   "median_bytes": 4950.0
+  },
+  {
+   "arm": "native:ruby",
+   "target": "js",
+   "mode": "default",
+   "candidates": 200,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 200,
+   "syntax_valid": 200,
+   "syntax_valid_percent": 100.0,
+   "runs": 200,
+   "status": {
+    "ok": 189,
+    "error": 8,
+    "timeout": 3,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 94.5,
+    "error": 4.0,
+    "timeout": 1.5,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 3.2,
+   "error_classes": 6,
+   "median_bytes": 1637.5
+  },
+  {
+   "arm": "native:ruby",
+   "target": "ruby",
+   "mode": "default",
+   "candidates": 200,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 200,
+   "syntax_valid": 200,
+   "syntax_valid_percent": 100.0,
+   "runs": 200,
+   "status": {
+    "ok": 100,
+    "error": 98,
+    "timeout": 2,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 50.0,
+    "error": 49.0,
+    "timeout": 1.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.9,
+   "error_classes": 32,
+   "median_bytes": 604.5
+  },
+  {
+   "arm": "seed",
+   "target": "php",
+   "mode": "default",
+   "candidates": 600,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 600,
+   "syntax_valid": 600,
+   "syntax_valid_percent": 100.0,
+   "runs": 600,
+   "status": {
+    "ok": 450,
+    "error": 147,
+    "timeout": 1,
+    "crash": 2,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 75.0,
+    "error": 24.5,
+    "timeout": 0.2,
+    "crash": 0.3,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 3.5,
+   "error_classes": 50,
+   "median_bytes": 4956.5
+  },
+  {
+   "arm": "seed",
+   "target": "js",
+   "mode": "default",
+   "candidates": 600,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 600,
+   "syntax_valid": 600,
+   "syntax_valid_percent": 100.0,
+   "runs": 600,
+   "status": {
+    "ok": 548,
+    "error": 44,
+    "timeout": 8,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 91.3,
+    "error": 7.3,
+    "timeout": 1.3,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 2.3,
+   "error_classes": 35,
+   "median_bytes": 1709.0
+  },
+  {
+   "arm": "seed",
+   "target": "ruby",
+   "mode": "default",
+   "candidates": 600,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 600,
+   "syntax_valid": 600,
+   "syntax_valid_percent": 100.0,
+   "runs": 600,
+   "status": {
+    "ok": 542,
+    "error": 52,
+    "timeout": 5,
+    "crash": 1,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 90.3,
+    "error": 8.7,
+    "timeout": 0.8,
+    "crash": 0.2,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 2.4,
+   "error_classes": 35,
+   "median_bytes": 2868.5
+  }
+ ],
+ "origin_mix": [
+  {
+   "group": "single origin",
+   "target": "php",
+   "candidates": 196,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 196,
+   "syntax_valid": 196,
+   "syntax_valid_percent": 100.0,
+   "runs": 196,
+   "status": {
+    "ok": 119,
+    "error": 75,
+    "timeout": 2,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 60.7,
+    "error": 38.3,
+    "timeout": 1.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.8,
+   "error_classes": 32,
+   "median_bytes": 5068.0
+  },
+  {
+   "group": "single origin",
+   "target": "js",
+   "candidates": 196,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 196,
+   "syntax_valid": 196,
+   "syntax_valid_percent": 100.0,
+   "runs": 196,
+   "status": {
+    "ok": 159,
+    "error": 34,
+    "timeout": 3,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 81.1,
+    "error": 17.3,
+    "timeout": 1.5,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 5.5,
+   "error_classes": 22,
+   "median_bytes": 1885.5
+  },
+  {
+   "group": "single origin",
+   "target": "ruby",
+   "candidates": 196,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 196,
+   "syntax_valid": 196,
+   "syntax_valid_percent": 100.0,
+   "runs": 196,
+   "status": {
+    "ok": 157,
+    "error": 36,
+    "timeout": 3,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 80.1,
+    "error": 18.4,
+    "timeout": 1.5,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 5.6,
+   "error_classes": 27,
+   "median_bytes": 3893.0
+  },
+  {
+   "group": "two origins",
+   "target": "php",
+   "candidates": 322,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 322,
+   "syntax_valid": 322,
+   "syntax_valid_percent": 100.0,
+   "runs": 322,
+   "status": {
+    "ok": 185,
+    "error": 136,
+    "timeout": 1,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 57.5,
+    "error": 42.2,
+    "timeout": 0.3,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 5.4,
+   "error_classes": 60,
+   "median_bytes": 5219.0
+  },
+  {
+   "group": "two origins",
+   "target": "js",
+   "candidates": 322,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 322,
+   "syntax_valid": 322,
+   "syntax_valid_percent": 100.0,
+   "runs": 322,
+   "status": {
+    "ok": 262,
+    "error": 58,
+    "timeout": 2,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 81.4,
+    "error": 18.0,
+    "timeout": 0.6,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 4.3,
+   "error_classes": 39,
+   "median_bytes": 1970.0
+  },
+  {
+   "group": "two origins",
+   "target": "ruby",
+   "candidates": 322,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 322,
+   "syntax_valid": 322,
+   "syntax_valid_percent": 100.0,
+   "runs": 322,
+   "status": {
+    "ok": 219,
+    "error": 100,
+    "timeout": 2,
+    "crash": 1,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 68.0,
+    "error": 31.1,
+    "timeout": 0.6,
+    "crash": 0.3,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 5.1,
+   "error_classes": 50,
+   "median_bytes": 4643.5
+  },
+  {
+   "group": "three origins",
+   "target": "php",
+   "candidates": 80,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 80,
+   "syntax_valid": 80,
+   "syntax_valid_percent": 100.0,
+   "runs": 80,
+   "status": {
+    "ok": 44,
+    "error": 36,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 55.0,
+    "error": 45.0,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 10.9,
+   "error_classes": 17,
+   "median_bytes": 5153.5
+  },
+  {
+   "group": "three origins",
+   "target": "js",
+   "candidates": 80,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 80,
+   "syntax_valid": 80,
+   "syntax_valid_percent": 100.0,
+   "runs": 80,
+   "status": {
+    "ok": 65,
+    "error": 15,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 81.2,
+    "error": 18.8,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 8.6,
+   "error_classes": 11,
+   "median_bytes": 2041.0
+  },
+  {
+   "group": "three origins",
+   "target": "ruby",
+   "candidates": 80,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 80,
+   "syntax_valid": 80,
+   "syntax_valid_percent": 100.0,
+   "runs": 80,
+   "status": {
+    "ok": 56,
+    "error": 24,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 70.0,
+    "error": 30.0,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 10.0,
+   "error_classes": 16,
+   "median_bytes": 4838.5
+  }
+ ],
+ "program_language": [
+  {
+   "group": "php",
+   "target": "php",
+   "candidates": 184,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 184,
+   "syntax_valid": 184,
+   "syntax_valid_percent": 100.0,
+   "runs": 184,
+   "status": {
+    "ok": 100,
+    "error": 83,
+    "timeout": 1,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 54.3,
+    "error": 45.1,
+    "timeout": 0.5,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 7.2,
+   "error_classes": 36,
+   "median_bytes": 5063.5
+  },
+  {
+   "group": "php",
+   "target": "js",
+   "candidates": 184,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 184,
+   "syntax_valid": 184,
+   "syntax_valid_percent": 100.0,
+   "runs": 184,
+   "status": {
+    "ok": 159,
+    "error": 23,
+    "timeout": 2,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 86.4,
+    "error": 12.5,
+    "timeout": 1.1,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 5.0,
+   "error_classes": 15,
+   "median_bytes": 2084.0
+  },
+  {
+   "group": "php",
+   "target": "ruby",
+   "candidates": 184,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 184,
+   "syntax_valid": 184,
+   "syntax_valid_percent": 100.0,
+   "runs": 184,
+   "status": {
+    "ok": 159,
+    "error": 23,
+    "timeout": 2,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 86.4,
+    "error": 12.5,
+    "timeout": 1.1,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 5.0,
+   "error_classes": 14,
+   "median_bytes": 5077.5
+  },
+  {
+   "group": "js",
+   "target": "php",
+   "candidates": 198,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 198,
+   "syntax_valid": 198,
+   "syntax_valid_percent": 100.0,
+   "runs": 198,
+   "status": {
+    "ok": 113,
+    "error": 84,
+    "timeout": 1,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 57.1,
+    "error": 42.4,
+    "timeout": 0.5,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.9,
+   "error_classes": 45,
+   "median_bytes": 5377.0
+  },
+  {
+   "group": "js",
+   "target": "js",
+   "candidates": 198,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 198,
+   "syntax_valid": 198,
+   "syntax_valid_percent": 100.0,
+   "runs": 198,
+   "status": {
+    "ok": 136,
+    "error": 61,
+    "timeout": 1,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 68.7,
+    "error": 30.8,
+    "timeout": 0.5,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.5,
+   "error_classes": 35,
+   "median_bytes": 1952.0
+  },
+  {
+   "group": "js",
+   "target": "ruby",
+   "candidates": 198,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 198,
+   "syntax_valid": 198,
+   "syntax_valid_percent": 100.0,
+   "runs": 198,
+   "status": {
+    "ok": 148,
+    "error": 47,
+    "timeout": 3,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 74.7,
+    "error": 23.7,
+    "timeout": 1.5,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.1,
+   "error_classes": 34,
+   "median_bytes": 6000.5
+  },
+  {
+   "group": "ruby",
+   "target": "php",
+   "candidates": 216,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 216,
+   "syntax_valid": 216,
+   "syntax_valid_percent": 100.0,
+   "runs": 216,
+   "status": {
+    "ok": 135,
+    "error": 80,
+    "timeout": 1,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 62.5,
+    "error": 37.0,
+    "timeout": 0.5,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.5,
+   "error_classes": 27,
+   "median_bytes": 5006.5
+  },
+  {
+   "group": "ruby",
+   "target": "js",
+   "candidates": 216,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 216,
+   "syntax_valid": 216,
+   "syntax_valid_percent": 100.0,
+   "runs": 216,
+   "status": {
+    "ok": 191,
+    "error": 23,
+    "timeout": 2,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 88.4,
+    "error": 10.6,
+    "timeout": 0.9,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 4.3,
+   "error_classes": 17,
+   "median_bytes": 1867.5
+  },
+  {
+   "group": "ruby",
+   "target": "ruby",
+   "candidates": 216,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 216,
+   "syntax_valid": 216,
+   "syntax_valid_percent": 100.0,
+   "runs": 216,
+   "status": {
+    "ok": 125,
+    "error": 90,
+    "timeout": 0,
+    "crash": 1,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 57.9,
+    "error": 41.7,
+    "timeout": 0.0,
+    "crash": 0.5,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.6,
+   "error_classes": 37,
+   "median_bytes": 967.0
+  }
+ ],
+ "ablation": [
+  {
+   "target": "php",
+   "sample": 200,
+   "pooled": {
+    "candidates": 600,
+    "mutate_failures": 0,
+    "load_failures": 2,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 598,
+    "syntax_valid": 598,
+    "syntax_valid_percent": 100.0,
+    "runs": 598,
+    "status": {
+     "ok": 348,
+     "error": 247,
+     "timeout": 3,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 58.2,
+     "error": 41.3,
+     "timeout": 0.5,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 4.0,
+    "error_classes": 82,
+    "median_bytes": 5152.0,
+    "classes_in_sample": 47
+   },
+   "pooled_same_target": {
+    "candidates": 184,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 184,
+    "syntax_valid": 184,
+    "syntax_valid_percent": 100.0,
+    "runs": 184,
+    "status": {
+     "ok": 100,
+     "error": 83,
+     "timeout": 1,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 54.3,
+     "error": 45.1,
+     "timeout": 0.5,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 7.2,
+    "error_classes": 36,
+    "median_bytes": 5063.5,
+    "classes_in_sample": 36
+   },
+   "native": {
+    "candidates": 200,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 200,
+    "syntax_valid": 200,
+    "syntax_valid_percent": 100.0,
+    "runs": 200,
+    "status": {
+     "ok": 125,
+     "error": 74,
+     "timeout": 1,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 62.5,
+     "error": 37.0,
+     "timeout": 0.5,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 6.7,
+    "error_classes": 30,
+    "median_bytes": 5015.0,
+    "classes_in_sample": 30
+   }
+  },
+  {
+   "target": "js",
+   "sample": 200,
+   "pooled": {
+    "candidates": 600,
+    "mutate_failures": 0,
+    "load_failures": 2,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 598,
+    "syntax_valid": 598,
+    "syntax_valid_percent": 100.0,
+    "runs": 598,
+    "status": {
+     "ok": 486,
+     "error": 107,
+     "timeout": 5,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 81.3,
+     "error": 17.9,
+     "timeout": 0.8,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 3.1,
+    "error_classes": 54,
+    "median_bytes": 1957.0,
+    "classes_in_sample": 27
+   },
+   "pooled_same_target": {
+    "candidates": 198,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 198,
+    "syntax_valid": 198,
+    "syntax_valid_percent": 100.0,
+    "runs": 198,
+    "status": {
+     "ok": 136,
+     "error": 61,
+     "timeout": 1,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 68.7,
+     "error": 30.8,
+     "timeout": 0.5,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 6.5,
+    "error_classes": 35,
+    "median_bytes": 1952.0,
+    "classes_in_sample": 35
+   },
+   "native": {
+    "candidates": 200,
+    "mutate_failures": 0,
+    "load_failures": 2,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 198,
+    "syntax_valid": 198,
+    "syntax_valid_percent": 100.0,
+    "runs": 198,
+    "status": {
+     "ok": 115,
+     "error": 83,
+     "timeout": 0,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 58.1,
+     "error": 41.9,
+     "timeout": 0.0,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 6.9,
+    "error_classes": 41,
+    "median_bytes": 2024.0,
+    "classes_in_sample": 41
+   }
+  },
+  {
+   "target": "ruby",
+   "sample": 200,
+   "pooled": {
+    "candidates": 600,
+    "mutate_failures": 0,
+    "load_failures": 2,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 598,
+    "syntax_valid": 598,
+    "syntax_valid_percent": 100.0,
+    "runs": 598,
+    "status": {
+     "ok": 432,
+     "error": 160,
+     "timeout": 5,
+     "crash": 1,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 72.2,
+     "error": 26.8,
+     "timeout": 0.8,
+     "crash": 0.2,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 3.6,
+    "error_classes": 75,
+    "median_bytes": 4431.5,
+    "classes_in_sample": 33
+   },
+   "pooled_same_target": {
+    "candidates": 216,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 216,
+    "syntax_valid": 216,
+    "syntax_valid_percent": 100.0,
+    "runs": 216,
+    "status": {
+     "ok": 125,
+     "error": 90,
+     "timeout": 0,
+     "crash": 1,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 57.9,
+     "error": 41.7,
+     "timeout": 0.0,
+     "crash": 0.5,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 6.6,
+    "error_classes": 37,
+    "median_bytes": 967.0,
+    "classes_in_sample": 35
+   },
+   "native": {
+    "candidates": 200,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 200,
+    "syntax_valid": 200,
+    "syntax_valid_percent": 100.0,
+    "runs": 200,
+    "status": {
+     "ok": 100,
+     "error": 98,
+     "timeout": 2,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 50.0,
+     "error": 49.0,
+     "timeout": 1.0,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 6.9,
+    "error_classes": 32,
+    "median_bytes": 604.5,
+    "classes_in_sample": 32
+   }
+  }
+ ],
+ "errors": {
+  "php": {
+   "distinct": 149,
+   "total": 630,
+   "rows": [
+    {
+     "class": "TypeError: Argument type mismatch",
+     "count": 137,
+     "arms": {
+      "native": 52,
+      "pooled": 56,
+      "seed": 29
+     },
+     "details": [
+      [
+       "array_key_exists(): Argument #2 ($array) must be of type array, C given",
+       14
+      ],
+      [
+       "method_exists(): Argument #1 ($object_or_class) must be of type object|string, null given",
+       3
+      ],
+      [
+       "array_key_exists(): Argument #2 ($array) must be of type array, string given",
+       3
+      ]
+     ],
+     "example": "native:js-173"
+    },
+    {
+     "class": "TypeError: Unsupported operand types",
+     "count": 62,
+     "arms": {
+      "native": 20,
+      "pooled": 26,
+      "seed": 16
+     },
+     "details": [
+      [
+       "array << int",
+       8
+      ],
+      [
+       "string << string",
+       4
+      ],
+      [
+       "array << string",
+       3
+      ]
+     ],
+     "example": "pooled-363"
+    },
+    {
+     "class": "TypeError: Cannot access offset on string",
+     "count": 28,
+     "arms": {
+      "native": 12,
+      "pooled": 9,
+      "seed": 7
+     },
+     "details": [
+      [
+       "array",
+       23
+      ],
+      [
+       "string",
+       4
+      ],
+      [
+       "Test",
+       1
+      ]
+     ],
+     "example": "seed-113"
+    },
+    {
+     "class": "Error: Attempt to assign property on null",
+     "count": 25,
+     "arms": {
+      "native": 7,
+      "pooled": 9,
+      "seed": 9
+     },
+     "details": [
+      [
+       "\"p1\"",
+       6
+      ],
+      [
+       "\"x\"",
+       2
+      ],
+      [
+       "\"_private_u24\"",
+       2
+      ]
+     ],
+     "example": "pooled-471"
+    },
+    {
+     "class": "Error: Call to undefined method",
+     "count": 23,
+     "arms": {
+      "native": 3,
+      "pooled": 10,
+      "seed": 10
+     },
+     "details": [
+      [
+       "ReflectionClass::newLazyGhost",
+       9
+      ],
+      [
+       "C::method",
+       4
+      ],
+      [
+       "ReflectionClass::newLazyProxy",
+       3
+      ]
+     ],
+     "example": "pooled-513"
+    },
+    {
+     "class": "Error: Cannot use object as array",
+     "count": 22,
+     "arms": {
+      "native": 7,
+      "pooled": 8,
+      "seed": 7
+     },
+     "details": [
+      [
+       "stdClass",
+       17
+      ],
+      [
+       "OverloadedArray",
+       2
+      ],
+      [
+       "Test",
+       1
+      ]
+     ],
+     "example": "native:js-166"
+    },
+    {
+     "class": "Error: Undeclared static property",
+     "count": 17,
+     "arms": {
+      "native": 3,
+      "pooled": 5,
+      "seed": 9
+     },
+     "details": [
+      [
+       "C::$prototype",
+       9
+      ],
+      [
+       "C::$method",
+       6
+      ],
+      [
+       "SubClass::$prototype",
+       1
+      ]
+     ],
+     "example": "seed-572"
+    },
+    {
+     "class": "ValueError: Argument value rejected",
+     "count": 17,
+     "arms": {
+      "native": 9,
+      "pooled": 8
+     },
+     "details": [
+      [
+       "array_fill(): Argument #2 ($count) must be greater than or equal to 0",
+       3
+      ],
+      [
+       "strpos(): Argument #3 ($offset) must be contained in argument #1 ($haystack)",
+       1
+      ],
+      [
+       "mb_strtoupper(): Argument #2 ($encoding) must be a valid encoding, \"\" given",
+       1
+      ]
+     ],
+     "example": "pooled-441"
+    },
+    {
+     "class": "Error: Value of type null is not callable",
+     "count": 15,
+     "arms": {
+      "native": 4,
+      "pooled": 6,
+      "seed": 5
+     },
+     "details": [
+      [
+       "Value of type null is not callable",
+       15
+      ]
+     ],
+     "example": "native:ruby-29"
+    },
+    {
+     "class": "TypeError: Illegal offset type",
+     "count": 15,
+     "arms": {
+      "native": 6,
+      "pooled": 6,
+      "seed": 3
+     },
+     "details": [
+      [
+       "Illegal offset type",
+       15
+      ]
+     ],
+     "example": "seed-49"
+    },
+    {
+     "class": "Fatal error: Allowed memory size exhausted",
+     "count": 14,
+     "arms": {
+      "native": 9,
+      "pooled": 5
+     },
+     "details": [],
+     "example": "native:js-32"
+    },
+    {
+     "class": "Error: Call to a member function on string",
+     "count": 11,
+     "arms": {
+      "native": 4,
+      "pooled": 4,
+      "seed": 3
+     },
+     "details": [
+      [
+       "method",
+       6
+      ],
+      [
+       "getMessage",
+       2
+      ],
+      [
+       "ZW__x200c_NJ",
+       1
+      ]
+     ],
+     "example": "pooled-269"
+    },
+    {
+     "class": "ReflectionException: Class X does not exist",
+     "count": 11,
+     "arms": {
+      "native": 5,
+      "pooled": 6
+     },
+     "details": [
+      [
+       "Class \"x\" does not exist",
+       2
+      ],
+      [
+       "Class \"C\" does not exist",
+       2
+      ],
+      [
+       "Class \"Test\" does not exist",
+       2
+      ]
+     ],
+     "example": "pooled-296"
+    },
+    {
+     "class": "TypeError: Argument value rejected",
+     "count": 11,
+     "arms": {
+      "native": 3,
+      "pooled": 6,
+      "seed": 2
+     },
+     "details": [
+      [
+       "Fiber::__construct(): Argument #1 ($callback) must be a valid callback, no array or string given",
+       2
+      ],
+      [
+       "set_error_handler(): Argument #1 ($callback) must be a valid callback or null, class C does not have a method \"eldnaHrorre\"",
+       1
+      ],
+      [
+       "set_error_handler(): Argument #1 ($callback) must be a valid callback or null, no array or string given",
+       1
+      ]
+     ],
+     "example": "native:php-60"
+    },
+    {
+     "class": "Error: Call to a member function on null",
+     "count": 10,
+     "arms": {
+      "native": 4,
+      "pooled": 3,
+      "seed": 3
+     },
+     "details": [
+      [
+       "getName",
+       4
+      ],
+      [
+       "getCase",
+       1
+      ],
+      [
+       "getFile",
+       1
+      ]
+     ],
+     "example": "native:php-46"
+    }
+   ]
+  },
+  "js": {
+   "distinct": 111,
+   "total": 274,
+   "rows": [
+    {
+     "class": "TypeError: x is not a function",
+     "count": 31,
+     "arms": {
+      "native": 13,
+      "pooled": 16,
+      "seed": 2
+     },
+     "details": [
+      [
+       "vN",
+       4
+      ],
+      [
+       "null",
+       3
+      ],
+      [
+       "object",
+       3
+      ]
+     ],
+     "example": "native:js-166"
+    },
+    {
+     "class": "ReferenceError: x is not defined",
+     "count": 20,
+     "arms": {
+      "native": 9,
+      "pooled": 6,
+      "seed": 5
+     },
+     "details": [
+      [
+       "Realm",
+       4
+      ],
+      [
+       "x",
+       3
+      ],
+      [
+       "Sandbox",
+       3
+      ]
+     ],
+     "example": "native:php-46"
+    },
+    {
+     "class": "timeout",
+     "count": 17,
+     "arms": {
+      "native": 4,
+      "pooled": 5,
+      "seed": 8
+     },
+     "details": [],
+     "example": "seed-191"
+    },
+    {
+     "class": "TypeError: x is not iterable",
+     "count": 14,
+     "arms": {
+      "native": 6,
+      "pooled": 8
+     },
+     "details": [
+      [
+       "undefined",
+       5
+      ],
+      [
+       "object",
+       3
+      ],
+      [
+       "object null",
+       3
+      ]
+     ],
+     "example": "native:ruby-157"
+    },
+    {
+     "class": "TypeError: Cannot read properties of null",
+     "count": 10,
+     "arms": {
+      "native": 2,
+      "pooled": 7,
+      "seed": 1
+     },
+     "details": [
+      [
+       "'push'",
+       2
+      ],
+      [
+       "'length'",
+       1
+      ],
+      [
+       "'foo'",
+       1
+      ]
+     ],
+     "example": "pooled-288"
+    },
+    {
+     "class": "uncaught non-Error value",
+     "count": 10,
+     "arms": {
+      "native": 4,
+      "pooled": 3,
+      "seed": 3
+     },
+     "details": [
+      [
+       "'this' had incorrect value!",
+       3
+      ],
+      [
+       "null",
+       2
+      ],
+      [
+       "TrueBranch",
+       1
+      ]
+     ],
+     "example": "native:js-175"
+    },
+    {
+     "class": "Error",
+     "count": 9,
+     "arms": {
+      "native": 5,
+      "pooled": 3,
+      "seed": 1
+     },
+     "details": [],
+     "example": "native:js-101"
+    },
+    {
+     "class": "RangeError: Invalid array length",
+     "count": 9,
+     "arms": {
+      "native": 3,
+      "pooled": 5,
+      "seed": 1
+     },
+     "details": [
+      [
+       "Invalid array length",
+       9
+      ]
+     ],
+     "example": "pooled-490"
+    },
+    {
+     "class": "RangeError: Maximum call stack size exceeded",
+     "count": 9,
+     "arms": {
+      "native": 4,
+      "pooled": 4,
+      "seed": 1
+     },
+     "details": [
+      [
+       "Maximum call stack size exceeded",
+       9
+      ]
+     ],
+     "example": "pooled-285"
+    },
+    {
+     "class": "TypeError: Cannot set properties of null",
+     "count": 8,
+     "arms": {
+      "native": 3,
+      "pooled": 4,
+      "seed": 1
+     },
+     "details": [
+      [
+       "'bar'",
+       1
+      ],
+      [
+       "'prototype'",
+       1
+      ],
+      [
+       "'baz'",
+       1
+      ]
+     ],
+     "example": "native:js-54"
+    },
+    {
+     "class": "Error: #N: pN === N. Actual: pN ===null",
+     "count": 5,
+     "arms": {
+      "native": 1,
+      "pooled": 2,
+      "seed": 2
+     },
+     "details": [
+      [
+       "#1: p1 === 1. Actual: p1 ===null",
+       5
+      ]
+     ],
+     "example": "pooled-17"
+    },
+    {
+     "class": "TypeError: x is not a constructor",
+     "count": 5,
+     "arms": {
+      "native": 5
+     },
+     "details": [
+      [
+       "vN",
+       4
+      ],
+      [
+       "null",
+       1
+      ]
+     ],
+     "example": "native:js-82"
+    },
+    {
+     "class": "SyntaxError: Private field X must be declared in an enclosing class",
+     "count": 4,
+     "arms": {
+      "native": 2,
+      "pooled": 1,
+      "seed": 1
+     },
+     "details": [
+      [
+       "Private field '#x' must be declared in an enclosing class",
+       4
+      ]
+     ],
+     "example": "native:php-75"
+    },
+    {
+     "class": "TypeError: Cannot read properties of undefined",
+     "count": 4,
+     "arms": {
+      "native": 4
+     },
+     "details": [
+      [
+       "'name'",
+       2
+      ],
+      [
+       "'map'",
+       1
+      ],
+      [
+       "'length'",
+       1
+      ]
+     ],
+     "example": "native:js-3"
+    },
+    {
+     "class": "TypeError: Reflect.has called on non-object",
+     "count": 4,
+     "arms": {
+      "native": 1,
+      "pooled": 2,
+      "seed": 1
+     },
+     "details": [
+      [
+       "Reflect.has called on non-object",
+       4
+      ]
+     ],
+     "example": "seed-558"
+    }
+   ]
+  },
+  "ruby": {
+   "distinct": 147,
+   "total": 378,
+   "rows": [
+    {
+     "class": "NoMethodError: undefined method",
+     "count": 103,
+     "arms": {
+      "native": 46,
+      "pooled": 49,
+      "seed": 8
+     },
+     "details": [
+      [
+       "join for an instance of Ractor",
+       6
+      ],
+      [
+       "m for an instance of Object",
+       5
+      ],
+      [
+       "value for an instance of Ractor",
+       5
+      ]
+     ],
+     "example": "native:ruby-158"
+    },
+    {
+     "class": "TypeError: no implicit conversion",
+     "count": 17,
+     "arms": {
+      "native": 9,
+      "pooled": 8
+     },
+     "details": [
+      [
+       "Integer into String",
+       5
+      ],
+      [
+       "Array into String",
+       2
+      ],
+      [
+       "Float into String",
+       2
+      ]
+     ],
+     "example": "native:ruby-177"
+    },
+    {
+     "class": "StandardError: StandardError",
+     "count": 15,
+     "arms": {
+      "native": 5,
+      "pooled": 6,
+      "seed": 4
+     },
+     "details": [
+      [
+       "StandardError",
+       15
+      ]
+     ],
+     "example": "native:js-101"
+    },
+    {
+     "class": "timeout",
+     "count": 14,
+     "arms": {
+      "native": 4,
+      "pooled": 5,
+      "seed": 5
+     },
+     "details": [],
+     "example": "native:ruby-108"
+    },
+    {
+     "class": "SeqThrown: thrown value",
+     "count": 13,
+     "arms": {
+      "native": 4,
+      "pooled": 7,
+      "seed": 2
+     },
+     "details": [
+      [
+       "thrown value",
+       13
+      ]
+     ],
+     "example": "pooled-157"
+    },
+    {
+     "class": "ArgumentError: wrong number of arguments",
+     "count": 10,
+     "arms": {
+      "native": 2,
+      "pooled": 4,
+      "seed": 4
+     },
+     "details": [
+      [
+       "(given 1, expected 0)",
+       5
+      ],
+      [
+       "(given 2, expected 1)",
+       1
+      ],
+      [
+       "(given 0, expected 4..5)",
+       1
+      ]
+     ],
+     "example": "seed-311"
+    },
+    {
+     "class": "NameError: uninitialized constant",
+     "count": 9,
+     "arms": {
+      "native": 1,
+      "pooled": 5,
+      "seed": 3
+     },
+     "details": [
+      [
+       "Ractor::Port",
+       3
+      ],
+      [
+       "DefSpecNested",
+       2
+      ],
+      [
+       "RubyVM::Shape",
+       1
+      ]
+     ],
+     "example": "seed-467"
+    },
+    {
+     "class": "SystemStackError: stack level too deep",
+     "count": 9,
+     "arms": {
+      "native": 6,
+      "pooled": 3
+     },
+     "details": [
+      [
+       "stack level too deep",
+       9
+      ]
+     ],
+     "example": "native:ruby-6"
+    },
+    {
+     "class": "ArgumentError: invalid value",
+     "count": 7,
+     "arms": {
+      "native": 6,
+      "pooled": 1
+     },
+     "details": [
+      [
+       "for range",
+       6
+      ],
+      [
+       "for Float(): \"0x10Infinity1 0\"",
+       1
+      ]
+     ],
+     "example": "native:ruby-100"
+    },
+    {
+     "class": "NoMethodError: private method called",
+     "count": 6,
+     "arms": {
+      "native": 4,
+      "pooled": 1,
+      "seed": 1
+     },
+     "details": [
+      [
+       "s for an instance of Integer",
+       1
+      ],
+      [
+       "s for main",
+       1
+      ],
+      [
+       "b for main",
+       1
+      ]
+     ],
+     "example": "native:ruby-135"
+    },
+    {
+     "class": "TypeError: x can't be coerced into y",
+     "count": 5,
+     "arms": {
+      "native": 2,
+      "pooled": 3
+     },
+     "details": [
+      [
+       "Array can't be coerced into Float",
+       2
+      ],
+      [
+       "String can't be coerced into Float",
+       2
+      ],
+      [
+       "Array can't be coerced into Integer",
+       1
+      ]
+     ],
+     "example": "native:ruby-199"
+    },
+    {
+     "class": "JSON::ParserError: unexpected token at X",
+     "count": 4,
+     "arms": {
+      "native": 3,
+      "pooled": 1
+     },
+     "details": [
+      [
+       "unexpected token at 'dl'",
+       1
+      ],
+      [
+       "unexpected token at '{},{},{},{},{},{},{},{},{},{},{}'",
+       1
+      ],
+      [
+       "unexpected token at ''",
+       1
+      ]
+     ],
+     "example": "native:php-107"
+    },
+    {
+     "class": "StandardError: #N: pN === N. Actual: pN ===",
+     "count": 4,
+     "arms": {
+      "native": 1,
+      "pooled": 2,
+      "seed": 1
+     },
+     "details": [
+      [
+       "#1: p1 === 1. Actual: p1 ===",
+       4
+      ]
+     ],
+     "example": "pooled-17"
+    },
+    {
+     "class": "TypeError: can't convert",
+     "count": 4,
+     "arms": {
+      "native": 3,
+      "pooled": 1
+     },
+     "details": [
+      [
+       "B to Hash (B#to_hash gives Integer)",
+       1
+      ],
+      [
+       "String into an exact number",
+       1
+      ],
+      [
+       "Array into an exact number",
+       1
+      ]
+     ],
+     "example": "native:ruby-112"
+    },
+    {
+     "class": "TypeError: x is not a symbol",
+     "count": 4,
+     "arms": {
+      "native": 2,
+      "pooled": 2
+     },
+     "details": [
+      [
+       "4",
+       1
+      ],
+      [
+       "#<Ractor:#1 running>",
+       1
+      ],
+      [
+       "#<Object:ADDR>",
+       1
+      ]
+     ],
+     "example": "native:ruby-193"
+    }
+   ]
+  }
+ },
+ "builtins": [
+  {
+   "origin": "php",
+   "target": "js",
+   "rewritten": 2897,
+   "unmapped": 407,
+   "distinct_unmapped": 146,
+   "coverage_percent": 87.7,
+   "top": [
+    [
+     "new ReflectionClass",
+     28
+    ],
+    [
+     "version_compare",
+     17
+    ],
+    [
+     ".getAttributes",
+     13
+    ],
+    [
+     ".getName",
+     12
+    ],
+    [
+     "new ReflectionProperty",
+     12
+    ],
+    [
+     "new ReflectionFunction",
+     11
+    ],
+    [
+     ".getFloat",
+     10
+    ],
+    [
+     ".getProperty",
+     9
+    ],
+    [
+     "new ReflectionMethod",
+     9
+    ],
+    [
+     "new ReflectionObject",
+     9
+    ],
+    [
+     ".newLazyGhost",
+     8
+    ],
+    [
+     ".skipLazyInitialization",
+     7
+    ],
+    [
+     "func_num_args",
+     7
+    ],
+    [
+     "y",
+     7
+    ],
+    [
+     ".__construct",
+     6
+    ],
+    [
+     ".getParameters",
+     5
+    ],
+    [
+     ".getStaticPropertyValue",
+     5
+    ],
+    [
+     ".invoke",
+     5
+    ],
+    [
+     ".newInstance",
+     5
+    ],
+    [
+     ".newLazyProxy",
+     5
+    ],
+    [
+     "Test",
+     5
+    ],
+    [
+     "mb_ereg_search",
+     5
+    ],
+    [
+     "preg_grep",
+     5
+    ],
+    [
+     "preg_replace_callback_array",
+     5
+    ],
+    [
+     "strtok",
+     5
+    ],
+    [
+     ".getMicrosecond",
+     4
+    ],
+    [
+     ".getTarget",
+     4
+    ],
+    [
+     ".isPromoted",
+     4
+    ],
+    [
+     ".isRepeated",
+     4
+    ],
+    [
+     ".isUninitializedLazyObject",
+     4
+    ]
+   ]
+  },
+  {
+   "origin": "php",
+   "target": "ruby",
+   "rewritten": 2884,
+   "unmapped": 408,
+   "distinct_unmapped": 147,
+   "coverage_percent": 87.6,
+   "top": [
+    [
+     "new ReflectionClass",
+     28
+    ],
+    [
+     "version_compare",
+     17
+    ],
+    [
+     ".getAttributes",
+     13
+    ],
+    [
+     ".getName",
+     12
+    ],
+    [
+     "new ReflectionProperty",
+     12
+    ],
+    [
+     "new ReflectionFunction",
+     11
+    ],
+    [
+     ".getFloat",
+     10
+    ],
+    [
+     ".getProperty",
+     9
+    ],
+    [
+     "new ReflectionMethod",
+     9
+    ],
+    [
+     "new ReflectionObject",
+     9
+    ],
+    [
+     ".newLazyGhost",
+     8
+    ],
+    [
+     ".skipLazyInitialization",
+     7
+    ],
+    [
+     "func_num_args",
+     7
+    ],
+    [
+     "y",
+     7
+    ],
+    [
+     ".__construct",
+     6
+    ],
+    [
+     ".getParameters",
+     5
+    ],
+    [
+     ".getStaticPropertyValue",
+     5
+    ],
+    [
+     ".invoke",
+     5
+    ],
+    [
+     ".newInstance",
+     5
+    ],
+    [
+     ".newLazyProxy",
+     5
+    ],
+    [
+     "Test",
+     5
+    ],
+    [
+     "mb_ereg_search",
+     5
+    ],
+    [
+     "preg_grep",
+     5
+    ],
+    [
+     "preg_replace_callback_array",
+     5
+    ],
+    [
+     "strtok",
+     5
+    ],
+    [
+     ".getMicrosecond",
+     4
+    ],
+    [
+     ".getTarget",
+     4
+    ],
+    [
+     ".isPromoted",
+     4
+    ],
+    [
+     ".isRepeated",
+     4
+    ],
+    [
+     ".isUninitializedLazyObject",
+     4
+    ]
+   ]
+  },
+  {
+   "origin": "js",
+   "target": "php",
+   "rewritten": 2021,
+   "unmapped": 211,
+   "distinct_unmapped": 76,
+   "coverage_percent": 90.5,
+   "top": [
+    [
+     ".disposeAsync",
+     19
+    ],
+    [
+     "new AsyncDisposableStack",
+     19
+    ],
+    [
+     "w",
+     16
+    ],
+    [
+     ".defer",
+     14
+    ],
+    [
+     "y",
+     11
+    ],
+    [
+     ".use",
+     9
+    ],
+    [
+     "x",
+     9
+    ],
+    [
+     "unresolvableReference",
+     8
+    ],
+    [
+     "u",
+     6
+    ],
+    [
+     ".evaluate",
+     4
+    ],
+    [
+     ".split",
+     3
+    ],
+    [
+     ".x",
+     3
+    ],
+    [
+     "Function",
+     3
+    ],
+    [
+     "Math.sumPrecise",
+     3
+    ],
+    [
+     "a",
+     3
+    ],
+    [
+     "p1",
+     3
+    ],
+    [
+     ".adopt",
+     2
+    ],
+    [
+     ".move",
+     2
+    ],
+    [
+     ".register",
+     2
+    ],
+    [
+     ".unregister",
+     2
+    ],
+    [
+     "Math",
+     2
+    ],
+    [
+     "Math.clz32",
+     2
+    ],
+    [
+     "SuppressedError",
+     2
+    ],
+    [
+     "Symbol.asyncDispose",
+     2
+    ],
+    [
+     "f",
+     2
+    ],
+    [
+     "foo",
+     2
+    ],
+    [
+     "g",
+     2
+    ],
+    [
+     "globalThis.arguments",
+     2
+    ],
+    [
+     "new FinalizationRegistry",
+     2
+    ],
+    [
+     "p2",
+     2
+    ]
+   ]
+  },
+  {
+   "origin": "js",
+   "target": "ruby",
+   "rewritten": 2022,
+   "unmapped": 213,
+   "distinct_unmapped": 76,
+   "coverage_percent": 90.5,
+   "top": [
+    [
+     ".disposeAsync",
+     19
+    ],
+    [
+     "new AsyncDisposableStack",
+     19
+    ],
+    [
+     "w",
+     16
+    ],
+    [
+     ".defer",
+     14
+    ],
+    [
+     "y",
+     11
+    ],
+    [
+     ".use",
+     9
+    ],
+    [
+     "x",
+     9
+    ],
+    [
+     "unresolvableReference",
+     8
+    ],
+    [
+     "u",
+     6
+    ],
+    [
+     "a",
+     5
+    ],
+    [
+     ".evaluate",
+     4
+    ],
+    [
+     ".split",
+     3
+    ],
+    [
+     ".x",
+     3
+    ],
+    [
+     "Function",
+     3
+    ],
+    [
+     "Math.sumPrecise",
+     3
+    ],
+    [
+     "p1",
+     3
+    ],
+    [
+     ".adopt",
+     2
+    ],
+    [
+     ".move",
+     2
+    ],
+    [
+     ".register",
+     2
+    ],
+    [
+     ".unregister",
+     2
+    ],
+    [
+     "Math",
+     2
+    ],
+    [
+     "Math.clz32",
+     2
+    ],
+    [
+     "SuppressedError",
+     2
+    ],
+    [
+     "Symbol.asyncDispose",
+     2
+    ],
+    [
+     "f",
+     2
+    ],
+    [
+     "foo",
+     2
+    ],
+    [
+     "g",
+     2
+    ],
+    [
+     "globalThis.arguments",
+     2
+    ],
+    [
+     "new FinalizationRegistry",
+     2
+    ],
+    [
+     "p2",
+     2
+    ]
+   ]
+  },
+  {
+   "origin": "ruby",
+   "target": "php",
+   "rewritten": 3181,
+   "unmapped": 389,
+   "distinct_unmapped": 180,
+   "coverage_percent": 89.1,
+   "top": [
+    [
+     ".foo",
+     27
+    ],
+    [
+     ".define_singleton_method",
+     8
+    ],
+    [
+     "$a",
+     7
+    ],
+    [
+     ".eval",
+     7
+    ],
+    [
+     "define_method",
+     7
+    ],
+    [
+     ".bit_count",
+     6
+    ],
+    [
+     ".get_string",
+     6
+    ],
+    [
+     ".receive",
+     6
+    ],
+    [
+     ".gets",
+     5
+    ],
+    [
+     ".transfer",
+     5
+    ],
+    [
+     "IO::Buffer.size_of",
+     5
+    ],
+    [
+     "ObjectSpace.define_finalizer",
+     5
+    ],
+    [
+     "new ObjectSpace::WeakKeyMap",
+     5
+    ],
+    [
+     "new Ractor::Port",
+     5
+    ],
+    [
+     ".exclude_end?",
+     4
+    ],
+    [
+     ".feed",
+     4
+    ],
+    [
+     ".get_value",
+     4
+    ],
+    [
+     ".primitive_convert",
+     4
+    ],
+    [
+     ".set_value",
+     4
+    ],
+    [
+     ".sub!",
+     4
+    ],
+    [
+     ".wait",
+     4
+    ],
+    [
+     "IO.pipe",
+     4
+    ],
+    [
+     "Ractor.main",
+     4
+    ],
+    [
+     "Ractor.make_shareable",
+     4
+    ],
+    [
+     "RubyVM::Shape.of",
+     4
+    ],
+    [
+     "refine",
+     4
+    ],
+    [
+     "send",
+     4
+    ],
+    [
+     "$3",
+     3
+    ],
+    [
+     "$4",
+     3
+    ],
+    [
+     "$5",
+     3
+    ]
+   ]
+  },
+  {
+   "origin": "ruby",
+   "target": "js",
+   "rewritten": 3174,
+   "unmapped": 396,
+   "distinct_unmapped": 182,
+   "coverage_percent": 88.9,
+   "top": [
+    [
+     ".foo",
+     27
+    ],
+    [
+     ".define_singleton_method",
+     8
+    ],
+    [
+     "$a",
+     7
+    ],
+    [
+     ".eval",
+     7
+    ],
+    [
+     "define_method",
+     7
+    ],
+    [
+     ".bit_count",
+     6
+    ],
+    [
+     ".get_string",
+     6
+    ],
+    [
+     ".receive",
+     6
+    ],
+    [
+     "GC.disable",
+     6
+    ],
+    [
+     ".gets",
+     5
+    ],
+    [
+     ".transfer",
+     5
+    ],
+    [
+     "IO::Buffer.size_of",
+     5
+    ],
+    [
+     "ObjectSpace.define_finalizer",
+     5
+    ],
+    [
+     "new ObjectSpace::WeakKeyMap",
+     5
+    ],
+    [
+     "new Ractor::Port",
+     5
+    ],
+    [
+     ".exclude_end?",
+     4
+    ],
+    [
+     ".feed",
+     4
+    ],
+    [
+     ".get_value",
+     4
+    ],
+    [
+     ".primitive_convert",
+     4
+    ],
+    [
+     ".set_value",
+     4
+    ],
+    [
+     ".sub!",
+     4
+    ],
+    [
+     ".wait",
+     4
+    ],
+    [
+     "IO.pipe",
+     4
+    ],
+    [
+     "Ractor.main",
+     4
+    ],
+    [
+     "Ractor.make_shareable",
+     4
+    ],
+    [
+     "RubyVM::Shape.of",
+     4
+    ],
+    [
+     "refine",
+     4
+    ],
+    [
+     "send",
+     4
+    ],
+    [
+     "$3",
+     3
+    ],
+    [
+     "$4",
+     3
+    ]
+   ]
+  }
+ ],
+ "dialect": [
+  {
+   "target": "php",
+   "degraded": {
+    "total": 1407,
+    "top": [
+     [
+      "Block",
+      533
+     ],
+     [
+      "Range",
+      396
+     ],
+     [
+      "Symbol",
+      337
+     ],
+     [
+      "RegexLit",
+      89
+     ],
+     [
+      "TypeOf",
+      24
+     ]
+    ]
+   },
+   "pool": {
+    "total": 154,
+    "top": [
+     [
+      "Opaque",
+      149
+     ],
+     [
+      "BlockYield",
+      5
+     ]
+    ]
+   },
+   "null": {
+    "total": 318,
+    "top": [
+     [
+      "NativeHint",
+      318
+     ]
+    ]
+   },
+   "removed": {
+    "total": 175,
+    "top": [
+     [
+      "Symbol",
+      104
+     ],
+     [
+      "Range",
+      55
+     ],
+     [
+      "Block",
+      9
+     ],
+     [
+      "RegexLit",
+      5
+     ],
+     [
+      "Opaque",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "target": "js",
+   "degraded": {
+    "total": 1435,
+    "top": [
+     [
+      "Block",
+      531
+     ],
+     [
+      "Range",
+      444
+     ],
+     [
+      "Symbol",
+      333
+     ],
+     [
+      "MagicConst",
+      34
+     ],
+     [
+      "RefAssign",
+      24
+     ]
+    ]
+   },
+   "pool": {
+    "total": 161,
+    "top": [
+     [
+      "Opaque",
+      151
+     ],
+     [
+      "VarVar",
+      5
+     ],
+     [
+      "BlockYield",
+      5
+     ]
+    ]
+   },
+   "null": {
+    "total": 0,
+    "top": []
+   },
+   "removed": {
+    "total": 134,
+    "top": [
+     [
+      "Symbol",
+      108
+     ],
+     [
+      "Block",
+      11
+     ],
+     [
+      "Range",
+      7
+     ],
+     [
+      "Superglobal",
+      3
+     ],
+     [
+      "MagicConst",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "target": "ruby",
+   "degraded": {
+    "total": 152,
+    "top": [
+     [
+      "MagicConst",
+      34
+     ],
+     [
+      "RefAssign",
+      24
+     ],
+     [
+      "Superglobal",
+      23
+     ],
+     [
+      "TypeOf",
+      21
+     ],
+     [
+      "Isset",
+      18
+     ]
+    ]
+   },
+   "pool": {
+    "total": 231,
+    "top": [
+     [
+      "GenYield",
+      116
+     ],
+     [
+      "Opaque",
+      110
+     ],
+     [
+      "VarVar",
+      5
+     ]
+    ]
+   },
+   "null": {
+    "total": 317,
+    "top": [
+     [
+      "NativeHint",
+      317
+     ]
+    ]
+   },
+   "removed": {
+    "total": 10,
+    "top": [
+     [
+      "Superglobal",
+      3
+     ],
+     [
+      "TypeOf",
+      3
+     ],
+     [
+      "MagicConst",
+      2
+     ],
+     [
+      "RefAssign",
+      1
+     ],
+     [
+      "NativeHint",
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "depth": [
+  {
+   "arm": "pooled",
+   "target": "php",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "pooled",
+   "target": "js",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "pooled",
+   "target": "ruby",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:php",
+   "target": "php",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:php",
+   "target": "js",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:php",
+   "target": "ruby",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:js",
+   "target": "php",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:js",
+   "target": "js",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:js",
+   "target": "ruby",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:ruby",
+   "target": "php",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:ruby",
+   "target": "js",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:ruby",
+   "target": "ruby",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "seed",
+   "target": "php",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "seed",
+   "target": "js",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "seed",
+   "target": "ruby",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  }
+ ],
+ "syntax_failures": [],
+ "stage_failures": [
+  {
+   "stage": "load",
+   "target": "-",
+   "type": "FileNotFoundError",
+   "message": "X No such file or directory: X",
+   "count": 4,
+   "example": "native:js-52",
+   "file": "testing/data/pilot/bugs/load/ruby-polish-after-f129f246e1f5-0.json"
+  }
+ ],
+ "findings": [
+  {
+   "id": "pooled-474",
+   "target": "ruby",
+   "mode": "interp",
+   "seed": {
+    "id": "cbe7c9f98714ac3e",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+   },
+   "mutated": true,
+   "original": null,
+   "backtrace": [],
+   "bare": false,
+   "crashing_parents": [
+    "ruby/cbe7c9f98714ac3e"
+   ],
+   "directory": "testing/data/pilot/ruby-polish-after/crashes/ruby/ruby-bug-Segmentation-fault-at-ADDR-RB_FL_TEST_RAW-RB_FL_ANY_RAW-rb_array_len-ad9b46c2a2ea",
+   "kind": "crash",
+   "reproduced": "3 of 3",
+   "reproduces": true,
+   "signature": "ruby:bug:Segmentation fault at ADDR:RB_FL_TEST_RAW|RB_FL_ANY_RAW|rb_array_len",
+   "summary": "[BUG] Segmentation fault at 0x000000000000000f in RB_FL_TEST_RAW",
+   "survived_big_stack": true
+  },
+  {
+   "id": "seed-48",
+   "target": "php",
+   "mode": "interp",
+   "seed": {
+    "id": "607f3fb7f802f5b3",
+    "language": "php",
+    "source": "php/tests"
+   },
+   "mutated": false,
+   "original": "crash",
+   "backtrace": [
+    "libc.so.6+0x9cb84",
+    "zend_stack_push",
+    "php_output_handler_start",
+    "php_output_start_user",
+    "php8.2+0x2a0310",
+    "execute_ex",
+    "zend_call_function",
+    "php8.2+0x217d9c",
+    "zend_hash_apply",
+    "php_call_shutdown_functions",
+    "php_request_shutdown",
+    "php8.2+0x3f4080",
+    "php8.2+0x110ad4",
+    "libc.so.6+0x27744",
+    "__libc_start_main",
+    "_start"
+   ],
+   "bare": true,
+   "crashing_parents": null,
+   "directory": "testing/data/pilot/ruby-polish-after/crashes/php/php-SIGSEGV-native-zend_stack_push-php_output_handler_start-php_output_start_use-250c243afee6",
+   "kind": "crash",
+   "reproduced": "3 of 3",
+   "reproduces": true,
+   "signature": "php:SIGSEGV:native:zend_stack_push|php_output_handler_start|php_output_start_user",
+   "summary": "killed by SIGSEGV in zend_stack_push",
+   "survived_big_stack": true
+  },
+  {
+   "id": "seed-551",
+   "target": "ruby",
+   "mode": "interp",
+   "seed": {
+    "id": "9a14dcc4dfbf403b",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+   },
+   "mutated": false,
+   "original": "error",
+   "backtrace": [],
+   "bare": false,
+   "crashing_parents": null,
+   "directory": "testing/data/pilot/ruby-polish-after/crashes/ruby/ruby-bug-Segmentation-fault-at-ADDR-RB_FL_TEST_RAW-RB_FL_ANY_RAW-rb_array_len-ad9b46c2a2ea",
+   "kind": "crash",
+   "reproduced": "3 of 3",
+   "reproduces": true,
+   "signature": "ruby:bug:Segmentation fault at ADDR:RB_FL_TEST_RAW|RB_FL_ANY_RAW|rb_array_len",
+   "summary": "[BUG] Segmentation fault at 0x000000000000dead in RB_FL_TEST_RAW",
+   "survived_big_stack": true
+  }
+ ],
+ "dropped": [
+  {
+   "id": "native:ruby-66",
+   "target": "php",
+   "mode": "interp",
+   "backtrace": [],
+   "bare": true,
+   "kind": "crash",
+   "reason": "stack exhaustion",
+   "reproduced": null,
+   "signature": "php:SIGSEGV:da39a3ee5e6b",
+   "summary": "killed by SIGSEGV",
+   "survived_big_stack": null
+  },
+  {
+   "id": "seed-465",
+   "target": "php",
+   "mode": "interp",
+   "backtrace": [],
+   "bare": true,
+   "kind": "crash",
+   "reason": "stack exhaustion",
+   "reproduced": null,
+   "signature": "php:SIGSEGV:da39a3ee5e6b",
+   "summary": "killed by SIGSEGV",
+   "survived_big_stack": null
+  }
+ ],
+ "triage_confirmed": true,
+ "fidelity": [
+  {
+   "language": "php",
+   "source": "all",
+   "seeds": 200,
+   "original_ok": 166,
+   "lifted_ok": 170,
+   "both_ok": 160,
+   "broken": 6,
+   "repaired": 10,
+   "kept_percent": 96.4
+  },
+  {
+   "language": "php",
+   "source": "php/Zend",
+   "seeds": 79,
+   "original_ok": 55,
+   "lifted_ok": 61,
+   "both_ok": 52,
+   "broken": 3,
+   "repaired": 9,
+   "kept_percent": 94.5
+  },
+  {
+   "language": "php",
+   "source": "php/ext/standard",
+   "seeds": 38,
+   "original_ok": 38,
+   "lifted_ok": 38,
+   "both_ok": 38,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/opcache",
+   "seeds": 18,
+   "original_ok": 18,
+   "lifted_ok": 18,
+   "both_ok": 18,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/reflection",
+   "seeds": 15,
+   "original_ok": 11,
+   "lifted_ok": 9,
+   "both_ok": 9,
+   "broken": 2,
+   "repaired": 0,
+   "kept_percent": 81.8
+  },
+  {
+   "language": "php",
+   "source": "php/ext/mbstring",
+   "seeds": 12,
+   "original_ok": 12,
+   "lifted_ok": 12,
+   "both_ok": 12,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/spl",
+   "seeds": 12,
+   "original_ok": 10,
+   "lifted_ok": 10,
+   "both_ok": 10,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/date",
+   "seeds": 10,
+   "original_ok": 10,
+   "lifted_ok": 10,
+   "both_ok": 10,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/tests",
+   "seeds": 9,
+   "original_ok": 6,
+   "lifted_ok": 6,
+   "both_ok": 5,
+   "broken": 1,
+   "repaired": 1,
+   "kept_percent": 83.3
+  },
+  {
+   "language": "php",
+   "source": "php/ext/pcre",
+   "seeds": 4,
+   "original_ok": 4,
+   "lifted_ok": 4,
+   "both_ok": 4,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/random",
+   "seeds": 2,
+   "original_ok": 2,
+   "lifted_ok": 2,
+   "both_ok": 2,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/json",
+   "seeds": 1,
+   "original_ok": 0,
+   "lifted_ok": 0,
+   "both_ok": 0,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": null
+  },
+  {
+   "language": "js",
+   "source": "all",
+   "seeds": 200,
+   "original_ok": 27,
+   "lifted_ok": 175,
+   "both_ok": 25,
+   "broken": 2,
+   "repaired": 150,
+   "kept_percent": 92.6
+  },
+  {
+   "language": "js",
+   "source": "js/test262",
+   "seeds": 122,
+   "original_ok": 21,
+   "lifted_ok": 114,
+   "both_ok": 19,
+   "broken": 2,
+   "repaired": 95,
+   "kept_percent": 90.5
+  },
+  {
+   "language": "js",
+   "source": "js/v8",
+   "seeds": 56,
+   "original_ok": 3,
+   "lifted_ok": 50,
+   "both_ok": 3,
+   "broken": 0,
+   "repaired": 47,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "js",
+   "source": "js/webkit",
+   "seeds": 22,
+   "original_ok": 3,
+   "lifted_ok": 11,
+   "both_ok": 3,
+   "broken": 0,
+   "repaired": 8,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "ruby",
+   "source": "all",
+   "seeds": 200,
+   "original_ok": 66,
+   "lifted_ok": 181,
+   "both_ok": 61,
+   "broken": 5,
+   "repaired": 120,
+   "kept_percent": 92.4
+  },
+  {
+   "language": "ruby",
+   "source": "ruby/test_ruby",
+   "seeds": 82,
+   "original_ok": 0,
+   "lifted_ok": 77,
+   "both_ok": 0,
+   "broken": 0,
+   "repaired": 77,
+   "kept_percent": null
+  },
+  {
+   "language": "ruby",
+   "source": "ruby/spec",
+   "seeds": 46,
+   "original_ok": 0,
+   "lifted_ok": 43,
+   "both_ok": 0,
+   "broken": 0,
+   "repaired": 43,
+   "kept_percent": null
+  },
+  {
+   "language": "ruby",
+   "source": "ruby/benchmark",
+   "seeds": 43,
+   "original_ok": 42,
+   "lifted_ok": 38,
+   "both_ok": 38,
+   "broken": 4,
+   "repaired": 0,
+   "kept_percent": 90.5
+  },
+  {
+   "language": "ruby",
+   "source": "ruby/bootstraptest",
+   "seeds": 28,
+   "original_ok": 23,
+   "lifted_ok": 22,
+   "both_ok": 22,
+   "broken": 1,
+   "repaired": 0,
+   "kept_percent": 95.7
+  },
+  {
+   "language": "ruby",
+   "source": "ruby/sample",
+   "seeds": 1,
+   "original_ok": 1,
+   "lifted_ok": 1,
+   "both_ok": 1,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  }
+ ],
+ "fidelity_errors": {
+  "php": [
+   {
+    "class": "Error: Call to a member function on null",
+    "count": 2,
+    "example": "seed-258",
+    "details": [
+     [
+      "getName",
+      2
+     ]
+    ]
+   },
+   {
+    "class": "Error: Cannot use object as array",
+    "count": 1,
+    "example": "seed-129",
+    "details": [
+     [
+      "OverloadedArray",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "TypeError: Argument type mismatch",
+    "count": 1,
+    "example": "seed-408",
+    "details": [
+     [
+      "count(): Argument #1 ($value) must be of type Countable|array, C given",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "ReflectionException: The parameter specified by its name could not be found",
+    "count": 1,
+    "example": "seed-441",
+    "details": [
+     [
+      "The parameter specified by its name could not be found",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "Error: Attempt to assign property on null",
+    "count": 1,
+    "example": "seed-507",
+    "details": [
+     [
+      "\"value\"",
+      1
+     ]
+    ]
+   }
+  ],
+  "js": [
+   {
+    "class": "uncaught non-Error value",
+    "count": 1,
+    "example": "seed-142",
+    "details": [
+     [
+      "'this' had incorrect value!",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "Error: #N: +void N === Not-a-Number. Actual: N",
+    "count": 1,
+    "example": "seed-568",
+    "details": [
+     [
+      "#1: +void 0 === Not-a-Number. Actual: 0",
+      1
+     ]
+    ]
+   }
+  ],
+  "ruby": [
+   {
+    "class": "TypeError: can't dump anonymous class X",
+    "count": 2,
+    "example": "seed-56",
+    "details": [
+     [
+      "can't dump anonymous class #<Class:ADDR>",
+      2
+     ]
+    ]
+   },
+   {
+    "class": "NameError: uninitialized constant",
+    "count": 2,
+    "example": "seed-338",
+    "details": [
+     [
+      "DEFAULT",
+      1
+     ],
+     [
+      "Const",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "NoMethodError: private method called",
+    "count": 1,
+    "example": "seed-380",
+    "details": [
+     [
+      "a0 for main",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "throughput": {
+  "candidates": 1800,
+  "executions": 5388,
+  "seconds": 103.3,
+  "jobs": 12,
+  "worker_failures": 0,
+  "candidates_per_second": 17.42,
+  "executions_per_second": 52.16,
+  "worker_seconds": {
+   "run": 636.8,
+   "syntax": 214.5,
+   "original": 86.4,
+   "prepare": 48.7,
+   "load": 43.2,
+   "mutate": 28.5,
+   "lift": 20.7,
+   "measure": 14.4,
+   "confirm": 8.2
+  },
+  "split_percent": {
+   "run": 57.8,
+   "syntax": 19.5,
+   "original": 7.8,
+   "prepare": 4.4,
+   "load": 3.9,
+   "mutate": 2.6,
+   "lift": 1.9,
+   "measure": 1.3,
+   "confirm": 0.7
+  }
+ }
+}

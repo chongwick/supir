@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:asan:heap-use-after-free:php_multisort_compare|zend_sort_3|zend_insert_sort",
+  "summary": "AddressSanitizer: heap-use-after-free in php_multisort_compare",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.07337787500000559,
+  "size": 6831
+}

@@ -1,0 +1,4 @@
+var y = { def\u0061ult: x } = { default: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['default'], 42, 'assignment successful');

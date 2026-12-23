@@ -1,0 +1,1 @@
+assertThrows("(async)(a)=>{}", SyntaxError);

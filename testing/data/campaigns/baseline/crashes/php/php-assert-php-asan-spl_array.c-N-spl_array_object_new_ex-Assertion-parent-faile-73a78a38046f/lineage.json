@@ -1,0 +1,18 @@
+{
+  "id": "1:baseline:php:interp:2234",
+  "arm": "seed:php",
+  "rng_seed": "1:baseline:php:interp:2234",
+  "target": {
+    "id": "a9971aef3b86af3b",
+    "language": "php",
+    "source": "php/ext/spl"
+  },
+  "donors": [],
+  "mutation": null,
+  "origins": {
+    "php": 15,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 15
+}

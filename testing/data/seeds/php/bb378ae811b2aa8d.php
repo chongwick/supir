@@ -1,0 +1,7 @@
+<?php
+// Skip when JIT was completely disabled at runtime.
+if (($status = opcache_get_status()) === false || ($status['jit']['enabled'] ?? true)) {
+    ini_set('opcache.jit', 'tracing');
+}
+?>
+===DONE===

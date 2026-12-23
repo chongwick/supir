@@ -1,0 +1,10 @@
+var callCount = 0;
+var C = class {
+  method() {
+    assert.sameValue(this.method.hasOwnProperty("caller"), false);
+    callCount++;
+  }
+};
+
+C.prototype.method();
+assert.sameValue(callCount, 1, 'method body evaluated');

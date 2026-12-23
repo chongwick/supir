@@ -1,0 +1,1 @@
+assertThrows(() => {externalizeString('1')});

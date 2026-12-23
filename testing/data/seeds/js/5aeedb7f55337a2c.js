@@ -1,0 +1,1 @@
+assertTrue(typeof(Debug) === 'undefined');

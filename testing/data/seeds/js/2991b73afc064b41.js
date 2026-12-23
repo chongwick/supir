@@ -1,0 +1,1 @@
+assertThrows("class A {...", SyntaxError);

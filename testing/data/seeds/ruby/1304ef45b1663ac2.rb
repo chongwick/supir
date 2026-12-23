@@ -1,0 +1,3 @@
+      -> { 13 % 0  }.should.raise(ZeroDivisionError)
+      -> { 0 % 0   }.should.raise(ZeroDivisionError)
+      -> { -10 % 0 }.should.raise(ZeroDivisionError)

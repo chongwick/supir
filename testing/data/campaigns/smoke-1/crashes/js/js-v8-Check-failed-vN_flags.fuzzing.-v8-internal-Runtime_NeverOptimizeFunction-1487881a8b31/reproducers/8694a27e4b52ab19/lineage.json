@@ -1,0 +1,102 @@
+{
+  "test": 10012,
+  "campaign": "smoke-1",
+  "generation": 1,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "ca5e7fcc555cc083"
+    },
+    {
+      "language": "js",
+      "id": "6640177c6df12a6f"
+    },
+    {
+      "language": "js",
+      "id": "fa212665b16d270c"
+    },
+    {
+      "language": "js",
+      "id": "f29558bf96ba372c"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "0:10012",
+  "target": {
+    "id": "ca5e7fcc555cc083",
+    "language": "js",
+    "source": "js/v8"
+  },
+  "donors": [
+    {
+      "id": "6640177c6df12a6f",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "fa212665b16d270c",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "f29558bf96ba372c",
+      "language": "js",
+      "source": "js/webkit"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 2,
+          "kind": "Literal",
+          "from": "special",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 13,
+          "kind": "PropGet",
+          "operand": 0,
+          "value": 21,
+          "value_kind": "PropGet",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "js"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 35,
+          "kind": "PropGet",
+          "operand": 0,
+          "value": 11,
+          "value_kind": "NativeHint",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 13,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 13,
+    "ruby": 0
+  },
+  "nodes": 13,
+  "in_seed": true
+}

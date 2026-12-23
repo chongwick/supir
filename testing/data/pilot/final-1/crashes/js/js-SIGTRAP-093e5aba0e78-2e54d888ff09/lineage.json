@@ -1,0 +1,79 @@
+{
+  "id": "1:native:js:714",
+  "arm": "native:js",
+  "rng_seed": "1:native:js:714",
+  "target": {
+    "id": "fcc443746a3935b9",
+    "language": "js",
+    "source": "js/v8"
+  },
+  "donors": [
+    {
+      "id": "9a4c1588fdd26e1b",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "e9abfd5d49bc00d5",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "e9e47c459f2dd5d4",
+      "language": "js",
+      "source": "js/webkit"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 22,
+          "kind": "Case",
+          "body_of": 39,
+          "rewired": 0,
+          "body_of_kind": "If",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 22,
+          "kind": "Case",
+          "statement": 64,
+          "statement_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 13,
+          "kind": "Literal",
+          "from": "int",
+          "to": "int",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 51,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 51,
+    "ruby": 0
+  },
+  "nodes": 51
+}

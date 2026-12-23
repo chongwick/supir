@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "origin": "js",
+  "nodes": [
+    {
+      "kind": "Class",
+      "nid": 1,
+      "origin": "js",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "abstract": false,
+        "final": false,
+        "interfaces": [],
+        "name": "CustomError",
+        "parent": "ReferenceError",
+        "props": []
+      }
+    },
+    {
+      "kind": "Method",
+      "nid": 2,
+      "origin": "js",
+      "var": 2,
+      "operands": [],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "abstract": false,
+        "async": false,
+        "generator": false,
+        "name": "__constructor",
+        "role": "constructor",
+        "static": false,
+        "visibility": "public"
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 3,
+      "origin": "js",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Closure",
+      "nid": 4,
+      "origin": "js",
+      "var": 4,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arrow": false,
+        "async": false,
+        "by_ref": false,
+        "generator": false
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 5,
+      "origin": "js",
+      "var": 5,
+      "operands": [],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "CustomError",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 6,
+      "origin": "js",
+      "var": 6,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": true,
+        "name": null
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 7,
+      "origin": "js",
+      "var": 7,
+      "operands": [],
+      "structural": [
+        3
+      ],
+      "attrs": {
+        "types": []
+      }
+    },
+    {
+      "kind": "For",
+      "nid": 8,
+      "origin": "js",
+      "var": 8,
+      "operands": [
+        1
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 9,
+      "origin": "js",
+      "var": 9,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 10,
+      "origin": "js",
+      "var": 10,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 5
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 11,
+      "origin": "js",
+      "var": 11,
+      "operands": [
+        2,
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "lt"
+      }
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 12,
+      "origin": "js",
+      "var": 12,
+      "operands": [
+        4
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "post_inc"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 13,
+      "origin": "js",
+      "var": 13,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "6"
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 14,
+      "origin": "js",
+      "var": 14,
+      "operands": [
+        5,
+        6
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "repeat",
+        "safe": false
+      }
+    },
+    {
+      "kind": "NativeHint",
+      "nid": 15,
+      "origin": "js",
+      "var": 15,
+      "operands": [
+        7
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "ShareObject"
+      }
+    },
+    {
+      "kind": "NativeHint",
+      "nid": 16,
+      "origin": "js",
+      "var": 16,
+      "operands": [
+        8
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "ConstructInternalizedString"
+      }
+    }
+  ],
+  "slots": [
+    4,
+    11,
+    9,
+    10,
+    9,
+    13,
+    9,
+    14,
+    15
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 1,
+        "items": [
+          {
+            "head": 2,
+            "items": [],
+            "isolated": false,
+            "role": "body"
+          }
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 3,
+        "items": [
+          {
+            "head": 4,
+            "items": [
+              {
+                "head": 8,
+                "items": [
+                  {
+                    "head": 8,
+                    "items": [
+                      9
+                    ],
+                    "isolated": false,
+                    "role": "init"
+                  },
+                  {
+                    "head": 8,
+                    "items": [],
+                    "isolated": false,
+                    "role": "cond"
+                  },
+                  {
+                    "head": 8,
+                    "items": [
+                      12
+                    ],
+                    "isolated": false,
+                    "role": "step"
+                  },
+                  15,
+                  16
+                ],
+                "isolated": false,
+                "role": "body"
+              },
+              5
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          6
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 7,
+        "items": [],
+        "isolated": false,
+        "role": "body"
+      }
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

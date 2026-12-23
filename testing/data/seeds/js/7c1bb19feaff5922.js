@@ -1,0 +1,10 @@
+var x = 0; 
+if ((x = 1) % x !== 0) {
+  throw new Test262Error('#1: var x = 0; (x = 1) % x === 0. Actual: ' + ((x = 1) % x));
+}
+
+//CHECK#2
+var x = 1; 
+if (x % (x = 2) !== 1) {
+  throw new Test262Error('#2: var x = 1; x % (x = 2) === 1. Actual: ' + (x % (x = 2)));
+}

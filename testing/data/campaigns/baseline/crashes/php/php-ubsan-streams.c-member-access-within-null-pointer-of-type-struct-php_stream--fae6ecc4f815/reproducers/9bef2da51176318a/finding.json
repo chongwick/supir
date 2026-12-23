@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:ubsan:streams.c:member access within null pointer of type 'struct php_stream':_php_stream_write|php_fputcsv|zim_SplFileObject_fputcsv",
+  "summary": "ubsan: streams.c: member access within null pointer of type 'struct php_stream' in _php_stream_write",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.06819991699998695,
+  "size": 5816
+}

@@ -1,0 +1,7 @@
+class C {
+  \u0069n() { return 42; }
+}
+
+var obj = new C();
+
+assert.sameValue(obj['in'](), 42, 'property exists');

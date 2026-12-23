@@ -1,0 +1,3 @@
+if ((OBJECT = Object, {}) instanceof OBJECT !== true) {
+  throw new Test262Error('#1: (OBJECT = Object, {}) instanceof OBJECT !== true');
+}

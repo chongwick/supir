@@ -1,0 +1,4 @@
+Error: PlainDate.from("0"): expected RangeError but got stop
+    at shouldThrowRangeError (/tmp/seqfuzz-work/source-q_f0sqgv/program.js:71:31)
+    at counter (/tmp/seqfuzz-work/source-q_f0sqgv/program.js:222:42)
+    at <eval> (/tmp/seqfuzz-work/source-q_f0sqgv/program.js:227:20)

@@ -1,0 +1,16 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:memory_or|io_buffer_or|vm_call_cfunc_with_frame_",
+  "summary": "[BUG] Segmentation fault at 0x0000ffffbea11000 in memory_or",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": true,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.2234466669997346,
+  "size": 486
+}

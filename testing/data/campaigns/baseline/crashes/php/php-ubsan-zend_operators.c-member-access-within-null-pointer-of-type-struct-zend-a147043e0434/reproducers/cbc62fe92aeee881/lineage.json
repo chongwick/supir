@@ -1,0 +1,18 @@
+{
+  "id": "1:baseline:php:interp:1316",
+  "arm": "seed:php",
+  "rng_seed": "1:baseline:php:interp:1316",
+  "target": {
+    "id": "20001916320f9995",
+    "language": "php",
+    "source": "php/Zend"
+  },
+  "donors": [],
+  "mutation": null,
+  "origins": {
+    "php": 18,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 18
+}

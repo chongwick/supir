@@ -1,0 +1,140 @@
+{
+  "test": 6482,
+  "campaign": "asan-1",
+  "generation": 3,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "b2ecd89866d12540"
+    },
+    {
+      "language": "js",
+      "id": "1784daa6a4155e5b"
+    },
+    {
+      "language": "js",
+      "id": "fc9bdac15d7cd19c"
+    },
+    {
+      "language": "js",
+      "id": "5d9b966ee198d06d"
+    },
+    {
+      "language": "js",
+      "id": "92d2df7f9b501eb1"
+    },
+    {
+      "language": "js",
+      "id": "70370da6942ba872"
+    },
+    {
+      "language": "js",
+      "id": "0e10a397f76063ab"
+    },
+    {
+      "language": "js",
+      "id": "fb4ef6b30c2550f3"
+    },
+    {
+      "language": "js",
+      "id": "cc88abdc05f43761"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:6482",
+  "target": {
+    "id": "queue:1321",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "0e10a397f76063ab",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "fb4ef6b30c2550f3",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "cc88abdc05f43761",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 51,
+          "kind": "BinaryOp",
+          "from": "add",
+          "to": "strict_ne",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 73,
+          "kind": "Index",
+          "operand": 1,
+          "value": 27,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 384,
+          "kind": "Catch",
+          "index": 0,
+          "construct": 3,
+          "rewired": 1,
+          "construct_kind": "While",
+          "guards": 2
+        },
+        "donor_index": 0,
+        "donor_origin": "js"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 260,
+          "kind": "BinaryOp",
+          "operand": 1,
+          "value": 12,
+          "value_kind": "UnaryOp",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 151,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 151,
+    "ruby": 0
+  },
+  "nodes": 151,
+  "in_seed": true
+}

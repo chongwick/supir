@@ -1,0 +1,90 @@
+{
+  "test": 11135,
+  "campaign": "smoke-1",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "eb7bb1a385845ecf"
+    },
+    {
+      "language": "ruby",
+      "id": "51eefc6e4d0dc6a4"
+    },
+    {
+      "language": "ruby",
+      "id": "2ffcad1054a36d7a"
+    },
+    {
+      "language": "ruby",
+      "id": "77191ed189829f2e"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "0:11135",
+  "target": {
+    "id": "eb7bb1a385845ecf",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "51eefc6e4d0dc6a4",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "2ffcad1054a36d7a",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "77191ed189829f2e",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 4,
+          "kind": "Block",
+          "index": 2,
+          "construct": 14,
+          "rewired": 0,
+          "construct_kind": "Block",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 35,
+          "kind": "Literal",
+          "from": "str",
+          "to": "int",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 42
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 42
+  },
+  "nodes": 42,
+  "in_seed": true
+}

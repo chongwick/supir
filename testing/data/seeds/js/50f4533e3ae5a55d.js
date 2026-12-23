@@ -1,0 +1,3 @@
+if (!("") !== true) {
+  throw new Test262Error('#1: !("") === true. Actual: ' + (!("")));
+}

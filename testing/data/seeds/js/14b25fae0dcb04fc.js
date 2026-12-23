@@ -1,0 +1,8 @@
+if (!void 0 !== true) {
+  throw new Test262Error('#1: !void 0 === true');
+}
+
+//CHECK#2
+if (!null !== true) {
+  throw new Test262Error('#2: !null === true');
+}

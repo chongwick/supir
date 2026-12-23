@@ -1,0 +1,27 @@
+{
+ "run": "js-polish-ab-new",
+ "seed": 7,
+ "timeout": 5.0,
+ "modes": [
+  "default"
+ ],
+ "arms": [
+  "pooled",
+  "native:php",
+  "native:js",
+  "native:ruby",
+  "seed"
+ ],
+ "jobs": 12,
+ "corpus": {
+  "php": 9208,
+  "js": 25915,
+  "ruby": 10894
+ },
+ "weights": {
+  "ruby/spec": 0.2,
+  "js/webkit": 0.4
+ },
+ "lost": [],
+ "seconds": 108.0
+}

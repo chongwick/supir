@@ -1,0 +1,5 @@
+var obj = {};
+
+obj.w\u0069th = 42;
+
+assert.sameValue(obj['with'], 42, 'property exists');

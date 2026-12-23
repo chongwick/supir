@@ -1,0 +1,5 @@
+    ec = Encoding::Converter.new("UTF-8", "EUC-JP")
+    ret = ec.primitive_convert(src="", dst="", nil, 10, :partial_input=>true)
+    assert_equal(:source_buffer_empty, ret)
+    ret = ec.primitive_convert(src="", dst="", nil, 10)
+    assert_equal(:finished, ret)

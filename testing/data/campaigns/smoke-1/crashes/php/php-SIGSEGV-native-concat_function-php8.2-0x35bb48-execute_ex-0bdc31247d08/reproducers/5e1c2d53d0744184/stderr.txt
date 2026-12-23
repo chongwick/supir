@@ -1,0 +1,2 @@
+PHP Warning:  Array to string conversion in /tmp/seqfuzz-work/source-s8no13mz/program.php on line 152
+PHP Warning:  Array to string conversion in /tmp/seqfuzz-work/source-s8no13mz/program.php on line 154

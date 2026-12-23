@@ -1,0 +1,5 @@
+const Subclass = class extends Int16Array {}
+
+const sub = new Subclass();
+assert(sub instanceof Subclass);
+assert(sub instanceof Int16Array);

@@ -1,0 +1,169 @@
+{
+  "test": 8268,
+  "campaign": "asan-1",
+  "generation": 15,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "86b6f250052b4a54"
+    },
+    {
+      "language": "js",
+      "id": "50e0bc43afe6fccd"
+    },
+    {
+      "language": "js",
+      "id": "1482fc9d3226207c"
+    },
+    {
+      "language": "js",
+      "id": "dbe3f205ab2c1070"
+    },
+    {
+      "language": "js",
+      "id": "39bc6dbab3efad8c"
+    },
+    {
+      "language": "js",
+      "id": "23539e994ab50334"
+    },
+    {
+      "language": "js",
+      "id": "48f7773b8fde7667"
+    },
+    {
+      "language": "js",
+      "id": "6a185d748001b1d5"
+    },
+    {
+      "language": "js",
+      "id": "0274c1de8c8eec54"
+    },
+    {
+      "language": "js",
+      "id": "22a7d8300e924399"
+    },
+    {
+      "language": "js",
+      "id": "72366158065af8ac"
+    },
+    {
+      "language": "js",
+      "id": "4971746880a58db6"
+    },
+    {
+      "language": "js",
+      "id": "927b93dc60bfe0c4"
+    },
+    {
+      "language": "js",
+      "id": "be8447d05299e236"
+    },
+    {
+      "language": "js",
+      "id": "3e1f9b4a6699b1cd"
+    },
+    {
+      "language": "js",
+      "id": "b6273814ecb861e7"
+    },
+    {
+      "language": "js",
+      "id": "d85f12ac26271ee5"
+    },
+    {
+      "language": "js",
+      "id": "9f332765255f157f"
+    },
+    {
+      "language": "js",
+      "id": "268d728d9f3f5c84"
+    },
+    {
+      "language": "js",
+      "id": "081b9d4c1e092a41"
+    },
+    {
+      "language": "js",
+      "id": "510f243c7c490490"
+    },
+    {
+      "language": "js",
+      "id": "a6bc47c7b067dc09"
+    },
+    {
+      "language": "js",
+      "id": "75aa5769b636f953"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:8268",
+  "target": {
+    "id": "queue:2474",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "510f243c7c490490",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "a6bc47c7b067dc09",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "75aa5769b636f953",
+      "language": "js",
+      "source": "js/v8"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 186,
+          "kind": "BinaryOp",
+          "from": "le",
+          "to": "ushr",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 13,
+          "kind": "For",
+          "value": 10,
+          "rewired": 0,
+          "value_kind": "MethodCall",
+          "guards": 1
+        },
+        "donor_index": 2,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 171,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 171,
+    "ruby": 0
+  },
+  "nodes": 171,
+  "in_seed": true
+}

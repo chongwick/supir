@@ -1,0 +1,35 @@
+var m1 = class { m(x = 42) {} }.prototype.m;
+
+verifyProperty(m1, "length", {
+  value: 0,
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});
+
+var m2 = class { m(x = 42, y) {} }.prototype.m;
+
+verifyProperty(m2, "length", {
+  value: 0,
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});
+
+var m3 = class { m(x, y = 42) {} }.prototype.m;
+
+verifyProperty(m3, "length", {
+  value: 1,
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});
+
+var m4 = class { m(x, y = 42, z) {} }.prototype.m;
+
+verifyProperty(m4, "length", {
+  value: 1,
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});

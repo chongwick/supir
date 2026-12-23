@@ -1,0 +1,5 @@
+    assert_equal(Float("0x10000000000001000p+0"), 0x100000000000017ff.to_f)
+    assert_equal(Float("0x10000000000002000p+0"), 0x10000000000001800.to_f)
+    assert_equal(Float("0x10000000000002000p+0"), 0x10000000000001801.to_f)
+    assert_equal(Float("0x169383eed15b45000p+0"), 0x169383eed15b457ff.to_f)
+    assert_equal(Float("-0x1000000000000100000000000p+0"), -0x100000000000017ffffffffff.to_f)

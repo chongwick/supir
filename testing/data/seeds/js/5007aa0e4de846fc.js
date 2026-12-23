@@ -1,0 +1,3 @@
+if (Boolean(true) !== true) {
+  throw new Test262Error('#1: Boolean(true) === true. Actual: Boolean(true) === ' + (Boolean(true)));
+}

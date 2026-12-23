@@ -1,0 +1,22 @@
+function f1(){
+  return arguments.constructor.prototype;
+}
+try{
+  if(f1() !== Object.prototype){
+    throw new Test262Error('#1: arguments.constructor.prototype === Object.prototype');
+  }
+}
+catch(e){
+  throw new Test262Error("#1: arguments doesn't exists");
+}
+
+//CHECK#2
+var f2 = function(){return arguments.constructor.prototype;};
+try{
+  if(f2() !== Object.prototype){
+    throw new Test262Error('#2: arguments.constructor.prototype === Object.prototype');
+  }
+}
+catch(e){
+  throw new Test262Error("#2: arguments doesn't exists");
+}

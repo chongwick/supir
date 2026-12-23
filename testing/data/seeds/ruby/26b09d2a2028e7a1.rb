@@ -1,0 +1,3 @@
+      -> { "\x00".bit_count(-1, 4) }.should.raise(IndexError)
+      -> { "\x00".bit_count(0, -1) }.should.raise(ArgumentError)
+      -> { "\x00".bit_count(0, 4, lsb_first: nil) }.should.raise(ArgumentError)

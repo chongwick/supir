@@ -1,0 +1,5 @@
+var obj = {};
+
+obj.prot\u0065cted = 42;
+
+assert.sameValue(obj['protected'], 42, 'property exists');

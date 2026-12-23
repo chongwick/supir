@@ -1,0 +1,43 @@
+<?php
+
+class ArrayIteratorEx extends ArrayIterator
+{
+    function rewind(): void
+    {
+        echo __METHOD__ . "\n";
+        parent::rewind();
+    }
+    function valid(): bool
+    {
+        echo __METHOD__ . "\n";
+        return parent::valid();
+    }
+    function current(): mixed
+    {
+        echo __METHOD__ . "\n";
+        return parent::current();
+    }
+    function key(): string|int|null
+    {
+        echo __METHOD__ . "\n";
+        return parent::key();
+    }
+    function next(): void
+    {
+        echo __METHOD__ . "\n";
+        parent::next();
+    }
+}
+
+$it = new InfiniteIterator(new ArrayIteratorEx(range(0,2)));
+
+$pos =0;
+
+foreach ($it as $v) {
+    var_dump($v);
+    if ($pos++ > 5) {
+        break;
+    }
+}
+
+?>

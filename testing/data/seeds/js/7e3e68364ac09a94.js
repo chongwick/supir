@@ -1,0 +1,14 @@
+THE_ANSWER="Answer to Life, the Universe, and Everything";
+
+function __func(){
+    return typeof arguments;
+    var arguments = THE_ANSWER;
+};
+
+//////////////////////////////////////////////////////////////////////////////
+//CHECK#1
+if (__func(42,42,42) !== "object") {
+	throw new Test262Error('#1: __func(42,42,42) === "object". Actual: __func(42,42,42)==='+__func(42,42,42));
+}
+//
+//////////////////////////////////////////////////////////////////////////////

@@ -1,0 +1,15 @@
+var accessed = false;
+var obj1 = {
+  valueOf: function () {
+    accessed = true;
+    return 4;
+  }
+};
+var obj2 = {
+  toString: function () {
+    return 2;
+  }
+};
+
+assert.sameValue(obj1 <= obj2, false, 'The result of (obj1 <= obj2) is false');
+assert.sameValue(accessed, true, 'The value of accessed is true');

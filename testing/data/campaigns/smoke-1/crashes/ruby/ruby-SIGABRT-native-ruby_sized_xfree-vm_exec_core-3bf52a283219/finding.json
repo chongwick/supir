@@ -1,0 +1,31 @@
+{
+  "kind": "crash",
+  "signature": "ruby:SIGABRT:native:ruby_sized_xfree|vm_exec_core",
+  "summary": "killed by SIGABRT in ruby_sized_xfree",
+  "bare": true,
+  "backtrace": [
+    "libc.so.6+0x83638",
+    "libc.so.6+0x83624",
+    "gsignal",
+    "abort",
+    "libc.so.6+0x77abc",
+    "libc.so.6+0x8dbdc",
+    "libc.so.6+0x8fddc",
+    "__libc_free",
+    "ruby_sized_xfree",
+    "[anon]",
+    "vm_exec_core",
+    "[anon]"
+  ],
+  "reproduced": "1 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "jit",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.12775483400037047,
+  "size": 563,
+  "count": 1,
+  "distinct": 1
+}

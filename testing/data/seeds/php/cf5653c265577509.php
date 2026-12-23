@@ -1,0 +1,14 @@
+<?php
+
+function test($length) {
+    try {
+        var_dump(array_pad(array("", -1, 2.0), $length, 0));
+    } catch (Throwable $e) {
+        echo $e::class, ': ', $e->getMessage(), "\n";
+    }
+}
+
+test(PHP_INT_MIN);
+test(PHP_INT_MAX);
+
+?>

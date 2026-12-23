@@ -1,0 +1,11 @@
+assertTrue(__native_SetIteratorProtector());
+assertTrue(__native_MapIteratorProtector());
+assertTrue(__native_StringIteratorProtector());
+assertTrue(__native_ArrayIteratorProtector());
+var str = 'ott';
+var iterator = str[Symbol.iterator]();
+iterator.next = () => ({value : undefined, done : true});
+assertTrue(__native_SetIteratorProtector());
+assertTrue(__native_MapIteratorProtector());
+assertFalse(__native_StringIteratorProtector());
+assertTrue(__native_ArrayIteratorProtector());

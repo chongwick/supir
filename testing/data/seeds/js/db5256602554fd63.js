@@ -1,0 +1,4 @@
+var y = { bre\u0061k: x } = { break: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['break'], 42, 'assignment successful');

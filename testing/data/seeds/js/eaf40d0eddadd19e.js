@@ -1,0 +1,11 @@
+assert.throws(ReferenceError, function() {
+            var obj = {};
+            Object.defineProperty(obj, "accProperty", {
+                get: function () {
+                    "use strict";
+                    test262unresolvable = null;
+                    return 11;
+                }
+            });
+            var temp = obj.accProperty === 11;
+});

@@ -1,0 +1,6 @@
+    assert_match(/(y?)a\1\b/, "a-")
+    assert_not_match(/(y?)a\1\B/, "a-")
+    assert_match(/(y?)a\1\b/i, "a-")
+    assert_match(/(?<n>y?)(?<n>z?)a\k<n>\b/, "a-")
+    assert_not_match(/(y?)a\1\b/, "ab")
+    assert_match(/(y?)a\1\B/, "ab")

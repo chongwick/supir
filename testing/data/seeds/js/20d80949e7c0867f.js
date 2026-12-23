@@ -1,0 +1,18 @@
+var x, setValue;
+
+var result;
+var vals = [undefined];
+
+result = [{
+  get y() {
+    throw new Test262Error('The property should not be accessed.');
+  },
+  set y(val) {
+    setValue = val;
+  }
+}.y = 42] = vals;
+
+assert.sameValue(setValue, 42);
+
+
+assert.sameValue(result, vals);

@@ -1,0 +1,5 @@
+    acenc = Encoding::Converter.asciicompat_encoding("ISO-2022-JP")
+    str = "\e$B~~\e(B".force_encoding("iso-2022-jp")
+    str2 = str.encode(acenc)
+    str3 = str2.encode("ISO-2022-JP")
+    assert_equal(str, str3)

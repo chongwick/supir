@@ -1,0 +1,3 @@
+if (eval("do ; while(false)") !== undefined) {
+  throw new Test262Error('#1: eval("do ; while(false)") === undefined. Actual: ' + (eval("do ; while(false)")));
+}

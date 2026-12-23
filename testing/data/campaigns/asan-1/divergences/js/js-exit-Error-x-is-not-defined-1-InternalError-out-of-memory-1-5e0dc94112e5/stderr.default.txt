@@ -1,0 +1,4 @@
+Error: PlainDate.from("0"): expected RangeError but got ReferenceError: 'Temporal' is not defined
+    at shouldThrowRangeError (/tmp/seqfuzz-work/source-f2j11ms3/program.js:54:31)
+    at counter (/tmp/seqfuzz-work/source-f2j11ms3/program.js:171:42)
+    at <eval> (/tmp/seqfuzz-work/source-f2j11ms3/program.js:176:20)

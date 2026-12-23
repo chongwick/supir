@@ -1,0 +1,2 @@
+      -> { (+"\x00").bit_clear(0, 9) }.should.raise(IndexError)
+      -> { (+"\x00").bit_clear(0..8) }.should.raise(IndexError)

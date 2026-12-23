@@ -1,0 +1,20 @@
+try {
+  new this;
+  throw new Test262Error('#1: new this throw TypeError');	
+}
+catch (e) {
+  if ((e instanceof TypeError) !== true) {
+    throw new Test262Error('#1: new this throw TypeError');	
+  }
+}
+
+//CHECK#2
+try {
+  new this();
+  throw new Test262Error('#2: new this() throw TypeError'); 
+}
+catch (e) {
+  if ((e instanceof TypeError) !== true) {
+    throw new Test262Error('#2: new this() throw TypeError'); 
+  }
+}

@@ -1,0 +1,4 @@
+var y = new Object();
+if ((true ? y : z) !== y) {
+  throw new Test262Error('#1: var y = new Object(); (true ? y : z) === y');
+}

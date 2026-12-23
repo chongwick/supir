@@ -1,0 +1,116 @@
+{
+  "test": 65,
+  "campaign": "asan-1",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "a58f8d6a037770fe"
+    },
+    {
+      "language": "ruby",
+      "id": "f134b5e617bdac0d"
+    },
+    {
+      "language": "ruby",
+      "id": "65d8a811b12b21cd"
+    },
+    {
+      "language": "ruby",
+      "id": "dad281deb8f67c00"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "1:65",
+  "target": {
+    "id": "a58f8d6a037770fe",
+    "language": "ruby",
+    "source": "ruby/bootstraptest"
+  },
+  "donors": [
+    {
+      "id": "f134b5e617bdac0d",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "65d8a811b12b21cd",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "dad281deb8f67c00",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 3,
+          "kind": "Method",
+          "index": 3,
+          "statement": 20,
+          "rewired": 1,
+          "statement_kind": "Block",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 3,
+          "kind": "Method",
+          "statement": 55,
+          "statement_kind": "Block",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 12,
+          "kind": "StaticCall",
+          "operand": 1,
+          "value": 4,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 12,
+          "kind": "StaticCall",
+          "operand": 1,
+          "value": 1,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 36
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 36
+  },
+  "nodes": 36,
+  "in_seed": true
+}

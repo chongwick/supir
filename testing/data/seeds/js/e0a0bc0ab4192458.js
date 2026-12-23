@@ -1,0 +1,21 @@
+var obj = { name: "Luna" };
+var i = 0;
+
+var result = (function() {
+  for (var x in obj) {
+    try {
+    } finally {
+      i++;
+      return 42;
+
+      $DONOTEVALUATE();
+    }
+
+    $DONOTEVALUATE();
+  }
+
+  $DONOTEVALUATE();
+})();
+
+assert.sameValue(result, 42);
+assert.sameValue(i, 1);

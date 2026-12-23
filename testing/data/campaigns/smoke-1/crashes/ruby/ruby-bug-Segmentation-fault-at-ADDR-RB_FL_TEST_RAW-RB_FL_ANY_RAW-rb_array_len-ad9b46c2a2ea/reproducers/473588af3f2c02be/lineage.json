@@ -1,0 +1,114 @@
+{
+  "test": 2022,
+  "campaign": "smoke-1",
+  "generation": 4,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "75fd78b64a00817f"
+    },
+    {
+      "language": "ruby",
+      "id": "ad51bfe79f1b2e05"
+    },
+    {
+      "language": "ruby",
+      "id": "f0aa3011ff5b5007"
+    },
+    {
+      "language": "ruby",
+      "id": "04d4f5305589119d"
+    },
+    {
+      "language": "ruby",
+      "id": "17fcc2b13a478897"
+    },
+    {
+      "language": "ruby",
+      "id": "3142b122bc7e6c50"
+    },
+    {
+      "language": "ruby",
+      "id": "b701e6fbea3b514a"
+    },
+    {
+      "language": "ruby",
+      "id": "42027a8fdf783a6a"
+    },
+    {
+      "language": "ruby",
+      "id": "852585b148b9a113"
+    },
+    {
+      "language": "ruby",
+      "id": "7fb2a24283095319"
+    },
+    {
+      "language": "ruby",
+      "id": "7adb30d4b3b68160"
+    },
+    {
+      "language": "ruby",
+      "id": "f36c4a4a71582b1c"
+    },
+    {
+      "language": "ruby",
+      "id": "0134e43051862d66"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "0:2022",
+  "target": {
+    "id": "queue:460",
+    "language": "ruby",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "7adb30d4b3b68160",
+      "language": "ruby",
+      "source": "ruby/benchmark"
+    },
+    {
+      "id": "f36c4a4a71582b1c",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "0134e43051862d66",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 9,
+          "kind": "Catch",
+          "index": 1,
+          "construct": 2,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 33
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 33
+  },
+  "nodes": 33,
+  "in_seed": true
+}

@@ -1,0 +1,141 @@
+{
+  "test": 474,
+  "campaign": "smoke-1",
+  "generation": 4,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "d9976529a50f584a"
+    },
+    {
+      "language": "php",
+      "id": "77e8b7bf602b5a4a"
+    },
+    {
+      "language": "php",
+      "id": "f265c082348b874c"
+    },
+    {
+      "language": "php",
+      "id": "b4945a5d7595d363"
+    },
+    {
+      "language": "php",
+      "id": "05171736c297a099"
+    },
+    {
+      "language": "php",
+      "id": "52a716938fed27ef"
+    },
+    {
+      "language": "php",
+      "id": "452a4446d8a047f0"
+    },
+    {
+      "language": "php",
+      "id": "6aecabbcfed437a8"
+    },
+    {
+      "language": "php",
+      "id": "5331b981d57e3d32"
+    },
+    {
+      "language": "php",
+      "id": "1ad87c1a09abfe5d"
+    },
+    {
+      "language": "php",
+      "id": "462454ba9cf6127c"
+    },
+    {
+      "language": "php",
+      "id": "9ce01052a95f005c"
+    },
+    {
+      "language": "php",
+      "id": "4b10f77e36f8831e"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:474",
+  "target": {
+    "id": "queue:97",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "462454ba9cf6127c",
+      "language": "php",
+      "source": "php/ext/pcre"
+    },
+    {
+      "id": "9ce01052a95f005c",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "4b10f77e36f8831e",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 28,
+          "kind": "If",
+          "index": 0,
+          "statement": 14,
+          "rewired": 0,
+          "statement_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 122,
+          "kind": "BinaryOp",
+          "operand": 1,
+          "value": 15,
+          "value_kind": "MethodCall",
+          "guards": 1
+        },
+        "donor_index": 2,
+        "donor_origin": "php"
+      },
+      {
+        "name": "wrap_in_loop",
+        "target": {
+          "nid": 123,
+          "kind": "If",
+          "statement": 124,
+          "loop": 34,
+          "rewired": 1,
+          "loop_kind": "For",
+          "guards": 2
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 233,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 233,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 233,
+  "in_seed": true
+}

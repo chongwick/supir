@@ -1,0 +1,3 @@
+var IMPLEMENTS = 1;
+
+assert.sameValue(IMPLEMENTS, 1, 'IMPLEMENTS');

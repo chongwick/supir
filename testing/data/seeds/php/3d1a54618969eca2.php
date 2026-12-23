@@ -1,0 +1,9 @@
+<?php
+var_dump((new DateTime("@-9223372036854775808"))->getTimestamp());
+var_dump((new DateTime('-292277022657-01-27 08:29:52 UTC'))->getTimestamp());
+var_dump((new DateTime('-292277022657-01-27 08:29:53 UTC'))->getTimestamp());
+
+var_dump((new DateTime("@9223372036854775807"))->getTimestamp());
+var_dump((new DateTime('+292277026596-12-04 15:30:07 UTC'))->getTimestamp());
+echo (new DateTime('+2512370164-01-01 00:00:00Z'))->format(DATE_RFC3339_EXTENDED);
+?>

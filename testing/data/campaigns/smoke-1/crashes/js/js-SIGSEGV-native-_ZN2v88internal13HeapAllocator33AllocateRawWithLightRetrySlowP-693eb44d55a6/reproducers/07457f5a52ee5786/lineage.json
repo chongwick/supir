@@ -1,0 +1,78 @@
+{
+  "test": 12035,
+  "campaign": "smoke-1",
+  "generation": 1,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "7bd491751bd91e4a"
+    },
+    {
+      "language": "js",
+      "id": "e8a337e6850abe47"
+    },
+    {
+      "language": "js",
+      "id": "3645c6ce1d8b83d4"
+    },
+    {
+      "language": "js",
+      "id": "38b4c04b1f4c0936"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "0:12035",
+  "target": {
+    "id": "7bd491751bd91e4a",
+    "language": "js",
+    "source": "js/test262"
+  },
+  "donors": [
+    {
+      "id": "e8a337e6850abe47",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "3645c6ce1d8b83d4",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "38b4c04b1f4c0936",
+      "language": "js",
+      "source": "js/v8"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 4,
+          "kind": "Closure",
+          "index": 0,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "For",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 16,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 16,
+    "ruby": 0
+  },
+  "nodes": 16,
+  "in_seed": true
+}

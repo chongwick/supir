@@ -1,0 +1,140 @@
+{
+  "test": 7116,
+  "campaign": "asan-1",
+  "generation": 4,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "b2ecd89866d12540"
+    },
+    {
+      "language": "js",
+      "id": "1784daa6a4155e5b"
+    },
+    {
+      "language": "js",
+      "id": "fc9bdac15d7cd19c"
+    },
+    {
+      "language": "js",
+      "id": "5d9b966ee198d06d"
+    },
+    {
+      "language": "js",
+      "id": "92d2df7f9b501eb1"
+    },
+    {
+      "language": "js",
+      "id": "70370da6942ba872"
+    },
+    {
+      "language": "js",
+      "id": "0e10a397f76063ab"
+    },
+    {
+      "language": "js",
+      "id": "fb4ef6b30c2550f3"
+    },
+    {
+      "language": "js",
+      "id": "cc88abdc05f43761"
+    },
+    {
+      "language": "js",
+      "id": "bd48f0330f8dd554"
+    },
+    {
+      "language": "js",
+      "id": "590d0ab4c4dd75f8"
+    },
+    {
+      "language": "js",
+      "id": "d944b5d58abcf471"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:7116",
+  "target": {
+    "id": "queue:2204",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "bd48f0330f8dd554",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "590d0ab4c4dd75f8",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "d944b5d58abcf471",
+      "language": "js",
+      "source": "js/v8"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 13,
+          "kind": "For",
+          "index": 4,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Func",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "js"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 450,
+          "kind": "BinaryOp",
+          "operand": 0,
+          "value": 48,
+          "value_kind": "New",
+          "guards": 1
+        },
+        "donor_index": 2,
+        "donor_origin": "js"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 471,
+          "kind": "MapLit",
+          "operand": 1,
+          "value": 75,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 170,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 170,
+    "ruby": 0
+  },
+  "nodes": 170,
+  "in_seed": true
+}

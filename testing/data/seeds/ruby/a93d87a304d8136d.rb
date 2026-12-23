@@ -1,0 +1,6 @@
+    assert_equal(0, (0..1).begin)
+    assert_equal(1, (0..1).end)
+    assert_equal(1, (0...1).end)
+    assert_equal(0, (0..nil).begin)
+    assert_equal(nil, (0..nil).end)
+    assert_equal(nil, (0...nil).end)

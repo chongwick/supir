@@ -1,0 +1,1 @@
+assertThrows("(l-(c))=>", SyntaxError);

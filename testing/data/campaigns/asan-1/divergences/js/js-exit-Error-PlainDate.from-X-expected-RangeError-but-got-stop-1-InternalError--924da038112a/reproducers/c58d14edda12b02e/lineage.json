@@ -1,0 +1,158 @@
+{
+  "test": 8162,
+  "campaign": "asan-1",
+  "generation": 14,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "09257d8977f5fe87"
+    },
+    {
+      "language": "js",
+      "id": "a5db12c5028e5e4d"
+    },
+    {
+      "language": "js",
+      "id": "50c3ca79d160ebb0"
+    },
+    {
+      "language": "js",
+      "id": "859cff7cd7987479"
+    },
+    {
+      "language": "js",
+      "id": "289ee9389001728b"
+    },
+    {
+      "language": "js",
+      "id": "31bc8eb76a5acf50"
+    },
+    {
+      "language": "js",
+      "id": "9958489d1898814c"
+    },
+    {
+      "language": "js",
+      "id": "f8cd78f4884fb653"
+    },
+    {
+      "language": "js",
+      "id": "5a00118ff66eef65"
+    },
+    {
+      "language": "js",
+      "id": "97261b4542fc1263"
+    },
+    {
+      "language": "js",
+      "id": "c7af5af651759982"
+    },
+    {
+      "language": "js",
+      "id": "f21daf6dbd190242"
+    },
+    {
+      "language": "js",
+      "id": "2d94ea38f3fc8ff4"
+    },
+    {
+      "language": "js",
+      "id": "d813c2f347428b97"
+    },
+    {
+      "language": "js",
+      "id": "acbef33ed045120f"
+    },
+    {
+      "language": "js",
+      "id": "dcece1b6e9b21692"
+    },
+    {
+      "language": "js",
+      "id": "78cdeed2b9713da5"
+    },
+    {
+      "language": "js",
+      "id": "f41f748f2c75cca3"
+    },
+    {
+      "language": "js",
+      "id": "62ad0d754fa09ffb"
+    },
+    {
+      "language": "js",
+      "id": "297325b9003b2b7b"
+    },
+    {
+      "language": "js",
+      "id": "2dcbbe03cca4376a"
+    },
+    {
+      "language": "js",
+      "id": "49a97142564cfe17"
+    },
+    {
+      "language": "js",
+      "id": "19d77b31b4bcb07f"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:8162",
+  "target": {
+    "id": "queue:2935",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "2dcbbe03cca4376a",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "49a97142564cfe17",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "19d77b31b4bcb07f",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 184,
+          "kind": "If",
+          "index": 0,
+          "statement": 189,
+          "rewired": 0,
+          "statement_kind": "Func",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 410,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 410,
+    "ruby": 0
+  },
+  "nodes": 410,
+  "in_seed": true
+}

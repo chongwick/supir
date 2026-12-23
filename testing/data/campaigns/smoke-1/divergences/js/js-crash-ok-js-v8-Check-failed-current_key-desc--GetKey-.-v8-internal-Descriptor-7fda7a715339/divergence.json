@@ -1,0 +1,19 @@
+{
+  "kind": "crash",
+  "signature": "js:crash:ok <> js:v8:Check failed: current_key != *desc->GetKey().:v8::internal::DescriptorArray::CheckNameCollisionDuringInsertion|v8::internal::Map::ShareDescriptor|v8::internal::Map::CopyWithField",
+  "summary": "crash: ok against js:v8:Check failed: current_key != *desc->GetKey().:v8::internal::DescriptorArray::CheckNameCollisionDuringInsertion|v8::internal::Map::ShareDescriptor|v8::internal::Map::CopyWithField",
+  "reproduced": "4 of 4",
+  "language": "js",
+  "reference": "interp",
+  "mode": "jit",
+  "deviating_modes": [
+    "jit"
+  ],
+  "root_seed": "c3fc9b1680b4bf04",
+  "in_seed": true,
+  "status": {
+    "default": "ok",
+    "jit": "SIGTRAP: no message",
+    "interp": "ok"
+  }
+}

@@ -1,0 +1,7 @@
+delete Array.prototype[Symbol.iterator];
+
+assert.throws(TypeError, function() {
+  try {
+    throw [1, 2, 3];
+  } catch ([x, y, z]) {}
+});

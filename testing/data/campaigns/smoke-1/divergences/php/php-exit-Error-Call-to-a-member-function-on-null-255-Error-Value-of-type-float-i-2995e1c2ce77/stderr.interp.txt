@@ -1,0 +1,7 @@
+PHP Warning:  Undefined array key "jit" in /tmp/seqfuzz-work/source-kyce8h4v/program.php on line 166
+PHP Fatal error:  Uncaught Error: Call to a member function getMessage() on null in /tmp/seqfuzz-work/source-kyce8h4v/program.php:175
+Stack trace:
+#0 /tmp/seqfuzz-work/source-kyce8h4v/program.php(146): f()
+#1 /tmp/seqfuzz-work/source-kyce8h4v/program.php(378): foo->bar()
+#2 {main}
+  thrown in /tmp/seqfuzz-work/source-kyce8h4v/program.php on line 175

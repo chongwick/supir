@@ -1,0 +1,15 @@
+var arrow;
+
+var result;
+var vals = {};
+
+result = { arrow = () => {} } = vals;
+
+verifyProperty(arrow, 'name', {
+  enumerable: false,
+  writable: false,
+  configurable: true,
+  value: 'arrow'
+});
+
+assert.sameValue(result, vals);

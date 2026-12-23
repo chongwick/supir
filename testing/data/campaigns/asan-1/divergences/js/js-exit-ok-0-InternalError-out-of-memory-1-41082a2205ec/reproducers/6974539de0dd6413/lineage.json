@@ -1,0 +1,102 @@
+{
+  "test": 4366,
+  "campaign": "asan-1",
+  "generation": 2,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "b2ecd89866d12540"
+    },
+    {
+      "language": "js",
+      "id": "1784daa6a4155e5b"
+    },
+    {
+      "language": "js",
+      "id": "fc9bdac15d7cd19c"
+    },
+    {
+      "language": "js",
+      "id": "2d134af7e24d444b"
+    },
+    {
+      "language": "js",
+      "id": "581a27d1d731aa24"
+    },
+    {
+      "language": "js",
+      "id": "ed4aab4e12d9c278"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:4366",
+  "target": {
+    "id": "queue:1267",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "2d134af7e24d444b",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "581a27d1d731aa24",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "ed4aab4e12d9c278",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 54,
+          "kind": "Literal",
+          "from": "int",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 79,
+          "kind": "Try",
+          "index": 2,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Closure",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 95,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 95,
+    "ruby": 0
+  },
+  "nodes": 95,
+  "in_seed": true
+}

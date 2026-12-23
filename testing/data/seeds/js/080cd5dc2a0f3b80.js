@@ -1,0 +1,8 @@
+if ((new Boolean(true) << 0) !== 1) {
+  throw new Test262Error('#1: (new Boolean(true) << 0) === 1. Actual: ' + ((new Boolean(true) << 0)));
+}
+
+// CHECK#2
+if ((false << 0) !== 0) {
+  throw new Test262Error('#2: (false << 0) === 0. Actual: ' + ((false << 0)));
+}

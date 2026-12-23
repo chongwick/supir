@@ -1,0 +1,8 @@
+if (false + "" !== "false") {
+  throw new Test262Error('#1: false + "" === "false". Actual: ' + (false + ""));
+}
+
+// CHECK#2
+if (true + "" !== "true") {
+  throw new Test262Error('#2: true + "" === "true". Actual: ' + (true + ""));	
+}

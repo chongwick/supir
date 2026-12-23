@@ -1,0 +1,18 @@
+{
+  "id": "1:baseline:ruby:interp:398",
+  "arm": "seed:ruby",
+  "rng_seed": "1:baseline:ruby:interp:398",
+  "target": {
+    "id": "7220ebacf8446f10",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [],
+  "mutation": null,
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 62
+  },
+  "nodes": 62
+}

@@ -1,0 +1,169 @@
+{
+  "test": 6909,
+  "campaign": "asan-1",
+  "generation": 12,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "76c71da89ad12119"
+    },
+    {
+      "language": "js",
+      "id": "fbd1d93fa37a632f"
+    },
+    {
+      "language": "js",
+      "id": "abf03044fae83198"
+    },
+    {
+      "language": "js",
+      "id": "767016437a903d9a"
+    },
+    {
+      "language": "js",
+      "id": "f9210ad4b9a99388"
+    },
+    {
+      "language": "js",
+      "id": "2ed437aafa273ee3"
+    },
+    {
+      "language": "js",
+      "id": "01c2f331a8deceee"
+    },
+    {
+      "language": "js",
+      "id": "466dc69191ab301c"
+    },
+    {
+      "language": "js",
+      "id": "1e3e0a2ce0740e5c"
+    },
+    {
+      "language": "js",
+      "id": "7123ab5f0b38ce41"
+    },
+    {
+      "language": "js",
+      "id": "fba75eaccad42809"
+    },
+    {
+      "language": "js",
+      "id": "2130bc48d9ea3f29"
+    },
+    {
+      "language": "js",
+      "id": "c8d731501b2d1fba"
+    },
+    {
+      "language": "js",
+      "id": "b6785f9fb999d9e1"
+    },
+    {
+      "language": "js",
+      "id": "e34a6e25fd9a86ce"
+    },
+    {
+      "language": "js",
+      "id": "88341ddc143246a4"
+    },
+    {
+      "language": "js",
+      "id": "a66488a7a6592983"
+    },
+    {
+      "language": "js",
+      "id": "1c011a8769867802"
+    },
+    {
+      "language": "js",
+      "id": "5cafdc920fc22f35"
+    },
+    {
+      "language": "js",
+      "id": "d4f69055d9e204cb"
+    },
+    {
+      "language": "js",
+      "id": "f468202ae26ffbd5"
+    },
+    {
+      "language": "js",
+      "id": "d70470d48072628c"
+    },
+    {
+      "language": "js",
+      "id": "e10713b829ff19ac"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:6909",
+  "target": {
+    "id": "queue:2305",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "f468202ae26ffbd5",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "d70470d48072628c",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "e10713b829ff19ac",
+      "language": "js",
+      "source": "js/v8"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 102,
+          "kind": "UpdateOp",
+          "from": "post_inc",
+          "to": "pre_inc",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 85,
+          "kind": "Return",
+          "operand": 0,
+          "value": 7,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 257,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 257,
+    "ruby": 0
+  },
+  "nodes": 257,
+  "in_seed": true
+}

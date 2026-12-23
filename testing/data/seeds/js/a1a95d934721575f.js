@@ -1,0 +1,20 @@
+var x = function () { throw "x"; };
+var y = function () { throw "y"; };
+
+function f_arg() {
+}
+
+//CHECK#1
+try {
+  f_arg(x(),y());
+  throw new Test262Error('#1.1: var x = { valueOf: function () { throw "x"; } }; var y = { valueOf: function () { throw "y"; } }; function f_arg() {} f_arg(x(),y()) throw "x". Actual: ' + (f_arg(x(),y())));  
+}
+catch (e) {
+  if (e === "y") {
+     throw new Test262Error('#1.2: First argument is evaluated first, and then second argument');
+   } else {
+     if (e !== "x") {
+       throw new Test262Error('#1.3: var x = { valueOf: function () { throw "x"; } }; var y = { valueOf: function () { throw "y"; } }; function f_arg() {} f_arg(x(),y()) throw "x". Actual: ' + (e));
+     }
+   }
+}

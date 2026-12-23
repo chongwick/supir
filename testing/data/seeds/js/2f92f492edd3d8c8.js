@@ -1,0 +1,3 @@
+var obj = ({ st\u0061tic: 42 });
+
+assert.sameValue(obj['static'], 42, 'property exists');

@@ -1,0 +1,2 @@
+        -> { "hello".strip("e".encode("UTF-16LE")) }.should.raise(Encoding::CompatibilityError)
+        -> { "hello".encode("UTF-16LE").strip("e") }.should.raise(Encoding::CompatibilityError)

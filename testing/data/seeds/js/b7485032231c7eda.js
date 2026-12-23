@@ -1,0 +1,3 @@
+var obj = ({ c\u0061tch: 42 });
+
+assert.sameValue(obj['catch'], 42, 'property exists');

@@ -1,0 +1,13 @@
+function MyFunction() {}
+var MyObject = new MyFunction();
+if (delete MyObject.prop !== true) {
+  throw new Test262Error(
+    '#1: function MyFunction(){}; var MyObject = new MyFunction(); delete MyObject.prop === true'
+  );
+}
+
+//CHECK#2
+var MyObject = new Object();
+if (delete MyObject.prop !== true) {
+  throw new Test262Error('#2: var MyObject = new Object(); delete MyObject.prop === true');
+}

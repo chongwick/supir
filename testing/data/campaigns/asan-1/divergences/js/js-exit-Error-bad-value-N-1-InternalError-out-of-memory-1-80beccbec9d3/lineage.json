@@ -1,0 +1,100 @@
+{
+  "test": 6356,
+  "campaign": "asan-1",
+  "generation": 3,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "b2ecd89866d12540"
+    },
+    {
+      "language": "js",
+      "id": "1784daa6a4155e5b"
+    },
+    {
+      "language": "js",
+      "id": "fc9bdac15d7cd19c"
+    },
+    {
+      "language": "js",
+      "id": "149ead0b8cc5a0eb"
+    },
+    {
+      "language": "js",
+      "id": "bde039b1382746ab"
+    },
+    {
+      "language": "js",
+      "id": "f2b9ee0f36ed228d"
+    },
+    {
+      "language": "js",
+      "id": "62f185899fc9e5e7"
+    },
+    {
+      "language": "js",
+      "id": "2966668aceba09c4"
+    },
+    {
+      "language": "js",
+      "id": "671cfb004a747e65"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:6356",
+  "target": {
+    "id": "queue:1789",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "62f185899fc9e5e7",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "2966668aceba09c4",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "671cfb004a747e65",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "statement": 74,
+          "statement_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 105,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 105,
+    "ruby": 0
+  },
+  "nodes": 105,
+  "in_seed": null
+}

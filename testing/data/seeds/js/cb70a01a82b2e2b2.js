@@ -1,0 +1,3 @@
+if ((/(?:)/ instanceof RegExp) !== true) {
+  throw new Test262Error('#1: (/(?:)/ instanceof RegExp) === true. Actual: ' + ((/(?:)/ instanceof RegExp)));
+}

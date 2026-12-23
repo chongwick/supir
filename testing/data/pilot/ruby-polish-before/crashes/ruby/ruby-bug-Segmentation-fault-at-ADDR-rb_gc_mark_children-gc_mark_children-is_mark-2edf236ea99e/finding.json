@@ -1,0 +1,13 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:rb_gc_mark_children|gc_mark_children|is_mark_stack_empty",
+  "summary": "[BUG] Segmentation fault at 0x0000000100000001 in rb_gc_mark_children",
+  "count": 1,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 1.0607244590000846,
+  "size": 9729
+}

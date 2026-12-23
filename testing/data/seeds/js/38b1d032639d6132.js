@@ -1,0 +1,7 @@
+testWithTypedArrayConstructors(function(Constructor) {
+  class Typed extends Constructor {}
+
+  var arr = new Typed(2);
+
+  assert.sameValue(arr.length, 2);
+});

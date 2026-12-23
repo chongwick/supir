@@ -1,0 +1,8 @@
+try {
+  eval("throw 1;");
+  throw new Test262Error('#1.1: throw 1 must throw SyntaxError. Actual: ' + (eval("throw 1;")));
+} catch(e) {
+  if (e !== 1) {
+    throw new Test262Error('#1.2: throw 1 must throw SyntaxError. Actual: ' + (e));
+  }  
+}

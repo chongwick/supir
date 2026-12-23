@@ -1,0 +1,33 @@
+try {
+  new true;
+  throw new Test262Error('#1: new true throw TypeError');	
+}
+catch (e) {
+  if ((e instanceof TypeError) !== true) {
+    throw new Test262Error('#1: new true throw TypeError');	
+  }
+}
+
+//CHECK#2
+try {
+  var x = true;
+  new x;
+  throw new Test262Error('#2: var x = true; new x throw TypeError');	
+}
+catch (e) {
+  if ((e instanceof TypeError) !== true) {
+    throw new Test262Error('#2: var x = true; new x throw TypeError');	
+  }
+}
+
+//CHECK#3
+try {
+  var x = true;
+  new x();
+  throw new Test262Error('#3: var x = true; new x() throw TypeError');  
+}
+catch (e) {
+  if ((e instanceof TypeError) !== true) {
+    throw new Test262Error('#3: var x = true; new x() throw TypeError');  
+  }
+}

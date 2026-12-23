@@ -1,0 +1,5 @@
+var obj = {
+  \u0065xport() { return 42; }
+};
+
+assert.sameValue(obj['export'](), 42, 'property exists');

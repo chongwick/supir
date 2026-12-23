@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "origin": "ruby",
+  "nodes": [
+    {
+      "kind": "Literal",
+      "nid": 1,
+      "origin": "ruby",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "bytes",
+        "value": "\u00810\u00902"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 2,
+      "origin": "ruby",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "GB18030"
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 3,
+      "origin": "ruby",
+      "var": 3,
+      "operands": [
+        0,
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "force_encoding",
+        "safe": false
+      }
+    },
+    {
+      "kind": "StrInterp",
+      "nid": 4,
+      "origin": "ruby",
+      "var": 4,
+      "operands": [
+        2
+      ],
+      "structural": [],
+      "attrs": {
+        "parts": [
+          "\\p{",
+          null,
+          "lnum}"
+        ]
+      }
+    },
+    {
+      "kind": "StrInterp",
+      "nid": 5,
+      "origin": "ruby",
+      "var": 5,
+      "operands": [
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "parts": [
+          "\\p{A",
+          null,
+          "num}"
+        ]
+      }
+    },
+    {
+      "kind": "StrInterp",
+      "nid": 6,
+      "origin": "ruby",
+      "var": 6,
+      "operands": [
+        4
+      ],
+      "structural": [],
+      "attrs": {
+        "parts": [
+          "[[:",
+          null,
+          "lnum:]]"
+        ]
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 7,
+      "origin": "ruby",
+      "var": 7,
+      "operands": [
+        5,
+        6,
+        7
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Block",
+      "nid": 8,
+      "origin": "ruby",
+      "var": 8,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Param",
+      "nid": 9,
+      "origin": "ruby",
+      "var": 9,
+      "operands": [],
+      "structural": [
+        8
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": null
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 10,
+      "origin": "ruby",
+      "var": 10,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 11,
+      "origin": "ruby",
+      "var": 11,
+      "operands": [
+        8
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "Regexp",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 14,
+      "origin": "ruby",
+      "var": 14,
+      "operands": [
+        9,
+        10
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": true,
+        "name": "each",
+        "safe": false
+      }
+    }
+  ],
+  "slots": [
+    1,
+    2,
+    3,
+    3,
+    3,
+    4,
+    5,
+    6,
+    9,
+    7,
+    8
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 8,
+        "items": [
+          9,
+          {
+            "head": 10,
+            "items": [
+              11
+            ],
+            "isolated": false,
+            "role": "body"
+          }
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      14
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

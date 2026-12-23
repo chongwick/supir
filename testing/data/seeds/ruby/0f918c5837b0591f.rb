@@ -1,0 +1,7 @@
+    assert_equal("\"&#xE9; x\"", "\u00E9 x".encode("US-ASCII", xml: :attr, newline: :crlf))
+    assert_equal("\"&#xE9; x\"".force_encoding("ISO-2022-JP"), "\u00E9 x".encode("ISO-2022-JP", xml: :attr))
+    s = "\xFF x".force_encoding("Shift_JIS")
+    assert_equal("\"\uFFFD x\"".encode("UTF-16LE"), s.encode("UTF-16LE", xml: :attr, invalid: :replace))
+    s = "\xFF x\xFF".force_encoding("UTF-8")
+    assert_equal("\"\uFFFD x\uFFFD\"".encode("UTF-16LE"), s.encode("UTF-16LE", xml: :attr, invalid: :replace))
+    assert_equal("\"\uFFFD x\uFFFD\"".encode("UTF-16LE"), s.encode("UTF-16LE", xml: :attr, invalid: :replace, newline: :crlf))

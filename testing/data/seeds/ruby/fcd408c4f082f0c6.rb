@@ -1,0 +1,5 @@
+    /a{}/.match("a{}")[0].should == "a{}"
+    /a{,}/.match("a{,}")[0].should == "a{,}"
+    /a{1/.match("a{1")[0].should == "a{1"
+    /a{1,2/.match("a{1,2")[0].should == "a{1,2"
+    /a{,5}/.match("aaa")[0].should == "aaa"

@@ -1,0 +1,5 @@
+assert.sameValue(
+  typeof x,
+  "undefined",
+  "typeof x === 'undefined'"
+);

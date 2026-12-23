@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:ubsan:pack.c:signed integer overflow: ADDR + N cannot be represented in type 'int':zif_pack|ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER|execute_ex",
+  "summary": "ubsan: pack.c: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int' in zif_pack",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.07066783300001589,
+  "size": 4516,
+  "count": 2,
+  "distinct": 1
+}

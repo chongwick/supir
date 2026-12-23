@@ -1,0 +1,3 @@
+if ((NUMBER = Number, "MAX_VALUE") in NUMBER !== true) {
+  throw new Test262Error('#1: (NUMBER = Number, "MAX_VALUE") in NUMBER !== true');
+}

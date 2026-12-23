@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:asan:SEGV:kill|zend_string_safe_falloc|zend_string_finit",
+  "summary": "AddressSanitizer: SEGV in kill",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.06979829199997312,
+  "size": 4565
+}

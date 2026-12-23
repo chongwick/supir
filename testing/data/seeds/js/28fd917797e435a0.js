@@ -1,0 +1,5 @@
+let v = 'v';
+let o = { [v]: 1, f() {} };
+let f = () => o;
+
+f().IdentifierName = 1;

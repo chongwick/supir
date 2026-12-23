@@ -1,0 +1,74 @@
+=================================================================
+==6800==ERROR: AddressSanitizer: heap-buffer-overflow on address 0xffff8001a54c at pc 0xaaaabc6c0af4 bp 0xffffd37ecea0 sp 0xffffd37eceb8
+READ of size 4 at 0xffff8001a54c thread T0
+    #0 0xaaaabc6c0af0 in zend_build_cfg /tmp/build/Zend/Optimizer/zend_cfg.c:373
+    #1 0xffff7caf27c0 in zend_jit_build_cfg /tmp/build/ext/opcache/jit/zend_jit.c:1287
+    #2 0xffff7cc1ff94 in zend_jit_setup_hot_trace_counters ext/opcache/jit/zend_jit_trace.c:8423
+    #3 0xffff7cc2225c in zend_jit_op_array /tmp/build/ext/opcache/jit/zend_jit.c:4579
+    #4 0xffff7c7ebc00 in zend_accel_script_persist /tmp/build/ext/opcache/zend_persist.c:1412
+    #5 0xffff7c7856cc in cache_script_in_shared_memory /tmp/build/ext/opcache/ZendAccelerator.c:1642
+    #6 0xffff7c78bfac in persistent_compile_file /tmp/build/ext/opcache/ZendAccelerator.c:2185
+    #7 0xaaaabc1ba838 in zend_execute_scripts /tmp/build/Zend/zend.c:1846
+    #8 0xaaaabbf6a6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #9 0xaaaabc84180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #10 0xaaaabc843ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #11 0xffff831c7740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #12 0xffff831c7814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #13 0xaaaabb352bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+0xffff8001a54c is located 0 bytes to the right of 268-byte region [0xffff8001a440,0xffff8001a54c)
+allocated by thread T0 here:
+    #0 0xffff83beb734 in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaaaabc0c05ac in __zend_malloc /tmp/build/Zend/zend_alloc.c:3538
+    #2 0xaaaabc0b8d70 in _malloc_custom /tmp/build/Zend/zend_alloc.c:2627
+    #3 0xaaaabc0b916c in _emalloc /tmp/build/Zend/zend_alloc.c:2746
+    #4 0xaaaabc6b8b70 in zend_arena_alloc Zend/zend_arena.h:172
+    #5 0xaaaabc6b8d54 in zend_arena_calloc Zend/zend_arena.h:185
+    #6 0xaaaabc6be880 in zend_build_cfg /tmp/build/Zend/Optimizer/zend_cfg.c:284
+    #7 0xffff7caf27c0 in zend_jit_build_cfg /tmp/build/ext/opcache/jit/zend_jit.c:1287
+    #8 0xffff7cc1ff94 in zend_jit_setup_hot_trace_counters ext/opcache/jit/zend_jit_trace.c:8423
+    #9 0xffff7cc2225c in zend_jit_op_array /tmp/build/ext/opcache/jit/zend_jit.c:4579
+    #10 0xffff7c7ebc00 in zend_accel_script_persist /tmp/build/ext/opcache/zend_persist.c:1412
+    #11 0xffff7c7856cc in cache_script_in_shared_memory /tmp/build/ext/opcache/ZendAccelerator.c:1642
+    #12 0xffff7c78bfac in persistent_compile_file /tmp/build/ext/opcache/ZendAccelerator.c:2185
+    #13 0xaaaabc1ba838 in zend_execute_scripts /tmp/build/Zend/zend.c:1846
+    #14 0xaaaabbf6a6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #15 0xaaaabc84180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #16 0xaaaabc843ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #17 0xffff831c7740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #18 0xffff831c7814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #19 0xaaaabb352bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /tmp/build/Zend/Optimizer/zend_cfg.c:373 in zend_build_cfg
+Shadow bytes around the buggy address:
+  0x200ff0003450: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff0003460: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff0003470: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff0003480: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+  0x200ff0003490: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x200ff00034a0: 00 00 00 00 00 00 00 00 00[04]fa fa fa fa fa fa
+  0x200ff00034b0: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+  0x200ff00034c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200ff00034d0: 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa
+  0x200ff00034e0: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+  0x200ff00034f0: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==6800==ABORTING

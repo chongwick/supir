@@ -1,0 +1,22 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:libc.so.6|ruby_nonempty_memcpy|io_buffer_resize_copy",
+  "summary": "[BUG] Segmentation fault at 0x0000ffffa7b53000 in libc.so.6",
+  "bare": false,
+  "backtrace": [
+    "libc.so.6",
+    "ruby_nonempty_memcpy",
+    "io_buffer_resize_copy"
+  ],
+  "reproduced": "3 of 3",
+  "survived_big_stack": true,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.11976954199985812,
+  "size": 457,
+  "count": 1,
+  "distinct": 1
+}

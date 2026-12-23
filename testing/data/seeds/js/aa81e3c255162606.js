@@ -1,0 +1,7 @@
+const oldArguments = globalThis.arguments;
+let f = async function * (p = eval("var arguments")) {
+  let arguments;
+}
+
+assert.throws(SyntaxError, f);
+assert.sameValue(globalThis.arguments, oldArguments, "globalThis.arguments unchanged");

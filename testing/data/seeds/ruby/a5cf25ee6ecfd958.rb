@@ -1,0 +1,2 @@
+      -1.negative?.should == true
+      -0.1.negative?.should == true

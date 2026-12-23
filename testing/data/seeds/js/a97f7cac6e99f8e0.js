@@ -1,0 +1,7 @@
+var C = class {
+  voi\u0064() { return 42; }
+}
+
+var obj = new C();
+
+assert.sameValue(obj['void'](), 42, 'property exists');

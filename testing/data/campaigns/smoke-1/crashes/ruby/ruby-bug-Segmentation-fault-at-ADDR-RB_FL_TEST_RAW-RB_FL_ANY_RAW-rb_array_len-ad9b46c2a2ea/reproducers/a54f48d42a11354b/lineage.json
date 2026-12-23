@@ -1,0 +1,119 @@
+{
+  "test": 13243,
+  "campaign": "smoke-1",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "88f2d0b5428de1d2"
+    },
+    {
+      "language": "ruby",
+      "id": "0aab8097b5d573a7"
+    },
+    {
+      "language": "ruby",
+      "id": "7384b2d13aeb4ecb"
+    },
+    {
+      "language": "ruby",
+      "id": "9a14dcc4dfbf403b"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "0:13243",
+  "target": {
+    "id": "88f2d0b5428de1d2",
+    "language": "ruby",
+    "source": "ruby/spec"
+  },
+  "donors": [
+    {
+      "id": "0aab8097b5d573a7",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "7384b2d13aeb4ecb",
+      "language": "ruby",
+      "source": "ruby/bootstraptest"
+    },
+    {
+      "id": "9a14dcc4dfbf403b",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 0,
+          "construct": 2,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 26,
+          "kind": "Catch",
+          "index": 1,
+          "construct": 8,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 49,
+          "kind": "Throw",
+          "operand": 0,
+          "value": 5,
+          "value_kind": "ArrayLit",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "swap_operands",
+        "target": {
+          "nid": 17,
+          "kind": "Call",
+          "operands": [
+            0,
+            1
+          ],
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 36
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 36
+  },
+  "nodes": 36,
+  "in_seed": true
+}

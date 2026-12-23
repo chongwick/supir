@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:asan:heap-use-after-free:filter_item_dtor|zend_hash_destroy|zm_deactivate_user_filters",
+  "summary": "AddressSanitizer: heap-use-after-free in filter_item_dtor",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.07135079200000405,
+  "size": 4735,
+  "count": 2,
+  "distinct": 1
+}

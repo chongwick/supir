@@ -1,0 +1,1 @@
+assert.sameValue('\8', '8');

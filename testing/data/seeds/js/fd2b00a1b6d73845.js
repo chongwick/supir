@@ -1,0 +1,7 @@
+var C = class {
+  \u0066or() { return 42; }
+}
+
+var obj = new C();
+
+assert.sameValue(obj['for'](), 42, 'property exists');

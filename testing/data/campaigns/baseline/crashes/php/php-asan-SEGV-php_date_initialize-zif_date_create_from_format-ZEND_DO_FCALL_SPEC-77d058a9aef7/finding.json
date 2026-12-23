@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:asan:SEGV:php_date_initialize|zif_date_create_from_format|ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER",
+  "summary": "AddressSanitizer: SEGV in php_date_initialize",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.06727904199999557,
+  "size": 6858,
+  "count": 2,
+  "distinct": 1
+}

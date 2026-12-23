@@ -1,0 +1,9 @@
+try {
+  var z = (x ^= 1);
+  throw new Test262Error('#1.1: x ^= 1 throw ReferenceError. Actual: ' + (z));  
+}
+catch (e) {
+  if ((e instanceof ReferenceError) !== true) {
+    throw new Test262Error('#1.2: x ^= 1 throw ReferenceError. Actual: ' + (e));  
+  }
+}

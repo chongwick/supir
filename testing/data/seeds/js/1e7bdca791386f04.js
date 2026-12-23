@@ -1,0 +1,10 @@
+var C = class {
+  async #method() {};
+
+  getPrivateMethod() {
+    return this.#method;
+  }
+}
+
+let c = new C();
+assert.sameValue(c.getPrivateMethod().name, "#method");

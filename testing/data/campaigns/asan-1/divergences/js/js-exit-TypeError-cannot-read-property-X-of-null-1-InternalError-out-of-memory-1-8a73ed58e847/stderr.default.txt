@@ -1,0 +1,2 @@
+TypeError: cannot read property 'length' of null
+    at <eval> (/tmp/seqfuzz-work/source-83g14ydc/program.js:122:17)

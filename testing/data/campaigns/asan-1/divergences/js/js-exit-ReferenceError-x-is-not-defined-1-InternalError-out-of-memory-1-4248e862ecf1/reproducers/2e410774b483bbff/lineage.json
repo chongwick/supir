@@ -1,0 +1,199 @@
+{
+  "test": 6462,
+  "campaign": "asan-1",
+  "generation": 10,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "3e93d0e692ea713c"
+    },
+    {
+      "language": "js",
+      "id": "6dc1a9e9520914e1"
+    },
+    {
+      "language": "js",
+      "id": "6763d8634064637f"
+    },
+    {
+      "language": "js",
+      "id": "90431ed5ab5cd94f"
+    },
+    {
+      "language": "js",
+      "id": "c4c0e024ef344454"
+    },
+    {
+      "language": "js",
+      "id": "d6e5b30dcff26aad"
+    },
+    {
+      "language": "js",
+      "id": "76c71da89ad12119"
+    },
+    {
+      "language": "js",
+      "id": "fbd1d93fa37a632f"
+    },
+    {
+      "language": "js",
+      "id": "abf03044fae83198"
+    },
+    {
+      "language": "js",
+      "id": "767016437a903d9a"
+    },
+    {
+      "language": "js",
+      "id": "f9210ad4b9a99388"
+    },
+    {
+      "language": "js",
+      "id": "2ed437aafa273ee3"
+    },
+    {
+      "language": "js",
+      "id": "01c2f331a8deceee"
+    },
+    {
+      "language": "js",
+      "id": "466dc69191ab301c"
+    },
+    {
+      "language": "js",
+      "id": "1e3e0a2ce0740e5c"
+    },
+    {
+      "language": "js",
+      "id": "7123ab5f0b38ce41"
+    },
+    {
+      "language": "js",
+      "id": "fba75eaccad42809"
+    },
+    {
+      "language": "js",
+      "id": "2130bc48d9ea3f29"
+    },
+    {
+      "language": "js",
+      "id": "c8d731501b2d1fba"
+    },
+    {
+      "language": "js",
+      "id": "b6785f9fb999d9e1"
+    },
+    {
+      "language": "js",
+      "id": "e34a6e25fd9a86ce"
+    },
+    {
+      "language": "js",
+      "id": "88341ddc143246a4"
+    },
+    {
+      "language": "js",
+      "id": "a66488a7a6592983"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:6462",
+  "target": {
+    "id": "queue:2181",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "e34a6e25fd9a86ce",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "88341ddc143246a4",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "a66488a7a6592983",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 829,
+          "kind": "If",
+          "body_of": 184,
+          "rewired": 0,
+          "body_of_kind": "If",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 663,
+          "kind": "Try",
+          "index": 3,
+          "construct": 6,
+          "rewired": 0,
+          "construct_kind": "ForEach",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 80,
+          "kind": "Closure",
+          "index": 3,
+          "construct": 6,
+          "rewired": 0,
+          "construct_kind": "ForEach",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "swap_operands",
+        "target": {
+          "nid": 542,
+          "kind": "BinaryOp",
+          "operands": [
+            0,
+            1
+          ],
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 241,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 241,
+    "ruby": 0
+  },
+  "nodes": 241,
+  "in_seed": true
+}

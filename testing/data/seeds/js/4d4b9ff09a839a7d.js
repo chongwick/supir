@@ -1,0 +1,3 @@
+if (null !== null) {
+  throw new Test262Error('#1: null === null');
+}

@@ -1,0 +1,22 @@
+try {
+  eval("break;");
+  throw new Test262Error('#1.1: break must throw SyntaxError. Actual: ' + (eval("break;")));
+} catch(e) {
+  if ((e instanceof SyntaxError) !== true) {
+    throw new Test262Error('#1.2: break must throw SyntaxError. Actual: ' + (e));
+  }  
+}
+
+//CHECK#2
+try {
+  for (var i = 0; i <= 1; i++) {
+    for (var j = 0; j <= 1; j++) {
+       eval("break;");
+    }
+  }
+  throw new Test262Error('#2.1: break must throw SyntaxError. Actual: ' + (eval("break;")));    
+} catch(e) {
+  if ((e instanceof SyntaxError) !== true) {   
+    throw new Test262Error('#2.2: break must throw SyntaxError. Actual: ' + (e));
+  }  
+}

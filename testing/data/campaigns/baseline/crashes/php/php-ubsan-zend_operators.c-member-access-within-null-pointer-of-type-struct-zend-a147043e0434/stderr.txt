@@ -1,0 +1,14 @@
+/tmp/build/Zend/zend_operators.c:1941:6: runtime error: member access within null pointer of type 'struct zend_string'
+    #0 0xaaaaaf315a70 in concat_function /tmp/build/Zend/zend_operators.c:1941
+    #1 0xaaaaaf402f40 in zend_binary_op /tmp/build/Zend/zend_execute.c:1463
+    #2 0xaaaaaf662ed8 in ZEND_ASSIGN_OP_SPEC_CV_CV_HANDLER /tmp/build/Zend/zend_vm_execute.h:49721
+    #3 0xaaaaaf6994e0 in execute_ex /tmp/build/Zend/zend_vm_execute.h:60278
+    #4 0xaaaaaf69aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #5 0xaaaaaf33a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #6 0xaaaaaf0ea6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #7 0xaaaaaf9c180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #8 0xaaaaaf9c3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #9 0xffff8f117740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #10 0xffff8f117814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #11 0xaaaaae4d2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+

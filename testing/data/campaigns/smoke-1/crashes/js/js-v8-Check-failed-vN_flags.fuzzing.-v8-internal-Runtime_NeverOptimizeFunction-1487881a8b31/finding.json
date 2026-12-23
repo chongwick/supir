@@ -1,0 +1,18 @@
+{
+  "kind": "assertion",
+  "signature": "js:v8:Check failed: vN_flags.fuzzing.:v8::internal::Runtime_NeverOptimizeFunction",
+  "summary": "Check failed: v8_flags.fuzzing in v8::internal::Runtime_NeverOptimizeFunction",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "js",
+  "mode": "jit",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGTRAP",
+  "duration": 0.02239395800006605,
+  "size": 2390,
+  "count": 1,
+  "distinct": 1
+}

@@ -1,0 +1,7 @@
+PHP Warning:  Undefined array key "jit" in /tmp/seqfuzz-work/source-ypz9_sjy/program.php on line 161
+PHP Fatal error:  Uncaught TypeError: Unsupported operand types: string - int in /tmp/seqfuzz-work/source-ypz9_sjy/program.php:204
+Stack trace:
+#0 /tmp/seqfuzz-work/source-ypz9_sjy/program.php(282): f()
+#1 /tmp/seqfuzz-work/source-ypz9_sjy/program.php(288): foo->bar()
+#2 {main}
+  thrown in /tmp/seqfuzz-work/source-ypz9_sjy/program.php on line 204

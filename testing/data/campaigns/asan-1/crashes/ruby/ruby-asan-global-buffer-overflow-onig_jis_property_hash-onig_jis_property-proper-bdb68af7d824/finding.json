@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "ruby:asan:global-buffer-overflow:onig_jis_property_hash|onig_jis_property|property_name_to_ctype",
+  "summary": "AddressSanitizer: global-buffer-overflow in onig_jis_property_hash",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.12075770899991767,
+  "size": 561,
+  "count": 2,
+  "distinct": 2
+}

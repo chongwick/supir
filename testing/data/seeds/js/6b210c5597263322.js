@@ -1,0 +1,8 @@
+class Test262 {}
+
+verifyProperty(Test262, "name", {
+  value: "Test262",
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});

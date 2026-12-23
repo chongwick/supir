@@ -1,0 +1,11 @@
+let arr = new Array(65535);
+gc();
+arr[arr.length-1] = 'two';
+arr[1] = 'two';
+arr[2] = 'two';
+arr.length = 2;
+gc();
+gc();
+arr.length = 1;
+gc();
+gc();

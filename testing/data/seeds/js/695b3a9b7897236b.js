@@ -1,0 +1,7 @@
+class C {
+  i\u0066() { return 42; }
+}
+
+var obj = new C();
+
+assert.sameValue(obj['if'](), 42, 'property exists');

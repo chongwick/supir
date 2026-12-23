@@ -1,0 +1,4 @@
+var y = { voi\u0064: x } = { void: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['void'], 42, 'assignment successful');

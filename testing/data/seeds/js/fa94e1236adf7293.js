@@ -1,0 +1,13 @@
+var x = "prototype";
+
+assert.throws(TypeError, function() {
+  class C {
+    static [x] = 42;
+  }
+});
+
+assert.throws(TypeError, function() {
+  class C {
+    static [x];
+  }
+});

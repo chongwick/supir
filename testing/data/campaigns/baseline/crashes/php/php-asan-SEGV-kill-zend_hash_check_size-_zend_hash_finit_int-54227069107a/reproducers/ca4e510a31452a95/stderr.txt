@@ -1,0 +1,27 @@
+Possible integer overflow in memory allocation (4293922815 * 32 + 32)
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==14261==ERROR: AddressSanitizer: SEGV on unknown address 0x01f5000037b5 (pc 0xffffa126ab0c bp 0xffffd72dd490 sp 0xffffd72dd490 T0)
+==14261==The signal is caused by a UNKNOWN memory access.
+    #0 0xffffa126ab0c in kill (/lib/aarch64-linux-gnu/libc.so.6+0x3ab0c)
+    #1 0xaaaae0144e98 in zend_mm_panic /tmp/build/Zend/zend_alloc.c:378
+    #2 0xaaaae01457cc in zend_mm_delayed_error_or_panic /tmp/build/Zend/zend_alloc.c:440
+    #3 0xaaaae02a9fd4 in zend_hash_check_size /tmp/build/Zend/zend_hash.c:125
+    #4 0xaaaae02ab940 in _zend_hash_finit_int /tmp/build/Zend/zend_hash.c:298
+    #5 0xaaaae02aba58 in _zend_hash_init_int /tmp/build/Zend/zend_hash.c:307
+    #6 0xaaaae02aba90 in _zend_hash_init /tmp/build/Zend/zend_hash.c:312
+    #7 0xaaaadfd79bbc in zif_array_diff /tmp/build/ext/standard/array.c:5548
+    #8 0xaaaae035bac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #9 0xaaaae059d870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #10 0xaaaae05baa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #11 0xaaaae025a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #12 0xaaaae000a6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #13 0xaaaae08e180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #14 0xaaaae08e3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #15 0xffffa1257740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #16 0xffffa1257814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #17 0xaaaadf3f2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/lib/aarch64-linux-gnu/libc.so.6+0x3ab0c) in kill
+==14261==ABORTING

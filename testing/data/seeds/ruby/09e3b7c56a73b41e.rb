@@ -1,0 +1,2 @@
+    -> { "".freeze.succ!     }.should.raise(FrozenError)
+    -> { "abcd".freeze.succ! }.should.raise(FrozenError)

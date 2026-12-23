@@ -1,0 +1,7 @@
+var o = {};
+
+o.attr = function() {};
+
+verifyProperty(o.attr, "name", {
+  value: "", writable: false, enumerable: false, configurable: true
+});

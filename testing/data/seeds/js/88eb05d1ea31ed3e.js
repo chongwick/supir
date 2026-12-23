@@ -1,0 +1,21 @@
+function testFunction() {
+  var x = 0;
+  var scope = {
+    get x() {
+      delete this.x;
+      return 6;
+    }
+  };
+
+  with (scope) {
+    x /= 3;
+  }
+
+  if (scope.x !== 2) {
+    throw new Test262Error('#1: scope.x === 2. Actual: ' + (scope.x));
+  }
+  if (x !== 0) {
+    throw new Test262Error('#2: x === 0. Actual: ' + (x));
+  }
+}
+testFunction();

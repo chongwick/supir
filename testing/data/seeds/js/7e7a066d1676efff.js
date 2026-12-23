@@ -1,0 +1,10 @@
+var result, y;
+
+var result;
+var vals = { x: { y: 2 } };
+
+result = { x: { y } } = vals;
+
+assert.sameValue(y, 2);
+
+assert.sameValue(result, vals);

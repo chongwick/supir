@@ -1,0 +1,4 @@
+var y = { prot\u0065cted: x } = { protected: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['protected'], 42, 'assignment successful');

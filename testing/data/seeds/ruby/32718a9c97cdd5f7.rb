@@ -1,0 +1,2 @@
+    -> { Float("1+1") }.should.raise(ArgumentError)
+    -> { Float("1-1") }.should.raise(ArgumentError)

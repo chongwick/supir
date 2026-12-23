@@ -1,0 +1,7 @@
+    assert_equal(0x40000000, 0x3fffffff-(-1))
+    assert_equal(0x4000000000000000, 0x3fffffffffffffff-(-1))
+    assert_equal(-0x40000001, (-0x40000000)-1)
+    assert_equal(-0x4000000000000001, (-0x4000000000000000)-1)
+    assert_equal(-0x80000000, (-0x40000000)-0x40000000)
+    assert_equal(0x7fffffffffffffff, 0x3fffffffffffffff-(-0x4000000000000000))
+    assert_equal(-0x8000000000000000, -0x4000000000000000-0x4000000000000000)

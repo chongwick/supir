@@ -1,0 +1,1 @@
+assert.sameValue(1.0e-1_0, 1.0e-10);

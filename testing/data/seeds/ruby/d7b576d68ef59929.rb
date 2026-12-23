@@ -1,0 +1,6 @@
+    a = "\x81\x30\x90\x32".force_encoding("GB18030")
+    b = "\x81\x30\x90\x33".force_encoding("GB18030")
+    assert_file.not_fnmatch(a, b, File::FNM_CASEFOLD)
+    assert_file.not_fnmatch("[#{a}]", b, File::FNM_CASEFOLD)
+    assert_file.fnmatch("[#{a}-#{b}]", b, File::FNM_CASEFOLD)
+    assert_file.fnmatch("#{a}x", "#{a}X".force_encoding("GB18030"), File::FNM_CASEFOLD)

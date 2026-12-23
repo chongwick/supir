@@ -1,0 +1,7 @@
+var C = class {
+  \u0065xtends() { return 42; }
+}
+
+var obj = new C();
+
+assert.sameValue(obj['extends'](), 42, 'property exists');

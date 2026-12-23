@@ -1,0 +1,1 @@
+assertFalse(Error.prototype.toString.hasOwnProperty("prototype"));

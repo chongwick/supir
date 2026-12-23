@@ -1,0 +1,27 @@
+<?php
+
+class Test {
+    public static function register() {
+        spl_autoload_register([Test::class, 'autoload']);
+    }
+
+    public static function autoload($class) {
+        echo "self=" . self::class, ", static=", static::class, "\n";
+    }
+}
+
+class Test2 extends Test {
+    public static function register() {
+        spl_autoload_register([Test2::class, 'autoload']);
+    }
+
+    public static function runTest() {
+        class_exists('FooBar');
+    }
+}
+
+Test::register();
+Test2::register();
+Test2::runTest();
+
+?>

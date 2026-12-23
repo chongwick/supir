@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "origin": "js",
+  "nodes": [
+    {
+      "kind": "Literal",
+      "nid": 2,
+      "origin": "js",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "EMPTY_ARRAY"
+      }
+    },
+    {
+      "kind": "NativeHint",
+      "nid": 3,
+      "origin": "js",
+      "var": 3,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "NeverOptimizeFunction"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 4,
+      "origin": "js",
+      "var": 4,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "NativeHint",
+      "nid": 5,
+      "origin": "js",
+      "var": 5,
+      "operands": [
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "NeverOptimizeFunction"
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 6,
+      "origin": "js",
+      "var": 6,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "NativeHint",
+      "nid": 7,
+      "origin": "js",
+      "var": 7,
+      "operands": [
+        2
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "NeverOptimizeFunction"
+      }
+    },
+    {
+      "kind": "Opaque",
+      "nid": 8,
+      "origin": "js",
+      "var": 8,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "is_expr": true,
+        "lang": "js",
+        "names": [],
+        "text": "%NeverOptimizeFunction()"
+      }
+    },
+    {
+      "kind": "VarRef",
+      "nid": 9,
+      "origin": "js",
+      "var": 9,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "name": "console",
+        "scope": "global"
+      }
+    },
+    {
+      "kind": "PropGet",
+      "nid": 10,
+      "origin": "js",
+      "var": 10,
+      "operands": [
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "member": "instance",
+        "name": "log",
+        "safe": false
+      }
+    },
+    {
+      "kind": "NativeHint",
+      "nid": 11,
+      "origin": "js",
+      "var": 11,
+      "operands": [
+        4
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "PrepareFunctionForOptimization"
+      }
+    },
+    {
+      "kind": "PropGet",
+      "nid": 13,
+      "origin": "js",
+      "var": 13,
+      "operands": [
+        5
+      ],
+      "structural": [],
+      "attrs": {
+        "member": "instance",
+        "name": "log",
+        "safe": false
+      }
+    },
+    {
+      "kind": "NativeHint",
+      "nid": 14,
+      "origin": "js",
+      "var": 14,
+      "operands": [
+        6
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "OptimizeFunctionOnNextCall"
+      }
+    },
+    {
+      "kind": "PropGet",
+      "nid": 35,
+      "origin": "js",
+      "var": 35,
+      "operands": [
+        7
+      ],
+      "structural": [],
+      "attrs": {
+        "member": "instance",
+        "name": "prototype",
+        "safe": false
+      }
+    }
+  ],
+  "slots": [
+    2,
+    4,
+    6,
+    9,
+    10,
+    35,
+    13,
+    11
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      3,
+      5,
+      7,
+      8,
+      11,
+      14
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

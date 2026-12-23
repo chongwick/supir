@@ -1,0 +1,2 @@
+TypeError: cannot read property of undefined
+    at <eval> (/tmp/seqfuzz-work/source-ll4mced6/program.js:127:15)

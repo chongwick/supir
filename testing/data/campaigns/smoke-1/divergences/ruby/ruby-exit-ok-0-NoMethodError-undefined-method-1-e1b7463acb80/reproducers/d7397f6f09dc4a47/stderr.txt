@@ -1,0 +1,5 @@
+/tmp/seqfuzz-work/source-i1cpv98h/program.rb:30:in 'Time::tm#inspect': undefined method 'round' for nil (NoMethodError)
+
+v36 = v29.inspect()
+         ^^^^^^^^
+	from /tmp/seqfuzz-work/source-i1cpv98h/program.rb:30:in '<main>'

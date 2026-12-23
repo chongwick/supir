@@ -1,0 +1,5 @@
+var obj = {};
+
+obj.tr\u0079 = 42;
+
+assert.sameValue(obj['try'], 42, 'property exists');

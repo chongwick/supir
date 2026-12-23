@@ -1,0 +1,6 @@
+    /(?<a+>a)\g<a+>/.match("aa").to_a.should == [ "aa", "a" ]
+    /(?<a+b>a)\g<a+b>/.match("aa").to_a.should == [ "aa", "a" ]
+    /(?<a+1>a)\g<a+1>/.match("aa").to_a.should == [ "aa", "a" ]
+    /(?<a->a)\g<a->/.match("aa").to_a.should == [ "aa", "a" ]
+    /(?<a-b>a)\g<a-b>/.match("aa").to_a.should == [ "aa", "a" ]
+    /(?<a-1>a)\g<a-1>/.match("aa").to_a.should == [ "aa", "a" ]

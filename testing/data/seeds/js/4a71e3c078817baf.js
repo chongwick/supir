@@ -1,0 +1,2 @@
+var o = JSON.parse('{"a":2600753951}');
+assertEquals(2600753951, o.a);

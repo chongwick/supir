@@ -1,0 +1,16 @@
+{
+  "kind": "divergence",
+  "signature": "ruby:exit:ok 0 <> NoMethodError: undefined method 1",
+  "summary": "exit: ok 0 against NoMethodError: undefined method 1",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "4 of 4",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "jit",
+  "status": "error",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.06979537499955768,
+  "size": 710
+}

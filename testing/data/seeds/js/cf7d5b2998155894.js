@@ -1,0 +1,7 @@
+var o;
+
+o = {
+  __proto__: function () {},
+};
+
+assert(Object.getPrototypeOf(o).name !== "__proto__");

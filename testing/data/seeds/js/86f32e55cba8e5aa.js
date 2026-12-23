@@ -1,0 +1,9 @@
+var value;
+
+class C {
+  static {
+    value = this;
+  }
+}
+
+assert.sameValue(value, C);

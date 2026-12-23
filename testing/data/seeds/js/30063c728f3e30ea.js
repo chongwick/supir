@@ -1,0 +1,5 @@
+var obj = {
+  \u0069nstanceof: 42
+};
+
+assert.sameValue(obj['instanceof'], 42, 'property exists');

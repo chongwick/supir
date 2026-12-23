@@ -1,0 +1,9 @@
+<?php
+
+try {
+    var_dump(unpack("B", pack("I", 65534)));
+} catch (Throwable $e) {
+    echo $e::class, ': ', $e->getMessage(), "\n";
+}
+
+?>

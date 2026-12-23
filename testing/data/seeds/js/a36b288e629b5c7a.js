@@ -1,0 +1,1 @@
+assertTrue(/\1[a]/.test("\1a"));

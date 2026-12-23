@@ -1,0 +1,9 @@
+Object.defineProperty(Function.prototype, "prototype", {
+  get: function() {
+    throw new Test262Error("getter for 'prototype' called");
+  }
+});
+
+var result = 0 instanceof Function.prototype;
+
+assert.sameValue(result, false);

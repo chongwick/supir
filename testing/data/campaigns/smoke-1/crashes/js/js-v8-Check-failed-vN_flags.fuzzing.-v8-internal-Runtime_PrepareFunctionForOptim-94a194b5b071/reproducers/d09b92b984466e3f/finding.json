@@ -1,0 +1,16 @@
+{
+  "kind": "assertion",
+  "signature": "js:v8:Check failed: vN_flags.fuzzing.:v8::internal::Runtime_PrepareFunctionForOptimization",
+  "summary": "Check failed: v8_flags.fuzzing in v8::internal::Runtime_PrepareFunctionForOptimization",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "js",
+  "mode": "jit",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGTRAP",
+  "duration": 0.019002334000106202,
+  "size": 7288
+}

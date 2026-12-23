@@ -1,0 +1,5 @@
+var obj = {
+  \u0066inally: 42
+};
+
+assert.sameValue(obj['finally'], 42, 'property exists');

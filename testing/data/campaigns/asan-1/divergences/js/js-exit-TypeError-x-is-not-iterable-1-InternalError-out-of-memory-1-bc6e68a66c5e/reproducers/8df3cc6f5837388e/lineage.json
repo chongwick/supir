@@ -1,0 +1,194 @@
+{
+  "test": 9065,
+  "campaign": "asan-1",
+  "generation": 16,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "9958489d1898814c"
+    },
+    {
+      "language": "js",
+      "id": "f8cd78f4884fb653"
+    },
+    {
+      "language": "js",
+      "id": "5a00118ff66eef65"
+    },
+    {
+      "language": "js",
+      "id": "97261b4542fc1263"
+    },
+    {
+      "language": "js",
+      "id": "c7af5af651759982"
+    },
+    {
+      "language": "js",
+      "id": "f21daf6dbd190242"
+    },
+    {
+      "language": "js",
+      "id": "2d94ea38f3fc8ff4"
+    },
+    {
+      "language": "js",
+      "id": "d813c2f347428b97"
+    },
+    {
+      "language": "js",
+      "id": "acbef33ed045120f"
+    },
+    {
+      "language": "js",
+      "id": "dcece1b6e9b21692"
+    },
+    {
+      "language": "js",
+      "id": "78cdeed2b9713da5"
+    },
+    {
+      "language": "js",
+      "id": "a8da2fde7090c2aa"
+    },
+    {
+      "language": "js",
+      "id": "bff73ae0089548ba"
+    },
+    {
+      "language": "js",
+      "id": "d960192e439caa6c"
+    },
+    {
+      "language": "js",
+      "id": "d2bb2ff35e586276"
+    },
+    {
+      "language": "js",
+      "id": "12e345e541ca66b5"
+    },
+    {
+      "language": "js",
+      "id": "063705b4591d2259"
+    },
+    {
+      "language": "js",
+      "id": "64fd542750889926"
+    },
+    {
+      "language": "js",
+      "id": "7a8d4112078874cd"
+    },
+    {
+      "language": "js",
+      "id": "605c60ede7fd22cd"
+    },
+    {
+      "language": "js",
+      "id": "ea13680f7d0da0fe"
+    },
+    {
+      "language": "js",
+      "id": "723603e136ac4bb5"
+    },
+    {
+      "language": "js",
+      "id": "90bd6d9370ba12e2"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:9065",
+  "target": {
+    "id": "queue:3090",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "ea13680f7d0da0fe",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "723603e136ac4bb5",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "90bd6d9370ba12e2",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 226,
+          "kind": "If",
+          "body_of": 3,
+          "rewired": 1,
+          "body_of_kind": "Method",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "js"
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 1264,
+          "kind": "Literal",
+          "from": "str",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 1222,
+          "kind": "Literal",
+          "from": "str",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 36,
+          "kind": "Call",
+          "operand": 1,
+          "value": 16,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 350,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 350,
+    "ruby": 0
+  },
+  "nodes": 350,
+  "in_seed": true
+}

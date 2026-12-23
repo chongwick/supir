@@ -1,0 +1,45 @@
+/tmp/seqfuzz-work/source-pu0vx7t2/program.rb:122: warning: IO::Buffer is experimental and both the Ruby and C interface may change in the future!
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/prism/node.rb: [BUG] Segmentation fault at 0x0000ffffb11ab910
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+
+-- Control frame information -----------------------------------------------
+c:0011 p:---- s:0061 e:000060 DUMMY  [FINISH]
+c:0010 p:---- s:0058 e:000057 CFUNC  :require_relative
+c:0009 p:0025 s:0053 e:000052 TOP    /opt/seqfuzz/ruby/lib/ruby/3.4.0/prism.rb:73 [FINISH]
+c:0008 p:---- s:0050 e:000049 CFUNC  :require
+c:0007 p:0023 s:0045 e:000044 METHOD <internal:/opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/core_ext/kernel_require.rb>:136
+c:0006 p:0005 s:0039 e:000038 METHOD /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:87
+c:0005 p:0031 s:0032 e:000031 RESCUE /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:65
+c:0004 p:0160 s:0028 e:000027 METHOD /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:58
+c:0003 p:0005 s:0017 e:000016 METHOD /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/core_ext.rb:6
+c:0002 p:0028 s:0012 e:000011 METHOD /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/core_ext.rb:14 [FINISH]
+c:0001 p:0000 s:0003 E:0019d0 DUMMY  [FINISH]
+
+-- Ruby level backtrace information ----------------------------------------
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/core_ext.rb:14:in 'detailed_message'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/core_ext.rb:6:in 'generate_snippet'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:58:in 'spot'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:65:in 'rescue in spot'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:87:in 'prism_find'
+<internal:/opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/core_ext/kernel_require.rb>:136:in 'require'
+<internal:/opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/core_ext/kernel_require.rb>:136:in 'require'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/prism.rb:73:in '<top (required)>'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/prism.rb:73:in 'require_relative'
+
+-- Threading information ---------------------------------------------------
+Total ractor count: 1
+Ruby thread count for this ractor: 1
+
+-- Machine register context ------------------------------------------------
+  x0: 0xd3800003d2800004  x1: 0x0000000000000018  x2: 0x0000000000000038
+  x3: 0x0000ffffb11ab850  x4: 0xd2800003d2800004  x5: 0x00001ffff6235722
+  x6: 0xcccccccccccccccd  x7: 0x0000000000000000 x18: 0x0000000000000000
+ x19: 0x0000ffffae2ef8c0 x20: 0x0000fffface03280 x21: 0x0000ffffad200630
+ x22: 0x0000ffffae298e00 x23: 0x0000ffffe0f48de0 x24: 0x0000ffffae298de8
+ x25: 0x000000000000000c x26: 0x0000000000000000 x27: 0x0000fffface035b8
+ x28: 0x0000000000002860 x29: 0x0000ffffe0f48d60  sp: 0x0000ffffe0f48d60
+ fau: 0x0000ffffb11ab910
+
+-- Other runtime information -----------------------------------------------
+
+AddressSanitizer:DEADLYSIGNAL

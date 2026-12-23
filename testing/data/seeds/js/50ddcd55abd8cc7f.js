@@ -1,0 +1,45 @@
+$262.evalScript('function brandNew() {}');
+
+assert.sameValue(
+  typeof brandNew, 'function', 'new binding on an extensible global object'
+);
+verifyProperty(this, 'brandNew', {
+  writable: true,
+  enumerable: true,
+  configurable: false,
+});
+
+Object.defineProperty(this, 'configurable', { configurable: true, value: 0 });
+Object.defineProperty(
+  this,
+  'nonConfigurable',
+  { configurable: false, writable: true, enumerable: true, value: 0 }
+);
+
+// Prevent extensions on the global object to ensure that detail is not
+// considered by any of the declarations which follow.
+Object.preventExtensions(this);
+
+$262.evalScript('function configurable() {}');
+
+assert.sameValue(
+  typeof configurable, 'function', 'like-named configurable property'
+);
+verifyProperty(this, 'configurable', {
+  writable: true,
+  enumerable: true,
+  configurable: false,
+});
+
+$262.evalScript('function nonConfigurable() {}');
+
+assert.sameValue(
+  typeof nonConfigurable,
+  'function',
+  'like-named non-configurable data property that is writable and enumerable'
+);
+verifyProperty(this, 'nonConfigurable', {
+  writable: true,
+  enumerable: true,
+  configurable: false,
+});

@@ -1,0 +1,7 @@
+var C = class {
+  whil\u0065() { return 42; }
+}
+
+var obj = new C();
+
+assert.sameValue(obj['while'](), 42, 'property exists');

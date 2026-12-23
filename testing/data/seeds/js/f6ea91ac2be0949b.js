@@ -1,0 +1,7 @@
+var C = class {
+  se\u0074
+}
+
+var c = new C();
+assert.compareArray(Object.keys(c), ["set"]);
+assert.compareArray(Object.keys(C), []);

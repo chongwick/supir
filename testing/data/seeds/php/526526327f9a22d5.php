@@ -1,0 +1,26 @@
+<?php
+
+abstract class test_base
+{
+    abstract function func();
+}
+
+class test extends test_base
+{
+    function func()
+    {
+        echo __METHOD__ . "()\n";
+    }
+}
+
+$o = new test;
+
+$o->func();
+
+try {
+    call_user_func(array($o, 'test_base::func'));
+} catch (TypeError $e) {
+    echo $e::class, ': ', $e->getMessage(), "\n";
+}
+
+?>

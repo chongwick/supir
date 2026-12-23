@@ -1,0 +1,3 @@
+  Fiber.new{
+  }.resume
+  :ok

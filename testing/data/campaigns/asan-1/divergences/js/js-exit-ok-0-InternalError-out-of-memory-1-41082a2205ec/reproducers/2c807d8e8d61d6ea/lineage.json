@@ -1,0 +1,113 @@
+{
+  "test": 5801,
+  "campaign": "asan-1",
+  "generation": 2,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "08ac1b05ce9c66a1"
+    },
+    {
+      "language": "js",
+      "id": "b2ecd89866d12540"
+    },
+    {
+      "language": "js",
+      "id": "1784daa6a4155e5b"
+    },
+    {
+      "language": "js",
+      "id": "fc9bdac15d7cd19c"
+    },
+    {
+      "language": "js",
+      "id": "a6ecb1f996829a1c"
+    },
+    {
+      "language": "js",
+      "id": "7e426fe5c076365d"
+    },
+    {
+      "language": "js",
+      "id": "fd9d058c3ceba246"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "1:5801",
+  "target": {
+    "id": "queue:1267",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "a6ecb1f996829a1c",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "7e426fe5c076365d",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "fd9d058c3ceba246",
+      "language": "js",
+      "source": "js/v8"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 104,
+          "kind": "IndexStore",
+          "operand": 1,
+          "value": 3,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 22,
+          "kind": "BinaryOp",
+          "from": "sub",
+          "to": "concat",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 107,
+          "kind": "Literal",
+          "from": "int",
+          "to": "int",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 91,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 91,
+    "ruby": 0
+  },
+  "nodes": 91,
+  "in_seed": true
+}

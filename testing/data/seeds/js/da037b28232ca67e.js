@@ -1,0 +1,5 @@
+var obj = {};
+
+obj.n\u0065w = 42;
+
+assert.sameValue(obj['new'], 42, 'property exists');

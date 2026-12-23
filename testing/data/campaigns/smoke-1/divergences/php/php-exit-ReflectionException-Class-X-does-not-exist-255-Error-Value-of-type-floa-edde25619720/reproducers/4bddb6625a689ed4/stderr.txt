@@ -1,0 +1,7 @@
+PHP Warning:  Undefined property: stdClass::$prop4 in /tmp/seqfuzz-work/source-lbm9nxvk/program.php on line 242
+PHP Warning:  Undefined array key "jit" in /tmp/seqfuzz-work/source-lbm9nxvk/program.php on line 153
+PHP Fatal error:  Uncaught Error: Value of type float is not callable in /tmp/seqfuzz-work/source-lbm9nxvk/program.php:246
+Stack trace:
+#0 /tmp/seqfuzz-work/source-lbm9nxvk/program.php(250): foo->bar()
+#1 {main}
+  thrown in /tmp/seqfuzz-work/source-lbm9nxvk/program.php on line 246

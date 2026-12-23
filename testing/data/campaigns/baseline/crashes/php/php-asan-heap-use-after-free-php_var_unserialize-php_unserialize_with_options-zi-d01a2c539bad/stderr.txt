@@ -1,0 +1,107 @@
+=================================================================
+==28813==ERROR: AddressSanitizer: heap-use-after-free on address 0xffffa8c82100 at pc 0xaaaacc9bd848 bp 0xffffd115edf0 sp 0xffffd115ee08
+READ of size 8 at 0xffffa8c82100 thread T0
+    #0 0xaaaacc9bd844 in php_var_unserialize /tmp/build/ext/standard/var_unserializer.c:907
+    #1 0xaaaacc978338 in php_unserialize_with_options /tmp/build/ext/standard/var.c:1468
+    #2 0xaaaacc978eec in zif_unserialize /tmp/build/ext/standard/var.c:1518
+    #3 0xaaaaccd9bac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #4 0xaaaaccfdd870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #5 0xaaaaccc3669c in zend_call_function /tmp/build/Zend/zend_execute_API.c:969
+    #6 0xaaaaccc37e50 in zend_call_known_function /tmp/build/Zend/zend_execute_API.c:1066
+    #7 0xaaaacd0ab830 in zend_call_known_instance_method /tmp/build/Zend/zend_API.h:791
+    #8 0xaaaacd0ab868 in zend_call_known_instance_method_with_0_params /tmp/build/Zend/zend_API.h:797
+    #9 0xaaaacd0ad390 in zend_objects_destroy_object /tmp/build/Zend/zend_objects.c:174
+    #10 0xaaaacd0cd29c in zend_objects_store_del /tmp/build/Zend/zend_objects_API.c:184
+    #11 0xaaaaccc898fc in rc_dtor_func /tmp/build/Zend/zend_variables.c:57
+    #12 0xaaaacc9b20a0 in i_zval_ptr_dtor /tmp/build/Zend/zend_variables.h:44
+    #13 0xaaaacc9b6b7c in var_destroy /tmp/build/ext/standard/var_unserializer.c:319
+    #14 0xaaaacc9b3950 in php_var_unserialize_destroy /tmp/build/ext/standard/var_unserializer.c:94
+    #15 0xaaaacc978900 in php_unserialize_with_options /tmp/build/ext/standard/var.c:1494
+    #16 0xaaaacc978eec in zif_unserialize /tmp/build/ext/standard/var.c:1518
+    #17 0xaaaaccd9bac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #18 0xaaaaccfdd870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #19 0xaaaaccffaa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #20 0xaaaaccc9a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #21 0xaaaacca4a6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #22 0xaaaacd32180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #23 0xaaaacd323ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #24 0xffffbd2d7740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #25 0xffffbd2d7814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #26 0xaaaacbe32bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+0xffffa8c82100 is located 0 bytes inside of 8160-byte region [0xffffa8c82100,0xffffa8c840e0)
+freed by thread T0 here:
+    #0 0xffffbdcfa5a0 in __interceptor_free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0xaaaaccb98ef8 in _efree_custom /tmp/build/Zend/zend_alloc.c:2636
+    #2 0xaaaaccb99270 in _efree /tmp/build/Zend/zend_alloc.c:2756
+    #3 0xaaaacc9b5808 in var_destroy /tmp/build/ext/standard/var_unserializer.c:255
+    #4 0xaaaacc9b3950 in php_var_unserialize_destroy /tmp/build/ext/standard/var_unserializer.c:94
+    #5 0xaaaacc978900 in php_unserialize_with_options /tmp/build/ext/standard/var.c:1494
+    #6 0xaaaacc978eec in zif_unserialize /tmp/build/ext/standard/var.c:1518
+    #7 0xaaaaccd9bac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #8 0xaaaaccfdd870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #9 0xaaaaccffaa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #10 0xaaaaccc9a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #11 0xaaaacca4a6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #12 0xaaaacd32180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #13 0xaaaacd323ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #14 0xffffbd2d7740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #15 0xffffbd2d7814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #16 0xaaaacbe32bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+previously allocated by thread T0 here:
+    #0 0xffffbdcfb734 in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaaaaccba05ac in __zend_malloc /tmp/build/Zend/zend_alloc.c:3538
+    #2 0xaaaaccb98d70 in _malloc_custom /tmp/build/Zend/zend_alloc.c:2627
+    #3 0xaaaaccb9916c in _emalloc /tmp/build/Zend/zend_alloc.c:2746
+    #4 0xaaaacc9b3f50 in var_push /tmp/build/ext/standard/var_unserializer.c:135
+    #5 0xaaaacc9bdc38 in php_var_unserialize_internal /tmp/build/ext/standard/var_unserializer.c:944
+    #6 0xaaaacc9b8aa0 in process_nested_array_data /tmp/build/ext/standard/var_unserializer.c:524
+    #7 0xaaaacc9c5208 in php_var_unserialize_internal /tmp/build/ext/standard/var_unserializer.c:1838
+    #8 0xaaaacc9bd86c in php_var_unserialize /tmp/build/ext/standard/var_unserializer.c:910
+    #9 0xaaaacc978338 in php_unserialize_with_options /tmp/build/ext/standard/var.c:1468
+    #10 0xaaaacc978eec in zif_unserialize /tmp/build/ext/standard/var.c:1518
+    #11 0xaaaaccd9bac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #12 0xaaaaccfdd870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #13 0xaaaaccffaa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #14 0xaaaaccc9a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #15 0xaaaacca4a6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #16 0xaaaacd32180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #17 0xaaaacd323ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #18 0xffffbd2d7740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #19 0xffffbd2d7814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #20 0xaaaacbe32bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /tmp/build/ext/standard/var_unserializer.c:907 in php_var_unserialize
+Shadow bytes around the buggy address:
+  0x200ff51903d0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff51903e0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff51903f0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff5190400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff5190410: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x200ff5190420:[fd]fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x200ff5190430: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x200ff5190440: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x200ff5190450: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x200ff5190460: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x200ff5190470: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==28813==ABORTING

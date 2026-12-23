@@ -1,0 +1,18 @@
+{
+  "kind": "internal_error",
+  "signature": "js:v8:unreachable code:v8::internal::ScannerStream::For|v8::internal::parsing::ParseProgram|v8::internal::Compiler::GetSharedFunctionInfoForScript",
+  "summary": "unreachable code in v8::internal::ScannerStream::For",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "js",
+  "mode": "jit",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGTRAP",
+  "duration": 0.0227780420000272,
+  "size": 1538,
+  "count": 1,
+  "distinct": 1
+}

@@ -1,0 +1,3 @@
+var obj = ({ v\u0061r: 42 });
+
+assert.sameValue(obj['var'], 42, 'property exists');

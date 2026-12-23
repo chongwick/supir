@@ -1,0 +1,5 @@
+class Subclass extends Date {}
+
+const sub = new Subclass(0);
+assert(sub instanceof Subclass);
+assert(sub instanceof Date);

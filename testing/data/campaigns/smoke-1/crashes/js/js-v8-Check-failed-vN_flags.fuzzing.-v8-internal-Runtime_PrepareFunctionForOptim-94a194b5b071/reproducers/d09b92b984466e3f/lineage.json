@@ -1,0 +1,103 @@
+{
+  "test": 12070,
+  "campaign": "smoke-1",
+  "generation": 1,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "7bd5eb8c54b8574c"
+    },
+    {
+      "language": "js",
+      "id": "431c19f848cebd60"
+    },
+    {
+      "language": "js",
+      "id": "c0cab35afea54b1a"
+    },
+    {
+      "language": "js",
+      "id": "cf762396ed3979d6"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "0:12070",
+  "target": {
+    "id": "7bd5eb8c54b8574c",
+    "language": "js",
+    "source": "js/v8"
+  },
+  "donors": [
+    {
+      "id": "431c19f848cebd60",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "c0cab35afea54b1a",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "cf762396ed3979d6",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "swap_operands",
+        "target": {
+          "nid": 270,
+          "kind": "Call",
+          "operands": [
+            0,
+            1
+          ],
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 285,
+          "kind": "For",
+          "value": 21,
+          "rewired": 0,
+          "value_kind": "IndexStore",
+          "guards": 1
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 1,
+          "kind": "Func",
+          "statement": 135,
+          "statement_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 311,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 311,
+    "ruby": 0
+  },
+  "nodes": 311,
+  "in_seed": true
+}

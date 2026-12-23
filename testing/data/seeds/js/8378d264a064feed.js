@@ -1,0 +1,18 @@
+if (isNaN(1 % null) !== true) {
+  throw new Test262Error('#1: 1 % null === Not-a-Number. Actual: ' + (1 % null));
+}
+
+//CHECK#2
+if (null % 1 !== 0) {
+  throw new Test262Error('#2: null % 1 === 0. Actual: ' + (null % 1));
+}
+
+//CHECK#3
+if (isNaN(new Number(1) % null) !== true) {
+  throw new Test262Error('#3: new Number(1) % null === Not-a-Number. Actual: ' + (new Number(1) % null));
+}
+
+//CHECK#4
+if (null % new Number(1) !== 0) {
+  throw new Test262Error('#4: null % new Number(1) === 0. Actual: ' + (null % new Number(1)));
+}

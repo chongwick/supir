@@ -1,0 +1,101 @@
+{
+  "test": 14164,
+  "campaign": "smoke-1",
+  "generation": 1,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "5defdc8c967b8442"
+    },
+    {
+      "language": "js",
+      "id": "87e18c877e8cfa46"
+    },
+    {
+      "language": "js",
+      "id": "7da5808be2b44ede"
+    },
+    {
+      "language": "js",
+      "id": "2997a66e163dd40c"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "0:14164",
+  "target": {
+    "id": "5defdc8c967b8442",
+    "language": "js",
+    "source": "js/v8"
+  },
+  "donors": [
+    {
+      "id": "87e18c877e8cfa46",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "7da5808be2b44ede",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "2997a66e163dd40c",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 33,
+          "kind": "Call",
+          "operand": 1,
+          "value": 8,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "js"
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 50,
+          "kind": "UpdateOp",
+          "from": "post_inc",
+          "to": "pre_inc",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 50,
+          "kind": "UpdateOp",
+          "from": "pre_inc",
+          "to": "pre_dec",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 98,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 98,
+    "ruby": 0
+  },
+  "nodes": 98,
+  "in_seed": true
+}

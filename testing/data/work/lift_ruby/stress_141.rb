@@ -1,0 +1,121 @@
+SEQ_FUNCTIONS = %w[Array Float Integer String caller format printf rand sprintf srand].freeze
+SEQ_TOLERATED = [
+    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
+    ZeroDivisionError
+].freeze
+def __copy(value)
+    Array === value || Hash === value ? value.dup : value
+end
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
+    end
+end
+def __ushr(left, right)
+    (__to_i(left) & 0xffffffff) >> (__to_i(right) & 31)
+end
+def __num(value)
+    case value
+    when Integer, Float then value
+    when true then 1
+    when String
+        value = value[0, 64]
+        value.include?(".") ? value.to_f : value.to_i
+    else 0
+    end
+end
+def __math(op, left, right)
+    if %i[& | ^ << >>].include?(op)
+        left = __to_i(left)
+        right = __to_i(right)
+        right &= 31 if op == :<< || op == :>>
+    end
+    left.public_send(op, right)
+end
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
+rescue StandardError
+    0
+end
+def __php_op(op, left, right)
+    return right.merge(left) if op == :+ && Hash === left && Hash === right
+    __math(op, __num(left), __num(right))
+rescue ZeroDivisionError
+    raise
+rescue StandardError
+    0
+end
+def __to_i(value)
+    case value
+    when true then 1
+    when Float then value.finite? ? value.to_i : 0
+    else value.respond_to?(:to_i) ? value.to_i : 0
+    end
+end
+def __foreign(name, *args, **named, &block)
+    if SEQ_FUNCTIONS.include?(name)
+        begin
+            __send__(name, *args, **named)
+        rescue *SEQ_TOLERATED
+            nil
+        end
+    elsif !name.start_with?("__") && (Object.private_method_defined?(name, false) || Object.method_defined?(name, false))
+        __send__(name, *args, **named, &block)
+    end
+end
+v18 = nil
+v2 = ""
+Object.define_method(:late_1) do |v7 = nil, *v8|
+    Object.define_method(:inner_9) do |*|
+        v90 = __foreign("strlen", "builtin")
+        v46 = (0 > 10)
+        v10 = (v90 + v46 rescue __js_op(:+, v90, v46))
+        return v10
+        while true
+            next
+            v26 = (0 < v90)
+            break unless v26
+            v64 = v18.each() do |v57|
+                v59 = __ushr(v57, 2)
+                if v59
+                    next 0
+                end
+                v52 = (1 << v57)
+            end
+            v16 = [1, 2]
+            v22 = (v16 + v64 rescue __js_op(:+, v16, v64))
+            v52 = false
+            v28 = v52
+            if __php_true(method(:late_1))
+                v76 = 1
+            end
+            v16 = (v16 + 1 rescue __num(v16) + 1)
+        end
+    end
+    return 10
+end
+v4 = late_1(1)
+puts(v4)
+v2 = 10
+return
+puts(4)
+v18 = nil
+def fact_71(v73 = "", *)
+    v76 = nil
+    v66 = __copy(1)
+    v81 = (v73 - v66 rescue __php_op(:-, v73, v66))
+    v82 = fact_71(v81)
+    v76 = (v73 - v82 rescue __php_op(:-, v73, v82))
+    return v76
+end
+v86 = fact_71(6)
+v20 = late_1(v86)
+puts(v20)

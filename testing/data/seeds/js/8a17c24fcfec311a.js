@@ -1,0 +1,10 @@
+var x; 
+if (isNaN(void x) !== true) {
+  throw new Test262Error('#1: var x; void x === undefined. Actual: ' + (void x));
+}
+
+//CHECK#2
+var x = null;
+if (void x !== undefined) {
+  throw new Test262Error('#2: var x = null; void x === undefined. Actual: ' + (void x));
+}

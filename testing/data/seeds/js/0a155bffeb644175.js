@@ -1,0 +1,7 @@
+{
+  using
+  let = "irrelevant initializer";
+
+  assert(typeof let === "string");
+  var using, let;
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:asan:heap-buffer-overflow:zend_build_cfg|zend_jit_build_cfg|zend_jit_setup_hot_trace_counters",
+  "summary": "AddressSanitizer: heap-buffer-overflow in zend_build_cfg",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.0808417499999905,
+  "size": 11810
+}

@@ -1,0 +1,2 @@
+    -> { Float("not a number\n10") }.should.raise(ArgumentError)
+    -> { Float("10\nnot a number") }.should.raise(ArgumentError)

@@ -1,0 +1,16 @@
+{
+  "kind": "divergence",
+  "signature": "php:stdout:string(N) X interned <> string(N) X refcount(N)",
+  "summary": "stdout: 'string(6) \"father\" interned' against 'string(6) \"father\" refcount(2)'",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "4 of 4",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "ok",
+  "exit_code": 0,
+  "signal": null,
+  "duration": 0.00827241699971637,
+  "size": 5023
+}

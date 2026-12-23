@@ -1,0 +1,17 @@
+    begin
+      assert(true)
+      begin
+	assert(true)
+      rescue
+	assert(false)
+      else
+	assert(true)
+      end
+      assert(true)
+      raise
+      assert(false)
+    rescue
+      assert(true)
+    else
+      assert(false)
+    end

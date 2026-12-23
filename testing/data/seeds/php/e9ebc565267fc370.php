@@ -1,0 +1,6 @@
+<?php
+    mb_regex_encoding("UTF-8");
+    mb_ereg_search_init('  中国？');
+    mb_ereg_search('(?<wsp>\s*)(?<word>\w+)(?<punct>[？！])');
+    var_dump(mb_ereg_search_getregs());
+?>

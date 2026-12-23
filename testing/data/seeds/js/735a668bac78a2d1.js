@@ -1,0 +1,17 @@
+function bar(a) {
+  return Object.defineProperty(a, 'x', {get() { return 1; }});
+}
+
+function foo() {
+  return Array(1);
+}
+
+__native_NeverOptimizeFunction(bar);
+__native_PrepareFunctionForOptimization(foo);
+const o = foo();  // Keep a reference so the GC doesn't kill the map.
+bar(o);
+const a = bar(foo());
+__native_OptimizeFunctionOnNextCall(foo);
+const b = bar(foo());
+
+assertTrue(__native_HaveSameMap(a, b));

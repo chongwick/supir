@@ -1,0 +1,2 @@
+TypeError: cannot convert bigint to number
+    at <eval> (/tmp/seqfuzz-work/source-zw4zr7bg/program.js:87:20)

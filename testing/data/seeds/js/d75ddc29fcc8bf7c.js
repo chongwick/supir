@@ -1,0 +1,5 @@
+var obj = {
+  r\u0065turn() { return 42; }
+};
+
+assert.sameValue(obj['return'](), 42, 'property exists');

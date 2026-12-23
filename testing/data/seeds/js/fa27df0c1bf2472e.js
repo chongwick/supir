@@ -1,0 +1,4 @@
+var y = { r\u0065turn: x } = { return: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['return'], 42, 'assignment successful');

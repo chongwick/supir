@@ -1,0 +1,100 @@
+{
+  "test": 3953,
+  "campaign": "smoke-1",
+  "generation": 3,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "34998bba480a3617"
+    },
+    {
+      "language": "js",
+      "id": "004aaa4cc4c27aaf"
+    },
+    {
+      "language": "js",
+      "id": "c92a76805908932a"
+    },
+    {
+      "language": "js",
+      "id": "d2f0247254549073"
+    },
+    {
+      "language": "js",
+      "id": "7e66b17c3dc37153"
+    },
+    {
+      "language": "js",
+      "id": "558381c884b17511"
+    },
+    {
+      "language": "js",
+      "id": "8924acdd1c433275"
+    },
+    {
+      "language": "js",
+      "id": "c94bcef50f418bf5"
+    },
+    {
+      "language": "js",
+      "id": "be2509615ebfec1d"
+    },
+    {
+      "language": "js",
+      "id": "4144763a29e5117b"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "0:3953",
+  "target": {
+    "id": "queue:1103",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "c94bcef50f418bf5",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "be2509615ebfec1d",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "4144763a29e5117b",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 25,
+          "kind": "Literal",
+          "from": "str",
+          "to": "float",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 47,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 47,
+    "ruby": 0
+  },
+  "nodes": 47,
+  "in_seed": false
+}

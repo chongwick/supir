@@ -1,0 +1,3 @@
+    -> { "hello".tr_s }.should.raise(ArgumentError)
+    -> { "hello".tr_s("a") }.should.raise(ArgumentError)
+    -> { "hello".tr_s("a", "b", "c") }.should.raise(ArgumentError)

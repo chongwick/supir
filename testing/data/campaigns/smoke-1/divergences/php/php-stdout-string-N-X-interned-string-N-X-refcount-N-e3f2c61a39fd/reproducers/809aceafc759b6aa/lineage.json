@@ -1,0 +1,117 @@
+{
+  "test": 8769,
+  "campaign": "smoke-1",
+  "generation": 2,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "199a85041d4b3347"
+    },
+    {
+      "language": "php",
+      "id": "b2827d2bd9dba393"
+    },
+    {
+      "language": "php",
+      "id": "40dc758830e2a0c8"
+    },
+    {
+      "language": "php",
+      "id": "173cb9a196564160"
+    },
+    {
+      "language": "php",
+      "id": "6fff99a62d484e32"
+    },
+    {
+      "language": "php",
+      "id": "c5bce70d57846fcc"
+    },
+    {
+      "language": "php",
+      "id": "2edb16a9f231e96f"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "0:8769",
+  "target": {
+    "id": "queue:2934",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "6fff99a62d484e32",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "c5bce70d57846fcc",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "2edb16a9f231e96f",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 3,
+          "construct": 2,
+          "rewired": 0,
+          "construct_kind": "Func",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "php"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 2,
+          "kind": "Method",
+          "index": 1,
+          "construct": 48,
+          "rewired": 0,
+          "construct_kind": "While",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 47,
+          "kind": "BinaryOp",
+          "operand": 0,
+          "value": 6,
+          "value_kind": "Opaque",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 72,
+      "js": 0,
+      "ruby": 0
+    }
+  },
+  "origins": {
+    "php": 72,
+    "js": 0,
+    "ruby": 0
+  },
+  "nodes": 72,
+  "in_seed": false
+}

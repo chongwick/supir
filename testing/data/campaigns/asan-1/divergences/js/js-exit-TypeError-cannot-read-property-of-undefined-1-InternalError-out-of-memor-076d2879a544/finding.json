@@ -1,0 +1,18 @@
+{
+  "kind": "divergence",
+  "signature": "js:exit:TypeError: cannot read property of undefined 1 <> InternalError: out of memory 1",
+  "summary": "exit: TypeError: cannot read property of undefined 1 against InternalError: out of memory 1",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "4 of 4",
+  "survived_big_stack": null,
+  "language": "js",
+  "mode": "lowmem",
+  "status": "error",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.009681916999852547,
+  "size": 4015,
+  "count": 12,
+  "distinct": 5
+}

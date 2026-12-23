@@ -1,0 +1,31 @@
+function loader(dst, src, i) {
+  dst[i] = src[i];
+};
+__native_PrepareFunctionForOptimization(loader);
+var ab = new ArrayBuffer(8);
+var i_view = new Int32Array(ab);
+i_view[0] = __native_GetHoleNaNUpper();
+i_view[1] = __native_GetHoleNaNLower();
+var f_view = new Float64Array(ab);
+
+var fixed_double_elements = new Float64Array(1);
+
+function opt_store() {
+  fixed_double_elements[0] = f_view[0];
+};
+__native_PrepareFunctionForOptimization(opt_store);
+opt_store();
+opt_store();
+__native_OptimizeFunctionOnNextCall(opt_store);
+opt_store();
+
+var i32 = new Int32Array(fixed_double_elements.buffer);
+assertEquals(i_view[0], i32[0]);
+assertEquals(i_view[1], i32[1]);
+
+var doubles = [0.5];
+loader(doubles, fixed_double_elements, 0);
+loader(doubles, fixed_double_elements, 0);
+__native_OptimizeFunctionOnNextCall(loader);
+loader(doubles, fixed_double_elements, 0);
+assertTrue(doubles[0] !== undefined);

@@ -1,0 +1,4 @@
+var y = { pu\u0062lic: x } = { public: 42 };
+
+assert.sameValue(x, 42, 'property exists');
+assert.sameValue(y['public'], 42, 'assignment successful');

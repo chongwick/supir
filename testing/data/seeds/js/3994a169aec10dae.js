@@ -1,0 +1,13 @@
+var xGen, gen;
+
+xGen = function* x() {};
+gen = function*() {};
+
+assert(xGen.name !== 'xGen');
+
+verifyProperty(gen, 'name', {
+  value: 'gen',
+  writable: false,
+  enumerable: false,
+  configurable: true,
+});

@@ -1,0 +1,1 @@
+assertEquals(0, "test".lastIndexOf("test", -1));

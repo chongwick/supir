@@ -1,0 +1,112 @@
+{
+  "test": 1559,
+  "campaign": "smoke-1",
+  "generation": 4,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "0c420d44f757e290"
+    },
+    {
+      "language": "ruby",
+      "id": "61bb1c1b49a8a827"
+    },
+    {
+      "language": "ruby",
+      "id": "f40226f30f650b39"
+    },
+    {
+      "language": "ruby",
+      "id": "4b6fac2b1d40b8a8"
+    },
+    {
+      "language": "ruby",
+      "id": "2e16ab1f3d996b72"
+    },
+    {
+      "language": "ruby",
+      "id": "ec05b186ddfd2751"
+    },
+    {
+      "language": "ruby",
+      "id": "ef92903690775930"
+    },
+    {
+      "language": "ruby",
+      "id": "2de27f556e0a893b"
+    },
+    {
+      "language": "ruby",
+      "id": "9571c1b34cb86f3b"
+    },
+    {
+      "language": "ruby",
+      "id": "54dc83b896d07d88"
+    },
+    {
+      "language": "ruby",
+      "id": "a5e7a2543fd0fc79"
+    },
+    {
+      "language": "ruby",
+      "id": "fcf54f4181267e03"
+    },
+    {
+      "language": "ruby",
+      "id": "6a63f5a989ceeb1b"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "0:1559",
+  "target": {
+    "id": "queue:485",
+    "language": "ruby",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "a5e7a2543fd0fc79",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "fcf54f4181267e03",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "6a63f5a989ceeb1b",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 67,
+          "kind": "Literal",
+          "from": "str",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 72
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 72
+  },
+  "nodes": 72,
+  "in_seed": false
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "crash",
+  "signature": "php:SIGSEGV:native:zend_stack_push|php_output_handler_start|php_output_start_user",
+  "summary": "killed by SIGSEGV in zend_stack_push",
+  "bare": true,
+  "backtrace": [
+    "libc.so.6+0x9cb84",
+    "zend_stack_push",
+    "php_output_handler_start",
+    "php_output_start_user",
+    "php8.2+0x2a0310",
+    "execute_ex",
+    "zend_call_function",
+    "php8.2+0x217d9c",
+    "zend_hash_apply",
+    "php_call_shutdown_functions",
+    "php_request_shutdown",
+    "php8.2+0x3f4080",
+    "php8.2+0x110ad4",
+    "libc.so.6+0x27744",
+    "__libc_start_main",
+    "_start"
+  ],
+  "reproduced": "3 of 3",
+  "survived_big_stack": true,
+  "language": "php",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.029672499999833235,
+  "size": 4734
+}

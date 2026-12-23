@@ -1,0 +1,2 @@
+ReferenceError: 'arguments' is not defined
+    at <eval> (/tmp/seqfuzz-work/source-jbcp4da0/program.js:121:12)

@@ -1,0 +1,5 @@
+var obj = {
+  sw\u0069tch: 42
+};
+
+assert.sameValue(obj['switch'], 42, 'property exists');

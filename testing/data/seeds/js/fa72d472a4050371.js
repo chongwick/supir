@@ -1,0 +1,1 @@
+assertEquals(["f", undefined], "foo".match(/(?:(?=(f)o)fx|)./));

@@ -1,0 +1,18 @@
+{
+  "kind": "stdout",
+  "signature": "php:stdout:Warning: Undefined array key X in SCRIPT on line N <> Fatal error: Uncaught Error: Value of type float is not callable in SCRIPT",
+  "summary": "stdout: 'Warning: Undefined array key \"jit\" in SCRIPT on line 153' against 'Fatal error: Uncaught Error: Value of type float is not callable in SCRIPT'",
+  "reproduced": "4 of 4",
+  "language": "php",
+  "reference": "interp",
+  "mode": "jit",
+  "deviating_modes": [
+    "jit"
+  ],
+  "root_seed": "d9976529a50f584a",
+  "in_seed": true,
+  "status": {
+    "interp": "Error: Value of type float is not callable",
+    "jit": "Error: Value of type float is not callable"
+  }
+}

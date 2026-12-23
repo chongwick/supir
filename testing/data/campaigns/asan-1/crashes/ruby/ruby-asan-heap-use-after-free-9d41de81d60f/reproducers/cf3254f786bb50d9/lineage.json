@@ -1,0 +1,103 @@
+{
+  "test": 5693,
+  "campaign": "asan-1",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "7cd70fedd4a0bcef"
+    },
+    {
+      "language": "ruby",
+      "id": "55bc9b58eda103fe"
+    },
+    {
+      "language": "ruby",
+      "id": "6c501bbc06fdb7c2"
+    },
+    {
+      "language": "ruby",
+      "id": "8be9119f690873cb"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "1:5693",
+  "target": {
+    "id": "7cd70fedd4a0bcef",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "55bc9b58eda103fe",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "6c501bbc06fdb7c2",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "8be9119f690873cb",
+      "language": "ruby",
+      "source": "ruby/benchmark"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 23,
+          "kind": "Block",
+          "index": 0,
+          "statement": 22,
+          "rewired": 0,
+          "statement_kind": "ArrayLit",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 15,
+          "kind": "Continue",
+          "operand": 0,
+          "value": 6,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 23,
+          "kind": "Block",
+          "statement": 24,
+          "statement_kind": "Block",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 45
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 45
+  },
+  "nodes": 45,
+  "in_seed": null
+}

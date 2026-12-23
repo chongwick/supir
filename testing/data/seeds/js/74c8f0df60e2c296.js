@@ -1,0 +1,7 @@
+var C = class {
+  \u0064ebugger() { return 42; }
+}
+
+var obj = new C();
+
+assert.sameValue(obj['debugger'](), 42, 'property exists');

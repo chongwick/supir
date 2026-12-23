@@ -1,0 +1,7 @@
+delete Array.prototype[Symbol.iterator];
+
+var f = ([x, y, z]) => {};
+
+assert.throws(TypeError, function() {
+  f([1, 2, 3]);
+});

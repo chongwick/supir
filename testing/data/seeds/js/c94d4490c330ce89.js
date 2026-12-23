@@ -1,0 +1,4 @@
+var [...x] = [1];
+
+assert(Array.isArray(x));
+assert.compareArray(x, [1]);

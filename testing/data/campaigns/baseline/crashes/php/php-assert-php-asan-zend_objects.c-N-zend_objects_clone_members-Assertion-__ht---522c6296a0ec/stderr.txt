@@ -1,0 +1,1 @@
+php-asan: /tmp/build/Zend/zend_objects.c:257: zend_objects_clone_members: Assertion `!(((__ht)->u.flags & (1<<2)) != 0)' failed.

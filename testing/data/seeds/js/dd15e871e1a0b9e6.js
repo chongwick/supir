@@ -1,0 +1,4 @@
+if (eval("true")) {
+} else {
+    throw new Test262Error('#1: In the "if" Statement eval as Expression is admitted'); 
+}
