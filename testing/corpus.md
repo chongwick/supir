@@ -160,7 +160,6 @@
   - too_large: 1
 - nodes per program: mean 28.1, median 15, max 1187
 - total nodes: 312830; Opaque: 3410 (1.09%)
-- this run: translated 11188 seeds in 171.1 s (65.4 programs/s)
 - recorded build: translated 11188 seeds in 120.3 s (93.0 programs/s), jobs 12
 - recorded build: translated 11188 seeds in 50.6 s (221.1 programs/s), jobs 12
 - recorded build: translated 11188 seeds in 171.1 s (65.4 programs/s), jobs 12
@@ -217,3 +216,65 @@
 | BlockYield | 173 |
 | Redo | 32 |
 | Retry | 7 |
+
+## python
+
+- seeds: 526
+- kept: 519 (98.67%)
+- skipped: 7
+  - translation_error: 0
+  - exception: 0
+  - crash: 0
+  - timeout: 0
+  - invalid: 0
+  - too_small: 7
+  - too_opaque: 0
+  - too_large: 0
+- nodes per program: mean 58.0, median 36, max 469
+- total nodes: 30125; Opaque: 6 (0.02%)
+- this run: translated 526 seeds in 1.2 s (450.6 programs/s)
+- recorded build: translated 526 seeds in 1.2 s (449.6 programs/s), jobs 8
+
+### KIND histogram (top 30)
+
+| KIND | count |
+| --- | --- |
+| Literal | 10092 |
+| Call | 7590 |
+| BinaryOp | 1569 |
+| Param | 1406 |
+| MethodCall | 1206 |
+| Assign | 791 |
+| VarRef | 791 |
+| UnaryOp | 788 |
+| Try | 764 |
+| Catch | 632 |
+| ArrayLit | 467 |
+| PyTuple | 419 |
+| Method | 362 |
+| Index | 332 |
+| Func | 325 |
+| Return | 310 |
+| ForEach | 309 |
+| PropGet | 306 |
+| Class | 239 |
+| Throw | 224 |
+| If | 171 |
+| MapLit | 145 |
+| Finally | 144 |
+| GenYield | 141 |
+| IndexStore | 113 |
+| Spread | 82 |
+| PropSet | 78 |
+| PySet | 63 |
+| Closure | 42 |
+| Unset | 38 |
+
+### Dialect KINDs (total 647, Opaque excluded)
+
+| KIND | count |
+| --- | --- |
+| PyTuple | 419 |
+| GenYield | 141 |
+| PySet | 63 |
+| Await | 24 |
