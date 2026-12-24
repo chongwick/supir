@@ -17,12 +17,14 @@ CHOSEN = {
     "php": ["inline_html", "nullsafe", "strings", "namespaces", "generators"],
     "js": ["loop_reassign", "native_hints", "block_shadowing", "generators", "labels"],
     "ruby": ["evaluation_order", "block_mutation", "interpolation", "printing", "class_simple"],
+    "python": ["printing", "loops", "functions", "classes", "collections"],
 }
-BROKEN = {"php": "<?php function (", "js": "function (", "ruby": "def ("}
+BROKEN = {"php": "<?php function (", "js": "function (", "ruby": "def (", "python": "def ("}
 HUGE = {
     "php": "<?php\n" + "".join(f"echo {i};\n" for i in range(400)),
     "js": "".join(f"console.log({i});\n" for i in range(400)),
     "ruby": "".join(f"puts {i}\n" for i in range(400)),
+    "python": "".join(f"print({i})\n" for i in range(400)),
 }
 CAP = 200
 

@@ -15,6 +15,7 @@
     ]
   },
   "array.length": {
+    "python": [{"kind": "call", "name": "len", "arity": [1, 1]}],
     "returns": "number",
     "php": [
       {"kind": "call", "name": "count", "arity": [1, 2]},
@@ -30,6 +31,7 @@
     ]
   },
   "any.length": {
+    "python": [{"kind": "call", "name": "len", "args": [{"kind": "call", "name": "list", "args": [0]}]}],
     "returns": "number",
     "php": [
       {"kind": "call", "name": "count", "args": [{"kind": "core", "node": "Convert", "attrs": {"to": "array"}, "args": [0]}]}
@@ -43,6 +45,7 @@
     ]
   },
   "string.upper": {
+    "python": [{"kind": "method", "name": "upper", "arity": [1, 1]}],
     "returns": "string",
     "php": [
       {"kind": "call", "name": "strtoupper", "arity": [1, 1]},
@@ -138,6 +141,7 @@
     ]
   },
   "string.slice": {
+    "python": [{"kind": "core", "node": "Index", "args": [0, {"kind": "call", "name": "slice", "args": [{"arg": 1, "default": 0}, {"kind": "core", "node": "BinaryOp", "attrs": {"op": "add"}, "args": [{"arg": 1, "default": 0}, {"arg": 2, "default": 0}]}]}]}],
     "returns": "string",
     "php": [
       {"kind": "call", "name": "substr", "arity": [2, 3]}
@@ -919,6 +923,7 @@
     ]
   },
   "any.slice": {
+    "python": [{"kind": "core", "node": "Index", "args": [0, {"kind": "call", "name": "slice", "args": [{"arg": 1, "default": 0}, {"kind": "core", "node": "BinaryOp", "attrs": {"op": "add"}, "args": [{"arg": 1, "default": 0}, {"arg": 2, "default": 0}]}]}]}],
     "returns": "any",
     "php": [
       {"kind": "call", "name": "array_slice", "args": [{"kind": "core", "node": "Convert", "attrs": {"to": "array"}, "args": [0]}, {"arg": 1, "default": 0}, 2]}
@@ -954,6 +959,9 @@
       {"kind": "method", "name": "push"},
       {"kind": "method", "name": "append"},
       {"kind": "method", "name": "<<", "arity": [2, 2]}
+    ],
+    "python": [
+      {"kind": "method", "name": "__iadd__", "args": [0, {"kind": "core", "node": "ArrayLit", "args": [{"rest": 1}]}]}
     ]
   },
   "array.pop": {
@@ -994,6 +1002,7 @@
     ]
   },
   "array.slice": {
+    "python": [{"kind": "core", "node": "Index", "args": [0, {"kind": "call", "name": "slice", "args": [{"arg": 1, "default": 0}, {"kind": "core", "node": "BinaryOp", "attrs": {"op": "add"}, "args": [{"arg": 1, "default": 0}, {"arg": 2, "default": 0}]}]}]}],
     "returns": "array",
     "php": [
       {"kind": "call", "name": "array_slice", "args": [0, {"arg": 1, "default": 0}, 2, 3], "arity": [2, 4]}
@@ -1031,6 +1040,7 @@
     ]
   },
   "array.index_of": {
+    "python": [{"kind": "method", "name": "index", "args": [0, 1], "arity": [2, 2]}],
     "returns": "number",
     "php": [
       {"kind": "call", "name": "array_search", "args": [1, 0, 2], "arity": [2, 3]}
@@ -1105,6 +1115,7 @@
     ]
   },
   "array.sort": {
+    "python": [{"kind": "call", "name": "sorted", "arity": [1, 1]}],
     "returns": "array",
     "php": [
       {"kind": "call", "name": "sort", "arity": [1, 2], "mutates": true}
@@ -1145,6 +1156,7 @@
     ]
   },
   "array.map": {
+    "python": [{"kind": "call", "name": "list", "args": [{"kind": "call", "name": "map", "args": [1, 0]}]}],
     "returns": "array",
     "types": ["array", "function"],
     "php": [
@@ -1175,6 +1187,7 @@
     ]
   },
   "array.filter": {
+    "python": [{"kind": "call", "name": "list", "args": [{"kind": "call", "name": "filter", "args": [1, 0]}]}],
     "returns": "array",
     "types": ["array", "function"],
     "php": [
@@ -1204,6 +1217,7 @@
     ]
   },
   "array.reduce": {
+    "python": [{"kind": "static", "cls": "functools", "name": "reduce", "args": [1, 0, {"rest": 2}]}],
     "returns": "any",
     "types": ["array", "function"],
     "php": [
@@ -1231,6 +1245,7 @@
     ]
   },
   "array.each": {
+    "python": [{"kind": "call", "name": "list", "args": [{"kind": "call", "name": "map", "args": [1, 0]}]}],
     "returns": "array",
     "types": ["array", "function"],
     "php": [
@@ -1244,6 +1259,7 @@
     ]
   },
   "array.each_with_index": {
+    "python": [{"kind": "call", "name": "list", "args": [{"kind": "call", "name": "map", "args": [1, 0, {"kind": "call", "name": "range", "args": [{"kind": "call", "name": "len", "args": [0]}]}]}]}],
     "returns": "array",
     "types": ["array", "function"],
     "php": [
@@ -1323,6 +1339,7 @@
     ]
   },
   "array.values": {
+    "python": [{"kind": "call", "name": "list", "arity": [1, 1]}],
     "returns": "array",
     "php": [
       {"kind": "call", "name": "array_values", "arity": [1, 1]}
@@ -1459,6 +1476,7 @@
     ]
   },
   "array.flatten": {
+    "python": [{"kind": "call", "name": "sum", "args": [{"kind": "call", "name": "map", "args": [{"lambda": 1, "body": {"kind": "core", "node": "Ternary", "args": [{"kind": "call", "name": "isinstance", "args": [0, {"kind": "core", "node": "VarRef", "attrs": {"scope": "global", "name": "list"}, "args": []}]}, 0, {"kind": "core", "node": "ArrayLit", "args": [0]}]}}, 0]}, {"kind": "core", "node": "ArrayLit", "args": []}]}],
     "returns": "array",
     "php": [
       {"kind": "call", "name": "array_merge", "args": [{"kind": "core", "node": "Spread", "args": [{"kind": "call", "name": "array_map", "args": [{"lambda": 1, "body": {"kind": "core", "node": "Convert", "attrs": {"to": "array"}, "args": [0]}}, 0]}]}]},
@@ -1510,6 +1528,7 @@
     ]
   },
   "array.sum": {
+    "python": [{"kind": "call", "name": "sum", "args": [0, {"rest": 1}]}],
     "returns": "number",
     "php": [
       {"kind": "call", "name": "array_sum", "arity": [1, 1]}
@@ -1599,6 +1618,7 @@
     ]
   },
   "array.join": {
+    "python": [{"kind": "method", "name": "join", "args": [{"arg": 1, "default": ""}, {"kind": "call", "name": "list", "args": [{"kind": "call", "name": "map", "args": [{"kind": "core", "node": "VarRef", "attrs": {"scope": "global", "name": "str"}, "args": []}, 0]}]}]}],
     "returns": "string",
     "php": [
       {"kind": "call", "name": "implode", "args": [{"arg": 1, "default": ","}, 0], "arity": [2, 2]},
@@ -1780,6 +1800,7 @@
     ]
   },
   "map.has_key": {
+    "python": [{"kind": "method", "name": "__contains__", "args": [0, 1], "arity": [2, 2]}],
     "returns": "bool",
     "php": [
       {"kind": "call", "name": "array_key_exists", "args": [1, {"kind": "core", "node": "Convert", "attrs": {"to": "array"}, "args": [0]}]},
@@ -2169,6 +2190,7 @@
     ]
   },
   "math.sqrt": {
+    "python": [{"kind": "core", "node": "BinaryOp", "attrs": {"op": "pow"}, "args": [0, {"literal": 0.5}]}],
     "returns": "number",
     "php": [
       {"kind": "call", "name": "sqrt", "arity": [1, 1]}
@@ -2665,6 +2687,9 @@
     ]
   },
   "type.to_float": {
+    "python": [
+      {"kind": "core", "node": "Convert", "attrs": {"to": "float"}, "args": [0]}
+    ],
     "returns": "number",
     "types": ["any"],
     "php": [
@@ -2931,6 +2956,7 @@
     ]
   },
   "object.has_method": {
+    "python": [{"kind": "call", "name": "hasattr", "args": [0, 1], "arity": [2, 2]}],
     "returns": "bool",
     "types": ["any"],
     "php": [
@@ -3075,6 +3101,9 @@
     "ruby": [
       {"kind": "new", "cls": "Object", "arity": [0, 0]},
       {"kind": "static", "cls": "Object", "name": "new", "arity": [0, 0]}
+    ],
+    "python": [
+      {"kind": "core", "node": "MapLit", "args": []}
     ]
   },
   "function.call": {
@@ -3153,6 +3182,7 @@
     ]
   },
   "control.times": {
+    "python": [{"kind": "call", "name": "list", "args": [{"kind": "call", "name": "map", "args": [1, {"kind": "call", "name": "range", "args": [{"kind": "call", "name": "min", "args": [{"literal": 100000}, {"kind": "call", "name": "max", "args": [{"literal": 0}, 0]}]}]}]}]}],
     "returns": "any",
     "types": ["number", "function"],
     "php": [
@@ -3168,6 +3198,7 @@
     ]
   },
   "control.upto": {
+    "python": [{"kind": "call", "name": "list", "args": [{"kind": "call", "name": "map", "args": [2, {"kind": "call", "name": "range", "args": [0, {"kind": "core", "node": "BinaryOp", "attrs": {"op": "add"}, "args": [1, {"literal": 1}]}]}]}]}],
     "returns": "any",
     "types": ["number", "number", "function"],
     "php": [
@@ -3183,6 +3214,7 @@
     ]
   },
   "control.downto": {
+    "python": [{"kind": "call", "name": "list", "args": [{"kind": "call", "name": "map", "args": [2, {"kind": "call", "name": "range", "args": [0, {"kind": "core", "node": "BinaryOp", "attrs": {"op": "sub"}, "args": [1, {"literal": 1}]}, {"literal": -1}]}]}]}],
     "returns": "any",
     "types": ["number", "number", "function"],
     "php": [
@@ -3405,6 +3437,7 @@
     ]
   },
   "exception.key": {
+    "python": [{"kind": "new", "cls": "KeyError"}],
     "returns": "exception",
     "types": [],
     "php": [
@@ -3577,6 +3610,7 @@
     ]
   },
   "exception.message": {
+    "python": [{"kind": "core", "node": "Index", "args": [{"kind": "core", "node": "PropGet", "attrs": {"name": "args", "member": "instance"}, "args": [0]}, {"literal": 0}]}],
     "returns": "string",
     "types": ["exception"],
     "php": [
@@ -4211,6 +4245,9 @@
     ],
     "ruby": [
       {"kind": "class", "cls": "Object"}
+    ],
+    "python": [
+      {"kind": "class", "cls": "object"}
     ]
   },
   "class.function": {
@@ -4271,6 +4308,7 @@
     ]
   },
   "control.step": {
+    "python": [{"kind": "call", "name": "list", "args": [{"kind": "call", "name": "map", "args": [3, {"kind": "call", "name": "range", "args": [0, {"kind": "core", "node": "BinaryOp", "attrs": {"op": "add"}, "args": [1, {"literal": 1}]}, 2]}]}]}],
     "returns": "number",
     "types": ["number", "number", "number", "function"],
     "php": [
@@ -4286,6 +4324,7 @@
     ]
   },
   "control.times_list": {
+    "python": [{"kind": "call", "name": "list", "args": [{"kind": "call", "name": "range", "args": [{"kind": "call", "name": "min", "args": [{"literal": 100000}, {"kind": "call", "name": "max", "args": [{"literal": 0}, 0]}]}]}]}],
     "returns": "array",
     "types": ["number"],
     "php": [
@@ -5727,6 +5766,7 @@
     ]
   },
   "runtime.configure": {
+    "python": [{"kind": "core", "node": "Literal", "attrs": {"type": "special", "value": "NULL"}, "args": []}],
     "returns": "any",
     "types": [],
     "php": [
@@ -7690,6 +7730,7 @@
     ]
   },
   "object.prototype": {
+    "python": [{"kind": "new", "cls": "object", "args": []}],
     "returns": "any",
     "types": [],
     "php": [

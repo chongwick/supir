@@ -2,7 +2,7 @@ import copy
 import math
 from dataclasses import dataclass, field
 
-LANGUAGES = ("php", "js", "ruby")
+LANGUAGES = ("php", "js", "ruby", "python")
 CATEGORIES = ("data", "control", "jump")
 KINDS = {}
 SCALARS = frozenset((str, int, float, bool, type(None)))

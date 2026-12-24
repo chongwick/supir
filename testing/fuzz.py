@@ -820,7 +820,8 @@ def binaries(targets):
     return found
 
 
-HELLO = {"php": "<?php echo 7;\n", "js": "console.log(7);\n", "ruby": "puts 7\n"}
+HELLO = {"php": "<?php echo 7;\n", "js": "console.log(7);\n", "ruby": "puts 7\n",
+         "python": "print(7)\n"}
 
 
 def self_test(language, mode):

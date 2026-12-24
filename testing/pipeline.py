@@ -18,7 +18,7 @@ from itertools import accumulate
 from multiprocessing.connection import wait
 from pathlib import Path
 
-from lifting import js, php, ruby
+from lifting import js, php, python, ruby
 from lifting.base import CHAIN_MEMBERS
 from lifting.degrade import Adapter, Pool, prepare
 from mutation.engine import count_origins, mutate
@@ -39,7 +39,8 @@ SYNTAX_CAP = 1000
 SOURCE_WEIGHTS = {"ruby/spec": 0.2, "js/webkit": 0.4}
 REPOSITORIES = {"tc39/test262": "test262", "v8/v8": "v8", "WebKit/WebKit": "webkit",
                 "bellard/quickjs": "quickjs"}
-LIFTERS = {"php": php.lift_program, "js": js.lift_program, "ruby": ruby.lift_program}
+LIFTERS = {"php": php.lift_program, "js": js.lift_program, "ruby": ruby.lift_program,
+           "python": python.lift_program}
 POOLED_KINDS = frozenset(("Opaque", "GenYield", "BlockYield", "VarVar"))
 MARKER = "@@SEQFUZZ:{}@@"
 MARKER_PATTERN = re.compile(r"@@SEQFUZZ:(\d+)@@")
@@ -124,6 +125,8 @@ def source_of(language, repository, path):
         if repository.endswith("ruby/spec"):
             return "ruby/spec"
         return "ruby/" + ("test_ruby" if parts[0] == "test" else parts[0] or "other")
+    if language == "python":
+        return "python/" + ("/".join(parts[:2]) if parts[0] == "Lib" else parts[0] or "other")
     return "php/" + ("/".join(parts[:2]) if parts[0] == "ext" else parts[0] or "other")
 
 
@@ -354,6 +357,8 @@ JS_STACK = re.compile(r"^    at ")
 RUBY_PLACE = r"^(?:\(eval at [^)]*\)|\S+?)(?::\d+)?(?::in [^\n]*?')?: "
 RUBY_ERROR = re.compile(RUBY_PLACE + r"(?P<text>.*?) ?\((?P<type>[A-Z][\w:]*)\)$")
 RUBY_BARE = re.compile(r"^(?:\(eval at [^)]*\)|\S+?)(?::\d+)?:in [^\n]*?': (?P<text>.*)$")
+PYTHON_ERROR = re.compile(r"^(?P<type>(?:[A-Za-z_]\w*\.)*[A-Za-z_]\w*)(?:: (?P<text>.*))?$")
+PYTHON_EXCEPTION = re.compile(r"(?:Error|Exception|Exit|Interrupt|Iteration|Warning)$")
 MESSAGES = {
     "php": (
         (r"^Call to undefined function (?P<d>.*?)\(\)", "Call to undefined function"),
@@ -415,6 +420,25 @@ MESSAGES = {
         (r"^can't modify frozen (?P<k>\S+?)(?:: (?P<d>.*))?$", "can't modify frozen {k}"),
         (r"^(?:unsupported|bad|invalid) value (?P<d>.*)$", "invalid value"),
         (r"^can't convert (?P<d>.*)$", "can't convert"),
+    ),
+    "python": (
+        (r"^name '(?P<d>.*?)' is not defined$", "name is not defined"),
+        (r"^free variable '(?P<d>.*?)' referenced.*$", "free variable referenced before assignment"),
+        (r"^'(?P<k>.*?)' object has no attribute '(?P<d>.*?)'.*$", "{k} object has no attribute"),
+        (r"^'(?P<d>.*?)' object is not (?P<k>subscriptable|callable|iterable)$",
+         "object is not {k}"),
+        (r"^cannot unpack non-iterable (?P<d>.*?) object$", "cannot unpack non-iterable object"),
+        (r"^unsupported operand type\(s\) for (?P<d>.*)$", "unsupported operand types"),
+        (r"^can only concatenate (?P<d>.*)$", "can only concatenate"),
+        (r"^(?P<d>.*?) indices must be integers.*$", "indices must be integers"),
+        (r"^division by zero$", "division by zero"),
+        (r"^(?P<d>.*?) division or modulo by zero$", "division by zero"),
+        (r"^'(?P<d>.*?)'$", "missing key"),
+        (r"^(?P<d>.*?) argument.*must be.*$", "bad argument type"),
+        (r"^(?P<d>.*?)\(\) takes .*$", "wrong number of arguments"),
+        (r"^(?P<d>.*?)\(\) missing .*$", "wrong number of arguments"),
+        (r"^invalid literal for (?P<d>.*)$", "invalid literal"),
+        (r"^maximum recursion depth exceeded.*$", "maximum recursion depth exceeded"),
     ),
 }
 RULES = {language: tuple((re.compile(pattern), name) for pattern, name in rows)
@@ -494,7 +518,20 @@ def ruby_error(text):
     return None
 
 
-EXTRACTORS = {"php": php_error, "js": js_error, "ruby": ruby_error}
+def python_error(text):
+    for line in reversed(text.splitlines()):
+        if not line.strip():
+            continue
+        if line.startswith((" ", "\t")):
+            continue
+        found = PYTHON_ERROR.match(line)
+        if found and PYTHON_EXCEPTION.search(found["type"].rpartition(".")[2]):
+            return class_and_detail("python", found["type"], found["text"] or "")
+        break
+    return None
+
+
+EXTRACTORS = {"php": php_error, "js": js_error, "ruby": ruby_error, "python": python_error}
 
 
 def error_class(result, language):

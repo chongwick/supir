@@ -94,8 +94,8 @@ class Superglobal(PhpNode, DataNode):
 
 class GenYield(PhpNode, DataNode):
     KIND = "GenYield"
-    NATIVE = frozenset(("php", "js"))
+    NATIVE = frozenset(("php", "js", "python"))
     OPERANDS = (Operand("value", optional=True), Operand("key", optional=True))
     ATTRS = {"delegate": Attr("bool", False)}
     NEEDS = "generator"
-    DEGRADES = "native in php and js; none for ruby"
+    DEGRADES = "native in php, js and python; none for ruby"

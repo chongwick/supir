@@ -556,6 +556,24 @@ def ruby_dialect():
 
 
 @fixture
+def python_dialect():
+    b = Builder("python")
+    b.bind("point", b.data("PyTuple", [b.literal(v) for v in (10, 20, 30)]))
+    b.bind("seen", b.data("PySet", [b.literal(v) for v in (1, 2, 2, 3)]))
+
+    def fill():
+        with b.body(b.control("If", (binary(b, "eq", b.lookup("i"), b.literal(2)),))):
+            b.jump("Break")
+
+    counted_while(b, "i", 5, fill)
+    show(b, b.data("Index", (b.lookup("point"), b.literal(1))))
+    show(b, b.data("PyTuple", (b.lookup("point"), b.literal(40))))
+    show(b, b.data("PySet", (b.literal(4),)))
+    b.emit(b.data("Print", (b.lookup("seen"), b.lookup("i")), newline=True))
+    return b.finish()
+
+
+@fixture
 def ruby_retry_redo():
     b = Builder("ruby")
     b.bind("tries", b.literal(0))

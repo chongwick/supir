@@ -58,6 +58,12 @@ class DebugEmitter(Emitter):
     def expr_ArrayLit(self, node, ctx):
         return f"[{self.listing(ctx.args('items'))}]"
 
+    def expr_PyTuple(self, node, ctx):
+        return f"({self.listing(ctx.args('items'))})"
+
+    def expr_PySet(self, node, ctx):
+        return f"set({{{self.listing(ctx.args('items'))}}})"
+
     def expr_MapLit(self, node, ctx):
         entries = ctx.args("entries")
         pairs = zip(entries[::2], entries[1::2])

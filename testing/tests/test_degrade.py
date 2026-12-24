@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 NOTES = ROOT / "lifting" / "builtins.md"
 NAMES = sorted(MAKERS)
 SYNTAX = {"php": ("php", ["php", "-l"]), "js": ("js", ["node", "--check"]),
-          "ruby": ("rb", ["ruby", "-c"])}
+          "ruby": ("rb", ["ruby", "-c"]), "python": ("py", ["python3", "-m", "py_compile"])}
 
 
 def load(name):
@@ -128,16 +128,16 @@ def test_pool_sampling_repeats_and_misses():
 
 
 def test_pool_loads_a_tree(tmp_path):
-    for name in ("php_dialect", "js_dialect", "ruby_dialect", "literals"):
+    for name in ("php_dialect", "js_dialect", "ruby_dialect", "python_dialect", "literals"):
         program = load(name)
         folder = tmp_path / program.origin
         folder.mkdir(exist_ok=True)
         program.save(folder / f"{name}.json")
     (tmp_path / "js" / "broken.json").write_text("{")
     (tmp_path / "js" / "list.json").write_text("[]")
-    assert sum(map(len, Pool.load(tmp_path).programs.values())) == 4
-    limited = Pool.load(tmp_path, 3)
-    assert [len(limited.programs[x]) for x in LANGUAGES] == [1, 1, 1]
+    assert sum(map(len, Pool.load(tmp_path).programs.values())) == 5
+    limited = Pool.load(tmp_path, 4)
+    assert [len(limited.programs[x]) for x in LANGUAGES] == [1, 1, 1, 1]
 
 
 @pytest.mark.parametrize("name,kind,target", [
@@ -568,6 +568,47 @@ JSON.parse($stdin.read).each do |kind, cls, name|
   puts [kind, cls, name].join(' ') unless ok
 end
 """),
+    "python": ("python3", "-c", """
+import builtins, importlib, json, sys
+hosts = ['', b'', [], {}, set(), frozenset(), (), 0, 0.5, 1j, True, None, bytearray(b'x'),
+         range(1), iter([]), iter({}), object(), type, Exception('x'), memoryview(b'x'),
+         complex(1), slice(1), property(), enumerate([]), map(str, []), filter(None, []),
+         zip(), reversed([]), {}.items(), {}.keys(), {}.values(), 'a'.encode()]
+def find(path):
+    if not path:
+        return None
+    parts = path.split('.')
+    obj = getattr(builtins, parts[0], None)
+    if obj is None:
+        try:
+            obj = importlib.import_module(parts[0])
+        except Exception:
+            return None
+    for part in parts[1:]:
+        obj = getattr(obj, part, None)
+        if obj is None:
+            return None
+    return obj
+def ok(kind, cls, name):
+    if kind == 'call':
+        return hasattr(builtins, name)
+    if kind == 'static':
+        return find(cls) is not None and hasattr(find(cls), name)
+    if kind in ('member', 'prop'):
+        return hasattr(builtins, name) or any(hasattr(h, name) for h in hosts)
+    if kind == 'method':
+        return any(callable(getattr(h, name, None)) for h in hosts)
+    if kind == 'global':
+        return hasattr(builtins, name) or name == '__name__'
+    if kind in ('new', 'class'):
+        return isinstance(find(cls), type)
+    if kind == 'constant':
+        return hasattr(builtins, name) or find(name) is not None
+    return True
+for kind, cls, name in json.load(sys.stdin):
+    if not ok(kind, cls, name):
+        print(kind, cls, name)
+"""),
 }
 
 
@@ -634,7 +675,7 @@ def test_inherited_members_of_program_classes_are_mapped():
     assert shape_of(program, nid) == ("PropGet", {"name": "message"}, ["New"])
 
 
-EXTENSIONS = {"php": "php", "js": "js", "ruby": "rb"}
+EXTENSIONS = {"php": "php", "js": "js", "ruby": "rb", "python": "py"}
 SHARED = [
     ("ruby", "3.times { |i| puts i }", "0 1 2"),
     ("ruby", "2.upto(4) { |i| puts i }", "2 3 4"),
@@ -687,7 +728,8 @@ def test_translated_programs_print_the_same(origin, source, expected, tmp_path):
         lifted = tmp_path / f"case.{EXTENSIONS[target]}"
         text = importlib.import_module(f"lifting.{target}").lift_program(prepare(program, target))
         lifted.write_text(text, encoding="utf-8")
-        command = {"php": ["php", "-d", "error_reporting=0"], "js": ["node"], "ruby": ["ruby"]}
+        command = {"php": ["php", "-d", "error_reporting=0"], "js": ["node"], "ruby": ["ruby"],
+                   "python": ["python3"]}
         result = subprocess.run(command[target] + [str(lifted)], capture_output=True, text=True,
                                 timeout=60)
         assert (target, result.returncode, result.stdout.split()) == (target, 0, expected.split())

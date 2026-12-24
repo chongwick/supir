@@ -13,7 +13,7 @@ from pathlib import Path
 
 from nodes.base import KINDS
 from nodes.validate import validate
-from translation import js, php, ruby
+from translation import js, php, python, ruby
 from translation.errors import TranslationError
 
 ROOT = Path(__file__).resolve().parent
@@ -21,9 +21,9 @@ SEEDS_ROOT = ROOT / "data" / "seeds"
 OUT_ROOT = ROOT / "data" / "ir"
 REPORT = ROOT / "corpus.md"
 
-LANGUAGES = ("php", "js", "ruby")
-MODULES = {"php": php, "js": js, "ruby": ruby}
-SUFFIXES = {"php": ".php", "js": ".js", "ruby": ".rb"}
+LANGUAGES = ("php", "js", "ruby", "python")
+MODULES = {"php": php, "js": js, "ruby": ruby, "python": python}
+SUFFIXES = {"php": ".php", "js": ".js", "ruby": ".rb", "python": ".py"}
 
 TIMEOUT = 20.0
 MIN_NODES = 3

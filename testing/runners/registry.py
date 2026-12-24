@@ -15,9 +15,9 @@ from pathlib import Path
 from testing.runners.base import Runner
 from testing.runners.coredump import analyse
 
-LANGUAGES = ("php", "js", "ruby")
-EXTENSIONS = {"php": "php", "js": "js", "ruby": "rb"}
-CLASSES = {"php": "PhpRunner", "js": "JsRunner", "ruby": "RubyRunner"}
+LANGUAGES = ("php", "js", "ruby", "python")
+EXTENSIONS = {"php": "php", "js": "js", "ruby": "rb", "python": "py"}
+CLASSES = {"php": "PhpRunner", "js": "JsRunner", "ruby": "RubyRunner", "python": "PythonRunner"}
 WORK_ROOT = Path("/tmp/seqfuzz-work")
 SEARCH_PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 ASAN_OPTIONS = ("detect_leaks=0:abort_on_error=1:symbolize=1:allocator_may_return_null=1"

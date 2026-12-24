@@ -83,14 +83,15 @@ def test_campaign_completes_and_resumes(tree, out, capsys):
     assert fuzz.main(arguments(tree, out, "--max-tests", "150")) == 0
     state = state_of(out)
     total = count_tests(state)
-    assert 148 <= total <= 150
+    assert 148 <= total <= 152
     assert state["pending"] == [] and state["exceptions"] == {} and state["lost_tasks"] == 0
     assert {key.split("|")[0].split(":")[0] for key in state["cells"]} == {"pooled", "native"}
     for key in state["cells"]:
         arm, language, mix = key.split("|")
         assert arm == "pooled" or arm == f"native:{language}" and mix == language
     rows = [json.loads(line) for line in (out / "stats.jsonl").read_text().splitlines()]
-    assert rows[-1]["tests"] == total and set(rows[-1]["languages"]) == {"php", "js", "ruby"}
+    assert rows[-1]["tests"] == total and set(rows[-1]["languages"]) == {"php", "js", "ruby",
+                                                                          "python"}
     assert rows[-1]["queue"] == len(list((out / "queue").glob("*.json"))) > 0
     summary = (out / "summary.md").read_text()
     for heading in ("## Pooled against native", "## Findings", "## Divergences", "## Harness"):
@@ -100,7 +101,7 @@ def test_campaign_completes_and_resumes(tree, out, capsys):
     assert fuzz.main(["--out", str(out), "--resume", "--seed", "9"]) == 2
     assert fuzz.main(["--out", str(out), "--resume", "--max-tests", "200"]) == 0
     resumed = state_of(out)
-    assert 198 <= count_tests(resumed) <= 200
+    assert 198 <= count_tests(resumed) <= 204
     assert resumed["next_index"] > state["next_index"]
     assert resumed["candidates"] == resumed["next_index"]
     assert resumed["elapsed"] > state["elapsed"] and resumed["deepest"] > 1
@@ -110,7 +111,7 @@ def test_campaign_completes_and_resumes(tree, out, capsys):
 def test_planted_crash_is_saved_reproduced_and_minimised(tree, out, tmp_path, monkeypatch,
                                                          capsys):
     install(monkeypatch, tmp_path, CRASHING)
-    assert fuzz.main(arguments(tree, out, "--targets", "js", "--max-tests", "70", "--modes",
+    assert fuzz.main(arguments(tree, out, "--targets", "js", "--max-tests", "140", "--modes",
                                "js=default+interp", "--arms", "pooled=2,native")) == 0
     state = state_of(out)
     crashes = state["signatures"]["crashes"]

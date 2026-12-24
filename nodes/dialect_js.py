@@ -11,9 +11,10 @@ class JsNode(DialectNode):
 
 class Await(JsNode, DataNode):
     KIND = "Await"
+    NATIVE = frozenset(("js", "python"))
     OPERANDS = (Operand("value"),)
     NEEDS = "async"
-    DEGRADES = "Assign copying the operand"
+    DEGRADES = "native in js and python; Assign copying the operand elsewhere"
 
     def to_core(self, target, program):
         return [self.core("Assign", self.operands)]

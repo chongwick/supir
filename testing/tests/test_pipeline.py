@@ -13,6 +13,8 @@ from testing.runners.base import RunResult
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "ir"
 ARMS = ("pooled", "native:php", "native:js", "native:ruby", "seed:php", "seed:js", "seed:ruby")
+EXECUTION_MODES = {"php": ("interp", "jit"), "js": ("interp", "jit"), "ruby": ("interp", "jit"),
+                   "python": ("default",)}
 
 
 def build_tree(root):
@@ -107,8 +109,9 @@ def test_realise_and_execute_every_mode(settings, language):
     realised = pipeline.realise(candidate, language, settings.pool, random.Random(4))
     assert realised.stats["source_bytes"] == len(realised.source.encode())
     assert set(realised.stats["dialect"]) == {"degraded", "null", "pool", "removed"}
-    outcomes = pipeline.execute(realised, language, ("interp", "jit"), 20)
-    assert [o.mode for o in outcomes] == ["interp", "jit"]
+    modes = EXECUTION_MODES[language]
+    outcomes = pipeline.execute(realised, language, modes, 20)
+    assert [o.mode for o in outcomes] == list(modes)
     assert all(o.syntax_valid and o.result.status in ("ok", "error") for o in outcomes)
     assert not os.path.exists(outcomes[0].source_path)
 
@@ -123,7 +126,7 @@ def test_stage_exceptions_are_attributed_and_saved(settings, monkeypatch, stage,
     records = [pipeline.evaluate(settings, "pooled", index) for index in range(3)]
     failures = [f for r in records for f in
                 [r["failure"], *(t["failure"] for t in r["targets"].values())] if f]
-    assert len(failures) == (3 if stage == "mutate" else 9)
+    assert len(failures) == (3 if stage == "mutate" else 3 * len(pipeline.LANGUAGES))
     assert {(f["stage"], f["type"]) for f in failures} == {(stage, "RuntimeError")}
     saved = sorted((settings.bugs.root / stage).iterdir())
     assert len(saved) == min(len(failures), pipeline.BUG_CAP)
@@ -236,9 +239,9 @@ def test_pilot_produces_every_section(tree, tmp_path, capsys):
                  "5", "--out", str(out), "--report", str(report)]
     assert pilot.main(arguments) == 0
     records = pilot.read_records(out)
-    assert len(records) == 20
+    assert len(records) == 24
     summary = json.loads((out / "summary.json").read_text())
-    assert len(summary["arms"]) == 15 and len(summary["ablation"]) == 3
+    assert len(summary["arms"]) == 24 and len(summary["ablation"]) == 4
     assert summary["depth"] and summary["builtins"] and summary["throughput"]["executions"]
     text = report.read_text()
     assert text in capsys.readouterr().out

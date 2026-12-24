@@ -32,11 +32,13 @@ HELLO = {
     "php": "<?php echo 'hello', PHP_EOL;",
     "js": "console.log('hello')",
     "ruby": "puts 'hello'",
+    "python": "print('hello')",
 }
 UNCAUGHT = {
     "php": "<?php throw new RuntimeException('Assertion failed: segmentation');",
     "js": "throw new Error('Assertion failed: segmentation')",
     "ruby": "raise 'Assertion failed: segmentation'",
+    "python": "raise RuntimeError('Assertion failed: segmentation')",
 }
 LOOP = {
     "php": "<?php while (true) {}",
@@ -47,6 +49,7 @@ SEGFAULT = {
     "php": "<?php posix_kill(posix_getpid(), 11); sleep(1);",
     "js": "process.kill(process.pid, 'SIGSEGV'); setTimeout(() => {}, 1000)",
     "ruby": "def f\n  Process.kill('SEGV', Process.pid)\n  sleep 1\nend\nf",
+    "python": "import os, signal, time\nos.kill(os.getpid(), signal.SIGSEGV)\ntime.sleep(1)\n",
 }
 SPAWN = {
     "php": "<?php $p = proc_open(['sleep', '60'], [], $pipes);"
@@ -59,21 +62,25 @@ RECURSION = {
     "php": "<?php function f($n) { return f($n + 1) + 1; } f(0);",
     "js": "function f(n) { return f(n + 1) + 1 } f(0)",
     "ruby": "def f(n) = f(n + 1) + 1\nf(0)",
+    "python": "def f(n):\n    return f(n + 1) + 1\nf(0)",
 }
 MEMORY = {
     "php": "<?php $a = []; while (true) { $a[] = str_repeat('x', 1 << 20); }",
     "js": "const a = []; for (;;) a.push(new Array(1e5).fill(1.5))",
     "ruby": "a = 'x' * (1 << 50)",
+    "python": "a = []\nwhile True:\n    a.append('x' * (1 << 20))",
 }
 VALID = {
     "php": "<?php function f($a) { return $a + 1; }",
     "js": "function f(a) { return a + 1 }",
     "ruby": "def f(a)\n  a + 1\nend",
+    "python": "def f(a):\n    return a + 1\n",
 }
 INVALID = {
     "php": "<?php function f( { ",
     "js": "function f( { ",
     "ruby": "def f(\n end end",
+    "python": "def f(\n    return",
 }
 WRITER = {
     "php": "<?php file_put_contents('seqfuzz_litter.txt', 'x'); mkdir('d'); chmod('d', 0);"
@@ -622,8 +629,9 @@ def test_rss_limit_abort_is_not_a_finding():
 
 PHP_ASAN = installed("php-asan")
 RUBY_ASAN = installed("ruby-asan")
+PYTHON_ASAN = installed("python3-asan")
 ASAN_BUILDS = {"php": ("SEQFUZZ_PHP", PHP_ASAN), "ruby": ("SEQFUZZ_RUBY", RUBY_ASAN),
-               "js": ("SEQFUZZ_JS", QJS_ASAN)}
+               "js": ("SEQFUZZ_JS", QJS_ASAN), "python": ("SEQFUZZ_PYTHON", PYTHON_ASAN)}
 
 
 def use_asan_build(monkeypatch, language):
