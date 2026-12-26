@@ -1,0 +1,119 @@
+ARG BASE_IMAGE=seqfuzz-dev:latest
+ARG JOBS=6
+
+FROM ${BASE_IMAGE} AS php-build
+ARG JOBS
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        git ca-certificates autoconf automake libtool bison re2c pkg-config \
+        libonig-dev libxml2-dev libsqlite3-dev xz-utils \
+    && git clone --depth 1 https://github.com/php/php-src /tmp/build \
+    && cd /tmp/build \
+    && ./buildconf --force \
+    && export ASAN_OPTIONS=detect_leaks=0 \
+    && ./configure \
+        --prefix=/opt/seqfuzz/php \
+        --with-config-file-path=/opt/seqfuzz/php/etc \
+        --enable-debug \
+        --enable-address-sanitizer \
+        --disable-all \
+        --disable-cgi \
+        --disable-phpdbg \
+        --without-pear \
+        --enable-cli \
+        --enable-opcache \
+        --enable-tokenizer \
+        --enable-mbstring \
+        --enable-phar \
+        --enable-ctype \
+        --disable-pcntl \
+        CFLAGS="-fsanitize=address,undefined -fno-sanitize=pointer-overflow,shift-base -fno-omit-frame-pointer -g" \
+        CXXFLAGS="-fsanitize=address,undefined -fno-sanitize=pointer-overflow,shift-base -fno-omit-frame-pointer -g" \
+        LDFLAGS="-fsanitize=address,undefined" \
+    && make -j"$JOBS" \
+    && make install \
+    && git -C /tmp/build rev-parse HEAD > /opt/seqfuzz/php/GIT_COMMIT \
+    && mkdir -p /opt/seqfuzz/php/etc \
+    && echo zend_extension=opcache > /opt/seqfuzz/php/etc/php.ini \
+    && rm -rf /opt/seqfuzz/php/include /opt/seqfuzz/php/lib/php/build /opt/seqfuzz/php/php /opt/seqfuzz/php/bin/phar* /opt/seqfuzz/php/bin/php-config /opt/seqfuzz/php/bin/phpize
+
+FROM ${BASE_IMAGE} AS ruby-build
+ARG JOBS
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        git ca-certificates autoconf bison ruby \
+        libffi-dev libgmp-dev libreadline-dev libssl-dev libyaml-dev zlib1g-dev pkg-config xz-utils \
+    && git clone --depth 1 https://github.com/ruby/ruby /tmp/build \
+    && cd /tmp/build \
+    && ./autogen.sh \
+    && export ASAN_OPTIONS=detect_leaks=0:use_sigaltstack=0 \
+    && ./configure \
+        --prefix=/opt/seqfuzz/ruby \
+        --disable-install-doc \
+        --disable-yjit \
+        cflags="-fsanitize=address -fno-omit-frame-pointer -g" \
+        optflags=-O1 \
+        LDFLAGS="-fsanitize=address -fno-omit-frame-pointer" \
+    && make -j"$JOBS" \
+    && make install MANTYPE=doc \
+    && git -C /tmp/build rev-parse HEAD > /opt/seqfuzz/ruby/GIT_COMMIT \
+    && rm -rf /opt/seqfuzz/ruby/include /opt/seqfuzz/ruby/share /opt/seqfuzz/ruby/lib/libruby*.a
+
+FROM ${BASE_IMAGE} AS qjs-build
+ARG JOBS
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git ca-certificates \
+    && git clone --depth 1 https://github.com/bellard/quickjs /tmp/build \
+    && cp -r /tmp/build /tmp/build-asan \
+    && mkdir -p /opt/seqfuzz/bin \
+    && cd /tmp/build \
+    && make -j"$JOBS" qjs \
+    && install -s -m 755 qjs /opt/seqfuzz/bin/qjs \
+    && git -C /tmp/build rev-parse HEAD > /opt/seqfuzz/bin/QJS_GIT_COMMIT \
+    && cd /tmp/build-asan \
+    && ASAN_OPTIONS=detect_leaks=0 make -j"$JOBS" CONFIG_ASAN=y qjs \
+    && install -m 755 qjs /opt/seqfuzz/bin/qjs-asan
+
+FROM ${BASE_IMAGE} AS python-build
+ARG JOBS
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        git ca-certificates pkg-config \
+        libffi-dev libssl-dev zlib1g-dev libbz2-dev liblzma-dev libsqlite3-dev libreadline-dev libgdbm-dev uuid-dev \
+    && git clone --depth 1 https://github.com/python/cpython /tmp/build \
+    && cd /tmp/build \
+    && export ASAN_OPTIONS=detect_leaks=0 \
+    && ./configure \
+        --prefix=/opt/seqfuzz/python \
+        --with-address-sanitizer \
+        --with-assertions \
+        CFLAGS="-fno-omit-frame-pointer -g" \
+    && make -j"$JOBS" \
+    && make install \
+    && git -C /tmp/build rev-parse HEAD > /opt/seqfuzz/python/GIT_COMMIT \
+    && ln -sf python3 /opt/seqfuzz/python/bin/python \
+    && rm -rf /opt/seqfuzz/python/lib/python*/test /opt/seqfuzz/python/lib/python*/*/test
+
+FROM ${BASE_IMAGE}
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libonig5 \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=php-build /opt/seqfuzz/php /opt/seqfuzz/php
+COPY --from=ruby-build /opt/seqfuzz/ruby /opt/seqfuzz/ruby
+COPY --from=qjs-build /opt/seqfuzz/bin /opt/seqfuzz/bin
+COPY --from=python-build /opt/seqfuzz/python /opt/seqfuzz/python
+RUN ln -s ../php/bin/php /opt/seqfuzz/bin/php-asan \
+    && ln -s ../ruby/bin/ruby /opt/seqfuzz/bin/ruby-asan \
+    && ln -s ../python/bin/python3 /opt/seqfuzz/bin/python-asan \
+    && export ASAN_OPTIONS=detect_leaks=0:use_sigaltstack=0 \
+    && for name in php-asan ruby-asan qjs-asan python-asan; do ldd "/opt/seqfuzz/bin/$name" | grep -q libasan || exit 1; done \
+    && /opt/seqfuzz/bin/php-asan -r 'echo "hello\n";' \
+    && /opt/seqfuzz/bin/ruby-asan -e 'puts "hello"' \
+    && /opt/seqfuzz/bin/qjs-asan -e 'console.log("hello")' \
+    && /opt/seqfuzz/bin/qjs -e 'console.log("hello")' \
+    && /opt/seqfuzz/bin/python-asan -c 'print("hello")'
+ENV SEQFUZZ_PHP=/opt/seqfuzz/bin/php-asan \
+    SEQFUZZ_RUBY=/opt/seqfuzz/bin/ruby-asan \
+    SEQFUZZ_JS=/opt/seqfuzz/bin/qjs-asan \
+    SEQFUZZ_PYTHON=/opt/seqfuzz/bin/python-asan \
+    ASAN_OPTIONS=detect_leaks=0:use_sigaltstack=0
