@@ -25,7 +25,10 @@ SOURCES = [
            "v1.25.0", "tests", "MIT"),
 ]
 
-ALLOWED_SUBDIRS = ("basics", "float", "unicode", "misc", "stress", "cpydiff")
+ALLOWED_SUBDIRS = ("basics", "float", "unicode", "misc", "stress", "cpydiff", "extmod", "io")
+
+IMPORT_ALLOW = frozenset(("re", "json", "struct", "array", "collections", "heapq", "binascii",
+                          "zlib", "hashlib", "itertools", "math", "io"))
 
 MAX_BYTES = 20 * 1024
 CHECK_TIMEOUT = 20
@@ -128,6 +131,24 @@ def unsafe_rule(text):
     return None
 
 
+def imports_allowed(text):
+    saw = False
+    for raw in text.split("\n"):
+        line = raw.strip()
+        if line.startswith("import "):
+            saw = True
+            for part in line[len("import "):].split(","):
+                token = part.strip().split(" ")[0]
+                if token.split(".")[0] not in IMPORT_ALLOW:
+                    return False
+        elif line.startswith("from "):
+            saw = True
+            rest = line[len("from "):].split(" import ", 1)
+            if len(rest) != 2 or rest[0].strip().split(".")[0] not in IMPORT_ALLOW:
+                return False
+    return saw
+
+
 def prepare_file(path):
     if path.stat().st_size > MAX_BYTES:
         return "too_large", None
@@ -138,7 +159,7 @@ def prepare_file(path):
     rule = unsafe_rule(text)
     if rule:
         return rule, None
-    if IMPORT_PATTERN.search(text):
+    if IMPORT_PATTERN.search(text) and not imports_allowed(text):
         return "uses_import", None
     text = text.replace("\r\n", "\n").rstrip()
     if sum(1 for line in text.split("\n") if line.strip()) < 2:
@@ -266,12 +287,13 @@ def write_summary(table, results, total):
             "CPython. Every candidate is run once in isolation and kept only when it exits zero, "
             "so the corpus favours programs that execute cleanly rather than framework test files.",
             "",
-            "Files that use `import` are dropped: the lift from SeqIR back to Python does not "
-            "re-emit module imports, so a seed that relies on `sys`, `array`, `re` or any other "
-            "imported module fails at run time with a NameError once lifted. Restricting the seeds "
-            "to import-free programs keeps the lifted run-ok rate in the same range as the other "
-            "languages. When the lift preserves imports, this filter can be relaxed and the "
-            "`extmod` and `io` subdirectories re-added.",
+            "Imports of a fixed allowlist of deterministic standard-library modules are kept: "
+            + ", ".join(f"`{name}`" for name in sorted(IMPORT_ALLOW)) + ". The translation re-emits "
+            "these `import` statements and the lift hoists them back to the top of the lifted "
+            "Python, so seeds that rely on these modules run once lifted instead of failing with "
+            "a NameError. A seed that imports anything outside the allowlist is still dropped as "
+            "`uses_import`. With imports preserved the `extmod` and `io` subdirectories, which "
+            "exercise the native extension modules, are included.",
             "",
             "Subdirectories kept from `tests`: " + ", ".join(f"`{name}`" for name in ALLOWED_SUBDIRS) + ".",
             "",

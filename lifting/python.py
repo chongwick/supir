@@ -57,6 +57,7 @@ HELPER = re.compile(r"(?:__(?:assert|instanceof|clone|cmp|ushr|coalesce|pairs|fl
                     r"|matmul__)|functools)\b")
 IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 SIMPLE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+IMPORT_STMT = re.compile(r"(?:import|from)\s")
 
 OPERATORS = {
     "add": "+", "sub": "-", "mul": "*", "div": "/", "mod": "%", "pow": "**", "concat": "+",
@@ -192,6 +193,7 @@ class Emitter(base.Emitter):
     def __init__(self):
         self._shape = None
         self._used = set()
+        self._imports = []
 
     def shape(self, ctx):
         if self._shape is None or self._shape.program is not ctx.program:
@@ -200,9 +202,17 @@ class Emitter(base.Emitter):
 
     def prelude(self):
         used = set(self._used)
+        imports = list(self._imports)
         self._shape = None
         self._used = set()
-        return needed_prelude(used)
+        self._imports = []
+        helpers = needed_prelude(used)
+        blocks = []
+        if imports:
+            blocks.append("\n".join(imports))
+        if helpers:
+            blocks.append(helpers)
+        return "\n\n".join(blocks)
 
     def var_name(self, var):
         return f"v{var}"
@@ -857,6 +867,13 @@ class Emitter(base.Emitter):
         return f"raise {ctx.arg('value')}"
 
     def emit_Opaque(self, node, ctx):
+        if node.attrs["lang"] == self.language and not node.attrs["names"] \
+                and IMPORT_STMT.match(node.attrs["text"].strip()):
+            for line in node.attrs["text"].split("\n"):
+                line = line.strip()
+                if line and line not in self._imports:
+                    self._imports.append(line)
+            return ""
         pairs = [(name, text) for name, text in zip(node.attrs["names"], ctx.args("uses"))
                  if IDENTIFIER.fullmatch(name)]
         lines = [f"{name} = {text}" for name, text in pairs]

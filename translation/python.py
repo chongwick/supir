@@ -23,6 +23,8 @@ UNOP = {"Not": "not", "USub": "neg", "UAdd": "pos", "Invert": "bit_not"}
 CMP = {"Eq": "eq", "NotEq": "ne", "Lt": "lt", "LtE": "le", "Gt": "gt", "GtE": "ge",
        "Is": "strict_eq", "IsNot": "strict_ne"}
 CONVERSIONS = {114: "repr", 115: "str", 97: "ascii"}
+IMPORT_ALLOW = frozenset(("re", "json", "struct", "array", "collections", "heapq", "binascii",
+                          "zlib", "hashlib", "itertools", "math", "io"))
 
 
 class Unsupported(Exception):
@@ -590,9 +592,31 @@ class Translator:
         return
 
     def st_Import(self, node):
-        return
+        for alias in node["names"]:
+            self.import_name(alias["name"], alias.get("asname"))
 
-    st_ImportFrom = st_Import
+    def st_ImportFrom(self, node):
+        if node.get("level"):
+            return
+        module = node["module"]
+        if module is None or module.split(".")[0] not in IMPORT_ALLOW:
+            return
+        pieces = []
+        for alias in node["names"]:
+            piece = alias["name"]
+            if alias.get("asname"):
+                piece += " as " + alias["asname"]
+            pieces.append(piece)
+        if pieces:
+            self.b.opaque("from " + module + " import " + ", ".join(pieces), (), False)
+
+    def import_name(self, name, asname):
+        if name.split(".")[0] not in IMPORT_ALLOW:
+            return
+        text = "import " + name
+        if asname:
+            text += " as " + asname
+        self.b.opaque(text, (), False)
 
     def st_Global(self, node):
         for name in node["names"]:
