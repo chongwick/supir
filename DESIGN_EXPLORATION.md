@@ -66,8 +66,16 @@ Re-emit allowlisted deterministic stdlib imports (re/json/struct/array/collectio
 - Honest correction to the design: name-binding was unnecessary (the global-VarRef fallback already resolved all module/from-import usage); only the import *line* was missing. The 7 remaining failures among admitted seeds are pre-existing lift gaps now exposed (module-qualified class bases like `io.IOBase`, `namedtuple`), not caused by the change — a tight follow-up.
 - Caveat for the cross-language arm: import-bound bare names spliced into non-python programs degrade to neutralised NULLs (semantically lossy); module-attribute usage still routes through the builtin adapter. So imports help python-as-target a lot, but module-bound nodes are only approximations when mixed into other languages — they should be treated as python-affine in the pool (handoff to the mutation theme).
 
-### E2 — queue ablation (fry, 4 cores) — RESULT PENDING (fry DNS outage)
-Q in {0, 0.5, 0.9} + a second seed, php/js single-mode to remove divergence noise, jobs 1, 15k tests each. Tests whether re-queuing survivors/novel parents beats random (Q=0). [To be filled in once fry DNS recovers.]
+### E2 — queue ablation (fry, 4 cores) — DONE (inconclusive on crashes, informative on cost)
+Q in {0, 0.5, 0.9} + a second seed, php/js single-mode to remove divergence noise, jobs 1, 15k tests each. Tests whether re-queuing survivors/novel parents beats random (Q=0). Three of four arms finished (q0 seed1, q05 seed1, q05 seed2); the Q=0.9 arm hit the 3h30 wall limit incomplete because enabling the queue slowed throughput far more than estimated.
+
+**On the headline metric (crashes) the ablation is underpowered and cannot separate the arms.** At 15k tests per arm, the whole experiment produced exactly one finding: a single php-pooled crash that appears at the *same test index* in both seed-1 arms (q0 and q05) and is absent from seed-2 — so it came from the base-corpus mutation path, independent of Q. Unique signatures: 0 in every arm. The queue-vs-random question simply does not resolve on crash counts at this budget (as the design agents predicted).
+
+**Two real signals did emerge, both about the queue's *cost*, not its benefit:**
+1. **Throughput: enabling the queue is ~2.7× slower.** Q=0 ran at 3.71 tests/s; both Q=0.5 arms ran at 1.35–1.41 tests/s. The queue steers mutation toward larger/deeper descendants that cost more to lift and execute.
+2. **Survivor rate drops sharply under the queue.** survivors/1000 (programs that ran clean and were candidates to re-queue): php-pooled 620 (Q=0) → 424 / 392 (Q=0.5); js-native 634 → 408 / 398. With "% from queue" ≈ 50% confirming the queue supplied half the parents as designed, this means queued descendants are *more* likely to error/hang/be non-survivors — the queue is pushing the distribution toward rougher, heavier programs.
+
+So the current fixed-score queue measurably changes what gets fuzzed (heavier, rougher, slower) but at this scale shows **no crash benefit to justify a ~2.7× throughput tax**. That is not proof the queue is useless — 15k tests is far too few to see crash separation — but it sharpens the case in the roadmap: before investing in grey-box feedback, the queue needs a denser *novelty* proxy (unique error-templates / IR-feature coverage per 1000) that demonstrably earns back its throughput cost, rather than the current score that just produces more composition. The right follow-up is a much longer run (or the error-template metric) rather than more crash-counting at this scale.
 
 ## 4. Synthesis and a prioritised roadmap
 
@@ -84,5 +92,5 @@ Deferred / lower return for the cost: a second JS engine differential (drowns in
 ## 5. Limitations of this exploration
 - Experiments were deliberately cheap; crash findings are sparse, so live micro-campaign crash counts are underpowered and the trustworthy numbers come from re-scoring and replaying *saved* findings, not new fuzzing.
 - E1's structural label leans on one discriminator pending minimisation confirmation.
-- E2 is unfinished pending the fry DNS outage.
+- E2 is underpowered on crashes (1 Q-independent finding across all arms at 15k tests/arm); its conclusions rest on throughput and survivor-rate proxies, not on bug counts, and the Q=0.9 arm did not finish.
 - The design agents are reasoning models; their code claims were spot-checked but not all were independently re-verified line by line.
