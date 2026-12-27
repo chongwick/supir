@@ -275,7 +275,8 @@ def analyse(directory, timeout, rng_seed):
 
 
 def finding_dirs(root):
-    return sorted(str(p.parent) for p in Path(root).rglob("finding.json"))
+    return sorted(str(p.parent) for p in Path(root).rglob("finding.json")
+                  if "reproducers" not in p.parts)
 
 
 def main(argv=None):
