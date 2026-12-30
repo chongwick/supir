@@ -34,26 +34,50 @@ function __clone(value) {
     }
     return value;
 }
-var v3 = null;
-var v26 = null;
-function late(v14, ...v15) {
-    var v19 = v12_16();
-    return v19;
+function __push(target, value) {
+    if (Array.isArray(target)) {
+        target.push(value);
+    } else {
+        target[Object.keys(target).length] = value;
+    }
+    return value;
 }
-function v12_16() {
-    return v26;
+var v29 = null;
+var v1 = [];
+var v2 = (-0);
+while ((v2 < 9)) {
+    var v21 = 0;
+    var v24 = (v21 < 6);
+    var v6 = (++v24);
+    try {
+        var v26 = 0;
+        var v30 = 2;
+        v30 = (v26 == v30);
+        switch (v30) {
+            case 0:
+                continue;
+        }
+        break;
+        var v36 = (v21 > 3);
+        if (v36) {
+            __L22: while (v24) {
+                var v25 = (v21++);
+                while ((v29 = (v24 < null))) {
+                    if (v30) {
+                        continue __L22;
+                    }
+                    var v39 = (v26++);
+                }
+                v29 = (v30++);
+            }
+            break;
+        }
+        console.log(v21, v26);
+    }
+    catch (__e7) {
+        var v43 = __e7;
+    }
+    var v15 = __push((v1 ??= []), v2);
+    var v19 = (v2++);
 }
-v26 = 0;
-for (; ((v3 = NaN) < v3); ) {
-    var v2 = (v26 + v12_16);
-    console.log(v2);
-}
-var v9 = null;
-var v23 = ["", v26];
-var v11 = late(v23);
-console.log(v11);
-v9 = 10;
-var v19 = v12_16();
-var v24 = v19.map(late);
-console.log(v24);
-console.log(v26);
+console.log(v6);

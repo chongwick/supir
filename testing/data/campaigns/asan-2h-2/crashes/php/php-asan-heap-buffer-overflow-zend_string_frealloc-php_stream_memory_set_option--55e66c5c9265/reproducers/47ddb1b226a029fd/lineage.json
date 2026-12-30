@@ -1,0 +1,92 @@
+{
+  "test": 11087,
+  "campaign": "asan-2h-2",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "b84086ef04b52020"
+    },
+    {
+      "language": "php",
+      "id": "9cb1f3f652296e0a"
+    },
+    {
+      "language": "php",
+      "id": "2e7d7c505083e85f"
+    },
+    {
+      "language": "php",
+      "id": "c9699ce65892dc42"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "3:11087",
+  "target": {
+    "id": "b84086ef04b52020",
+    "language": "php",
+    "source": "php/ext/date"
+  },
+  "donors": [
+    {
+      "id": "9cb1f3f652296e0a",
+      "language": "php",
+      "source": "php/ext/spl"
+    },
+    {
+      "id": "2e7d7c505083e85f",
+      "language": "php",
+      "source": "php/ext/spl"
+    },
+    {
+      "id": "c9699ce65892dc42",
+      "language": "php",
+      "source": "php/ext/standard"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 6,
+          "construct": 2,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 1,
+          "kind": "Literal",
+          "from": "str",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 42,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 42,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 42,
+  "in_seed": true
+}

@@ -1,0 +1,158 @@
+{
+  "test": 9071,
+  "campaign": "asan-2h-2",
+  "generation": 17,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "bd325107ff679d1d"
+    },
+    {
+      "language": "js",
+      "id": "3a414b7ee2e2ff75"
+    },
+    {
+      "language": "js",
+      "id": "8f06477a051f1384"
+    },
+    {
+      "language": "js",
+      "id": "12fe1d301b2e6188"
+    },
+    {
+      "language": "js",
+      "id": "19c94e033fdfe215"
+    },
+    {
+      "language": "js",
+      "id": "535b496547ace04a"
+    },
+    {
+      "language": "js",
+      "id": "a7164c9f257a5b8f"
+    },
+    {
+      "language": "js",
+      "id": "6a976dd9a5248a5f"
+    },
+    {
+      "language": "js",
+      "id": "6e18b5690bf08938"
+    },
+    {
+      "language": "js",
+      "id": "f0a40690b5cb702f"
+    },
+    {
+      "language": "js",
+      "id": "ba03f74fc9beaa8b"
+    },
+    {
+      "language": "js",
+      "id": "c12ff1989be4b228"
+    },
+    {
+      "language": "js",
+      "id": "7fca9cd3fd522593"
+    },
+    {
+      "language": "js",
+      "id": "24d2612e96113652"
+    },
+    {
+      "language": "js",
+      "id": "ff9f9fd3beb16b99"
+    },
+    {
+      "language": "js",
+      "id": "0411a8261bbd78a4"
+    },
+    {
+      "language": "js",
+      "id": "a01d18cc0f6ec97a"
+    },
+    {
+      "language": "js",
+      "id": "54c6af3596478cfa"
+    },
+    {
+      "language": "js",
+      "id": "d659c394e05cbaa6"
+    },
+    {
+      "language": "js",
+      "id": "7ca6caccb212cd26"
+    },
+    {
+      "language": "js",
+      "id": "ef1423ea9128f568"
+    },
+    {
+      "language": "js",
+      "id": "922d1054855cffab"
+    },
+    {
+      "language": "js",
+      "id": "2d8031080236a9e4"
+    },
+    {
+      "language": "js",
+      "id": "f6507e3ea37c9c2f"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "3:9071",
+  "target": {
+    "id": "queue:3190",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "922d1054855cffab",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "2d8031080236a9e4",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "f6507e3ea37c9c2f",
+      "language": "js",
+      "source": "js/webkit"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "statement": 640,
+          "statement_kind": "Literal",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 138,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 138,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 138,
+  "in_seed": false
+}

@@ -1,55 +1,42 @@
-class SeqThrown < StandardError
-    attr_reader :value
-    def initialize(value)
-        @value = value
-        super("thrown value")
+def __values(object)
+    case object
+    when nil then []
+    when Hash then object.values
+    when Array then object.dup
+    when String then object.chars
+    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
     end
 end
-def __thrown(value)
-    Exception === value || (Class === value && value <= Exception) ? value : SeqThrown.new(value)
+v5 = nil
+def gen_15(*)
+    v17 = nil
+    v19 = nil
+    v22 = nil
 end
-v4 = nil
-def f_24(*)
-    v25 = ->(*) do
-        return 3
+class Base_27
+    def initialize(*)
     end
-    v23 = 5
-    v32 = nil
-    v28 = v32.call()
-    return v28
 end
-v1 = 0
-def f_33(*)
-    v32 = nil
-    v34 = ->(*) do
-        return v32
-    end
-    v32 = 5
-    return v32
+v1 = "b"
+sw_2 = case v1
+when (v5 = "a") then 0
+else 1
 end
-v2 = 0
-v32 = 5
-v12 = StandardError.new(v32)
-puts(v12)
-v22 = nil
-while (v4 = 3)
-    begin
-        v1 -= 1
-        v30 = f_24()
-        v9 = (v1 < v30)
-        if v9
-            raise(__thrown(v12))
+while true
+    if sw_2 <= 0
+        v23 = gen_15()
+        for v25 in __values(v23)
+            break
+            v54 = Base_27.hello()
+            puts(v54)
         end
-    rescue StandardError => v15
-        retry
+        puts(false)
+        break
+        puts(v5)
     end
-    v23 = 5
-    v30 = f_24()
-    v9 = (v1 < v30)
-    v5 = (v23 < v9)
-    v18 = (v23 == v5)
-    if v18
-        redo
+    if sw_2 <= 1
+        puts("none")
+        break
     end
-    v22 -= 1
+    break
 end

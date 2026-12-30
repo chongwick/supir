@@ -1,7 +1,19 @@
+SEQ_FUNCTIONS = %w[Array Float Integer String caller format printf rand sprintf srand].freeze
+SEQ_TOLERATED = [
+    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
+    ZeroDivisionError
+].freeze
 def __js_true(value)
     case value
     when nil, false, "" then false
     when Integer, Float then value != 0 && value == value
+    else true
+    end
+end
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
     else true
     end
 end
@@ -41,57 +53,100 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v22 = nil
-v5 = 3.shift()
-v8 = v5
-v16 = (6 < 3)
-v28 = (0 > 3)
-v4 = [v8, v16, v28]
-v5 = nil
-v21 = (v5 < v5 rescue __js_op(:<, v5, v5))
-if v21
-    while true
-        break
-        v5 = 3.shift()
-        v8 = v5
-        while true
-            while __js_true((v22 = 2))
-                if __js_true(0)
-                    nxt_14 = true
-                    break
-                    puts(v22)
-                    v12 = nil
-                    v23 = (v12 == v22)
-                    if v23
-                        brk_14 = true
-                        break
-                        brk_14 = true
-                        break
-                    end
-                end
-                return
-                v23 = (v12 == v22)
-                v23 = (v23 + 1 rescue __num(v23) + 1)
-            end
-            if brk_14
-                brk_14 = false
-                break
-            end
-            if nxt_14
-                nxt_14 = false
-                next
-            end
-            break unless v16
-            puts(3, v4)
-            v33 = nil
-            v33 = (v33 + 1 rescue __num(v33) + 1)
-            v18 = 0
-            v4 = (v4 - 1 rescue __num(v4) - 1)
+def __foreign(name, *args, **named, &block)
+    if SEQ_FUNCTIONS.include?(name)
+        begin
+            __send__(name, *args, **named)
+        rescue *SEQ_TOLERATED
+            nil
         end
-        break unless 6
-        next
-        puts(2)
-        v12 = nil
+    elsif !name.start_with?("__") && (Object.private_method_defined?(name, false) || Object.method_defined?(name, false))
+        __send__(name, *args, **named, &block)
     end
-    v8 = (2 + 1)
 end
+v14 = nil
+def fact_15(v17 = 5, *)
+    v2 = nil
+    v20 = nil
+    v2 = ->(v4 = nil, *) do
+        v1 = (v20 + v4 rescue __js_op(:+, v20, v4))
+        while true
+            begin
+                puts(5)
+                v14 = nil
+                v36 = ("builtin" - v14 rescue __js_op(:-, "builtin", v14))
+            end while __js_true(fact_15(6))
+            v9 = (v2.respond_to?(:call) ? v2.call(v4) : nil)
+            v34 = __foreign("strlen", "builtin")
+            puts(v34)
+            v35 = nil
+            puts(v9, v35)
+            v51 = nil
+            v47 = (720 < v51 rescue __js_op(:<, 720, v51))
+            break unless v47
+            v43 = 0
+            v43 = (v43 + 1 rescue __js_op(:+, v43, 1))
+            v49 = v43
+            v44 = 0
+            v44 = (v44 + 1 rescue __num(v44) + 1)
+        end
+        v19 = nil
+        return v19
+        v7 = (v1 < 5 rescue __js_op(:<, v1, 5))
+        if v7
+            v9 = (v2.respond_to?(:call) ? v2.call(v4) : nil)
+        end
+        v20 = (v2 * 10 rescue __js_op(:*, v2, 10))
+    end
+    v34 = __foreign("strlen", "builtin")
+    puts(v34)
+    v35 = nil
+    v12 = v2.call(v35)
+    v19 = (v12 | 1)
+    if __php_true(v19)
+        v20 = Float::EPSILON
+    end
+    return v20
+end
+v1 = 0
+v2 = nil
+v2 = ->(v4 = nil, *) do
+    v20 = nil
+    v1 = (v20 + v4 rescue __js_op(:+, v20, v4))
+    while true
+        begin
+            v36 = ("builtin" - v14 rescue __js_op(:-, "builtin", v14))
+        end while __js_true(fact_15(6))
+        v9 = (v2.respond_to?(:call) ? v2.call(v4) : nil)
+        v34 = __foreign("strlen", "builtin")
+        puts(v34)
+        v35 = nil
+        puts(v9, v35)
+        v51 = nil
+        v47 = (720 < v51 rescue __js_op(:<, 720, v51))
+        break unless v47
+        v43 = 0
+        v43 = (v43 + 1 rescue __js_op(:+, v43, 1))
+        v49 = v43
+        v44 = 0
+        v44 = (v44 + 1 rescue __num(v44) + 1)
+    end
+    v34 = __foreign("strlen", "builtin")
+    puts(v34)
+    v35 = nil
+    v12 = v2.call(v35)
+    v19 = (v12 | 1)
+    return v19
+    v7 = (v1 < 5 rescue __js_op(:<, v1, 5))
+    if v7
+        v9 = (v2.respond_to?(:call) ? v2.call(v4) : nil)
+    end
+    v20 = (v2 * 10 rescue __js_op(:*, v2, 10))
+end
+v34 = __foreign("strlen", "builtin")
+puts(v34)
+v35 = nil
+v12 = v2.call(v35)
+puts(v12)
+puts(5)
+v14 = nil

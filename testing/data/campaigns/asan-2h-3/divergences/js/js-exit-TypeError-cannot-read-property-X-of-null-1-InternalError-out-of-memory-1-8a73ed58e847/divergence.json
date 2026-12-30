@@ -1,0 +1,19 @@
+{
+  "kind": "exit",
+  "signature": "js:exit:TypeError: cannot read property X of null 1 <> InternalError: out of memory 1",
+  "summary": "exit: TypeError: cannot read property X of null 1 against InternalError: out of memory 1",
+  "reproduced": "4 of 4",
+  "language": "js",
+  "reference": "default",
+  "mode": "lowmem",
+  "deviating_modes": [
+    "lowmem"
+  ],
+  "root_seed": "8b213582e5c6fb34",
+  "in_seed": false,
+  "status": {
+    "default": "TypeError: cannot read property X of null",
+    "lowmem": "InternalError: out of memory",
+    "smallstack": "TypeError: cannot read property X of null"
+  }
+}

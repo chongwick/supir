@@ -1,10 +1,3 @@
-class SeqThrown < StandardError
-    attr_reader :value
-    def initialize(value)
-        @value = value
-        super("thrown value")
-    end
-end
 SEQ_DENIED = %w[
     ARGF Binding Dir ENV Etc Fiddle File FileTest FileUtils Gem IO Kernel ObjectSpace Open3 PTY Pathname
     Process RbConfig RubyVM Signal Socket Tempfile TracePoint
@@ -19,11 +12,6 @@ SEQ_TOLERATED = [
     ZeroDivisionError
 ].freeze
 SEQ_METHOD = Kernel.instance_method(:method)
-def __clone(value)
-    value.dup
-rescue StandardError
-    value
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -117,16 +105,6 @@ def __at(object, key)
 rescue StandardError
     __prop(object, key)
 end
-def __append(object, value)
-    if Hash === object
-        object[(object.keys.grep(Integer).max || -1) + 1] = value
-    elsif object.respond_to?(:<<)
-        object << value
-    end
-    value
-rescue *SEQ_TOLERATED
-    value
-end
 def __unset(object, keys, name = nil)
     last = name.nil? ? keys.pop : nil
     keys.each { |key| object = __at(object, key) }
@@ -142,42 +120,28 @@ def __unset(object, keys, name = nil)
     end
     nil
 end
-def __caught(error)
-    SeqThrown === error ? error.value : error
+def area(w:, h: 2)
+    v13 = w
+    v15 = h
+    v7 = nil
+    v16 = (v7 * v13 rescue __php_op(:*, v7, v13))
+    return v16
 end
-def area(w:, h: nil)
-    v22 = w
-    v24 = h
-    return 9
-end
+v15 = nil
+v6 = nil
+v26 = __unset(v6, [], "x")
+v5 = [v15, 2, 3, v26]
 class Point
 end
-v1 = []
-v2 = 0
-while true
-    v24 = nil
-    v34 = __clone(v24)
-    v35 = __unset(v34, [], "x")
-    puts(method(:area))
-    v30 = nil
-    v5 = (v35 < v30 rescue __php_op(:<, v35, v30))
-    break unless v5
-    break
-    v17 = nil
-    v15 = __append((v17 ||= []), v5)
-    case 0
-        when Point
-            next
-    end
-    v23 = 9223372036854775807
-    v23 = (v23 + 1 rescue __num(v23) + 1)
-    begin
-    rescue StandardError, SystemStackError => v40
-        v40 = __caught(v40)
-    end
-    break
-    redo
-    v5 = (v5 + 1 rescue __num(v5) + 1)
-end
-puts(v2)
-v20 = nil
+return
+v7 = nil
+v8 = nil
+v14 = 2
+puts(v5)
+v21 = nil
+v9 = 3
+v14, v7, *v21 = *3
+v1 = 1
+v7, v1 = *v9
+v20 = area(w: 3, h: v26)
+puts(v20, v7, v8)

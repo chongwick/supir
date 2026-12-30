@@ -1,0 +1,80 @@
+{
+  "test": 14052,
+  "campaign": "asan-2h-4",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "4d8c65e66d44b242"
+    },
+    {
+      "language": "ruby",
+      "id": "fa14c75cf62c5b66"
+    },
+    {
+      "language": "ruby",
+      "id": "b8ab302c858411ae"
+    },
+    {
+      "language": "ruby",
+      "id": "bdc050d5b0f62f1b"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "5:14052",
+  "target": {
+    "id": "4d8c65e66d44b242",
+    "language": "ruby",
+    "source": "ruby/bootstraptest"
+  },
+  "donors": [
+    {
+      "id": "fa14c75cf62c5b66",
+      "language": "ruby",
+      "source": "ruby/benchmark"
+    },
+    {
+      "id": "b8ab302c858411ae",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "bdc050d5b0f62f1b",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 1,
+          "kind": "Block",
+          "index": 2,
+          "statement": 5,
+          "rewired": 0,
+          "statement_kind": "StaticCall",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 26,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 26,
+    "python": 0
+  },
+  "nodes": 26,
+  "in_seed": true
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "ruby:asan:heap-use-after-free:find_entry|rb_st_lookup|hash_stlike_lookup",
+  "summary": "AddressSanitizer: heap-use-after-free in find_entry",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.1198022079988732,
+  "size": 766
+}

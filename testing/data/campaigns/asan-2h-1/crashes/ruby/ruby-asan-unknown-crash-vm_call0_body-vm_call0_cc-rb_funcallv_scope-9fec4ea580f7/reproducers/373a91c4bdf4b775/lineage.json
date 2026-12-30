@@ -1,0 +1,117 @@
+{
+  "test": 6057,
+  "campaign": "asan-2h-1",
+  "generation": 2,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "e13166f9a6937823"
+    },
+    {
+      "language": "ruby",
+      "id": "e8e002586616b8f3"
+    },
+    {
+      "language": "ruby",
+      "id": "a57c487cbf2bbeaa"
+    },
+    {
+      "language": "ruby",
+      "id": "7b86b513f4ba3f69"
+    },
+    {
+      "language": "ruby",
+      "id": "f25bdd3097a7e814"
+    },
+    {
+      "language": "ruby",
+      "id": "4712b435c2a94d9d"
+    },
+    {
+      "language": "ruby",
+      "id": "6a45afb5d93c6087"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "2:6057",
+  "target": {
+    "id": "queue:1671",
+    "language": "ruby",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "f25bdd3097a7e814",
+      "language": "ruby",
+      "source": "ruby/benchmark"
+    },
+    {
+      "id": "4712b435c2a94d9d",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "6a45afb5d93c6087",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 19,
+          "kind": "MethodCall",
+          "operand": 1,
+          "value": 5,
+          "value_kind": "MethodCall",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 34,
+          "kind": "While",
+          "index": 3,
+          "statement": 19,
+          "rewired": 0,
+          "statement_kind": "MethodCall",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 33,
+          "kind": "Literal",
+          "from": "int",
+          "to": "special",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 86,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 86,
+    "python": 0
+  },
+  "nodes": 86,
+  "in_seed": false
+}

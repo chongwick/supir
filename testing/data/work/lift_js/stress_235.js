@@ -34,20 +34,30 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
+        }
+    } else {
+        console.log(...values);
+    }
 }
-var v7 = null;
-var v1 = null;
-v7 = () => {
-    var v5 = "";
-    var v8 = v5;
-    var v3 = `hello ${v1} x${3}`;
-    v8 = (v7 + v3);
-    var v13 = (typeof v5 === "function" ? v5 : __missing)();
-    var v6 = v13;
-    return v8;
-};
-v1 = "world";
-var v3 = `hello ${v1} x${3}`;
-console.log(v3);
+var v12 = null;
+var v4 = null;
+var v2 = null;
+var v1 = 0;
+while (((v2 = 0) ** (v4 = 10))) {
+    var v10 = 5;
+    v1 >>>= v10;
+    var v7 = v1;
+    do {
+        v10 -= 2147483647;
+    } while (`hello ${"world"} x${(v12 = 2147483647)}`);
+    var v8 = (v2++);
+}
+__write(v1, v7);

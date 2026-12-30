@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:ubsan:spl_iterators.c:signed integer overflow: ADDR + ADDR cannot be represented in type 'long int':spl_limit_it_seek|zim_LimitIterator_rewind|zend_call_function",
+  "summary": "ubsan: spl_iterators.c: signed integer overflow: 9223372036854775807 + 9223372036854775807 cannot be represented in type 'long int' in spl_limit_it_seek",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.06875004200264812,
+  "size": 5083,
+  "count": 1,
+  "distinct": 1
+}

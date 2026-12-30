@@ -1,0 +1,19 @@
+{
+  "kind": "exit",
+  "signature": "js:exit:SyntaxError: unexpected character 1 <> InternalError: out of memory 1",
+  "summary": "exit: SyntaxError: unexpected character 1 against InternalError: out of memory 1",
+  "reproduced": "4 of 4",
+  "language": "js",
+  "reference": "default",
+  "mode": "lowmem",
+  "deviating_modes": [
+    "lowmem"
+  ],
+  "root_seed": "bd325107ff679d1d",
+  "in_seed": false,
+  "status": {
+    "default": "SyntaxError: unexpected character",
+    "lowmem": "InternalError: out of memory",
+    "smallstack": "SyntaxError: unexpected character"
+  }
+}

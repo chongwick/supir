@@ -1,0 +1,22 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:rb_float_noflonum_value|rb_float_value_inline|flo_cmp",
+  "summary": "[BUG] Segmentation fault at 0x0000000000000034 in rb_float_noflonum_value",
+  "bare": false,
+  "backtrace": [
+    "rb_float_noflonum_value",
+    "rb_float_value_inline",
+    "flo_cmp"
+  ],
+  "reproduced": "3 of 3",
+  "survived_big_stack": true,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.12174425000193878,
+  "size": 7429,
+  "count": 1,
+  "distinct": 1
+}

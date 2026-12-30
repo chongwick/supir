@@ -1,3 +1,10 @@
+class SeqThrown < StandardError
+    attr_reader :value
+    def initialize(value)
+        @value = value
+        super("thrown value")
+    end
+end
 SEQ_DENIED = %w[
     ARGF Binding Dir ENV Etc Fiddle File FileTest FileUtils Gem IO Kernel ObjectSpace Open3 PTY Pathname
     Process RbConfig RubyVM Signal Socket Tempfile TracePoint
@@ -12,6 +19,17 @@ SEQ_TOLERATED = [
     ZeroDivisionError
 ].freeze
 SEQ_METHOD = Kernel.instance_method(:method)
+SEQ_ALIASES = {
+    "getMessage" => "message", "toString" => "to_s", "__toString" => "to_s", "forEach" => "each",
+    "indexOf" => "index", "lastIndexOf" => "rindex", "toUpperCase" => "upcase", "toLowerCase" => "downcase",
+    "charAt" => "slice", "charCodeAt" => "getbyte", "includes" => "include?", "has" => "include?",
+    "hasOwnProperty" => "key?", "some" => "any?", "every" => "all?", "findIndex" => "index",
+    "trim" => "strip", "test" => "match?", "exec" => "match", "startsWith" => "start_with?",
+    "endsWith" => "end_with?", "substring" => "slice", "replaceAll" => "gsub", "add" => "push",
+    "get" => "fetch", "set" => "store", "toFixed" => "round", "valueOf" => "itself", "flatMap" => "flat_map",
+    "__invoke" => "call", "ceil" => "ceil", "random" => "rand"
+}.freeze
+SEQ_BLOCK_METHODS = %w[each any? all? index rindex flat_map map filter find reduce sort select sort_by].freeze
 def __num(value)
     case value
     when Integer, Float then value
@@ -30,11 +48,14 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
 rescue StandardError
     0
 end
@@ -100,46 +121,55 @@ def __prop(object, name)
     return found if found.nil?
     found.arity.between?(-1, 0) ? __apply(found, [], {}, nil) : found
 end
-v9 = nil
-v1 = (-Float::INFINITY)
-class Base_10
-    def initialize(*)
-    end
-    def self.hello(*)
-        return "hi"
-    end
+def __invoke(value, ...)
+    value.respond_to?(:call) ? value.call(...) : nil
 end
+def __foreign_send(object, name, *args, **named, &block)
+    found = __reach(object, name)
+    if found.nil? && SEQ_ALIASES.key?(name)
+        name = SEQ_ALIASES[name]
+        found = __reach(object, name)
+    end
+    if block.nil? && (Proc === args.last || Method === args.last) && SEQ_BLOCK_METHODS.include?(name)
+        block = args.pop.to_proc
+    end
+    return __apply(found, args, named, block) if found
+    return __foreign_send(args[0], name, *args.drop(1)) if Math == object && Numeric === args[0]
+    __invoke(__prop(object, name), *args, **named, &block)
+end
+def __caught(error)
+    SeqThrown === error ? error.value : error
+end
+def run_25(*)
+    return
+    v27 = 7
+    return v27
+end
+v6 = nil
+def hot_1(v2 = nil, v3 = nil, *)
+    v31 = 4
+    v4 = (v2 != v3)
+    return v4
+end
+v13 = hot_1(1, 1.5)
+puts(v13)
+v14 = nil
+v20 = __foreign_send(v14, "test", "a/bb/")
+v9 = hot_1(1, v20)
+v10 = nil
+v50 = 0
+while (v50 < 200 rescue __js_op(:<, v50, 200))
+    begin
+        v56 = hot_1(1, 1.5)
+    rescue StandardError, SystemStackError => v60
+        v60 = __caught(v60)
+    end
+    (v50 = (v50 + 1 rescue __num(v50) + 1))
+end
+puts(nil)
+puts(method(:run_25))
 return
-class Counter_16 < Base_10
-    attr_accessor :n
-    STEP = 8
-    @@log = nil
-    def __fields_16
-        @n = 0
-    end
-    def initialize(v19 = 1, *)
-        __fields_16()
-        v20 = self
-        v21 = (@n = v19)
-    end
-    def bump(*)
-        v23 = self
-        puts("hi")
-        v33 = nil
-        v25 = (@n = (@n + v33 rescue __php_op(:+, @n, v33)))
-        v26 = __prop(true, "n")
-        return v26
-    end
-end
-return
-Object.define_method(:f_2) do |*|
-    v3 = ->(*) do
-        return v1
-    end
-    v1 = 5
-    v6 = (v9.respond_to?(:call) ? v9.call() : nil)
-    return v6
-end
-v8 = f_2()
-puts(v1)
-v9 = nil
+v23 = __prop(nil, "PI")
+puts(v23)
+v29 = run_25()
+v30 = nil

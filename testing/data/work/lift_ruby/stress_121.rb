@@ -1,10 +1,19 @@
-def __clone(value)
-    value.dup
-rescue StandardError
-    value
+SEQ_FUNCTIONS = %w[Array Float Integer String caller format printf rand sprintf srand].freeze
+SEQ_TOLERATED = [
+    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
+    ZeroDivisionError
+].freeze
+def __assert(actual, *expected)
+    expected.empty? ? !!actual : !!(actual == expected[0])
+rescue StandardError, SystemStackError
+    false
 end
-def __copy(value)
-    Array === value || Hash === value ? value.dup : value
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
+    end
 end
 def __num(value)
     case value
@@ -50,41 +59,49 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v2 = nil
-v1 = nil
-class Point
+def __foreign(name, *args, **named, &block)
+    if SEQ_FUNCTIONS.include?(name)
+        begin
+            __send__(name, *args, **named)
+        rescue *SEQ_TOLERATED
+            nil
+        end
+    elsif !name.start_with?("__") && (Object.private_method_defined?(name, false) || Object.method_defined?(name, false))
+        __send__(name, *args, **named, &block)
+    end
 end
-v12 = nil
-v3 = ->(*) do
-    v4 = __copy(v1)
-    v48 = nil
-    v9 = nil
-    v4 = (v9 + v48 rescue __php_op(:+, v9, v48))
-    v2 = __copy(v4)
-    return v4
+def fact_1(v3 = 5, *)
+    v23 = nil
+    v6 = nil
+    v41 = (5 <=> 2)
+    if __php_true(v41)
+        v36 = 0
+        while (v36 < 20 rescue __js_op(:<, v36, 20))
+            v34 = 0
+            v34 = (v34 + v36 rescue __js_op(:+, v34, v36))
+            (v36 -= 1)
+        end
+        v23 = ->(v25 = nil, *) do
+            v22 = 0
+            v22 = (v22 + v25 rescue __js_op(:+, v22, v25))
+            v28 = (v22 == 5)
+            if v28
+                v30 = (v23.respond_to?(:call) ? v23.call(v25) : nil)
+            end
+            return v22
+        end
+        v33 = v23.call(2)
+        v5 = (v3 <= v33)
+        if v5
+            v6 = 1
+        end
+    end
+    v11 = (v23 - 1 rescue __php_op(:-, v23, 1))
+    v12 = fact_1(v11)
+    v6 = (v3 * v12 rescue __js_op(:*, v3, v12))
+    return v6
 end
-v9 = v3.call()
-puts(v9, "a", v2)
-v10 = nil
-v15 = (v12 * v10 rescue __js_op(:*, v12, v10))
-v23 = 4.new()
-v24 = __clone(v23)
-v34 = "b"
-v48 = v15
-v24, v12, *v34 = *v15
-puts(v48)
-return
-v1 = 1
-def area(w:, h: 2)
-    v12 = w
-    v14 = h
-    v23 = 4.new()
-    return v23
-    puts("none")
-end
-v2 = 2
-sw_27 = 0
-while true
-    break
-end
-puts(v2)
+v16 = fact_1(6)
+v18 = __assert(v16, 720)
+v20 = __foreign("strlen", "builtin")
+puts(v20)

@@ -1,0 +1,149 @@
+{
+  "test": 13554,
+  "campaign": "asan-2h-2",
+  "generation": 4,
+  "origin_mix": "js+php+ruby",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "d409c089b96cce8d"
+    },
+    {
+      "language": "php",
+      "id": "7fbabe4f0b9b0b97"
+    },
+    {
+      "language": "js",
+      "id": "f2c1c439bf54047a"
+    },
+    {
+      "language": "ruby",
+      "id": "03000e42bd4c9fe1"
+    },
+    {
+      "language": "python",
+      "id": "41b0e9396c4456db"
+    },
+    {
+      "language": "php",
+      "id": "94aa31e113ac4f8b"
+    },
+    {
+      "language": "js",
+      "id": "f1be7fd8a0a6c326"
+    },
+    {
+      "language": "ruby",
+      "id": "a5457e219854e7de"
+    },
+    {
+      "language": "python",
+      "id": "aa06b906117063ae"
+    },
+    {
+      "language": "php",
+      "id": "03cd17270b9f082d"
+    },
+    {
+      "language": "js",
+      "id": "5a63d88996f0bcbf"
+    },
+    {
+      "language": "ruby",
+      "id": "dd50f90b534a64ad"
+    },
+    {
+      "language": "python",
+      "id": "c6f4d2f6d2604695"
+    },
+    {
+      "language": "php",
+      "id": "2451c0d340b7ab7e"
+    },
+    {
+      "language": "js",
+      "id": "bdba980b8eb712a5"
+    },
+    {
+      "language": "ruby",
+      "id": "51600a94d65dc1e6"
+    },
+    {
+      "language": "python",
+      "id": "8719eef16644afdf"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "3:13554",
+  "target": {
+    "id": "queue:4239",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "2451c0d340b7ab7e",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "bdba980b8eb712a5",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "51600a94d65dc1e6",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "8719eef16644afdf",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 34,
+          "kind": "If",
+          "body_of": 11,
+          "rewired": 0,
+          "body_of_kind": "For",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 34,
+          "kind": "If",
+          "body_of": 1,
+          "rewired": 0,
+          "body_of_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 39,
+      "js": 10,
+      "ruby": 4,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 39,
+    "js": 10,
+    "ruby": 4,
+    "python": 0
+  },
+  "nodes": 53,
+  "in_seed": true
+}

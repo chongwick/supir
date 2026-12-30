@@ -1,0 +1,91 @@
+{
+  "test": 4231,
+  "campaign": "asan-2h-3",
+  "generation": 2,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "db8143566794a4ed"
+    },
+    {
+      "language": "php",
+      "id": "2a8d4bb48344fc15"
+    },
+    {
+      "language": "php",
+      "id": "d0083ea69399af34"
+    },
+    {
+      "language": "php",
+      "id": "7b067c02f548eb7d"
+    },
+    {
+      "language": "php",
+      "id": "eb141b24fa602456"
+    },
+    {
+      "language": "php",
+      "id": "eb722d9112e0fd06"
+    },
+    {
+      "language": "php",
+      "id": "19082419133d532a"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "4:4231",
+  "target": {
+    "id": "queue:746",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "eb141b24fa602456",
+      "language": "php",
+      "source": "php/ext/random"
+    },
+    {
+      "id": "eb722d9112e0fd06",
+      "language": "php",
+      "source": "php/ext/date"
+    },
+    {
+      "id": "19082419133d532a",
+      "language": "php",
+      "source": "php/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 39,
+          "kind": "Return",
+          "operand": 0,
+          "value": 5,
+          "value_kind": "VarRef",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 39,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 39,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 39,
+  "in_seed": true
+}

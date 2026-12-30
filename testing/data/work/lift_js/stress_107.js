@@ -34,41 +34,68 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
+function __write_back(target, key, value) {
+    if (target instanceof Map) {
+        target.set(key, value);
+    } else if (Array.isArray(target) || typeof target === "object" && target !== null
+            && typeof target[Symbol.iterator] !== "function") {
+        target[key] = value;
+    }
 }
-function fact_1(v3 = 5) {
-    var v11 = null;
-    var v22 = null;
-    var v6 = null;
-    var v46 = [2147483647, 1, 2];
-    var v5 = (v46 <= 1);
-    if (v5) {
-        var v27 = 0;
-        var v32 = (v27 == 2);
-        if (v32) {
+function* __entries(value) {
+    if (value === null || value === undefined) {
+        return;
+    }
+    if (value instanceof Map) {
+        yield* value.entries();
+    } else if (typeof value[Symbol.iterator] === "function") {
+        var index = 0;
+        for (var item of value) {
+            yield [index++, item];
         }
-        v6 = [];
-        while (((v22 = 0) ** (v11 = 6))) {
-            var v26 = (v22++);
-            while ((v27 < 4)) {
-                var v40 = (v27++);
+    } else {
+        yield* Object.entries(value);
+    }
+}
+var v28 = null;
+var v18 = null;
+var v1 = 5;
+do {
+    v1 -= 1;
+    var v20 = null;
+    var v22 = (v20 == v1);
+    if (v22) {
+        continue;
+    }
+    var v29 = (v31) => {
+        for (var __entry19 of __entries(v18)) {
+            v20 = __entry19[1];
+            try {
+            v20 += 3;
+            } finally {
+                __write_back(v18, __entry19[0], v20);
             }
-            v6 = (v22++);
         }
+        var v14 = [3];
+        v28 = (v14 + v31);
+        return v28;
+    };
+} while ((v1 > 0));
+console.log(v1);
+var v7 = null;
+v28 = 0;
+v29 = "A".repeat(65536);
+console.log(v7);
+var v34 = (v28 < 5);
+if (v34) {
+    var v31 = null;
+    var v36 = v29(v31);
+    var v11 = [1, 2];
+    var v15 = ({"a": v11, [v1]: 5});
+    for (var __entry16 of __entries(v15)) {
+        var v17 = __entry16[0];
+        v18 = __entry16[1];
+        console.log(v17, v20);
     }
-    else {
-        var v12 = fact_1(v11);
-        v6 = (v3 ?? v12);
-    }
-    return v6;
 }
-var v16 = fact_1(6);
-var v22 = 0;
-var v6 = (v22++);
-var v18 = __assert(v6, 720);
-var v20 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-console.log(v20);
-var v37 = (v22 > 3);
-if (v37) {
-}
+console.log(v28);

@@ -34,50 +34,42 @@ function __clone(value) {
     }
     return value;
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
-    }
-    return value;
-}
+var v1 = 0;
 var v2 = null;
-async function _2b_(v7, ...v8) {
-    var v46 = null;
-    var v47 = null;
-    function inner() {
-        while ((v47 < 9)) {
-            var v51 = (++v47);
-            try {
-                var v54 = (v46 % 3);
-                switch (v54) {
-                    case 0:
-                        continue;
-                    default:
-                        var v60 = __push((v54 ??= []), v47);
-                }
-            }
-            catch (__e52) {
-                var v67 = __e52;
-            }
-            break;
-            var v64 = (v47++);
-        }
-        var v10 = (v7 + v2);
-        return v10;
-    }
-    var v12 = inner();
-    return v12;
-    v46 = [];
-    v47 = 0;
-    console.log(v46);
+var v12 = v2(2);
+console.log(v12);
+var v13 = null;
+var v41 = null;
+var v7 = (v1 < v41);
+console.log(v7);
+var v17 = ({"k": 1});
+var v27 = (v17?.[v7]);
+var v28 = (v27 != null);
+console.log(v28);
+var v29 = null;
+if (v29) {
+    v2 = (v4) => {
+        v1 ??= v4;
+        return v1;
+        v17 = ({"k": 1});
+        var v18 = v17;
+        var v21 = ((v18 ??= [])["k"] = v13);
+        console.log(2);
+        console.log(v28);
+        v29 = null;
+        console.log(v13);
+        var v33 = (!v18);
+        console.log(v33);
+        console.log("__FILE__");
+        var v36 = null;
+        var v37 = ({});
+        console.log(v37);
+        v41 = null;
+        console.log(v36);
+        v12 = null;
+        console.log(v12);
+    };
+    var v18 = v17;
+    var v33 = (!v18);
+    var v9 = v2(v33);
 }
-var v4 = _2b_(1);
-console.log(v4);
-v2 = 10;
-var v16 = [1, 2];
-var v17 = v16.map(_2b_);
-console.log(v17);
-var v20 = _2b_(...v16);
-console.log(v20);

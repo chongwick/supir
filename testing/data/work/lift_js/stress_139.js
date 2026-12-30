@@ -34,48 +34,70 @@ function __clone(value) {
     }
     return value;
 }
-function __write_back(target, key, value) {
-    if (target instanceof Map) {
-        target.set(key, value);
-    } else if (Array.isArray(target) || typeof target === "object" && target !== null
-            && typeof target[Symbol.iterator] !== "function") {
-        target[key] = value;
+function __constructible(value) {
+    try {
+        Reflect.construct(Object, [], value);
+        return value;
+    } catch (error) {
+        return Object;
     }
 }
-function* __entries(value) {
-    if (value === null || value === undefined) {
-        return;
+function __parent(value) {
+    if (value === null) {
+        return value;
     }
-    if (value instanceof Map) {
-        yield* value.entries();
-    } else if (typeof value[Symbol.iterator] === "function") {
-        var index = 0;
-        for (var item of value) {
-            yield [index++, item];
+    try {
+        Reflect.construct(Object, [], value);
+        if (value.prototype === null || typeof value.prototype === "object") {
+            return value;
         }
-    } else {
-        yield* Object.entries(value);
+    } catch (error) {
+        return class {};
     }
+    return class {};
 }
-var v1 = 0;
-var v3 = 0;
-var v8 = (v3 % 2);
-if (v8) {
-    var v58 = null;
-    var v60 = (v58 == 2);
-    if (v60) {
-        for (var v6; (v3 < 20); v6 = (v3++)) {
-            v1 += v3;
-        }
+var Base_22 = class Base_22 {
+    static hello() {
+        var v41 = (new Counter_28(3));
+        var v42 = (typeof v41?.bump === "function" ? v41.bump() : null);
+        return v42;
     }
-    var v56 = null;
-    for (var __entry57 of __entries(v56)) {
-        v58 = __entry57[1];
-        try {
-        v58 = (v6 + 1);
-        } finally {
-            __write_back(v56, __entry57[0], v58);
-        }
+};
+var Counter_28 = class Counter_28 extends __parent(Base_22) {
+    n = null;
+    static STEP = 8;
+    static log = null;
+    static async *"\\Foo\\Bar"(v31 = null) {
+        var v33 = ((2147483647).n = v31);
     }
+    static async *class() {
+        var v35 = this;
+        var v37 = (v35.n += 2);
+        var v38 = (v35?.n);
+        return v38;
+    }
+};
+function area_1({w: v2, h: v4 = 2} = {}) {
+    var v41 = (new Counter_28(3));
+    var v51 = __instanceof(v41, Base_22);
+    console.log(v51);
+    var v16 = null;
+    return v16;
 }
-console.log(v1);
+var v9 = area_1({ w: 3, h: (-2147483648) });
+console.log(v9);
+var Point_11 = class Point_11 {
+};
+var v16 = 1;
+var v17 = v16;
+v16 += 2147483647;
+v16 = "now a string";
+var v49 = (typeof Base_22?.hello === "function" ? Base_22.hello() : null);
+console.log(v49);
+var v50 = null;
+console.log(v50, v17);
+var v12 = Point_11;
+var v13 = (new (__constructible(v12))());
+var v14 = __clone(v13);
+var v32 = this;
+var v15 = (delete v32?.x);

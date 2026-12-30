@@ -1,0 +1,108 @@
+{
+  "test": 6,
+  "campaign": "asan-2h-4",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "981de0f2461958a6"
+    },
+    {
+      "language": "php",
+      "id": "2feac6f4f26b54b4"
+    },
+    {
+      "language": "php",
+      "id": "22a55e3a07c7364a"
+    },
+    {
+      "language": "php",
+      "id": "1b0eb80e05492782"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "5:6",
+  "target": {
+    "id": "981de0f2461958a6",
+    "language": "php",
+    "source": "php/ext/spl"
+  },
+  "donors": [
+    {
+      "id": "2feac6f4f26b54b4",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "22a55e3a07c7364a",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "1b0eb80e05492782",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "swap_operands",
+        "target": {
+          "nid": 40,
+          "kind": "Print",
+          "operands": [
+            0,
+            1
+          ],
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 46,
+          "kind": "Catch",
+          "index": 2,
+          "statement": 2,
+          "rewired": 0,
+          "statement_kind": "Class",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 14,
+          "kind": "Method",
+          "index": 0,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Class",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 58,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 58,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 58,
+  "in_seed": true
+}

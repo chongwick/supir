@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "ruby:asan:heap-buffer-overflow",
+  "summary": "AddressSanitizer: heap-buffer-overflow",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGILL",
+  "duration": 0.226048666999759,
+  "size": 852
+}

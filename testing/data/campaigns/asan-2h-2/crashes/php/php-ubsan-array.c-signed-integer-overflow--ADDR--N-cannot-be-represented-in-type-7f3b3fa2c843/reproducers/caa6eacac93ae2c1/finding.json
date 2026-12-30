@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:ubsan:array.c:signed integer overflow: -ADDR * -N cannot be represented in type 'long int':zif_array_product|ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER|execute_ex",
+  "summary": "ubsan: array.c: signed integer overflow: -9223372036854775808 * -1 cannot be represented in type 'long int' in zif_array_product",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.07250000000021828,
+  "size": 5687
+}

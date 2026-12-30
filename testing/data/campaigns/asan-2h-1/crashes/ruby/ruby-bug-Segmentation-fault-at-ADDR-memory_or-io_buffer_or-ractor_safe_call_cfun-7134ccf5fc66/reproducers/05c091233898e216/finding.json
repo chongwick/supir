@@ -1,0 +1,20 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:memory_or|io_buffer_or|ractor_safe_call_cfunc_1",
+  "summary": "[BUG] Segmentation fault at 0x0000ffff95108000 in memory_or",
+  "bare": false,
+  "backtrace": [
+    "memory_or",
+    "io_buffer_or",
+    "ractor_safe_call_cfunc_1"
+  ],
+  "reproduced": "3 of 3",
+  "survived_big_stack": true,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.12084195799999975,
+  "size": 579
+}

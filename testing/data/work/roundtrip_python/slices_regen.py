@@ -1,0 +1,10 @@
+v2 = range(10)
+v3 = list(v2)
+v7 = slice(2, 8, 2)
+v8 = v3[v7]
+v12 = (-1)
+v13 = slice(None, None, v12)
+v14 = v3[v13]
+v18 = slice(None, 3, None)
+v19 = v14[v18]
+v20 = print(v8, v19)

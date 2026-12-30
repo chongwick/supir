@@ -1,0 +1,18 @@
+{
+  "kind": "divergence",
+  "signature": "php:stdout:string(N) X <> string(N) X seed db8143566794a4ed",
+  "summary": "stdout: 'string(14) \"615c6bf000bebe\"' against 'string(14) \"615c6bf0007866\"'",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "4 of 4",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "ok",
+  "exit_code": 0,
+  "signal": null,
+  "duration": 0.03675758300232701,
+  "size": 5090,
+  "count": 6,
+  "distinct": 5
+}

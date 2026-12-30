@@ -23,16 +23,14 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __php_try(op, left, right)
-    left.public_send(op, right)
-rescue StandardError
-    __php_op(op, left, right)
-end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
 rescue StandardError
     0
 end
@@ -43,19 +41,16 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def fact_14(v16 = nil, *)
-    v19 = nil
-    return method(:fact_14)
-end
-v1 = 9223372036854775807
-if __php_true(5)
-    v1 = 4
-    if __php_true(5)
-        v19 = 1
-    end
+v1 = 1
+v25 = (v1.respond_to?(:call) ? v1.call(2) : nil)
+if __php_true(v25)
     v1 = 2
-    v1 = ""
     v6 = "only here"
+elsif __php_true(2)
+    v1 = 3
+else
+    v1 = 4
 end
-puts(0, method(:fact_14))
-v19 = __php_try(:*, v1, method(:fact_14))
+v14 = 0
+v14 = (v14 + v1 rescue __js_op(:+, v14, v1))
+puts(v6, v14)

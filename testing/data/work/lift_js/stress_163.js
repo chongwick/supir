@@ -34,44 +34,40 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
-        }
-    } else {
-        console.log(...values);
-    }
+function __missing() {
+    return null;
 }
-var v47 = ("k" != null);
-var v3 = ({[v47]: 1});
-var v4 = v3;
-console.log(null);
-var v63 = null;
-var v7 = ((v4 ??= [])["k"] = v63);
-console.log("k");
-var v12 = "k";
-var v29 = (v3?.[v12]);
-var v14 = (v29 != null);
-console.log(v14);
-var v69 = (v3 != null);
-console.log("dyn");
-var v55 = null;
-var v70 = (v55 != null);
-var v71 = (v69 && v70);
-var v72 = (0 != null);
-var v17 = (v71 && v72);
-console.log(v17);
-var v19 = (!v3);
-__write(v19);
-console.log("__FILE__");
-var v23 = ({});
-console.log(v23);
-var v27 = null;
-console.log(v29);
-var v31 = null;
-console.log(null);
+function __cmp(left, right) {
+    return left < right ? -1 : left > right ? 1 : 0;
+}
+function fact_1(v3 = (null > 0)) {
+    var v63 = null;
+    var v6 = null;
+    var v5 = (v3 <= Infinity);
+    if (v5) {
+        do {
+            var v55 = "";
+            var v58 = 5;
+            v58 -= v55;
+        } while ((v63 = (v58 > 0)));
+        v6 = 2147483647;
+    }
+    else {
+        var v25 = null;
+        var v22 = 0;
+        v22 += v25;
+        var v28 = (v22 < 5);
+        if (v28) {
+            var v30 = ("builtin")(5);
+        }
+        var v11 = __cmp("builtin", v58);
+        var v12 = fact_1(v11);
+        v6 = (v3 * v12);
+    }
+    return v6;
+}
+var v16 = fact_1(6);
+var v18 = __assert(v16, 720);
+var v20 = (typeof strlen === "function" ? strlen : __missing)("builtin");
+console.log(v20);
+var v21 = null;

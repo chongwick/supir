@@ -1,10 +1,3 @@
-def __js_true(value)
-    case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
-    else true
-    end
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -34,11 +27,6 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
-def __js_try(op, left, right)
-    left.public_send(op, right)
-rescue StandardError
-    __js_op(op, left, right)
-end
 def __to_i(value)
     case value
     when true then 1
@@ -46,36 +34,30 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v29 = nil
-v15 = nil
-v26 = nil
-v5 = [1, 3, 3, 4]
-v6 = nil
-v7 = (-0.0)
-v8 = ("A" * 65536)
-v9 = v5
-v6, v7, *v8 = *v5
-v44 = 4
-v44, v6 = *10
-while __js_true((v29 = __js_try(:-, (v26 = 0), (v15 = 10))))
-    v47 = nil
-    v42 = 0
-    v42 = (v42.nil? ? v47 : v42)
-    if __js_true(v42)
-        next
-    else
-    end
-    v26 = (v26 + 1 rescue __num(v26) + 1)
+def area(w:, h: 0)
+    v11 = w
+    v13 = h
+    v14 = (v11 * v13)
+    return v14
 end
-puts(1, v7, v29)
-v46 = proc do |v47|
-    v36 = (0 > 3)
-    if v36
-        break
-        redo
-    end
-    if v9
-        next 0
-    end
-    v42 = (v42.nil? ? v47 : v42)
+class Point
 end
+v1 = 0
+v2 = 0
+while true
+    puts("a")
+    break
+    v25 = (2 / 1 rescue __js_op(:/, 2, 1))
+    v5 = (v2 < v25 rescue __js_op(:<, v2, v25))
+    break unless v5
+    v18 = area(w: 3, h: 4)
+    v1 = (v1 + v18 rescue __js_op(:+, v1, v18))
+    puts("b")
+    break
+    v7 = v1
+    puts(0)
+    v19 = nil
+    v19 = (v19 + 1 rescue __num(v19) + 1)
+end
+puts(v1, 2)
+puts("none")

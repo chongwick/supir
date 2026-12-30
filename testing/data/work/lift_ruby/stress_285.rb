@@ -1,33 +1,3 @@
-SEQ_DENIED = %w[
-    ARGF Binding Dir ENV Etc Fiddle File FileTest FileUtils Gem IO Kernel ObjectSpace Open3 PTY Pathname
-    Process RbConfig RubyVM Signal Socket Tempfile TracePoint
-].freeze
-SEQ_EVALUATORS = %w[class_eval class_exec eval instance_eval instance_exec module_eval module_exec].freeze
-SEQ_PUBLIC = %w[
-    class dup equal? freeze frozen? inspect instance_variable_defined? instance_variables is_a? itself methods
-    nil? object_id respond_to? tap to_s
-].freeze
-SEQ_TOLERATED = [
-    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
-    ZeroDivisionError
-].freeze
-SEQ_METHOD = Kernel.instance_method(:method)
-SEQ_ALIASES = {
-    "getMessage" => "message", "toString" => "to_s", "__toString" => "to_s", "forEach" => "each",
-    "indexOf" => "index", "lastIndexOf" => "rindex", "toUpperCase" => "upcase", "toLowerCase" => "downcase",
-    "charAt" => "slice", "charCodeAt" => "getbyte", "includes" => "include?", "has" => "include?",
-    "hasOwnProperty" => "key?", "some" => "any?", "every" => "all?", "findIndex" => "index",
-    "trim" => "strip", "test" => "match?", "exec" => "match", "startsWith" => "start_with?",
-    "endsWith" => "end_with?", "substring" => "slice", "replaceAll" => "gsub", "add" => "push",
-    "get" => "fetch", "set" => "store", "toFixed" => "round", "valueOf" => "itself", "flatMap" => "flat_map",
-    "__invoke" => "call", "ceil" => "ceil", "random" => "rand"
-}.freeze
-SEQ_BLOCK_METHODS = %w[each any? all? index rindex flat_map map filter find reduce sort select sort_by].freeze
-def __assert(actual, *expected)
-    expected.empty? ? !!actual : !!(actual == expected[0])
-rescue StandardError, SystemStackError
-    false
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -46,11 +16,14 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
 rescue StandardError
     0
 end
@@ -61,104 +34,76 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __const(name)
-    path = name.to_s.delete_prefix("\\").gsub("\\", "::")
-    path.split("::").any? { |part| SEQ_DENIED.include?(part) } ? nil : Object.const_get(path)
-rescue NameError, LoadError
-    nil
-end
-def __reach(object, name)
-    return nil if SEQ_EVALUATORS.include?(name) || !object.respond_to?(name)
-    found = SEQ_METHOD.bind_call(object, name)
-    return found if SEQ_PUBLIC.include?(name)
-    return nil if [Kernel, BasicObject, Object].include?(found.owner)
-    Kernel.method_defined?(name) && !__own?(found.source_location) ? nil : found
-rescue TypeError, NameError
-    nil
-end
-def __own?(place)
-    !place.nil? && (place[0] == __FILE__ || place[0].start_with?("(eval"))
-end
-def __apply(found, args, named, block)
-    if found.arity >= 0 && args.size != found.arity && named.empty?
-        args = args.first(found.arity) + [nil] * [found.arity - args.size, 0].max
+v78 = nil
+v13 = nil
+v11 = nil
+v6 = nil
+v7 = Float::NAN
+v8 = nil
+v9 = 2
+v6, v7, *v8 = *2
+v5 = [1, v9, 3, (-Float::INFINITY)]
+while true
+    next
+    v30 = (0 < 2)
+    break unless v30
+    v59 = (1..4)
+    v68 = v59.each() do |v61|
+        v63 = (v61 == v11)
+        if v63
+            v38 = (0 < 6)
+            next v38
+        end
+        v56 = 0
+        v56 = (v56 + v61)
     end
-    if block || __own?(found.source_location) || found.name == :new || Proc === found.receiver || Method === found.receiver
-        return found.call(*args, **named, &block)
+    v56 = 0
+    v26 = (v56 + v68 rescue __js_op(:+, v56, v68))
+    v32 = v26
+    while true
+        v13 = ->(v15 = nil, *) do
+            v12 = (v9 - v15 rescue __js_op(:-, v9, v15))
+            v18 = (2 < 5)
+            if v18
+                v20 = (v13.respond_to?(:call) ? v13.call(v15) : nil)
+            end
+            return v12
+        end
+        v43 = (0 < v13 rescue __js_op(:<, 0, v13))
+        break unless v43
+        while __python_try(:<, (v78 = 0), (-0.0))
+            v78 = (v78 + 1 rescue __num(v78) + 1)
+        end
+        v45 = (0 == 2)
+        if v45
+            v83 = (v78 == 2)
+            if v83
+                break
+                brk_28 = true
+                break
+            end
+            nxt_28 = true
+            break
+        else
+            v50 = (1 > 6)
+            if v50
+                brk_28 = true
+                break
+            end
+        end
+        v40 = 0
+        v40 = (v40 + 1 rescue __num(v40) + 1)
     end
-    begin
-        found.call(*args, **named)
-    rescue *SEQ_TOLERATED
-        return nil if args.empty? || !args.last.nil?
-        args = args.reverse.drop_while(&:nil?).reverse
-        retry
+    if brk_28
+        brk_28 = false
+        break
     end
-end
-def __clean(name)
-    clean = name.to_s.scrub("_").tr("^A-Za-z0-9_", "_")
-    clean.empty? || clean.match?(/\A[0-9]/) ? "_#{clean}" : clean
-end
-def __prop(object, name)
-    case object
-    when nil then return nil
-    when Hash
-        return object[name] if object.key?(name)
-        return object[name.to_sym] if String === name && object.key?(name.to_sym)
-    when Array
-        return object[name] if Integer === name
-        return object[name.to_i] if String === name && name.match?(/\A[0-9]{1,9}\z/)
-    when Module
-        return __const("#{object}::#{name}") if String === name && name.match?(/\A[A-Z]\w*\z/) && object.const_defined?(name)
+    if nxt_28
+        nxt_28 = false
+        next
     end
-    ivar = :"@#{__clean(name)}"
-    return object.instance_variable_get(ivar) if object.instance_variable_defined?(ivar)
-    found = __reach(object, name.to_s)
-    return found if found.nil?
-    found.arity.between?(-1, 0) ? __apply(found, [], {}, nil) : found
+    v56 += 1
 end
-def __invoke(value, ...)
-    value.respond_to?(:call) ? value.call(...) : nil
-end
-def __foreign_send(object, name, *args, **named, &block)
-    found = __reach(object, name)
-    if found.nil? && SEQ_ALIASES.key?(name)
-        name = SEQ_ALIASES[name]
-        found = __reach(object, name)
-    end
-    if block.nil? && (Proc === args.last || Method === args.last) && SEQ_BLOCK_METHODS.include?(name)
-        block = args.pop.to_proc
-    end
-    return __apply(found, args, named, block) if found
-    return __foreign_send(args[0], name, *args.drop(1)) if Math == object && Numeric === args[0]
-    __invoke(__prop(object, name), *args, **named, &block)
-end
-begin
-    v60 = 0
-    v60 += 1
-    v74 = nil
-    if v74
-        v71 = StandardError.new("again")
-        raise(v71)
-        v51 = nil
-        v52 = __foreign_send(v51, "getMessage")
-        puts(v52)
-        v6 = ("builtin" * Float::EPSILON)
-    end
-    v3 = nil
-    v5 = (v3 <= false rescue __php_op(:<=, v3, false))
-    if v5
-        v6 = 1
-    end
-rescue StandardError => v84
-end
-def fact_1(v3 = 5, *)
-    v6 = nil
-    v16 = fact_1(6)
-    return v16
-end
-v16 = fact_1(6)
-v5 = (v3 <= false rescue __php_op(:<=, v3, false))
-v18 = __assert(v16, v5)
-v52 = __foreign_send(v51, "getMessage")
-puts(v52)
-puts(Float::EPSILON)
+v7, v6 = *v5
+puts(v6, v7, v8)
+v11 = nil

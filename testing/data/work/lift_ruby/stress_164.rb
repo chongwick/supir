@@ -1,10 +1,4 @@
-class SeqThrown < StandardError
-    attr_reader :value
-    def initialize(value)
-        @value = value
-        super("thrown value")
-    end
-end
+SEQ_FUNCTIONS = %w[Array Float Integer String caller format printf rand sprintf srand].freeze
 SEQ_DENIED = %w[
     ARGF Binding Dir ENV Etc Fiddle File FileTest FileUtils Gem IO Kernel ObjectSpace Open3 PTY Pathname
     Process RbConfig RubyVM Signal Socket Tempfile TracePoint
@@ -19,17 +13,6 @@ SEQ_TOLERATED = [
     ZeroDivisionError
 ].freeze
 SEQ_METHOD = Kernel.instance_method(:method)
-SEQ_ALIASES = {
-    "getMessage" => "message", "toString" => "to_s", "__toString" => "to_s", "forEach" => "each",
-    "indexOf" => "index", "lastIndexOf" => "rindex", "toUpperCase" => "upcase", "toLowerCase" => "downcase",
-    "charAt" => "slice", "charCodeAt" => "getbyte", "includes" => "include?", "has" => "include?",
-    "hasOwnProperty" => "key?", "some" => "any?", "every" => "all?", "findIndex" => "index",
-    "trim" => "strip", "test" => "match?", "exec" => "match", "startsWith" => "start_with?",
-    "endsWith" => "end_with?", "substring" => "slice", "replaceAll" => "gsub", "add" => "push",
-    "get" => "fetch", "set" => "store", "toFixed" => "round", "valueOf" => "itself", "flatMap" => "flat_map",
-    "__invoke" => "call", "ceil" => "ceil", "random" => "rand"
-}.freeze
-SEQ_BLOCK_METHODS = %w[each any? all? index rindex flat_map map filter find reduce sort select sort_by].freeze
 def __num(value)
     case value
     when Integer, Float then value
@@ -183,48 +166,63 @@ def __unset(object, keys, name = nil)
     end
     nil
 end
-def __invoke(value, ...)
-    value.respond_to?(:call) ? value.call(...) : nil
-end
-def __foreign_send(object, name, *args, **named, &block)
-    found = __reach(object, name)
-    if found.nil? && SEQ_ALIASES.key?(name)
-        name = SEQ_ALIASES[name]
-        found = __reach(object, name)
+def __foreign(name, *args, **named, &block)
+    if SEQ_FUNCTIONS.include?(name)
+        begin
+            __send__(name, *args, **named)
+        rescue *SEQ_TOLERATED
+            nil
+        end
+    elsif !name.start_with?("__") && (Object.private_method_defined?(name, false) || Object.method_defined?(name, false))
+        __send__(name, *args, **named, &block)
     end
-    if block.nil? && (Proc === args.last || Method === args.last) && SEQ_BLOCK_METHODS.include?(name)
-        block = args.pop.to_proc
+end
+v4 = [3, 1, 2]
+while true
+    if "b"
+        v63 = StandardError.new(Float::INFINITY)
+        raise(v63)
+        def fact_31(v33 = 5, *)
+            v56 = (5 < 3)
+            if v56
+                begin
+                    v63 = StandardError.new(Float::INFINITY)
+                    puts(v56)
+                    v29 = nil
+                    v21 = __put(__path(v63, v29), 4, 0)
+                    v21 -= 1
+                rescue StandardError => v75
+                end
+                v36 = 1
+            end
+            v36 = (5 * "a" rescue __php_op(:*, 5, "a"))
+            v36 = nil
+            return "a"
+        end
     end
-    return __apply(found, args, named, block) if found
-    return __foreign_send(args[0], name, *args.drop(1)) if Math == object && Numeric === args[0]
-    __invoke(__prop(object, name), *args, **named, &block)
+    v56 = (5 < 3)
+    break unless v56
+    if 3
+        redo
+    end
+    v53 = 0
+    v53 += 1
 end
-def __thrown(value)
-    Exception === value || (Class === value && value <= Exception) ? value : SeqThrown.new(value)
-end
-def __caught(error)
-    SeqThrown === error ? error.value : error
-end
-v4 = [3, (-Float::INFINITY), 2]
-puts(Float::INFINITY)
-v44 = nil
-v9 = { "b" => (-0.0), "c" => v44 }
-v16 = "a"
-v12 = (((v16 ||= {})[0] = 9) rescue __store(v16, 0, 9))
-v14 = __append((v4 ||= []), 4)
-v17 = __update((v9 ||= {}), v16) { |old| (old + 5 rescue __php_op(:+, old, 5)) }
-v37 = __foreign_send((-0.0), "getMessage")
-v21 = __put(__path((v37 ||= {}), "c"), v17, 1)
-v24 = [Float::INFINITY, 0]
+v9 = { 2 => 1, "b" => 2 }
+v12 = (((v4 ||= {})[3] = 4) rescue __store(v4, 3, 4))
+v50 = __foreign("strlen", "builtin")
+puts(v50)
+v51 = nil
+v63 = StandardError.new(Float::INFINITY)
+v14 = __append((v51 ||= []), v63)
+v59 = 3
+v17 = __update((v59 ||= {}), "a") { |old| (old + 5 rescue __php_op(:+, old, 5)) }
+v56 = (5 < 3)
+puts(v56)
+v29 = nil
+v21 = __put(__path(v63, v29), 4, 0)
+v33 = nil
+v28 = (v33[v33] rescue __prop(v33, v33))
+v24 = [*v4, v28]
+v26 = __unset(v9, [v63])
 v30 = (v4 = nil)
-v26 = __unset(v30, ["b"])
-begin
-    raise(__thrown(2))
-rescue StandardError, SystemStackError => v49
-    v49 = __caught(v49)
-end
-raise(__thrown(0))
-return
-puts(v37)
-v28 = v24[1]
-puts(v28)

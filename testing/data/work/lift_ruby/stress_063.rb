@@ -1,9 +1,12 @@
-def __php_true(value)
-    case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
-    else true
-    end
+SEQ_FUNCTIONS = %w[Array Float Integer String caller format printf rand sprintf srand].freeze
+SEQ_TOLERATED = [
+    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
+    ZeroDivisionError
+].freeze
+def __assert(actual, *expected)
+    expected.empty? ? !!actual : !!(actual == expected[0])
+rescue StandardError, SystemStackError
+    false
 end
 def __num(value)
     case value
@@ -23,14 +26,16 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __js_op(op, left, right)
-    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
-    return "#{left}#{right}" if op == :+ && !plain
-    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
-    left = __num(left)
-    right = __num(right)
-    left = left.to_f if op == :/ || op == :% || op == :**
-    __math(op, left, right)
+def __php_try(op, left, right)
+    left.public_send(op, right)
+rescue StandardError
+    __php_op(op, left, right)
+end
+def __php_op(op, left, right)
+    return right.merge(left) if op == :+ && Hash === left && Hash === right
+    __math(op, __num(left), __num(right))
+rescue ZeroDivisionError
+    raise
 rescue StandardError
     0
 end
@@ -41,42 +46,43 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v35 = nil
-v1 = 9223372036854775807
-while true
-    puts("a")
-    v20 = nil
-    v43 = ("a" - v20 rescue __js_op(:-, "a", v20))
-    break
-    break
-    redo
-    puts("a")
-    v34 = nil
-    break unless __php_true(1)
-end
-sw_2 = case v1
-when "b" then 1
-when (v35 = "b") then 2
-else 0
-end
-while true
-    if sw_2 <= 0
-        puts(0)
-        v42 = nil
+def __foreign(name, *args, **named, &block)
+    if SEQ_FUNCTIONS.include?(name)
+        begin
+            __send__(name, *args, **named)
+        rescue *SEQ_TOLERATED
+            nil
+        end
+    elsif !name.start_with?("__") && (Object.private_method_defined?(name, false) || Object.method_defined?(name, false))
+        __send__(name, *args, **named, &block)
     end
-    if sw_2 <= 1
-        puts(v20)
-        v14 = nil
-        puts(v14)
-    end
-    if sw_2 <= 2
-        puts(v14)
-        puts(v34)
-        break
-        break
-        puts("a")
-        v20 = nil
-        break
-    end
-    break
 end
+v6 = nil
+def fact_1(v3 = "", *)
+    v6 = nil
+    return
+    v5 = __php_try(:<=, v3, (-Float::INFINITY))
+    if v5
+        v6 = 1
+        return
+    end
+    return v6
+end
+v49 = /^a.*z$/m
+puts(v49)
+v50 = nil
+v16 = fact_1(v50)
+v27 = nil
+v18 = __assert(v27, 720)
+v20 = __foreign("strlen", "builtin")
+puts(v20)
+v3 = nil
+v26 = proc do |v27|
+    v29 = (v27 == 2)
+    if v29
+        next 9223372036854775807
+    end
+    v22 = 0
+    v22 = (v22 | v6)
+end
+v6 = (v3 * v26 rescue __php_op(:*, v3, v26))

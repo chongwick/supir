@@ -1,17 +1,3 @@
-SEQ_DENIED = %w[
-    ARGF Binding Dir ENV Etc Fiddle File FileTest FileUtils Gem IO Kernel ObjectSpace Open3 PTY Pathname
-    Process RbConfig RubyVM Signal Socket Tempfile TracePoint
-].freeze
-SEQ_EVALUATORS = %w[class_eval class_exec eval instance_eval instance_exec module_eval module_exec].freeze
-SEQ_PUBLIC = %w[
-    class dup equal? freeze frozen? inspect instance_variable_defined? instance_variables is_a? itself methods
-    nil? object_id respond_to? tap to_s
-].freeze
-SEQ_TOLERATED = [
-    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
-    ZeroDivisionError
-].freeze
-SEQ_METHOD = Kernel.instance_method(:method)
 def __js_true(value)
     case value
     when nil, false, "" then false
@@ -70,151 +56,114 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __const(name)
-    path = name.to_s.delete_prefix("\\").gsub("\\", "::")
-    path.split("::").any? { |part| SEQ_DENIED.include?(part) } ? nil : Object.const_get(path)
-rescue NameError, LoadError
-    nil
-end
-def __reach(object, name)
-    return nil if SEQ_EVALUATORS.include?(name) || !object.respond_to?(name)
-    found = SEQ_METHOD.bind_call(object, name)
-    return found if SEQ_PUBLIC.include?(name)
-    return nil if [Kernel, BasicObject, Object].include?(found.owner)
-    Kernel.method_defined?(name) && !__own?(found.source_location) ? nil : found
-rescue TypeError, NameError
-    nil
-end
-def __own?(place)
-    !place.nil? && (place[0] == __FILE__ || place[0].start_with?("(eval"))
-end
-def __apply(found, args, named, block)
-    if found.arity >= 0 && args.size != found.arity && named.empty?
-        args = args.first(found.arity) + [nil] * [found.arity - args.size, 0].max
-    end
-    if block || __own?(found.source_location) || found.name == :new || Proc === found.receiver || Method === found.receiver
-        return found.call(*args, **named, &block)
-    end
-    begin
-        found.call(*args, **named)
-    rescue *SEQ_TOLERATED
-        return nil if args.empty? || !args.last.nil?
-        args = args.reverse.drop_while(&:nil?).reverse
-        retry
-    end
-end
-def __clean(name)
-    clean = name.to_s.scrub("_").tr("^A-Za-z0-9_", "_")
-    clean.empty? || clean.match?(/\A[0-9]/) ? "_#{clean}" : clean
-end
-def __prop(object, name)
-    case object
-    when nil then return nil
-    when Hash
-        return object[name] if object.key?(name)
-        return object[name.to_sym] if String === name && object.key?(name.to_sym)
-    when Array
-        return object[name] if Integer === name
-        return object[name.to_i] if String === name && name.match?(/\A[0-9]{1,9}\z/)
-    when Module
-        return __const("#{object}::#{name}") if String === name && name.match?(/\A[A-Z]\w*\z/) && object.const_defined?(name)
-    end
-    ivar = :"@#{__clean(name)}"
-    return object.instance_variable_get(ivar) if object.instance_variable_defined?(ivar)
-    found = __reach(object, name.to_s)
-    return found if found.nil?
-    found.arity.between?(-1, 0) ? __apply(found, [], {}, nil) : found
-end
-def __values(object)
-    case object
-    when nil then []
-    when Hash then object.values
-    when Array then object.dup
-    when String then object.chars
-    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
-    end
-end
-def __pairs(object)
-    case object
-    when Hash then object.to_a
-    when nil, Array, String then __values(object).each_with_index.map { |item, index| [index, item] }
-    else
-        return object.instance_variables.map { |name| [name.to_s.delete_prefix("@"), object.instance_variable_get(name)] } unless object.respond_to?(:each)
-        Enumerator.new do |sink|
-            index = -1
-            object.each { |item| sink.yield(index += 1, item) }
-        end
-    end
-end
-v21 = nil
-Object.define_method(:hot) do |v2, v3|
-    v4 = (v21 + v3 rescue __js_op(:+, v21, v3))
-    return v4
-end
-v6 = nil
-v9 = hot(1, 2)
-v10 = nil
-v69 = 0
-while (v69 < 200)
-    begin
-        v75 = hot(1, 2)
-    rescue StandardError => v79
-    end
-    (v69 += 1)
-end
-v13 = hot(Float::MAX, 1.5)
-puts(v13)
-v14 = nil
+v1 = 12
+v2 = 5
+v79 = v1.to_s
+puts(v79)
+v80 = nil
+puts(v80)
+v5 = (v1 - v2 rescue __php_op(:-, v1, v2))
+puts(v5)
+v7 = (v1 * v2 rescue __php_op(:*, v1, v2))
+puts(v7)
+v9 = (v1 <= v2)
 puts(v9)
-v17 = nil
-v33 = 0
-v35 = (v33 << 20 rescue __js_op(:<<, v33, 20))
-puts(v35)
-v21 = nil
-v22 = Math
-v23 = __prop(v22, "PI")
-puts(v23)
-v24 = nil
-Object.define_method(:run_25) do |*|
-    v34 = nil
-    v53 = nil
-    for v55 in __values(v53)
-        redo
-        if __php_true(v14)
-            next
-            return
-            v33 = 0
-            while __js_true((v34 = 20))
-                while true
-                if __js_true(nil)
-                    break
-                end
-                v49 = [nil]
-                v31 = (v35 + v49 rescue __js_op(:+, v35, v49))
-                break
-                end
-                (v33 = (v33 + 1 rescue __num(v33) + 1))
-            end
-        end
+v10 = nil
+v11 = (v1 % v2 rescue __php_op(:%, v1, v2))
+puts(v11)
+v89 = 0
+while true
+    v91 = (v89 < 20 rescue __js_op(:<, v89, 20))
+    break unless v91
+    while true
+    v29 = (v1 > v2 rescue __php_op(:>, v1, v2))
+    puts(v29)
+    v30 = nil
+    v87 = 0
+    v87 = (v87 + v30)
+    v39 = (!!__php_true(v1) ^ !!__php_true(v2))
+    v94 = (v89 % v39 rescue __php_op(:%, v89, v39))
+    if __js_true(v94)
         break
-        v55 = (v55 + v24 rescue __php_op(:+, v55, v24))
-        v46 = [1, 2]
-        v50 = { "a" => v46, v17 => v31 }
-        for v52, v53 in __pairs(v50)
-            brk_54 = true
-            break
-            puts(v31)
-            v42 = nil
-            puts(v42, v55)
-        end
-        if brk_54
-            brk_54 = false
-            break
-        end
     end
-    v27 = Float::INFINITY
-    return v27
+    break
+    end
+    v45 = (v1 ^ v10 rescue __php_op(:^, v1, v10))
+    puts(v45)
+    v46 = nil
+    v46 = (v46 + 1 rescue __num(v46) + 1)
+    next
 end
-return
-v29 = run_25()
+v57 = (~v1 rescue ~__to_i(v1))
+v13 = (__php_true(v57) || __php_true(v2))
+puts(v13)
+v15 = (v1 == v2)
+puts(v15)
+v16 = nil
+v17 = (v1 == v2)
+puts(v17)
+puts(v2)
+v20 = nil
+v21 = (v1.eql?(v2))
+puts(v21)
+v22 = nil
+v41 = (v1 & v2 rescue __php_op(:&, v1, v2))
+puts(v41)
+v32 = nil
+v35 = (v1 >> v2 rescue __php_op(:>>, v1, v2))
+v43 = (v1 | v35 rescue __php_op(:|, v1, v35))
+v23 = (!v32.eql?(v43))
+puts(v23)
+v25 = (v35 < v2 rescue __php_op(:<, v35, v2))
+puts(v25)
+v91 = (v89 < 20 rescue __js_op(:<, v89, 20))
+v27 = (v1 <= v91 rescue __php_op(:<=, v1, v91))
+puts(v27)
+v29 = (v1 > v2 rescue __php_op(:>, v1, v2))
+puts(v29)
 v30 = nil
+v33 = (v1 ** v2 rescue __php_op(:**, v1, v2))
+puts(v33)
+puts(v35)
+v37 = (__php_true(v1) || __php_true(v2))
+puts(v37)
+puts(v22)
+puts(v41)
+puts(v43)
+v45 = (v1 ^ v10 rescue __php_op(:^, v1, v10))
+puts(v45)
+v46 = nil
+v51 = (v1 <= v2 rescue __php_op(:<=, v1, v2))
+v47 = (v51 << v2 rescue __php_op(:<<, v51, v2))
+puts(v47)
+puts(v32)
+puts(v51)
+v52 = nil
+puts(v17)
+puts(v52)
+puts(v57)
+v59 = (-v1 rescue -__num(v1))
+puts(v59)
+v61 = (+v1 rescue __num(v1))
+puts(v61)
+v1 = (v1 + 1 rescue __num(v1) + 1)
+v63 = v1
+puts(v63)
+v33 = (v33 - 1 rescue __num(v33) - 1)
+v65 = v33
+puts(v65)
+v67 = v1
+v1 = (v1 + 1 rescue __num(v1) + 1)
+puts(v67)
+v1 = (v1 + 1 rescue __num(v1) + 1)
+v69 = v1
+puts(v69)
+v73 = (__php_true(v1) ? "yes" : "no")
+puts(v73)
+v75 = __to_i(v1)
+puts(v75)
+puts(v57)
+v81 = (!!__php_true(v1))
+puts(v81)
+puts(v16)
+puts(v20)

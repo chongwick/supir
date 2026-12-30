@@ -34,41 +34,36 @@ function __clone(value) {
     }
     return value;
 }
-function __native(name) {
-    return function (...values) {
-        var names = values.map((_, index) => "a" + index).join(", ");
-        try {
-            return new Function(names, "return %" + name + "(" + names + ");")(...values);
-        } catch (error) {
-            return undefined;
-        }
-    };
+function __cmp(left, right) {
+    return left < right ? -1 : left > right ? 1 : 0;
 }
-function __missing() {
-    return null;
-}
-var __native_OptimizeFunctionOnNextCall = __native("OptimizeFunctionOnNextCall");
-function hot(v23, v24) {
-    var v39 = /a\/b+\//gi;
-    var v41 = v39.arguments(7);
-    return v41;
-}
-function fact_1(v3 = 5) {
-    var v6 = null;
-    var v31 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(hot) : undefined);
-    var v43 = Math;
-    var v44 = v43.PI;
-    console.log(v44);
-    var v45 = null;
-    var v12 = fact_1(v45);
-    v6 = (v31 * v12);
-    var v5 = (v3 <= 1);
-    if (v5) {
-        v6 = 1;
+var v13 = null;
+var v10 = null;
+var v1 = 0;
+var v3 = 0;
+for (; (v3 < 20); (v10 = (v3++))) {
+    var v8 = (v3 % 3);
+    if (v8) {
+        continue;
     }
-    return v6;
+    v1 += v3;
 }
-var v16 = fact_1(6);
-var v18 = __assert(v16, 720);
-var v20 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-console.log(v20);
+__L14: while (((v13 = 0) < 6)) {
+    var v17 = (v13++);
+    var v18 = 0;
+    while (__cmp(v18, 4)) {
+        var v23 = (v18 == 2);
+        if (v23) {
+            continue __L14;
+        }
+        else {
+            var v28 = (v13 > v10);
+            if (v28) {
+                break __L14;
+            }
+        }
+        var v31 = (v18++);
+    }
+    var v32 = (v13++);
+}
+console.log(v1);

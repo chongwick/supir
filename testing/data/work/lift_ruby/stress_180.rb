@@ -12,10 +12,6 @@ SEQ_TOLERATED = [
     ZeroDivisionError
 ].freeze
 SEQ_METHOD = Kernel.instance_method(:method)
-def __instanceof(value, cls)
-    cls = __const(cls) if String === cls
-    Module === cls && cls === value
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -33,11 +29,6 @@ def __math(op, left, right)
         right &= 31 if op == :<< || op == :>>
     end
     left.public_send(op, right)
-end
-def __php_try(op, left, right)
-    left.public_send(op, right)
-rescue StandardError
-    __php_op(op, left, right)
 end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
@@ -119,48 +110,102 @@ def __prop_set(object, name, value)
     end
     value
 end
+def __store(object, key, value)
+    case object
+    when nil, true, false, Numeric, Symbol, String then value
+    when Array then Integer === key ? value : __prop_set(object, key, value)
+    else __prop_set(object, key, value)
+    end
+rescue *SEQ_TOLERATED
+    value
+end
+def __at(object, key)
+    object[key]
+rescue StandardError
+    __prop(object, key)
+end
+def __put(object, key, value)
+    object[key] = value
+rescue StandardError
+    __store(object, key, value)
+end
 def __prop_update(object, name)
     __prop_set(object, name, yield(__prop(object, name)))
 end
-class Base_1
+def __update(object, key)
+    __put(object, key, yield(__at(object, key)))
+end
+def __path(object, *keys)
+    keys.each do |key|
+        inner = __at(object, key)
+        inner = __put(object, key, {}) if inner.nil?
+        object = inner
+    end
+    object
+end
+def __append(object, value)
+    if Hash === object
+        object[(object.keys.grep(Integer).max || -1) + 1] = value
+    elsif object.respond_to?(:<<)
+        object << value
+    end
+    value
+rescue *SEQ_TOLERATED
+    value
+end
+def __unset(object, keys, name = nil)
+    last = name.nil? ? keys.pop : nil
+    keys.each { |key| object = __at(object, key) }
+    if Hash === object
+        object.delete(name.nil? ? last : name)
+    elsif object.frozen?
+        nil
+    elsif !name.nil?
+        ivar = :"@#{__clean(name)}"
+        object.remove_instance_variable(ivar) if object.instance_variable_defined?(ivar)
+    elsif Array === object && Integer === last && last.abs < object.size
+        object[last] = nil
+    end
+    nil
+end
+v41 = self
+v4 = [3, 1, v41]
+puts(2)
+v52 = nil
+v9 = { "hi" => Float::NAN, v52 => 0 }
+return
+v12 = (((v4 ||= {})[0] = 9) rescue __store(v4, 0, 9))
+v14 = __append((v4 ||= []), 1)
+class Base_31
     def initialize(*)
     end
+    def self.hello()
+        return "hi"
+        return
+    end
 end
-class Counter_7 < Base_1
+v58 = Base_31.hello()
+v46 = __prop_update(7, "n") { |old| (old % v58 rescue __php_op(:%, old, v58)) }
+v17 = __update((v46 ||= {}), "b") { |old| (old + 5 rescue __php_op(:+, old, 5)) }
+class Counter_37 < Base_31
     attr_accessor :n
-    STEP = 8
+    STEP = [3, 1, nil]
     @@log = nil
-    def __fields_7
+    def __fields_37
         @n = nil
     end
-    def initialize(v10 = "b", *)
-        __fields_7()
-        v11 = self
-        v12 = (@n = v10)
-    end
-    def bump(*)
-        v16 = __prop_update(0, "n") { |old| __php_try(:+, old, Float::INFINITY) }
-        return Float::EPSILON
+    def initialize(*)
+        __fields_37()
+        super
     end
 end
-v20 = Counter_7.new(3)
-v21 = v20.bump()
-puts(v21)
-v14 = self
+puts(Counter_37)
+v57 = nil
+v21 = __put(__path((v57 ||= {}), "c"), (-9223372036854775808), "b")
+v44 = self
+v24 = [*v4, v44]
+v26 = __unset(v9, ["b"])
+puts(1)
 puts(v14)
-v24 = nil
-v47 = ->(*) do
-    return
-    v16 = __prop_update(0, "n") { |old| __php_try(:+, old, Float::INFINITY) }
-    v30 = __instanceof(v20, v16)
-    v57 = [3, v24, v30]
-    v34 = (v57 > 0 rescue __php_op(:>, v57, 0))
-    return v34
-end
-puts("a")
-v28 = Base_1.hello()
-puts(v28)
-v16 = __prop_update(0, "n") { |old| __php_try(:+, old, Float::INFINITY) }
-v30 = __instanceof(v20, v16)
-puts(v30)
-v31 = nil
+v54 = nil
+v30 = (v54 = nil)

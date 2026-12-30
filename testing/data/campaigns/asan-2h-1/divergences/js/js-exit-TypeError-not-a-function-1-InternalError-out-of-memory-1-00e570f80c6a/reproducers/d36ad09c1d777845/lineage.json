@@ -1,0 +1,129 @@
+{
+  "test": 2725,
+  "campaign": "asan-2h-1",
+  "generation": 2,
+  "origin_mix": "js+php",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "1327c2f007a1d61e"
+    },
+    {
+      "language": "php",
+      "id": "863bf50109ea5b3b"
+    },
+    {
+      "language": "js",
+      "id": "c2495b2d3b2427a6"
+    },
+    {
+      "language": "ruby",
+      "id": "11fb8cd8fa419678"
+    },
+    {
+      "language": "python",
+      "id": "b9672c0ee8a932b3"
+    },
+    {
+      "language": "php",
+      "id": "02d667ee4011c273"
+    },
+    {
+      "language": "js",
+      "id": "29d13ab83af2822d"
+    },
+    {
+      "language": "ruby",
+      "id": "98f142d70f672d58"
+    },
+    {
+      "language": "python",
+      "id": "50387115a0029ac8"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "2:2725",
+  "target": {
+    "id": "queue:626",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "02d667ee4011c273",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "29d13ab83af2822d",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "98f142d70f672d58",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "50387115a0029ac8",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "swap_operands",
+        "target": {
+          "nid": 8,
+          "kind": "MethodCall",
+          "operands": [
+            0,
+            1
+          ],
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 19,
+          "kind": "Literal",
+          "from": "str",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 10,
+          "kind": "Literal",
+          "from": "str",
+          "to": "bytes",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 14,
+      "js": 6,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 14,
+    "js": 6,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 20,
+  "in_seed": true
+}

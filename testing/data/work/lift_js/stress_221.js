@@ -34,23 +34,33 @@ function __clone(value) {
     }
     return value;
 }
-var v1 = 1;
-v1 = 3;
-var v25 = 1;
-var v30 = "only here";
-console.log(v25, v30);
-console.log(v1, v25);
-var v13 = null;
-var v27 = (v13 > (-5));
-if (v27) {
-    v25 = 2;
+function __missing() {
+    return null;
 }
-else {
-    v25 = 4;
-    if (v1) {
-        v1 = (-0);
-        var v6 = "only here";
-    }
-    v25 = 3;
+function __cmp(left, right) {
+    return left < right ? -1 : left > right ? 1 : 0;
 }
-v1 = 4;
+var v17 = null;
+var v12 = null;
+var v1 = (-0);
+console.log(Infinity);
+var v9 = 0;
+for (; (v12 = 2); v9 -= v12) {
+    console.log(v9);
+    var v15 = Number.EPSILON;
+    var v16 = null;
+    v17 = function () {
+        var v6 = null;
+        var v5 = null;
+        do {
+            v1 -= 1;
+        } while ((v6 = __cmp(v1, (v5 = Infinity))));
+        var v18 = v15;
+        v18 = (v17 + false);
+        v16 = v18;
+        return v18;
+    };
+    var v23 = (typeof v17 === "function" ? v17 : __missing)();
+    var v6 = __cmp(v1, Infinity);
+    console.log(v23, v6, v16);
+}

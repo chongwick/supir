@@ -1,0 +1,4 @@
+SyntaxError: unexpected token in expression: ''
+    at <input>:1:257
+    at v61 (/tmp/seqfuzz-work/source-7of0boe6/program.js:47:19)
+    at <eval> (/tmp/seqfuzz-work/source-7of0boe6/program.js:78:54)

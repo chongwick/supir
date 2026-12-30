@@ -34,48 +34,13 @@ function __clone(value) {
     }
     return value;
 }
-function __parent(value) {
-    if (value === null) {
-        return value;
-    }
-    try {
-        Reflect.construct(Object, [], value);
-        if (value.prototype === null || typeof value.prototype === "object") {
-            return value;
-        }
-    } catch (error) {
-        return class {};
-    }
-    return class {};
-}
-var Base_13 = class Base_13 {
-};
-var v4 = [1, 2, 3];
-while (true) {
-    var v5 = (typeof v4?.["\\Foo\\Bar"] === "function" ? v4["\\Foo\\Bar"]() : null);
-    var v8 = false;
-    if (!v8) {
+console.log("none");
+console.log((-Infinity));
+var v48 = "world";
+console.log("dyn");
+var v1 = "b";
+switch (v1) {
+    case "b":
+        console.log("b");
         break;
-    }
-    console.log(v5);
-    var Counter_19 = class Counter_19 extends __parent(Base_13) {
-        n = false;
-        static STEP = NaN;
-        static log = null;
-    };
-    var v32 = (new Counter_19(3));
-    var v33 = (typeof v32?.bump === "function" ? v32.bump() : null);
-    console.log(v33);
-    var v35 = (Counter_19?.STEP);
-    console.log(v35);
-    var v40 = (typeof Base_13?.hello === "function" ? Base_13.hello() : null);
-    console.log(v40);
-    var v41 = null;
-    console.log(v41);
-    if (2) {
-        v8 = (v5 < 2);
-    }
-    var v42 = __instanceof(v32, Base_13);
-    console.log(v42);
 }
-v5 = null;

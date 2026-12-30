@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "origin": "ruby",
+  "nodes": [
+    {
+      "kind": "Block",
+      "nid": 1,
+      "origin": "ruby",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Block",
+      "nid": 2,
+      "origin": "ruby",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 6,
+      "origin": "ruby",
+      "var": 6,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": true,
+        "cls": "Thread",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 7,
+      "origin": "ruby",
+      "var": 7,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "FALSE"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 8,
+      "origin": "ruby",
+      "var": 8,
+      "operands": [
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "sleep"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 9,
+      "origin": "ruby",
+      "var": 9,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NEG_INF"
+      }
+    },
+    {
+      "kind": "Continue",
+      "nid": 10,
+      "origin": "ruby",
+      "var": 10,
+      "operands": [
+        2
+      ],
+      "structural": [],
+      "attrs": {
+        "level": 1
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 11,
+      "origin": "ruby",
+      "var": 11,
+      "operands": [
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": true,
+        "cls": "Ractor",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 12,
+      "origin": "ruby",
+      "var": 12,
+      "operands": [
+        4
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "value",
+        "safe": false
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 13,
+      "origin": "ruby",
+      "var": 13,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "Object",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 15,
+      "origin": "ruby",
+      "var": 15,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Opaque",
+      "nid": 16,
+      "origin": "ruby",
+      "var": 16,
+      "operands": [
+        5
+      ],
+      "structural": [],
+      "attrs": {
+        "is_expr": false,
+        "lang": "ruby",
+        "names": [
+          "obj"
+        ],
+        "text": "case obj\n        in Object[a: 1]\n        end"
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 17,
+      "origin": "ruby",
+      "var": 17,
+      "operands": [],
+      "structural": [
+        15
+      ],
+      "attrs": {
+        "types": []
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 18,
+      "origin": "ruby",
+      "var": 18,
+      "operands": [],
+      "structural": [
+        17
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 42,
+      "origin": "ruby",
+      "var": 42,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "Object",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 43,
+      "origin": "ruby",
+      "var": 43,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Opaque",
+      "nid": 44,
+      "origin": "ruby",
+      "var": 44,
+      "operands": [
+        6
+      ],
+      "structural": [],
+      "attrs": {
+        "is_expr": false,
+        "lang": "ruby",
+        "names": [
+          "obj"
+        ],
+        "text": "case obj\n        in Object[a: 1]\n        end"
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 45,
+      "origin": "ruby",
+      "var": 45,
+      "operands": [],
+      "structural": [
+        43
+      ],
+      "attrs": {
+        "types": []
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 46,
+      "origin": "ruby",
+      "var": 46,
+      "operands": [],
+      "structural": [
+        45
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Symbol",
+      "nid": 59,
+      "origin": "ruby",
+      "var": 59,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "name": "remove_const"
+      }
+    },
+    {
+      "kind": "Symbol",
+      "nid": 60,
+      "origin": "ruby",
+      "var": 60,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "name": "ModuleSpecs_CS1"
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 61,
+      "origin": "ruby",
+      "var": 61,
+      "operands": [
+        7,
+        8
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "Object",
+        "name": "send"
+      }
+    }
+  ],
+  "slots": [
+    2,
+    7,
+    9,
+    1,
+    11,
+    13,
+    42,
+    59,
+    60
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 1,
+        "items": [
+          42,
+          {
+            "head": 43,
+            "items": [
+              44
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          {
+            "head": 45,
+            "items": [
+              46
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          {
+            "head": 2,
+            "items": [
+              61
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          6,
+          13,
+          {
+            "head": 15,
+            "items": [
+              16
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          {
+            "head": 17,
+            "items": [
+              18
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          8,
+          10
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      11,
+      12
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

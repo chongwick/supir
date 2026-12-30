@@ -1,7 +1,14 @@
-def __js_true(value)
+SEQ_TOLERATED = [
+    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
+    ZeroDivisionError
+].freeze
+def __copy(value)
+    Array === value || Hash === value ? value.dup : value
+end
+def __php_true(value)
     case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
     else true
     end
 end
@@ -15,56 +22,69 @@ def __num(value)
     else 0
     end
 end
-v63 = nil
-v1 = 0
-v2 = 0
-while true
-    v18 = (v1 == (-Float::INFINITY))
-    if v18
-        redo
-    end
-    v5 = (v2 < 3)
-    break unless v5
-    break
-    begin
-        v1 = (v1 + 1 rescue __num(v1) + 1)
-        v9 = (v1 < 3)
-        if v9
-            v48 = proc do |v49|
-                puts(0, 0)
-                v43 = nil
-                puts(v43)
-                v72 = nil
-                v51 = (v72 == v9)
-                if v51
-                    next 0
-                end
-                v44 = 0
-                v44 = (v44 * v49)
-            end
-            v12 = StandardError.new("again")
-            raise(v12)
-        end
-    rescue StandardError => v15
-        retry
-    end
-    v1 += 1
+def __clean(name)
+    clean = name.to_s.scrub("_").tr("^A-Za-z0-9_", "_")
+    clean.empty? || clean.match?(/\A[0-9]/) ? "_#{clean}" : clean
 end
-while true
-    v38 = (0 > 3)
-    if v38
-        v63 = proc do |v64|
-            v65 = (v64 * v63)
-            next v65
-        end
-        break
+def __prop_set(object, name, value)
+    if Hash === object || (Array === object && Integer === name)
+        object[name] = value
+    elsif object.respond_to?("#{name}=")
+        object.public_send("#{name}=", value)
+    elsif !object.frozen?
+        object.instance_variable_set(:"@#{__clean(name)}", value)
     end
-    v49 = nil
-    break unless __js_true(v49)
-    if __js_true(v15)
-        next
-    end
-    v28 = 0
-    v28 = (v28 + 1 rescue __num(v28) + 1)
+    value
 end
-puts(v1)
+def __store(object, key, value)
+    case object
+    when nil, true, false, Numeric, Symbol, String then value
+    when Array then Integer === key ? value : __prop_set(object, key, value)
+    else __prop_set(object, key, value)
+    end
+rescue *SEQ_TOLERATED
+    value
+end
+v42 = (0 != nil)
+v3 = { "k" => v42 }
+puts("__FILE__")
+v22 = nil
+v4 = __copy(v22)
+v7 = (((v4 ||= {})[v22] = 2) rescue __store(v4, v22, 2))
+begin
+    v51 = (v4 == 4)
+    if v51
+    end
+    v19 = (!__php_true(v3))
+    puts(v19)
+    v20 = nil
+    v20 = (v20 + 1 rescue __num(v20) + 1)
+    if 5
+        v45 = StandardError.new(Float::NAN)
+        raise(v45)
+    end
+rescue StandardError => v67
+end
+v35 = 0
+v54 = v35
+v35 += 1
+v45 = StandardError.new(Float::NAN)
+v13 = v54[v45]
+v10 = __copy(v13)
+puts(v10)
+v27 = nil
+v14 = (v27 != nil)
+puts(v14)
+v62 = (v3 != nil)
+v63 = (v4 != nil)
+v64 = (v62 && v63)
+v65 = (3 != nil)
+v17 = (__php_true(v64) && v65)
+puts(v17)
+v19 = (!__php_true(v3))
+puts(v19)
+v20 = nil
+puts(Float::NAN)
+puts(nil)
+v31 = nil
+puts("k")

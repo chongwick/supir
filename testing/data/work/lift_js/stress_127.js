@@ -34,38 +34,29 @@ function __clone(value) {
     }
     return value;
 }
-function __method(value, name) {
-    var method = value === null || value === undefined ? undefined : value[name];
-    return typeof method === "function" ? method.bind(value) : function () { return null; };
+var v7 = null;
+var v1 = "b";
+switch (v1) {
+    case (v7 = "b"):
+        console.log(v7);
+        break;
+    case "a":
+        console.log("a");
+        var v6 = null;
+    default:
+        console.log("none");
+        var v14 = null;
 }
+var v28 = false;
 var v16 = null;
-while (((v16 = []) < 3)) {
-    var v32 = (0 == 4);
-    if (v32) {
-        continue;
+v16 = (v18) => {
+    var v15 = (v6 + v16);
+    var v21 = (v15 > 5);
+    if (v21) {
+        var v23 = ("a")(v18);
     }
-    var v35 = (v16++);
-}
-throw NaN;
-try {
-    var v15 = 0;
-    var v21 = (++v15);
-}
-catch (__e20) {
-    var v62 = __e20;
-}
-var v23 = (0 % 3);
-if (v23) {
-    var v26 = (new Error(2147483647));
-    throw v26;
-    try {
-        var v3 = (new Error("boom"));
-        throw v3;
-    }
-    catch (__e1) {
-        var v64 = __e1;
-    }
-}
-var v7 = __method(1208925819614629174706176n, "getMessage")();
-console.log(v7);
-console.log("\x00\xff");
+    return v15;
+};
+console.log(v16);
+console.log(v28);
+v28 = null;

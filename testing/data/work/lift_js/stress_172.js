@@ -34,29 +34,15 @@ function __clone(value) {
     }
     return value;
 }
-var v9 = null;
-var v5 = null;
-while ((v9 = ((v5 = 0) < 3))) {
-    var v22 = (v5 == v9);
-    if (v22) {
-        continue;
-    }
-    continue;
-    if (v5) {
-        console.log("");
-        var v4 = null;
-        var v16 = (new Error(v4));
-        throw v16;
-    }
-    var v6 = 0;
-    var v25 = (v6++);
-}
-try {
-    var v11 = (--v5);
-}
-catch (__e10) {
-    var v28 = __e10;
-}
-var v1 = "world";
-console.log("");
-v4 = null;
+do {
+    var v1 = 5;
+    v1 *= 1;
+    var v8 = 5;
+    console.log(v1);
+    var v14 = null;
+} while (v14);
+do {
+    v8 **= v1;
+} while ((v8 > v1));
+v1 = 5;
+console.log(v1);

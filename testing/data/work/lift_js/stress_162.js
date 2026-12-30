@@ -37,48 +37,35 @@ function __clone(value) {
 function __missing() {
     return null;
 }
-function fact_1(v3 = 5) {
-    var v6 = true;
-    if (v6) {
-        var v22 = 0;
-        var v23 = 0;
-        var v30 = (v22 < v23);
-        if (v30) {
-            var v33 = (new Error("again"));
-            throw v33;
+var v19 = null;
+var v29 = null;
+var v21 = null;
+var v16 = null;
+var v1 = 1;
+var v2 = true;
+__L12: while ((v21 = ((v16 = 0) == 2))) {
+    var v3 = () => {
+        var v26 = (v2 << 3);
+        if (v26) {
         }
-        v6 = 1;
+        var v4 = v1;
+        v4 += v29;
+        v2 = v1;
+        return v4;
+    };
+    var v15 = (v2++);
+    while ((v19 = (v16 < 4))) {
+        if (v21) {
+            continue __L12;
+        }
+        v29 = (v16++);
     }
-    else {
-        var v11 = (v3 - 1);
-        var v12 = fact_1(v11);
-        v6 = (v3 * v12);
-    }
-    return v6;
-    v22 = 0;
-    v23 = 0;
-    while ((v23 < 3)) {
-        try {
-            var v28 = (++v22);
-        }
-        catch (__e27) {
-        if ((typeof Error === "function" && __e27 instanceof Error)) {
-            var v36 = __e27;
-            continue;
-        }
-        else {
-            throw __e27;
-        }
-        }
-        var v39 = (v22 == 4);
-        if (v39) {
-            continue;
-        }
-        var v42 = (v23++);
-    }
-    console.log(v22);
+    var v9 = (typeof v3 === "function" ? v3 : __missing)();
+    var v30 = (++v9);
 }
-var v16 = fact_1(6);
-var v18 = __assert(4, 720);
-var v20 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-console.log(v20);
+v9 = (typeof v3 === "function" ? v3 : __missing)();
+var v4 = v1;
+console.log(v9, v1, v4);
+var v11 = 0;
+v19 = (v16 < 4);
+console.log(v11, v19);

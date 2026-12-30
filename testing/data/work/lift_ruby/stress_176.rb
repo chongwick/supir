@@ -1,7 +1,21 @@
+SEQ_TOLERATED = [
+    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
+    ZeroDivisionError
+].freeze
+def __copy(value)
+    Array === value || Hash === value ? value.dup : value
+end
 def __js_true(value)
     case value
     when nil, false, "" then false
     when Integer, Float then value != 0 && value == value
+    else true
+    end
+end
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
     else true
     end
 end
@@ -15,93 +29,66 @@ def __num(value)
     else 0
     end
 end
-def __math(op, left, right)
-    if %i[& | ^ << >>].include?(op)
-        left = __to_i(left)
-        right = __to_i(right)
-        right &= 31 if op == :<< || op == :>>
+def __clean(name)
+    clean = name.to_s.scrub("_").tr("^A-Za-z0-9_", "_")
+    clean.empty? || clean.match?(/\A[0-9]/) ? "_#{clean}" : clean
+end
+def __prop_set(object, name, value)
+    if Hash === object || (Array === object && Integer === name)
+        object[name] = value
+    elsif object.respond_to?("#{name}=")
+        object.public_send("#{name}=", value)
+    elsif !object.frozen?
+        object.instance_variable_set(:"@#{__clean(name)}", value)
     end
-    left.public_send(op, right)
+    value
 end
-def __js_op(op, left, right)
-    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
-    return "#{left}#{right}" if op == :+ && !plain
-    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
-    left = __num(left)
-    right = __num(right)
-    left = left.to_f if op == :/ || op == :% || op == :**
-    __math(op, left, right)
-rescue StandardError
-    0
-end
-def __js_try(op, left, right)
-    left.public_send(op, right)
-rescue StandardError
-    __js_op(op, left, right)
-end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
-rescue StandardError
-    0
-end
-def __to_i(value)
-    case value
-    when true then 1
-    when Float then value.finite? ? value.to_i : 0
-    else value.respond_to?(:to_i) ? value.to_i : 0
+def __store(object, key, value)
+    case object
+    when nil, true, false, Numeric, Symbol, String then value
+    when Array then Integer === key ? value : __prop_set(object, key, value)
+    else __prop_set(object, key, value)
     end
+rescue *SEQ_TOLERATED
+    value
 end
-v8 = nil
-v38 = nil
-v37 = nil
+v15 = nil
 v1 = 0
-if __js_true(20)
-    v36 = Float::INFINITY
-    while (v38 = __js_try(:<, v36, (v37 = 20)))
-        while true
-        v41 = (20 % v38 rescue __php_op(:%, 20, v38))
-        if __js_true(v41)
-            break
-        end
-        v39 = v36
-        v36 += 1
-        v39 = (v39 + 1 rescue __num(v39) + 1)
-        v15 = v39
-        v34 = (v15 + 20 rescue __js_op(:+, v15, 20))
-        v3 = ->(*) do
+v3 = 0
+while true
+    if __js_true(v1)
+        v15 = ->() do
+            return v15
             while true
-                v26 = v8.shift()
-                puts(v41)
-                v33 = nil
-                puts(v33)
-                v45 = nil
-                v29 = v45
-                if v41
-                    v29 = (v26 < 3)
+                v58 = [1, 2, 3]
+                v59 = v58.shift()
+                v62 = v59
+                puts(3)
+                v54 = nil
+                if v54
+                    v62 = (v59 < 3)
                 end
-                v6 = (v1.respond_to?(:call) ? v1.call() : nil)
-                break unless v6
-                return
+                break unless v62
+                puts(3)
             end
-            return 3
         end
-        break
-        end
+        next
     end
-end
-Object.define_method(:f_2) do |*|
-    v12 = 0
-    while __js_true(2)
-        v10 = 0
-        v10 = __js_try(:+, v10, method(:f_2))
-        v39 = (v39 + 1 rescue __num(v39) + 1)
-        v15 = v39
+    Object.define_method(:f_14) do |*|
+        v13 = 5
+        return v1
     end
-    v1 = 5
-    return 2
+    v40 = (!__php_true(1))
+    puts(v40)
+    v41 = nil
+    v24 = { v41 => 1 }
+    v25 = __copy(v24)
+    v28 = (((v25 ||= {})["k"] = 2) rescue __store(v25, "k", 2))
+    break unless __js_true(v28)
+    puts(1)
+    v39 = nil
+    v1 = (v41 + v39)
+    break
+    v3 = (v3 + 1 rescue __num(v3) + 1)
 end
-v8 = f_2()
-puts(v1)
+puts(2)

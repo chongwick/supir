@@ -1,0 +1,22 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:get_bin|find_table_entry_ind|rb_st_lookup",
+  "summary": "[BUG] Segmentation fault at 0x0000000000000006 in get_bin",
+  "bare": false,
+  "backtrace": [
+    "get_bin",
+    "find_table_entry_ind",
+    "rb_st_lookup"
+  ],
+  "reproduced": "3 of 3",
+  "survived_big_stack": true,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.12284995899972273,
+  "size": 1441,
+  "count": 1,
+  "distinct": 1
+}

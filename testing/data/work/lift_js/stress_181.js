@@ -34,21 +34,47 @@ function __clone(value) {
     }
     return value;
 }
-var v5 = [1, 2, 0, (-2147483648)];
-var v6 = null;
-var v7 = null;
-var v8 = null;
-var v32 = "b";
-var v9 = ([v32, v7, ...v8] = v5);
-var v17 = null;
-throw v17;
-var v10 = ([v7, v6] = v5);
-console.log("done");
-try {
-    var v14 = (new Error("boom"));
-    throw v14;
+function __constructible(value) {
+    try {
+        Reflect.construct(Object, [], value);
+        return value;
+    } catch (error) {
+        return Object;
+    }
 }
-catch (__e12) {
-    var v57 = __e12;
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
+        }
+    } else {
+        console.log(...values);
+    }
 }
-console.log(v6, v7, v8);
+function area_1({w: v2, h: v4 = null} = {}) {
+    var v5 = ([] * v4);
+    return v5;
+}
+var v9 = area_1({ w: [], h: 2147483647 });
+console.log(v9);
+var v10 = null;
+var v20 = 0;
+for (; ; ) {
+    var v17 = (v20 + v20);
+    var v15 = (delete v17?.x);
+    var v19 = (v15 < []);
+    if (!v19) {
+        break;
+    }
+    __write(2147483647);
+}
+var v14 = __clone(v15);
+var v12 = v14;
+var v13 = (new (__constructible(v12))());
+v15 = (delete v17?.x);
+var __assert_11 = class __assert_11 {
+};

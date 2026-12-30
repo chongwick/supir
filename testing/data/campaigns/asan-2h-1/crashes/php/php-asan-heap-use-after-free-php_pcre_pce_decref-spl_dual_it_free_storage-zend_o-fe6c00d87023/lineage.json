@@ -1,0 +1,130 @@
+{
+  "test": 2382,
+  "campaign": "asan-2h-1",
+  "generation": 2,
+  "origin_mix": "js+ruby",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "e77e598b3104918d"
+    },
+    {
+      "language": "php",
+      "id": "7e85856c0f5f97ee"
+    },
+    {
+      "language": "js",
+      "id": "7de201ef8910706e"
+    },
+    {
+      "language": "ruby",
+      "id": "91029416b8bec147"
+    },
+    {
+      "language": "python",
+      "id": "57411af9374455b0"
+    },
+    {
+      "language": "php",
+      "id": "76f81cc2b6207ae4"
+    },
+    {
+      "language": "js",
+      "id": "24fc584040e242cf"
+    },
+    {
+      "language": "ruby",
+      "id": "f4f37789668c43e0"
+    },
+    {
+      "language": "python",
+      "id": "4a33a651b665f807"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "2:2382",
+  "target": {
+    "id": "queue:472",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "76f81cc2b6207ae4",
+      "language": "php",
+      "source": "php/ext/reflection"
+    },
+    {
+      "id": "24fc584040e242cf",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "f4f37789668c43e0",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "4a33a651b665f807",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 7,
+          "kind": "BinaryOp",
+          "operand": 0,
+          "value": 103,
+          "value_kind": "VarRef",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      },
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 8,
+          "kind": "If",
+          "body_of": 9,
+          "rewired": 2,
+          "body_of_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 7,
+          "kind": "BinaryOp",
+          "operand": 0,
+          "value": 8,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 6,
+      "ruby": 5,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 6,
+    "ruby": 5,
+    "python": 0
+  },
+  "nodes": 11,
+  "in_seed": false
+}

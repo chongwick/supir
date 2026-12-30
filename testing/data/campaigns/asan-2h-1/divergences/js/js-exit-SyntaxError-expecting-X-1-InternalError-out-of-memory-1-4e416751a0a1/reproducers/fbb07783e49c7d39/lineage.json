@@ -1,0 +1,103 @@
+{
+  "test": 9907,
+  "campaign": "asan-2h-1",
+  "generation": 3,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "78f2b6b754adc20a"
+    },
+    {
+      "language": "js",
+      "id": "4a4683fe5805047b"
+    },
+    {
+      "language": "js",
+      "id": "b5a28d36d382e1ce"
+    },
+    {
+      "language": "js",
+      "id": "3c7fed894ee88068"
+    },
+    {
+      "language": "js",
+      "id": "93405a36cad62c39"
+    },
+    {
+      "language": "js",
+      "id": "b047d72723d3f46d"
+    },
+    {
+      "language": "js",
+      "id": "e64fd8d0d8a90d06"
+    },
+    {
+      "language": "js",
+      "id": "8c225f6293eb5afc"
+    },
+    {
+      "language": "js",
+      "id": "6a71a6031a57988d"
+    },
+    {
+      "language": "js",
+      "id": "1b414f6adb616480"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "2:9907",
+  "target": {
+    "id": "queue:3787",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "8c225f6293eb5afc",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "6a71a6031a57988d",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "1b414f6adb616480",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 234,
+          "kind": "If",
+          "value": 18,
+          "rewired": 0,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 87,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 87,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 87,
+  "in_seed": false
+}

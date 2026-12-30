@@ -1,0 +1,18 @@
+{
+  "kind": "divergence",
+  "signature": "js:exit:SyntaxError: expecting X 1 <> SyntaxError: stack overflow 1",
+  "summary": "exit: SyntaxError: expecting X 1 against SyntaxError: stack overflow 1",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "4 of 4",
+  "survived_big_stack": null,
+  "language": "js",
+  "mode": "smallstack",
+  "status": "error",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.01864124999883643,
+  "size": 1901,
+  "count": 1,
+  "distinct": 1
+}

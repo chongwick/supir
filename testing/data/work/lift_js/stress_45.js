@@ -34,142 +34,62 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
-        }
-    } else {
-        console.log(...values);
-    }
+function __missing() {
+    return null;
 }
-function __cmp(left, right) {
-    return left < right ? -1 : left > right ? 1 : 0;
+function* _5b__5d__3d__10(v12 = 5) {
+    var v14 = null;
+    var v24 = _5b__5d__3d__10(v12);
+    v14 = (v12 * v24);
+    return v14;
 }
-function __array(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (Array.isArray(value)) {
-        return value;
-    }
-    if (typeof value !== "object") {
-        return [value];
-    }
-    if (typeof value[Symbol.iterator] !== "function") {
-        return Object.values(value);
-    }
-    var items = [];
-    for (var item of value) {
-        if (items.push(item) >= 65536) {
+var v1 = 0;
+var v33 = null;
+var v30 = 0;
+v30 += v33;
+console.log("done");
+var v55 = null;
+var v48 = (typeof v55?.getMessage === "function" ? v55.getMessage() : null);
+var v28 = (typeof strlen === "function" ? strlen : __missing)(v48);
+var v36 = (v30 < v28);
+if (v36) {
+    var v31 = null;
+    var v20 = _5b__5d__3d__10(v31);
+    var v38 = v31(v20);
+}
+var v2 = 0;
+var v41 = v33(2);
+var v13 = (v31 <= v41);
+var v47 = null;
+console.log(v13, v47);
+try {
+    var v44 = (new Error("boom"));
+    throw v44;
+    v31 = (v33) => {
+        v30 += v33;
+        return v30;
+    };
+    while (true) {
+        console.log(v28);
+        var v29 = null;
+        if (!v29) {
             break;
         }
+        v1 = (String(v1) + String(v2));
+        var v7 = v1;
+        var v8 = (v2++);
     }
-    return items;
+    console.log(v48);
 }
-var v1 = 1;
-var v6 = "only here";
-console.log(v1, v6);
-var v14 = 12;
-var v15 = 5;
-var v16 = (v14 + v15);
-console.log(v16);
-var v18 = (v14 - v15);
-console.log(v18);
-var v20 = (v14 * v15);
-console.log(v20);
-var v22 = (v14 / v15);
-console.log(v22);
-var v24 = (v14 % v15);
-console.log(v24);
-var v60 = (v14 << v15);
-console.log(v60);
-var v61 = null;
-console.log(v61);
-var v28 = (String(v14) + String(v15));
-console.log(v28);
-var v117 = (-2147483648);
-var v30 = (v14 == v117);
-console.log(v30);
-var v32 = (v14 != v15);
-console.log(v32);
-var v82 = (v14--);
-var v94 = Boolean(v82);
-var v76 = (++v14);
-var v34 = (v94 === v76);
-console.log(v34);
-var v36 = (v14 !== v15);
-console.log(v36);
-var v38 = (v14 < v15);
-console.log(v38);
-var v54 = null;
-var v40 = (v14 <= v15);
-console.log(v40);
-var v3 = (v1 > 0);
-if (v3) {
-    v1 = 3;
-    v1 = 2;
+catch (__e42) {
+if ((typeof TypeError === "function" && __e42 instanceof TypeError) || (typeof RangeError === "function" && __e42 instanceof RangeError)) {
+    v47 = __e42;
+    throw v47;
+    if (v13) {
+        var v14 = 1;
+    }
 }
-v1 = 4;
-var v42 = (v14 > v15);
-__write(v42);
-var v44 = (v14 >= v15);
-console.log(v44);
-var v46 = __cmp(v14, v15);
-console.log(v46);
-var v48 = (v14 && v15);
-console.log(v48);
-var v62 = (v14 >> v15);
-console.log(v62);
-var v63 = null;
-console.log(v63);
-var v52 = (!v14 !== !v15);
-console.log(v52);
-console.log(v54);
-var v56 = (v14 | v15);
-console.log(v56);
-var v58 = (v14 ^ v15);
-console.log(v58);
-var v72 = (-v14);
-console.log(v72);
-var v73 = null;
-console.log(v73);
-var v66 = (v14 ?? v15);
-console.log(v66);
-var v68 = (!v14);
-console.log(v68);
-var v70 = (~v14);
-console.log(v70);
-var v74 = (+v14);
-console.log(v74);
-console.log(v76);
-var v78 = (--v14);
-console.log(v78);
-var v80 = (v14++);
-console.log(v80);
-console.log(v82);
-console.log("text\n\"q\" $x #{y}");
-var v88 = Math.trunc(Number(v14));
-console.log(v88);
-var v90 = Number(v14);
-console.log(v90);
-var v92 = String(v14);
-console.log(v92);
-console.log(v94);
-var v96 = __array(v14);
-console.log(v96);
-var v98 = Object(v14);
-console.log(v98);
-console.log(0, null, 9223372036854775807, 1.5, (-0), Infinity, NaN, "text\n\"q\" $x #{y}", "caf\xe9 \u2603", "\x00\xff", true, false, null);
-console.log(1208925819614629174706176n);
-var v116 = 2147483647;
-var v118 = Number.MAX_VALUE;
-var v119 = Number.EPSILON;
-var v120 = (-Infinity);
-var v121 = "";
-var v122 = "A".repeat(65536);
-var v123 = [];
+else {
+    throw __e42;
+}
+}

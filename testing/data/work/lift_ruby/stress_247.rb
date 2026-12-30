@@ -31,30 +31,34 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __values(object)
-    case object
-    when nil then []
-    when Hash then object.values
-    when Array then object.dup
-    when String then object.chars
-    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
+v4 = [10, 20, 720]
+v26 = [4]
+v9 = [1, true, v26, 3]
+v10 = 0
+while true
+    def fact_29(v31 = 6, *)
+        v34 = nil
+        v33 = (v31 <= 1 rescue __php_op(:<=, v31, 1))
+        if v33
+            v34 = 1
+        end
+        return method(:fact_29)
     end
-end
-def gen_1(*)
-    v3 = nil
-    v5 = nil
-    v14 = 0
-    while true
-        v9 = nil
-        v16 = (v9.eql?(6))
-        break unless v16
+    v31 = nil
+    v39 = (v31 >= 1 rescue __php_op(:>=, v31, 1))
+    v40 = fact_29(v39)
+    v34 = (v31 * v40 rescue __php_op(:*, v31, v40))
+    break unless v34
+    v15 = (v39 == 2)
+    if v15
         break
-        puts(v14)
-        v14 = (v14 + v16 rescue __php_op(:+, v14, v16))
     end
-    v8 = nil
+    v33 = (v31 <= 1 rescue __php_op(:<=, v31, 1))
+    v33 = (v33 + 1 rescue __num(v33) + 1)
 end
-v9 = gen_1()
-for v11 in __values(v9)
-    puts(v11)
-end
+puts(v4)
+v23 = [v9, Float::MAX]
+puts(v23)
+puts(v26)
+v27 = nil
+puts(v27, v10)

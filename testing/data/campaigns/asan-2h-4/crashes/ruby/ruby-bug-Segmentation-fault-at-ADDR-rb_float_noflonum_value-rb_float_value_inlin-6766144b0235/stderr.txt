@@ -1,0 +1,96 @@
+<internal:timev>:452: [BUG] Segmentation fault at 0x0000000000000034
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+
+-- Control frame information -----------------------------------------------
+c:0007 p:---- s:0078 e:000077 CFUNC  :<=>
+c:0006 p:0078 s:0075 e:000074 METHOD <internal:timev>:452 [FINISH]
+c:0005 p:---- s:0059 e:000058 CFUNC  :new
+c:0004 p:0032 s:0048 E:001940 BLOCK  /tmp/seqfuzz-work/source-nnc3gsj_/program.rb:18 [FINISH]
+c:0003 p:---- s:0019 e:000018 CFUNC  :each
+c:0002 p:0021 s:0015 E:000768 EVAL   /tmp/seqfuzz-work/source-nnc3gsj_/program.rb:12 [FINISH]
+c:0001 p:0000 s:0003 E:000ee0 DUMMY  [FINISH]
+
+-- Ruby level backtrace information ----------------------------------------
+/tmp/seqfuzz-work/source-nnc3gsj_/program.rb:12:in '<main>'
+/tmp/seqfuzz-work/source-nnc3gsj_/program.rb:12:in 'each'
+/tmp/seqfuzz-work/source-nnc3gsj_/program.rb:18:in 'block in <main>'
+/tmp/seqfuzz-work/source-nnc3gsj_/program.rb:18:in 'new'
+<internal:timev>:452:in 'initialize'
+<internal:timev>:452:in '<=>'
+
+-- Threading information ---------------------------------------------------
+Total ractor count: 1
+Ruby thread count for this ractor: 1
+
+-- Machine register context ------------------------------------------------
+  x0: 0x0000000000000034  x1: 0x0000000000000000  x2: 0x0000000000000006
+  x3: 0x0000aaaac49cbd70  x4: 0x00001ffff86775f0  x5: 0x00001ffff36fded1
+  x6: 0x00001ffff36fded0  x7: 0x00001ffff36fdecf x18: 0x0000000000000000
+ x19: 0x0000000000000001 x20: 0x0000000000000024 x21: 0x0000ffffc33baa10
+ x22: 0x0000ffff99a037d0 x23: 0x0000ffffc33baf80 x24: 0x0000ffff9ae08f10
+ x25: 0x0000ffff9d9e4c40 x26: 0x0000000000000001 x27: 0x0000ffff99a037e0
+ x28: 0x0000ffff99a03800 x29: 0x0000ffffc33ba970  sp: 0x0000ffffc33ba970
+ fau: 0x0000000000000034
+
+-- Other runtime information -----------------------------------------------
+
+* Loaded script: /tmp/seqfuzz-work/source-nnc3gsj_/program.rb
+
+* Loaded features:
+
+    0 enumerator.so
+    1 thread.rb
+    2 fiber.so
+    3 rational.so
+    4 complex.so
+    5 ruby2_keywords.rb
+    6 /opt/seqfuzz/ruby/lib/ruby/3.4.0/aarch64-linux/enc/encdb.so
+    7 /opt/seqfuzz/ruby/lib/ruby/3.4.0/aarch64-linux/enc/trans/transdb.so
+    8 /opt/seqfuzz/ruby/lib/ruby/3.4.0/aarch64-linux/rbconfig.rb
+    9 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/compatibility.rb
+   10 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/defaults.rb
+   11 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/deprecate.rb
+   12 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/errors.rb
+   13 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/target_rbconfig.rb
+   14 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/unknown_command_spell_checker.rb
+   15 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/exceptions.rb
+   16 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/basic_specification.rb
+   17 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/stub_specification.rb
+   18 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/platform.rb
+   19 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/specification_record.rb
+   20 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/util/list.rb
+   21 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/version.rb
+   22 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/requirement.rb
+   23 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/specification.rb
+   24 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/util.rb
+   25 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/dependency.rb
+   26 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/core_ext/kernel_gem.rb
+   27 /opt/seqfuzz/ruby/lib/ruby/3.4.0/aarch64-linux/monitor.so
+   28 /opt/seqfuzz/ruby/lib/ruby/3.4.0/monitor.rb
+   29 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems.rb
+   30 /opt/seqfuzz/ruby/lib/ruby/3.4.0/bundled_gems.rb
+   31 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/path_support.rb
+   32 /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/version.rb
+   33 /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb
+   34 /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/formatter.rb
+   35 /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/core_ext.rb
+   36 /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight.rb
+   37 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/version.rb
+   38 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/core_ext/name_error.rb
+   39 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/levenshtein.rb
+   40 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/jaro_winkler.rb
+   41 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checker.rb
+   42 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/name_error_checkers/class_name_checker.rb
+   43 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/name_error_checkers/variable_name_checker.rb
+   44 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/name_error_checkers.rb
+   45 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/method_name_checker.rb
+   46 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/key_error_checker.rb
+   47 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/null_checker.rb
+   48 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/tree_spell_checker.rb
+   49 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/require_path_checker.rb
+   50 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/pattern_key_name_checker.rb
+   51 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/formatter.rb
+   52 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean.rb
+   53 /opt/seqfuzz/ruby/lib/ruby/3.4.0/syntax_suggest/core_ext.rb
+
+AddressSanitizer:DEADLYSIGNAL

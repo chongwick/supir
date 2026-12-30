@@ -34,47 +34,42 @@ function __clone(value) {
     }
     return value;
 }
-var v44 = null;
-function inner() {
-    var v49 = null;
-    var v52 = (v49 + v44);
-    return v52;
+function __push(target, value) {
+    if (Array.isArray(target)) {
+        target.push(value);
+    } else {
+        target[Object.keys(target).length] = value;
+    }
+    return value;
 }
-var v3 = ({"k": 1});
-var v4 = v3;
-var v7 = ((v4 ??= [])["k"] = 2);
-var v9 = (v3?.["zz"]);
-var v10 = v9;
-console.log(v10);
-var v13 = (v3?.["k"]);
-var v14 = (v13 != null);
-console.log(v14);
-var v66 = (v3 != null);
-var v67 = (v4 != null);
-var v68 = (v66 && v67);
-var v69 = (0 != null);
-var v17 = (v68 && v69);
-console.log(v17);
-var v19 = (!v3);
-console.log(v19);
-console.log(1);
-var v23 = ({});
-console.log(v23);
-var v27 = null;
-console.log(null);
-var v31 = null;
-console.log(null);
-v44 = null;
-function late(v49, ...v50) {
-    var v54 = inner();
-    return v54;
+var v2 = null;
+while (((v2 = 0) < 9)) {
+    var v21 = 2;
+    var v29 = (v21 < (-5));
+    var v6 = (++v29);
+    continue;
+    break;
+    var v8 = 3;
+    var v19 = (v8++);
+    v21 = [];
+    v21 = 3;
+    try {
+        var v15 = __push((v21 ??= []), v2);
+        var v23 = (v15 != 0);
+        if (v23) {
+            v21 = 2;
+            var v26 = "only here";
+        }
+        var v9 = (v2 % v21);
+        switch (v9) {
+            default:
+        }
+    }
+    catch (__e7) {
+        var v35 = __e7;
+    }
+    v21 = 4;
+    console.log(v21, 0);
 }
-var v46 = late(1);
-console.log(v46);
-v44 = 10;
-var v58 = [1, 2];
-var v59 = v58.map(late);
-console.log(v59);
-var v54 = inner();
-var v62 = late(...v54);
-console.log(v62);
+var v1 = [];
+console.log(v1);

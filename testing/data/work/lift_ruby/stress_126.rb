@@ -1,3 +1,10 @@
+class SeqThrown < StandardError
+    attr_reader :value
+    def initialize(value)
+        @value = value
+        super("thrown value")
+    end
+end
 SEQ_DENIED = %w[
     ARGF Binding Dir ENV Etc Fiddle File FileTest FileUtils Gem IO Kernel ObjectSpace Open3 PTY Pathname
     Process RbConfig RubyVM Signal Socket Tempfile TracePoint
@@ -12,10 +19,13 @@ SEQ_TOLERATED = [
     ZeroDivisionError
 ].freeze
 SEQ_METHOD = Kernel.instance_method(:method)
-def __js_true(value)
+def __copy(value)
+    Array === value || Hash === value ? value.dup : value
+end
+def __php_true(value)
     case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
     else true
     end
 end
@@ -137,27 +147,6 @@ def __store(object, key, value)
 rescue *SEQ_TOLERATED
     value
 end
-def __at(object, key)
-    object[key]
-rescue StandardError
-    __prop(object, key)
-end
-def __put(object, key, value)
-    object[key] = value
-rescue StandardError
-    __store(object, key, value)
-end
-def __update(object, key)
-    __put(object, key, yield(__at(object, key)))
-end
-def __path(object, *keys)
-    keys.each do |key|
-        inner = __at(object, key)
-        inner = __put(object, key, {}) if inner.nil?
-        object = inner
-    end
-    object
-end
 def __append(object, value)
     if Hash === object
         object[(object.keys.grep(Integer).max || -1) + 1] = value
@@ -168,47 +157,73 @@ def __append(object, value)
 rescue *SEQ_TOLERATED
     value
 end
-def __unset(object, keys, name = nil)
-    last = name.nil? ? keys.pop : nil
-    keys.each { |key| object = __at(object, key) }
-    if Hash === object
-        object.delete(name.nil? ? last : name)
-    elsif object.frozen?
-        nil
-    elsif !name.nil?
-        ivar = :"@#{__clean(name)}"
-        object.remove_instance_variable(ivar) if object.instance_variable_defined?(ivar)
-    elsif Array === object && Integer === last && last.abs < object.size
-        object[last] = nil
-    end
-    nil
+def __caught(error)
+    SeqThrown === error ? error.value : error
 end
-def __invoke(value, ...)
-    value.respond_to?(:call) ? value.call(...) : nil
+v84 = nil
+v112 = nil
+v70 = nil
+v68 = nil
+v34 = 0
+v34 = (v34 + 2 rescue __js_op(:+, v34, 2))
+v35 = ->(v37 = nil, *) do
+    v34 = (v34 + 2 rescue __js_op(:+, v34, 2))
+    return v34
 end
-v4 = nil
-v32 = ->(v34 = nil, *) do
+v3 = { v34 => v35 }
+begin
     return
-    v31 = (1 + v34 rescue __js_op(:+, 1, v34))
-    return v4
+    v4 = __copy(v3)
+    v7 = ((v4[v34] = nil) rescue __store(v4, v34, nil))
+    v56 = (0 % v7 rescue __php_op(:%, 0, v7))
+    sw_57 = case v56
+    when (v84 = (__php_true((((v70 = { (v68 = nil) => (-0.0) }) != (v112 = nil)) && (__copy(v70) != v112))) && (0 != v112))) then 0
+    else 1
+    end
+    while true
+        if sw_57 <= 0
+            break
+        end
+        break
+    end
+rescue StandardError, SystemStackError => v118
+    v118 = __caught(v118)
 end
-v4 = [3, "b", 2]
-v19 = "c"
-v30 = (v19 = nil)
-v9 = { v30 => 1, 2 => v32 }
-v16 = "a"
-v12 = ((v16[9223372036854775807] = 9) rescue __store(v16, 9223372036854775807, 9))
-v28 = (3[1] rescue __prop(3, 1))
-puts(v28)
-v29 = nil
-puts(v29)
-v44 = nil
-v14 = __append((v16 ||= []), v44)
-v17 = __update((v9 ||= {}), v16) { |old| (old ^ 4 rescue __php_op(:^, old, 4)) }
-v24 = [v32, 1]
-v42 = __invoke(9, 2)
-v21 = __put(__path((v24 ||= {}), v42), "d", 7)
-v26 = __unset(v9, ["b"])
-if __js_true(9)
-    v39 = (v32.respond_to?(:call) ? v32.call(v32) : nil)
+v4 = __copy(v3)
+v7 = ((v4[v34] = nil) rescue __store(v4, v34, nil))
+puts(0)
+v13 = (v3["k"] rescue __prop(v3, "k"))
+v14 = (v13 != nil)
+puts(v14)
+v108 = (v3 != nil)
+v109 = (2 != nil)
+v110 = (v108 && v109)
+v111 = (0 != nil)
+v17 = (v110 && v111)
+puts(v17)
+v19 = (!__php_true(v3))
+puts(v19)
+puts("__FILE__")
+v23 = {}
+puts(v23)
+v27 = nil
+puts(nil)
+v30 = nil
+v70 = { nil => (-0.0) }
+v113 = (v70 != nil)
+v71 = __copy(v70)
+v114 = (v71 != nil)
+v115 = (v113 && v114)
+v116 = (0 != nil)
+v84 = (__php_true(v115) && v116)
+v40 = (v27 < v84 rescue __js_op(:<, v27, v84))
+if v40
+    v77 = __copy(v30)
+    v42 = (v35.respond_to?(:call) ? v35.call(v77) : nil)
 end
+v90 = {}
+puts(v90)
+v91 = nil
+v62 = __append((v91 ||= []), 0)
+v31 = nil
+puts(nil)

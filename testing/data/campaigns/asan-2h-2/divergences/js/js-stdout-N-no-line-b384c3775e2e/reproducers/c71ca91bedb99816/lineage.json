@@ -1,0 +1,146 @@
+{
+  "test": 13192,
+  "campaign": "asan-2h-2",
+  "generation": 3,
+  "origin_mix": "js+php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "9b7742341a757592"
+    },
+    {
+      "language": "php",
+      "id": "a5d5f52c48a53c74"
+    },
+    {
+      "language": "js",
+      "id": "a52c37a9fab0cc8b"
+    },
+    {
+      "language": "ruby",
+      "id": "75d743a7487e72bd"
+    },
+    {
+      "language": "python",
+      "id": "01b8b8e71e2edbba"
+    },
+    {
+      "language": "php",
+      "id": "f20bc53195d69a97"
+    },
+    {
+      "language": "js",
+      "id": "737fb94dba6cea2f"
+    },
+    {
+      "language": "ruby",
+      "id": "d6bbf09be3adf405"
+    },
+    {
+      "language": "python",
+      "id": "48a2ed13bc77ad21"
+    },
+    {
+      "language": "php",
+      "id": "a0d8bb262afc4350"
+    },
+    {
+      "language": "js",
+      "id": "a56847a15ed70335"
+    },
+    {
+      "language": "ruby",
+      "id": "b24ec9b3cde05e79"
+    },
+    {
+      "language": "python",
+      "id": "ea66b0129af9adc1"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "3:13192",
+  "target": {
+    "id": "queue:3068",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "a0d8bb262afc4350",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "a56847a15ed70335",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "b24ec9b3cde05e79",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "ea66b0129af9adc1",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 14,
+          "kind": "Case",
+          "body_of": 13,
+          "rewired": 0,
+          "body_of_kind": "Closure",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 30,
+          "kind": "BinaryOp",
+          "from": "lt",
+          "to": "concat",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 24,
+          "kind": "Default",
+          "index": 0,
+          "statement": 187,
+          "rewired": 0,
+          "statement_kind": "For",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 65,
+      "js": 17,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 65,
+    "js": 17,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 82,
+  "in_seed": false
+}

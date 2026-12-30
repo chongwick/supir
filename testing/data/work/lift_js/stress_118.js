@@ -34,23 +34,42 @@ function __clone(value) {
     }
     return value;
 }
-var v7 = (-2147483648);
-console.log(v7);
-var v16 = null;
-var v9 = 0;
-for (; ; v16 = (v9 + 2)) {
-    console.log(v9);
-    var v10 = null;
-    var v18 = (v9 < v10);
-    if (!v18) {
-        break;
+function __constructible(value) {
+    try {
+        Reflect.construct(Object, [], value);
+        return value;
+    } catch (error) {
+        return Object;
     }
-    console.log(v16);
-    v7 = null;
 }
-var v1 = "b";
+function area_1({w: v2, h: v4 = 2} = {}) {
+    var v42 = null;
+    return v42;
+}
+var v42 = null;
+var v9 = area_1({ w: v42, h: 4 });
 console.log(v9);
-v10 = null;
-console.log("none");
-switch (v1) {
-}
+var await__11 = class await__11 {
+};
+var v18 = ({"k": 1});
+var v19 = v18;
+var v22 = ((v19 ??= [])["k"] = 2);
+var v24 = (v18?.["zz"]);
+var v25 = v24;
+console.log(v25);
+console.log(area_1);
+var v37 = null;
+var v29 = (v37 != null);
+console.log(v29);
+console.log(4);
+console.log("dyn");
+var v38 = ({});
+console.log(v38);
+console.log(null);
+var v46 = null;
+var v4 = null;
+console.log(v4);
+var v12 = await__11;
+var v13 = (new (__constructible(v12))());
+var v14 = __clone(v13);
+var v15 = (delete v14?.x);

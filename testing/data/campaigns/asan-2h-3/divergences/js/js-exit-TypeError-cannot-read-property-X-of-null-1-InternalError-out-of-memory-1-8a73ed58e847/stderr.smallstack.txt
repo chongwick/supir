@@ -1,0 +1,4 @@
+TypeError: cannot read property 'Symbol.iterator' of null
+    at method (/tmp/seqfuzz-work/source-hp40oiyy/program.js:123:17)
+    at next (native)
+    at <eval> (/tmp/seqfuzz-work/source-hp40oiyy/program.js:133:19)

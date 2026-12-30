@@ -1,0 +1,19 @@
+{
+  "kind": "exit",
+  "signature": "js:exit:SyntaxError: expecting X 1 <> InternalError: out of memory 1",
+  "summary": "exit: SyntaxError: expecting X 1 against InternalError: out of memory 1",
+  "reproduced": "4 of 4",
+  "language": "js",
+  "reference": "default",
+  "mode": "lowmem",
+  "deviating_modes": [
+    "lowmem"
+  ],
+  "root_seed": "78f2b6b754adc20a",
+  "in_seed": false,
+  "status": {
+    "default": "SyntaxError: expecting X",
+    "lowmem": "InternalError: out of memory",
+    "smallstack": "SyntaxError: expecting X"
+  }
+}

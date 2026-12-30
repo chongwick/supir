@@ -34,39 +34,40 @@ function __clone(value) {
     }
     return value;
 }
-function __constructible(value) {
+var v58 = null;
+if (v58) {
+}
+var v1 = 0;
+var v2 = 0;
+while ((v2 < 3)) {
     try {
-        Reflect.construct(Object, [], value);
-        return value;
-    } catch (error) {
-        return Object;
+        var v7 = (++v1);
+        var v60 = (v58 + 2);
+        if (v60) {
+            var v42 = (0 == 2);
+            if (v42) {
+                continue;
+            }
+            continue;
+        }
     }
-}
-function __cmp(left, right) {
-    return left < right ? -1 : left > right ? 1 : 0;
-}
-async function static__1({w: v2, h: v4 = 2} = {}) {
-    return "A".repeat(65536);
-}
-console.log(2);
-var Point_11 = class Point_11 {
-};
-var v16 = 0;
-var v33 = __cmp(v16, 4);
-if (v33) {
-}
-var v12 = Number.MAX_VALUE;
-try {
-    var v20 = ("again" < "A".repeat(65536));
-    var v22 = (++v20);
-    if ("again") {
-        var v27 = (new Error("again"));
-        throw v27;
+    catch (__e6) {
+    if ((typeof Error === "function" && __e6 instanceof Error)) {
+        var v15 = __e6;
+        continue;
     }
+    else {
+        throw __e6;
+    }
+    }
+    var v18 = (v1 == 4);
+    if (v18) {
+        continue;
+    }
+    if (0) {
+        var v12 = (new Error("again"));
+        throw v12;
+    }
+    var v21 = (v2++);
 }
-catch (__e21) {
-    var v39 = __e21;
-}
-var v13 = (new (__constructible(v22))());
-var v14 = __clone(v13);
-var v15 = (delete v14.x);
+console.log(v1);

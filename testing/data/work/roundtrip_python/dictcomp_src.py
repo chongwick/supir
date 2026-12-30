@@ -1,0 +1,1 @@
+print(sorted({k:k*2 for k in range(4)}.items()))

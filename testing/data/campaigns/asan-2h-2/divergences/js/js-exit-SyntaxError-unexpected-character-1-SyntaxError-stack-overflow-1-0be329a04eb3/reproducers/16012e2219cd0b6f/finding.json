@@ -1,0 +1,16 @@
+{
+  "kind": "divergence",
+  "signature": "js:exit:SyntaxError: unexpected character 1 <> SyntaxError: stack overflow 1",
+  "summary": "exit: SyntaxError: unexpected character 1 against SyntaxError: stack overflow 1",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "4 of 4",
+  "survived_big_stack": null,
+  "language": "js",
+  "mode": "smallstack",
+  "status": "error",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.03785137500017299,
+  "size": 1930
+}

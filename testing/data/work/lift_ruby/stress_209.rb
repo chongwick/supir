@@ -1,34 +1,85 @@
-class Base_32
-    def initialize(*)
-    end
-    def self.hello(*)
-        v54 = Counter_38::STEP
-        return v54
-    end
-end
-class Counter_38 < Base_32
-    attr_accessor :n
-    STEP = 3
-    @@log = nil
-    def __fields_38
-        @n = 0
-    end
-    def initialize(*)
-        __fields_38()
-        super
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
     end
 end
-v8 = nil
-v45 = self
-v48 = @n
-v5 = [1, ("A" * 65536), v8, v48]
-return
-v6 = nil
-v7 = nil
-v12 = "a"
-v21 = nil
-v12, v21, *v48 = *v5
-v59 = Base_32.hello()
-v7, v59 = *v45
-v41 = nil
-puts(v41, 1, 4)
+def __num(value)
+    case value
+    when Integer, Float then value
+    when true then 1
+    when String
+        value = value[0, 64]
+        value.include?(".") ? value.to_f : value.to_i
+    else 0
+    end
+end
+def __math(op, left, right)
+    if %i[& | ^ << >>].include?(op)
+        left = __to_i(left)
+        right = __to_i(right)
+        right &= 31 if op == :<< || op == :>>
+    end
+    left.public_send(op, right)
+end
+def __php_try(op, left, right)
+    left.public_send(op, right)
+rescue StandardError
+    __php_op(op, left, right)
+end
+def __php_op(op, left, right)
+    return right.merge(left) if op == :+ && Hash === left && Hash === right
+    __math(op, __num(left), __num(right))
+rescue ZeroDivisionError
+    raise
+rescue StandardError
+    0
+end
+def __to_i(value)
+    case value
+    when true then 1
+    when Float then value.finite? ? value.to_i : 0
+    else value.respond_to?(:to_i) ? value.to_i : 0
+    end
+end
+def __values(object)
+    case object
+    when nil then []
+    when Hash then object.values
+    when Array then object.dup
+    when String then object.chars
+    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
+    end
+end
+def __pairs(object)
+    case object
+    when Hash then object.to_a
+    when nil, Array, String then __values(object).each_with_index.map { |item, index| [index, item] }
+    else
+        return object.instance_variables.map { |name| [name.to_s.delete_prefix("@"), object.instance_variable_get(name)] } unless object.respond_to?(:each)
+        Enumerator.new do |sink|
+            index = -1
+            object.each { |item| sink.yield(index += 1, item) }
+        end
+    end
+end
+v4 = ["b", []]
+v7 = [3]
+v8 = { "a" => v4, "" => v7 }
+for v10, v11 in __pairs(Float::NAN)
+    v25 = ("" == 3)
+    v13 = __php_try(:+, v25, Float::NAN)
+    for v13 in __values(v13)
+        if __php_true(v10)
+            nxt_9 = true
+            break
+        end
+        v13 = __php_try(:+, v25, Float::NAN)
+    end
+    if nxt_9
+        nxt_9 = false
+        next
+    end
+    puts(v10, v13)
+end

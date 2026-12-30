@@ -1,0 +1,14 @@
+/tmp/build/ext/standard/array.c:3037:25: runtime error: signed integer overflow: 1 + 9223372036854775807 cannot be represented in type 'long int'
+    #0 0xaaaae000b360 in php_splice /tmp/build/ext/standard/array.c:3037
+    #1 0xaaaae0014bd0 in zif_array_splice /tmp/build/ext/standard/array.c:3494
+    #2 0xaaaae061bac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #3 0xaaaae085d870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #4 0xaaaae087aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #5 0xaaaae051a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #6 0xaaaae02ca6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #7 0xaaaae0ba180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #8 0xaaaae0ba3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #9 0xffffbb917740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #10 0xffffbb917814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #11 0xaaaadf6b2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+

@@ -34,40 +34,20 @@ function __clone(value) {
     }
     return value;
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
-    }
-    return value;
-}
-var v1 = null;
-var v17 = 2147483647;
-console.log(0, v17, 9223372036854775807, 1.5, "A".repeat(65536), true, NaN, "A".repeat(65536), "caf\xe9 \u2603", "\x00\xff", true, Number.MAX_VALUE, null);
-console.log(1208925819614629174706176n);
-while ((v1 = 0)) {
-    var v26 = 0;
-    var v30 = (v26++);
-    try {
-    }
-    catch (__e31) {
-        var v46 = __e31;
-    }
-    break;
-    var v43 = (v26++);
-}
-var v33 = (v26 % "A".repeat(65536));
-switch (v33) {
-    default:
-        var v10 = "\x00\xff";
-        var v39 = __push((v10 ??= []), v26);
-    case 0:
-}
-var v18 = (-2147483648);
-var v19 = Number.MAX_VALUE;
-var v31 = Number.EPSILON;
-var v21 = (-Infinity);
-var v22 = NaN;
-var v23 = "A".repeat(65536);
-var v24 = [];
+var v5 = [1, 1, 3, 4];
+var v6 = null;
+var v7 = null;
+var v8 = Infinity;
+do {
+    var v12 = 5;
+    console.log(v12, NaN, v8);
+    var v11 = null;
+    var v17 = (v11 > v7);
+    var v9 = ([v8, v7, ...v17] = v5);
+    v12 = (v9 - 4);
+} while (v17);
+v17 = (v11 > v7);
+v9 = ([v8, v7, ...v17] = v5);
+var v10 = ([v7, v6] = v5);
+console.log(v12, NaN, v8);
+v11 = null;

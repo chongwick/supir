@@ -34,30 +34,16 @@ function __clone(value) {
     }
     return value;
 }
-var v2 = null;
-function late(v7, ...v8) {
-    function inner() {
-        var v22 = 5;
-        var v10 = (v22 + v2);
-        return v10;
-        var v24 = () => {
-            return v22;
-        };
-    }
-    var v12 = inner();
-    return v12;
+var v16 = null;
+var v1 = 1;
+var v21 = (0 == 2);
+if (v21) {
 }
-v2 = null;
-var v4 = late(Infinity);
-console.log(v4);
-var v27 = null;
-v2 = 10;
-function f() {
-    var v22 = 5;
-    return v27;
+var v2 = v1;
+v1 += 4;
+v1 = "now a string";
+console.log(v1, v2);
+while (((v16 = 0) !== 5)) {
+    var v20 = 2;
+    var v24 = (v20++);
 }
-console.log(v2);
-var v38 = null;
-var v16 = [v38, 2];
-var v20 = late(...v16);
-console.log(v20);

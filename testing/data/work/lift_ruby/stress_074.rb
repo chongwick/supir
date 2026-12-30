@@ -1,7 +1,10 @@
-def __js_true(value)
+def __copy(value)
+    Array === value || Hash === value ? value.dup : value
+end
+def __php_true(value)
     case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
     else true
     end
 end
@@ -34,6 +37,14 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
+def __php_op(op, left, right)
+    return right.merge(left) if op == :+ && Hash === left && Hash === right
+    __math(op, __num(left), __num(right))
+rescue ZeroDivisionError
+    raise
+rescue StandardError
+    0
+end
 def __to_i(value)
     case value
     when true then 1
@@ -41,20 +52,31 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v1 = 0
-v2 = 0
-v8 = v2
-v2 = (v2 - 1 rescue __num(v2) - 1)
-v10 = 0
-v15 = v10
-v10 = (v10 + 1 rescue __num(v10) + 1)
-v24 = "hello #{0} x#{v15}"
-v17 = (v8 % v24 rescue __js_op(:%, v8, v24))
-if __js_true(v17)
-    return
-    while __js_true(v2)
-        v1 = (0 + 20)
-        v7 = v1
-    end
+def f_17(*)
+    v16 = 5
+    puts(10)
+    v24 = nil
+    v7 = 0
+    v7 = (v7 + v24 rescue __js_op(:+, v7, v24))
+    return v7
 end
-puts(20, 10)
+v1 = 1
+v2 = __copy(v1)
+v18 = ->(*) do
+    while __php_true((v2.respond_to?(:call) ? v2.call() : nil))
+        puts(10)
+        v24 = nil
+        v7 = 0
+        v7 = (v7 + v24 rescue __js_op(:+, v7, v24))
+        v13 = v7
+        v8 = 0
+        v8 = (v8 + 1 rescue __num(v8) + 1)
+        return
+    end
+    v23 = f_17()
+    v11 = (v23 < v1 rescue __js_op(:<, v23, v1))
+    return v11
+end
+v1 = (v1 + 4 rescue __php_op(:+, v1, 4))
+v1 = "now a string"
+puts(v1, v1)

@@ -12,12 +12,6 @@ def __php_true(value)
     else true
     end
 end
-def __js_or(left, right)
-    __js_true(left) ? left : right
-end
-def __ushr(left, right)
-    (__to_i(left) & 0xffffffff) >> (__to_i(right) & 31)
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -47,11 +41,6 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
-def __js_try(op, left, right)
-    left.public_send(op, right)
-rescue StandardError
-    __js_op(op, left, right)
-end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
     __math(op, __num(left), __num(right))
@@ -67,69 +56,56 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v2 = nil
-v7 = nil
-v1 = 0
-v10 = 0
-while true
-    next
-    next
-    v13 = (v10 < 6)
-    break unless v13
-    v10 = (v10 + 1 rescue __num(v10) + 1)
-    v15 = nil
-    while __js_true(__js_or((v7 = v1), 4))
-        return
-        v20 = (v15 == 2)
-        if v20
-            v45 = 0
-            while true
-                while __js_try(:<, (v2 = nil), 10)
-                    v34 = (1..4)
-                    v43 = v34.each() do |v36|
-                        v38 = (v36 == 2)
-                        if v38
-                            next 0
-                        end
-                        v31 = 0
-                        v31 = (v31 + v36)
-                    end
-                    v1 = (v1 + v43 rescue __js_op(:+, v1, v43))
-                    v2 = (v2 + 1 rescue __num(v2) + 1)
-                end
-                v47 = (v45 < 6 rescue __php_op(:<, v45, 6))
-                break unless v47
-                v25 = __ushr(v10, 3)
-                if __php_true(v25)
-                    brk_16 = true
-                    break
-                end
-                v125 = __to_i(12)
-                puts(v125)
-                v45 = (v45 + 2 rescue __php_op(:+, v45, 2))
-            end
-            if brk_16
-                brk_16 = false
-                break
-            end
-            redo
-            nxt_11 = true
-            break
-        end
-        v15 = (v15 + 1 rescue __num(v15) + 1)
+def __values(object)
+    case object
+    when nil then []
+    when Hash then object.values
+    when Array then object.dup
+    when String then object.chars
+    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
     end
-    if nxt_11
-        nxt_11 = false
+end
+def __pairs(object)
+    case object
+    when Hash then object.to_a
+    when nil, Array, String then __values(object).each_with_index.map { |item, index| [index, item] }
+    else
+        return object.instance_variables.map { |name| [name.to_s.delete_prefix("@"), object.instance_variable_get(name)] } unless object.respond_to?(:each)
+        Enumerator.new do |sink|
+            index = -1
+            object.each { |item| sink.yield(index += 1, item) }
+        end
+    end
+end
+return
+v5 = [0, 0, 3, 4]
+v6 = nil
+v7 = nil
+v8 = nil
+v30 = [3]
+v34 = nil
+v19 = (v30 % v34 rescue __js_op(:%, v30, v34))
+v16 = (2 < 20)
+v9 = v19
+v16, v7, *v8 = *v19
+v7, v6 = *v5
+for v36, _ in __pairs(v34)
+    return
+    v33 = nil
+    if __php_true(v33)
         next
     end
-    v10 = (v10 + 1 rescue __num(v10) + 1)
+    v36 = (v36 | 1 rescue __php_op(:|, v36, 1))
+    v27 = [Float::NAN, 2]
+    v31 = { ("A" * 65536) => v27, "b" => v9 }
+    for v33, v34 in __pairs(v31)
+        puts(v16, 3)
+    end
+    if __js_true(v19)
+        next
+    end
+    next
 end
-puts(v10, v15)
-v2 = nil
-v105 = (!__php_true(12))
-puts(v105)
-v106 = nil
-v123 = (__php_true(12) ? v106 : "no")
-puts(v123)
-v124 = nil
-puts(v124, v7)
+v27 = [Float::NAN, 2]
+v31 = { ("A" * 65536) => v27, "b" => v9 }
+puts(v6, v31, Float::NAN)

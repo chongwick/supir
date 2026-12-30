@@ -1,0 +1,36 @@
+/tmp/seqfuzz-work/source-x5pdvc21/program.rb:20: warning: Ractor is experimental, and the behavior may change in future versions of Ruby! Also there are many implementation issues.
+=================================================================
+==99212==ERROR: AddressSanitizer: heap-use-after-free on address 0xffff8b86b230 at pc 0xaaaabca21244 bp 0xffff6b2016b0 sp 0xffff6b2016c8
+READ of size 4 at 0xffff8b86b230 thread T3
+/tmp/seqfuzz-work/source-x5pdvc21/program.rb:14: [BUG] Illegal instruction at 0x0000ffffaeebe388
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+
+-- Control frame information -----------------------------------------------
+c:0005 p:0022 s:0033 e:000028 METHOD /tmp/seqfuzz-work/source-x5pdvc21/program.rb:14
+c:0004 p:0010 s:0017 e:000016 BLOCK  /tmp/seqfuzz-work/source-x5pdvc21/program.rb:23
+c:0003 p:0024 s:0013 e:000012 METHOD <internal:numeric>:257
+c:0002 p:0011 s:0008 e:000007 BLOCK  /tmp/seqfuzz-work/source-x5pdvc21/program.rb:22 [FINISH]
+c:0001 p:---- s:0003 e:000002 DUMMY  [FINISH]
+
+-- Ruby level backtrace information ----------------------------------------
+/tmp/seqfuzz-work/source-x5pdvc21/program.rb:22:in 'block (2 levels) in <main>'
+<internal:numeric>:257:in 'times'
+/tmp/seqfuzz-work/source-x5pdvc21/program.rb:23:in 'block (3 levels) in <main>'
+/tmp/seqfuzz-work/source-x5pdvc21/program.rb:14:in 'foo'
+
+-- Threading information ---------------------------------------------------
+Total ractor count: 5
+Ruby thread count for this ractor: 1
+
+-- Machine register context ------------------------------------------------
+  x0: 0x0000000000000000  x1: 0x0000aaaabcf2dd7a  x2: 0x0000000000000000
+  x3: 0x00001555579e5baf  x4: 0x0000000000000000  x5: 0x000000000000000b
+  x6: 0x0000000000000000  x7: 0x7f7f7f7f7f7f7f7f x18: 0x00001ffff1fc6fbf
+ x19: 0x0000000000000001 x20: 0x0000ffff6b1ff600 x21: 0x0000ffff6b203060
+ x22: 0x0000ffff6b200060 x23: 0x0000ffffaf3561a0 x24: 0x0000ffff6b103000
+ x25: 0x0000000000000000 x26: 0x0000ffff6b202ff0 x27: 0x0000000000000001
+ x28: 0x10000000000fffff x29: 0x0000ffff6b1ff530  sp: 0x0000ffff6b1ff530
+ fau: 0x0000000000000000
+
+-- Other runtime information -----------------------------------------------
+

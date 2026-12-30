@@ -42,37 +42,32 @@ function __push(target, value) {
     }
     return value;
 }
-function hot(v22, v23) {
-    var v24 = (v22 << v23);
-    return v24;
-}
-var v1 = [];
-var v2 = 0;
-while (true) {
-    var v38 = /a\/b+\//gi;
-    var v40 = v38.__proto__("a/bb/");
-    console.log(v40);
-    var v41 = null;
-    var v5 = (v2 < v41);
-    if (!v5) {
-        break;
-    }
-    var v6 = (++v2);
+var v26 = 2147483647;
+var v33 = (v26 % 3);
+console.log(0, "", 9223372036854775807, 0, v33, Infinity, NaN, "text\n\"q\" $x #{y}", "caf\xe9 \u2603", "\x00\xff", "", false, Number.MAX_VALUE);
+var v23 = "A".repeat(65536);
+console.log(v23);
+var v17 = 2147483647;
+var v18 = (-2147483648);
+var v19 = Number.MAX_VALUE;
+var v25 = [];
+var v39 = __push((v25 ??= []), v33);
+var v20 = Number.EPSILON;
+var v21 = (-Infinity);
+var v22 = "";
+var v24 = [];
+while ((v26 < 1.5)) {
+    var v30 = (++v26);
     try {
-        var v15 = __push((v1 ??= []), v2);
-        var v9 = (v2 % null);
-        switch (v9) {
-        }
-    }
-    catch (__e7) {
-        var v17 = __e7;
-        async function* empty_3f_() {
-            var v47 = (await 7);
-            return v47;
+        switch ((-7)) {
+            case (-2147483648):
+                continue;
         }
         break;
     }
-    var v19 = (v2++);
+    catch (__e31) {
+        var v46 = __e31;
+    }
+    var v43 = (v26++);
 }
-var v47 = 7;
-console.log(v47);
+console.log(v25);

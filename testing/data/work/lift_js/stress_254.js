@@ -34,58 +34,23 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
-        }
-    } else {
-        console.log(...values);
-    }
-}
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
+function __constructible(value) {
+    try {
+        Reflect.construct(Object, [], value);
         return value;
+    } catch (error) {
+        return Object;
     }
-    return typeof value === "object" ? Object.values(value) : [value];
 }
-var v9 = null;
-function* gen_15() {
-    var v17 = (yield "a");
-    var v19 = (yield [false, v17]);
-    console.log("a");
-    var v6 = null;
-    console.log(v6);
-    var v14 = null;
-    var v22 = (yield* v14);
+function area_1({w: v2, h: __dup1 = "world"} = {}) {
+    var v5 = (v2 * v2);
+    return v5;
 }
-var v23 = gen_15();
-for (var v25 of __values(v23)) {
-    console.log("b");
-    var v10 = null;
-    __write(v10);
-}
-var v17 = "a";
-switch (Infinity) {
-    case (v9 = "b"):
-        console.log("a");
-        var v6 = null;
-    case v17:
-        console.log(v9);
-        v10 = null;
-        break;
-    default:
-        console.log(v6);
-        var v14 = null;
-}
-var v1 = Number.EPSILON;
+var v9 = area_1({ w: 3, h: 4 });
+console.log(v9);
+var Point_11 = class Point_11 {
+};
+var v12 = Point_11;
+var v13 = (new (__constructible(v12))());
+var v14 = __clone(v13);
+var v15 = (delete v14?.x);

@@ -1,0 +1,105 @@
+{
+  "test": 4767,
+  "campaign": "asan-2h-1",
+  "generation": 2,
+  "origin_mix": "js+php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "91ae8d0d61cc1bcf"
+    },
+    {
+      "language": "php",
+      "id": "4b157879246ff30a"
+    },
+    {
+      "language": "js",
+      "id": "f33acd6875841851"
+    },
+    {
+      "language": "ruby",
+      "id": "0500477ad85bfc79"
+    },
+    {
+      "language": "python",
+      "id": "fdf451c59a512962"
+    },
+    {
+      "language": "php",
+      "id": "05389b8857546e40"
+    },
+    {
+      "language": "js",
+      "id": "5b487dd75dbf2417"
+    },
+    {
+      "language": "ruby",
+      "id": "33a22651a7b4fee5"
+    },
+    {
+      "language": "python",
+      "id": "a823de5740d42673"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "2:4767",
+  "target": {
+    "id": "queue:903",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "05389b8857546e40",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "5b487dd75dbf2417",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "33a22651a7b4fee5",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "a823de5740d42673",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "swap_operands",
+        "target": {
+          "nid": 27,
+          "kind": "BinaryOp",
+          "operands": [
+            0,
+            1
+          ],
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 13,
+      "js": 14,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 13,
+    "js": 14,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 27,
+  "in_seed": null
+}

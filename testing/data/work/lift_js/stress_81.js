@@ -34,46 +34,56 @@ function __clone(value) {
     }
     return value;
 }
-var v34 = null;
-var v29 = null;
-var v37 = null;
-function twice_14() {
-    var v16 = null;
-    var v21 = null;
-    return v21;
-    if (twice_14) {
+try {
+    function twice_60() {
+        var v62 = null;
+        return null;
     }
+    var v3 = (new Error("boom"));
+    throw v3;
 }
-var v1 = 0;
-var v5 = (v6) => {
-    var v42 = (v37 % 2);
-    if (v42) {
-        return;
-    }
-    var v20 = (v21) => {
-        var v22 = (v21 * v29);
-        return v22;
+catch (__e1) {
+if ((typeof TypeError === "function" && __e1 instanceof TypeError) || (typeof RangeError === "function" && __e1 instanceof RangeError)) {
+    var v6 = __e1;
+    throw v6;
+}
+else if ((typeof Error === "function" && __e1 instanceof Error)) {
+    v6 = __e1;
+    var v7 = (typeof v6?.__assert === "function" ? v6.__assert() : null);
+    console.log(v7);
+}
+else {
+    throw __e1;
+}
+}
+finally {
+    console.log("done");
+}
+function fact_15(v17 = 5) {
+    var v36 = null;
+    var v19 = null;
+    v36 = (v38) => {
+        var v35 = 0;
+        v35 += v38;
+        var v41 = (v35 < 5);
+        if (v41) {
+            var v43 = v36(v38);
+        }
+        return v35;
     };
-    var v21 = null;
-    var v22 = (v21 * v29);
-    v1 = (v22 + v34);
-};
-var v13 = (typeof null?.each === "function" ? null.each(v5) : null);
-var v20 = (v21) => {
-    var v22 = (v21 * v29);
-    return v22;
-};
-var v24 = twice_14(v20);
-console.log(v24);
-console.log("ok?");
-var v28 = /^a.*z$/ms;
-console.log(v28);
-v29 = null;
-console.log(null);
-v34 = null;
-var v35 = 0;
-v37 = 0;
-for (; (v37 < 1); (v37++)) {
-    v35 ??= v37;
+    var v46 = v36(2);
+    var v18 = (v17 <= v46);
+    if (v18) {
+        v19 = 1;
+    }
+    else {
+        var v66 = (v67) => {
+            var v68 = (0 * 0);
+            return v68;
+        };
+        var v24 = (v17 - 5);
+        var v25 = fact_15(v24);
+        v19 = (v17 * v25);
+    }
+    return v19;
 }
-console.log(v35);

@@ -1,0 +1,115 @@
+{
+  "test": 12744,
+  "campaign": "asan-2h-2",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "5d66182957bd36d8"
+    },
+    {
+      "language": "php",
+      "id": "fc5ebead9b6a1169"
+    },
+    {
+      "language": "php",
+      "id": "b2cc20a85a0a249c"
+    },
+    {
+      "language": "php",
+      "id": "9ba453f89d0a6f6c"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "3:12744",
+  "target": {
+    "id": "5d66182957bd36d8",
+    "language": "php",
+    "source": "php/ext/date"
+  },
+  "donors": [
+    {
+      "id": "fc5ebead9b6a1169",
+      "language": "php",
+      "source": "php/ext/date"
+    },
+    {
+      "id": "b2cc20a85a0a249c",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "9ba453f89d0a6f6c",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "statement": 1,
+          "statement_kind": "Class",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 97,
+          "kind": "Literal",
+          "from": "str",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 65,
+          "kind": "Literal",
+          "from": "str",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 78,
+          "kind": "Print",
+          "operand": 3,
+          "value": 6,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 100,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 100,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 100,
+  "in_seed": true
+}

@@ -1,15 +1,14 @@
-def __assert(actual, *expected)
-    expected.empty? ? !!actual : !!(actual == expected[0])
-rescue StandardError, SystemStackError
-    false
-end
-def __js_true(value)
-    case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
-    else true
+class SeqThrown < StandardError
+    attr_reader :value
+    def initialize(value)
+        @value = value
+        super("thrown value")
     end
 end
+SEQ_TOLERATED = [
+    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
+    ZeroDivisionError
+].freeze
 def __php_true(value)
     case value
     when nil, false, "", "0", [], {} then false
@@ -35,17 +34,6 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __js_op(op, left, right)
-    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
-    return "#{left}#{right}" if op == :+ && !plain
-    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
-    left = __num(left)
-    right = __num(right)
-    left = left.to_f if op == :/ || op == :% || op == :**
-    __math(op, left, right)
-rescue StandardError
-    0
-end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
     __math(op, __num(left), __num(right))
@@ -61,47 +49,54 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v10 = nil
-v42 = nil
-if __js_true(v42)
-    v40 = ->(v42) do
-        v39 = (v10 + v42 rescue __js_op(:+, v10, v42))
-        return v39
+def __append(object, value)
+    if Hash === object
+        object[(object.keys.grep(Integer).max || -1) + 1] = value
+    elsif object.respond_to?(:<<)
+        object << value
     end
-    puts(v40)
-    v38 = nil
-    v47 = (v38.respond_to?(:call) ? v38.call(v42) : nil)
+    value
+rescue *SEQ_TOLERATED
+    value
 end
-v5 = [1, 2, v10, 4]
-v6 = nil
-v7 = nil
-v8 = nil
-v2 = 2
-v1 = 1
-v7, v2, *v1 = *""
-def fact_19(v21 = Float::EPSILON, *)
-    v23 = nil
-    if __php_true(v23)
-        v23 = 1
-    else
-        v10 = nil
-        v5 = [1, 2, v10, 4]
-        v35 = __assert(v5, 720)
-        v40 = ->(v42) do
-            v39 = (v10 + v42 rescue __js_op(:+, v10, v42))
-            return v39
+def __caught(error)
+    SeqThrown === error ? error.value : error
+end
+v1 = []
+v38 = (6 <= 1)
+if v38
+    v39 = 1
+end
+v2 = 0
+while __php_true(5)
+    v36 = nil
+    v36 = (v36 + 1 rescue __num(v36) + 1)
+    begin
+        break
+        v21 = 4
+        sw_10 = case v36
+        when 0 then 0
+        else 1
         end
-        puts(v40)
-        v38 = nil
-        v42 = nil
-        v47 = (v38.respond_to?(:call) ? v38.call(v42) : nil)
-        v23 = (v35 * v47 rescue __php_op(:*, v35, v47))
+        while true
+            if sw_10 <= 0
+                nxt_3 = true
+                break
+            end
+            if sw_10 <= 1
+                v15 = __append((v1 ||= []), v2)
+            end
+            break
+        end
+        if nxt_3
+            nxt_3 = false
+            next
+        end
+    rescue StandardError, SystemStackError => v17
+        v17 = __caught(v17)
+        break
+        v39 = (v21 * 0 rescue __php_op(:*, v21, 0))
     end
-    return v5
+    v17 = (v17 + 1 rescue __num(v17) + 1)
 end
-v23 = 1
-v28 = (v47 - v23 rescue __php_op(:-, v47, v23))
-v29 = fact_19(v28)
-v10 = v29
-v7, v28 = *v29
-puts(v10, v7, v6)
+puts(v1)

@@ -1,7 +1,16 @@
-def __assert(actual, *expected)
-    expected.empty? ? !!actual : !!(actual == expected[0])
-rescue StandardError, SystemStackError
-    false
+class SeqThrown < StandardError
+    attr_reader :value
+    def initialize(value)
+        @value = value
+        super("thrown value")
+    end
+end
+def __js_true(value)
+    case value
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
+    else true
+    end
 end
 def __num(value)
     case value
@@ -21,16 +30,10 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __js_op(op, left, right)
-    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
-    return "#{left}#{right}" if op == :+ && !plain
-    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
-    left = __num(left)
-    right = __num(right)
-    left = left.to_f if op == :/ || op == :% || op == :**
-    __math(op, left, right)
+def __php_try(op, left, right)
+    left.public_send(op, right)
 rescue StandardError
-    0
+    __php_op(op, left, right)
 end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
@@ -47,32 +50,61 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-puts("b")
-def fact_1(v3 = Float::NAN, *)
-    v23 = nil
-    v6 = nil
-    v23 = ->(v25 = nil, *) do
-        v16 = fact_1(1)
-        v18 = __assert(v16, 720)
-        v22 = (v18 + v25 rescue __js_op(:+, v18, v25))
-        v28 = (v22 < 5 rescue __php_op(:<, v22, 5))
-        if v28
-            v30 = (v23.respond_to?(:call) ? v23.call(v25) : nil)
-        end
-        return v22
-    end
-    v33 = v23.call(2)
-    v5 = ((-0.0) <= v33 rescue __php_op(:<=, (-0.0), v33))
-    if v5
-        v6 = 1
-    else
-        v11 = (v33 - 1 rescue __php_op(:-, v33, 1))
-        v12 = fact_1(v11)
-        v6 = (v3 * v12 rescue __php_op(:*, v3, v12))
-    end
-    return v6
-    puts(v23)
+def __thrown(value)
+    Exception === value || (Class === value && value <= Exception) ? value : SeqThrown.new(value)
 end
-v16 = fact_1(1)
-v18 = __assert(v16, 720)
-puts(2)
+def __caught(error)
+    SeqThrown === error ? error.value : error
+end
+class Base_5
+    def initialize(*)
+    end
+    def self.hello(*)
+        v53 = [1, 9223372036854775807, 30]
+        return v53
+    end
+end
+class Counter_11 < Base_5
+    attr_accessor :n
+    STEP = nil
+    @@log = nil
+    def __fields_11
+        @n = 0
+    end
+    def initialize(v14 = 1, *)
+        __fields_11()
+        v15 = self
+        v16 = (@n = v14)
+    end
+    def bump()
+        v18 = self
+        v20 = (@n = __php_try(:+, @n, ("A" * 65536)))
+        v21 = @n
+        return v21
+    end
+end
+v1 = "world"
+v38 = StandardError.new(9223372036854775807)
+puts(v38)
+v43 = nil
+puts(v43)
+while true
+    redo
+    v62 = __python_try(:^, ("A" * 65536), Counter_11)
+    break unless __js_true(v62)
+    v53 = [1, 9223372036854775807, 30]
+    if __python_true(v53)
+        break
+        break
+        raise("")
+        begin
+            raise(__thrown("n"))
+            redo
+        rescue StandardError, SystemStackError => v83
+            v83 = __caught(v83)
+        end
+        return
+    end
+    v59 = ("A" * 65536)
+    v59 = (v59 + 1 rescue __num(v59) + 1)
+end

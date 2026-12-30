@@ -1,0 +1,103 @@
+{
+  "test": 14396,
+  "campaign": "asan-2h-3",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "e16625b742194d1c"
+    },
+    {
+      "language": "ruby",
+      "id": "ec421856de03f3ce"
+    },
+    {
+      "language": "ruby",
+      "id": "7d0089e56b6f3b17"
+    },
+    {
+      "language": "ruby",
+      "id": "5e21a5fceb0b99c0"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "4:14396",
+  "target": {
+    "id": "e16625b742194d1c",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "ec421856de03f3ce",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "7d0089e56b6f3b17",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "5e21a5fceb0b99c0",
+      "language": "ruby",
+      "source": "ruby/benchmark"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 18,
+          "kind": "MethodCall",
+          "operand": 0,
+          "value": 14,
+          "value_kind": "MethodCall",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 28,
+          "kind": "Literal",
+          "from": "int",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 8,
+          "kind": "Literal",
+          "from": "str",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 33,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 33,
+    "python": 0
+  },
+  "nodes": 33,
+  "in_seed": true
+}

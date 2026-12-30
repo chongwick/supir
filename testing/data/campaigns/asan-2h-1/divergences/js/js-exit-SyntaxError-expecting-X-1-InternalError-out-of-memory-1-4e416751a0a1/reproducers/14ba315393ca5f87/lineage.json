@@ -1,0 +1,131 @@
+{
+  "test": 9802,
+  "campaign": "asan-2h-1",
+  "generation": 2,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "78f2b6b754adc20a"
+    },
+    {
+      "language": "js",
+      "id": "4a4683fe5805047b"
+    },
+    {
+      "language": "js",
+      "id": "b5a28d36d382e1ce"
+    },
+    {
+      "language": "js",
+      "id": "3c7fed894ee88068"
+    },
+    {
+      "language": "js",
+      "id": "31c3ff2898310b84"
+    },
+    {
+      "language": "js",
+      "id": "621fefbd4fb4141d"
+    },
+    {
+      "language": "js",
+      "id": "cb8d7fad64e231b5"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "2:9802",
+  "target": {
+    "id": "queue:3708",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "31c3ff2898310b84",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "621fefbd4fb4141d",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "cb8d7fad64e231b5",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 48,
+          "kind": "Assign",
+          "operand": 0,
+          "value": 2,
+          "value_kind": "Closure",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 220,
+          "kind": "If",
+          "value": 10,
+          "rewired": 0,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 56,
+          "kind": "New",
+          "operand": 0,
+          "value": 3,
+          "value_kind": "BinaryOp",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "js"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 1,
+          "kind": "Func",
+          "index": 0,
+          "construct": 44,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 141,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 141,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 141,
+  "in_seed": false
+}

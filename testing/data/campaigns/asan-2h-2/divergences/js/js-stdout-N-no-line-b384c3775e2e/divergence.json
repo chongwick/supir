@@ -1,0 +1,19 @@
+{
+  "kind": "stdout",
+  "signature": "js:stdout:N <> no line",
+  "summary": "stdout: '0' against 'no line'",
+  "reproduced": "4 of 4",
+  "language": "js",
+  "reference": "default",
+  "mode": "smallstack",
+  "deviating_modes": [
+    "smallstack"
+  ],
+  "root_seed": "9b7742341a757592",
+  "in_seed": false,
+  "status": {
+    "default": "InternalError: stack overflow",
+    "lowmem": "InternalError: stack overflow",
+    "smallstack": "InternalError: stack overflow"
+  }
+}

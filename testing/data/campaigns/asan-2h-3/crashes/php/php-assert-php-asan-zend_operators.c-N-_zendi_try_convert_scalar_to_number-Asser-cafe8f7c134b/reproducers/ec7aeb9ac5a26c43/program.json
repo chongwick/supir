@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Class",
+      "nid": 1,
+      "origin": "php",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "abstract": false,
+        "final": false,
+        "interfaces": [],
+        "name": "C",
+        "parent": null,
+        "props": []
+      }
+    },
+    {
+      "kind": "Method",
+      "nid": 2,
+      "origin": "php",
+      "var": 2,
+      "operands": [],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "abstract": false,
+        "async": false,
+        "generator": false,
+        "name": "errorHandle",
+        "role": "method",
+        "static": false,
+        "visibility": "public"
+      }
+    },
+    {
+      "kind": "VarRef",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "name": "self",
+        "scope": "self"
+      }
+    },
+    {
+      "kind": "Unset",
+      "nid": 4,
+      "origin": "php",
+      "var": 4,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "a"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 5,
+      "origin": "php",
+      "var": 5,
+      "operands": [],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "C",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 6,
+      "origin": "php",
+      "var": 6,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "errorHandle"
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 7,
+      "origin": "php",
+      "var": 7,
+      "operands": [
+        1,
+        2
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 8,
+      "origin": "php",
+      "var": 8,
+      "operands": [
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "set_error_handler"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 9,
+      "origin": "php",
+      "var": 9,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": -2147483647
+      }
+    },
+    {
+      "kind": "PropSet",
+      "nid": 10,
+      "origin": "php",
+      "var": 10,
+      "operands": [
+        4,
+        5
+      ],
+      "structural": [],
+      "attrs": {
+        "member": "instance",
+        "name": "a",
+        "op": "add"
+      }
+    },
+    {
+      "kind": "PropGet",
+      "nid": 11,
+      "origin": "php",
+      "var": 11,
+      "operands": [
+        6
+      ],
+      "structural": [],
+      "attrs": {
+        "member": "instance",
+        "name": "a",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 12,
+      "origin": "php",
+      "var": 12,
+      "operands": [
+        7
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    }
+  ],
+  "slots": [
+    3,
+    5,
+    6,
+    7,
+    5,
+    9,
+    5,
+    11
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 1,
+        "items": [
+          {
+            "head": 2,
+            "items": [
+              4
+            ],
+            "isolated": true,
+            "role": "body"
+          }
+        ],
+        "isolated": true,
+        "role": "body"
+      },
+      5,
+      8,
+      10,
+      12
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

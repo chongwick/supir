@@ -1,10 +1,3 @@
-def __php_true(value)
-    case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
-    else true
-    end
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -34,6 +27,11 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
+def __php_try(op, left, right)
+    left.public_send(op, right)
+rescue StandardError
+    __php_op(op, left, right)
+end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
     __math(op, __num(left), __num(right))
@@ -49,70 +47,20 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v1 = Float::NAN
-while true
-    v53 = (0 ** 3)
-    if __php_true(v53)
-        break
-    end
-    v4 = (v1 >> 6 rescue __js_op(:>>, v1, 6))
-    break unless v4
-    v43 = 0
-    v56 = v43
-    v43 = (v43 + 1 rescue __num(v43) + 1)
-    v5 = v56
-    v56 = (v56 + 1 rescue __num(v56) + 1)
-    v6 = 0
-    while true
-        v23 = 0
-        while (v23 < 6 rescue __php_op(:<, v23, 6))
-            puts(v23)
-            v23 = (3 + 2)
-        end
-        v59 = true
-        v20 = v59
-        v59 = (v59 - 1 rescue __num(v59) - 1)
-        v30 = 0
-        v36 = v30
-        v30 = (v30 + 1 rescue __num(v30) + 1)
-        v35 = v36
-        v9 = (v20 < v35 rescue __js_op(:<, v20, v35))
-        break unless v9
-        if __php_true(2)
-            nxt_2 = true
-            break
-        else
-            v46 = (v43 < 4 rescue __js_op(:<, v43, 4))
-            v16 = (v46 > 3 rescue __js_op(:>, v46, 3))
-            if v16
-                brk_2 = true
-                break
-            end
-            while true
-                v33 = (v23 < 10 rescue __js_op(:<, v23, 10))
-                break unless v33
-                v71 = v9.each() do |v64|
-                    v66 = (1 == 2)
-                    if v66
-                        next v5
-                    end
-                    v59 = (v59 + v64)
-                end
-                v29 = 0
-                v29 = (v29 + v71 rescue __js_op(:+, v29, v71))
-            end
-        end
-        v6 = (v6 + 1 rescue __num(v6) + 1)
-    end
-    if brk_2
-        brk_2 = false
-        break
-    end
-    if nxt_2
-        nxt_2 = false
-        next
-    end
-    v20 = v59
-    v59 = (v59 - 1 rescue __num(v59) - 1)
+def inner_16(*)
+    v14 = nil
+    v17 = (v14 + 10 rescue __js_op(:+, v14, 10))
+    v4 = __php_try(:<, method(:inner_16), v17)
+    return v4
 end
-puts(v1, v6)
+v2 = 0
+return
+def late_8(v14 = nil, *v15)
+    v19 = inner_16()
+    return v19
+end
+while method(:late_8)
+    v15 = nil
+    puts(v15)
+    v2 = __php_try(:+, method(:inner_16), v2)
+end

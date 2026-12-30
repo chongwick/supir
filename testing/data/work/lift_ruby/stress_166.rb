@@ -1,9 +1,5 @@
-def __js_true(value)
-    case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
-    else true
-    end
+def __ushr(left, right)
+    (__to_i(left) & 0xffffffff) >> (__to_i(right) & 31)
 end
 def __num(value)
     case value
@@ -15,48 +11,80 @@ def __num(value)
     else 0
     end
 end
-v92 = nil
-v1 = 0
-Object.define_method(:f_2) do |*|
-    v3 = ->(*) do
-        while __js_true(4)
-            v80 = (0 > 3)
-            if v80
-                return
-            end
-            v70 = 0
-            v70 = (v70 + 1 rescue __num(v70) + 1)
-        end
-        return v1
-        return
+def __math(op, left, right)
+    if %i[& | ^ << >>].include?(op)
+        left = __to_i(left)
+        right = __to_i(right)
+        right &= 31 if op == :<< || op == :>>
     end
-    v1 = 5
-    v6 = v3.call()
-    return v6
+    left.public_send(op, right)
 end
-v8 = f_2()
-v91 = nil
-puts(v91, 0)
-v85 = nil
-puts(v85)
-if __js_true(2)
-    while (v92 = 2)
-        begin
-            v11 = 0
-            v11 += 1
-            v18 = (0 < Float::INFINITY)
-            if v18
-                v21 = StandardError.new("again")
-                raise(v21)
-            end
-        rescue StandardError => v24
-            retry
-        end
-        if (-9223372036854775808)
-            redo
-        end
-        v11 = 0
-        v11 -= 1
+def __php_try(op, left, right)
+    left.public_send(op, right)
+rescue StandardError
+    __php_op(op, left, right)
+end
+def __php_op(op, left, right)
+    return right.merge(left) if op == :+ && Hash === left && Hash === right
+    __math(op, __num(left), __num(right))
+rescue ZeroDivisionError
+    raise
+rescue StandardError
+    0
+end
+def __to_i(value)
+    case value
+    when true then 1
+    when Float then value.finite? ? value.to_i : 0
+    else value.respond_to?(:to_i) ? value.to_i : 0
     end
-    return
+end
+v3 = nil
+v43 = nil
+v40 = nil
+while (v43 = __ushr((v40 = 0), (@n = (@n + 2 rescue __php_op(:+, @n, 2)))))
+    if 3
+        redo
+    end
+    v40 += 1
+end
+class Base_8
+    def initialize(*)
+    end
+    def self.hello(*)
+        puts(1)
+        v34 = nil
+        return v34
+    end
+end
+class Counter_14 < Base_8
+    attr_accessor :n
+    STEP = "again"
+    @@log = nil
+    def __fields_14
+        @n = Float::EPSILON
+    end
+    def initialize(*)
+        __fields_14()
+        super
+    end
+end
+begin
+    v43 += 1
+    v53 = nil
+    v2 = (v53 + "hi")
+    puts(v2)
+    v7 = nil
+    if v7
+        v2 = 0
+        while __php_try(:>, 8, (v3 = 6))
+            while true
+            break
+            break
+            end
+            v2 = (v53 + "hi")
+        end
+        raise("again")
+    end
+rescue StandardError => v64
 end

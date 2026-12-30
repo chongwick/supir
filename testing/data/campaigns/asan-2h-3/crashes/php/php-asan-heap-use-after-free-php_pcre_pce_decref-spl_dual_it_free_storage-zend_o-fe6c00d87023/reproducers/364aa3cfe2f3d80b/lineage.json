@@ -1,0 +1,128 @@
+{
+  "test": 4471,
+  "campaign": "asan-2h-3",
+  "generation": 1,
+  "origin_mix": "php+python+ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "6575ac5bbfa44e3c"
+    },
+    {
+      "language": "php",
+      "id": "6e23380f3283d967"
+    },
+    {
+      "language": "js",
+      "id": "1fc26d668f27c461"
+    },
+    {
+      "language": "ruby",
+      "id": "980b9dcce77d74cb"
+    },
+    {
+      "language": "python",
+      "id": "ec2cb7d58137dbe1"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "4:4471",
+  "target": {
+    "id": "6575ac5bbfa44e3c",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "6e23380f3283d967",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "1fc26d668f27c461",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "980b9dcce77d74cb",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "ec2cb7d58137dbe1",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 16,
+          "kind": "Opaque",
+          "operand": 0,
+          "value": 62,
+          "value_kind": "Ternary",
+          "guards": 0
+        },
+        "donor_index": 3,
+        "donor_origin": "python"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 1,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Class",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 75,
+          "kind": "Call",
+          "operand": 0,
+          "value": 5,
+          "value_kind": "New",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      },
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 161,
+          "kind": "Class",
+          "body_of": 1,
+          "rewired": 0,
+          "body_of_kind": "Class",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 9,
+      "js": 0,
+      "ruby": 73,
+      "python": 6
+    }
+  },
+  "origins": {
+    "php": 9,
+    "js": 0,
+    "ruby": 73,
+    "python": 6
+  },
+  "nodes": 88,
+  "in_seed": false
+}

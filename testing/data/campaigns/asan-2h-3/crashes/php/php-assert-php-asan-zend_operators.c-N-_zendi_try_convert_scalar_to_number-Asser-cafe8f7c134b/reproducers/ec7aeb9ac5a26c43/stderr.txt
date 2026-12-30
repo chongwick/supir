@@ -1,0 +1,1 @@
+php-asan: /tmp/build/Zend/zend_operators.c:312: _zendi_try_convert_scalar_to_number: Assertion `0' failed.

@@ -1,0 +1,18 @@
+{
+  "kind": "divergence",
+  "signature": "php:stdout:ta in SCRIPT on line N <> eqfuzz-work/WORK/program.php on line N",
+  "summary": "stdout: 'ta in SCRIPT on line 145' against 'eqfuzz-work/WORK/program.php on line 145'",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "0 of 4",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "error",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 1.7131597090010473,
+  "size": 23946,
+  "count": 1,
+  "distinct": 1
+}

@@ -41,47 +41,38 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v3 = nil
-v1 = 0
-Object.define_method(:f_2) do |*|
-    v1 = 5
-    v6 = v3.call()
-    return v6
+def gen_35(*)
+    v37 = nil
+    v39 = nil
+    v42 = nil
 end
-return
-return
+v1 = 0
+puts(v1)
+v3 = 0
 while true
-    puts("none")
-    v23 = nil
-    v32 = (2 < v23 rescue __js_op(:<, 2, v23))
-    break unless v32
-    break
-    v29 = 0
-    v34 = (v29 == v1)
-    if v34
-        v8 = f_2()
-        if __js_true(v8)
-            while true
-                puts("a")
-                v15 = nil
-                v27 = (0 * v15)
-                break unless __js_true(v27)
-                v24 = 0
-                v24 = (v24 + 1 rescue __num(v24) + 1)
-                v24 = (v24 + 1 rescue __num(v24) + 1)
-            end
-            break
-        end
-        next
+    next
+    redo
+    v22 = 4
+    puts(v22, 2)
+    v34 = nil
+    v43 = gen_35()
+    v5 = (v34 < v43 rescue __js_op(:<, v34, v43))
+    break unless v5
+    while true
+    v45 = nil
+    if __js_true(v45)
+        break
     end
+    brk_2 = true
+    break
+    v1 = (v1 + v3 rescue __js_op(:+, v1, v3))
+    break
+    end
+    if brk_2
+        brk_2 = false
+        break
+    end
+    v22 = 4
+    v29 = (-5)
     v29 = (v29 + 1 rescue __num(v29) + 1)
 end
-puts("a")
-v15 = nil
-puts("none")
-v23 = nil
-v3 = ->(*) do
-    return v1
-end
-v8 = f_2()
-puts(v1)

@@ -34,43 +34,28 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
-}
-function fact_1(v3 = 5) {
-    var v6 = null;
-    return v6;
-}
-var v16 = fact_1(6);
-var v18 = __assert(v16, 720);
-var v3 = null;
-var v11 = (v3 - 1);
-var v12 = fact_1(v11);
-var v6 = (v3 * v12);
-var v20 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-console.log(v20);
-__L23: while (true) {
-    var v27 = 0;
-    var v40 = (v27++);
-    if (!v40) {
+var v4 = [10, 20, []];
+var v29 = 1;
+var v30 = v29;
+var v9 = [1, 2, v30, 3];
+var v10 = 0;
+console.log(v29);
+while (true) {
+    console.log(v29, v30);
+    var v34 = null;
+    var v13 = (v34 < 5);
+    if (!v13) {
         break;
     }
-    var v22 = 0;
-    var v26 = (v22++);
-    while ((v27 < 4)) {
-        var v37 = (v22 > v3);
-        if (v37) {
-            break __L23;
-        }
-        if (v37) {
-            continue __L23;
-        }
-        var v5 = (v3 <= 1);
-        if (v5) {
-            v6 = 1;
-        }
+    var v15 = (v10 == 2);
+    if (v15) {
+        break;
+        v29 = 1;
+        v29 += 4;
+        v29 = "now a string";
     }
-    var v41 = (v22++);
+    v9 = (v10++);
 }
-v22 = 0;
-console.log(v22, v27);
+console.log(1);
+console.log(v29);
+console.log(v9, v10);

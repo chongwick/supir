@@ -1,0 +1,5862 @@
+{
+ "meta": {
+  "run": "wave3-4lang",
+  "seed": 1,
+  "timeout": 5.0,
+  "modes": [
+   "default"
+  ],
+  "arms": [
+   "pooled",
+   "native:php",
+   "native:js",
+   "native:ruby",
+   "native:python",
+   "seed"
+  ],
+  "jobs": 6,
+  "corpus": {
+   "php": 9208,
+   "js": 25884,
+   "ruby": 10806,
+   "python": 224
+  },
+  "weights": {
+   "ruby/spec": 0.2,
+   "js/webkit": 0.4
+  },
+  "lost": [],
+  "seconds": 29.9
+ },
+ "arms": [
+  {
+   "arm": "pooled",
+   "target": "php",
+   "mode": "default",
+   "candidates": 240,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 240,
+   "syntax_valid": 240,
+   "syntax_valid_percent": 100.0,
+   "runs": 240,
+   "status": {
+    "ok": 167,
+    "error": 71,
+    "timeout": 2,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 69.6,
+    "error": 29.6,
+    "timeout": 0.8,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 5.8,
+   "error_classes": 44,
+   "median_bytes": 5295.0
+  },
+  {
+   "arm": "pooled",
+   "target": "js",
+   "mode": "default",
+   "candidates": 240,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 240,
+   "syntax_valid": 240,
+   "syntax_valid_percent": 100.0,
+   "runs": 240,
+   "status": {
+    "ok": 201,
+    "error": 39,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 83.8,
+    "error": 16.2,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 4.7,
+   "error_classes": 24,
+   "median_bytes": 2121.5
+  },
+  {
+   "arm": "pooled",
+   "target": "ruby",
+   "mode": "default",
+   "candidates": 240,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 240,
+   "syntax_valid": 240,
+   "syntax_valid_percent": 100.0,
+   "runs": 240,
+   "status": {
+    "ok": 172,
+    "error": 68,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 71.7,
+    "error": 28.3,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 5.7,
+   "error_classes": 28,
+   "median_bytes": 3685.0
+  },
+  {
+   "arm": "pooled",
+   "target": "python",
+   "mode": "default",
+   "candidates": 240,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 1,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 239,
+   "syntax_valid": 236,
+   "syntax_valid_percent": 98.7,
+   "runs": 236,
+   "status": {
+    "ok": 80,
+    "error": 156,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 33.9,
+    "error": 66.1,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.0,
+   "error_classes": 30,
+   "median_bytes": 664
+  },
+  {
+   "arm": "native:php",
+   "target": "php",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 60,
+   "syntax_valid": 60,
+   "syntax_valid_percent": 100.0,
+   "runs": 60,
+   "status": {
+    "ok": 40,
+    "error": 19,
+    "timeout": 1,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 66.7,
+    "error": 31.7,
+    "timeout": 1.7,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 11.9,
+   "error_classes": 16,
+   "median_bytes": 4960.5
+  },
+  {
+   "arm": "native:php",
+   "target": "js",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 60,
+   "syntax_valid": 60,
+   "syntax_valid_percent": 100.0,
+   "runs": 60,
+   "status": {
+    "ok": 57,
+    "error": 3,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 95.0,
+    "error": 5.0,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 5.5,
+   "error_classes": 3,
+   "median_bytes": 1962.5
+  },
+  {
+   "arm": "native:php",
+   "target": "ruby",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 60,
+   "syntax_valid": 60,
+   "syntax_valid_percent": 100.0,
+   "runs": 60,
+   "status": {
+    "ok": 57,
+    "error": 3,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 95.0,
+    "error": 5.0,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 5.5,
+   "error_classes": 3,
+   "median_bytes": 4537.0
+  },
+  {
+   "arm": "native:php",
+   "target": "python",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 60,
+   "syntax_valid": 60,
+   "syntax_valid_percent": 100.0,
+   "runs": 60,
+   "status": {
+    "ok": 42,
+    "error": 18,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 70.0,
+    "error": 30.0,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 11.6,
+   "error_classes": 11,
+   "median_bytes": 332.5
+  },
+  {
+   "arm": "native:js",
+   "target": "php",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 60,
+   "syntax_valid": 60,
+   "syntax_valid_percent": 100.0,
+   "runs": 60,
+   "status": {
+    "ok": 40,
+    "error": 20,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 66.7,
+    "error": 33.3,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 11.9,
+   "error_classes": 18,
+   "median_bytes": 5175.0
+  },
+  {
+   "arm": "native:js",
+   "target": "js",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 60,
+   "syntax_valid": 60,
+   "syntax_valid_percent": 100.0,
+   "runs": 60,
+   "status": {
+    "ok": 36,
+    "error": 24,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 60.0,
+    "error": 40.0,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 12.4,
+   "error_classes": 11,
+   "median_bytes": 1913.0
+  },
+  {
+   "arm": "native:js",
+   "target": "ruby",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 60,
+   "syntax_valid": 60,
+   "syntax_valid_percent": 100.0,
+   "runs": 60,
+   "status": {
+    "ok": 51,
+    "error": 9,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 85.0,
+    "error": 15.0,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 9.0,
+   "error_classes": 8,
+   "median_bytes": 5292.5
+  },
+  {
+   "arm": "native:js",
+   "target": "python",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 60,
+   "syntax_valid": 55,
+   "syntax_valid_percent": 91.7,
+   "runs": 55,
+   "status": {
+    "ok": 20,
+    "error": 35,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 36.4,
+    "error": 63.6,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 12.7,
+   "error_classes": 21,
+   "median_bytes": 766.0
+  },
+  {
+   "arm": "native:ruby",
+   "target": "php",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 60,
+   "syntax_valid": 60,
+   "syntax_valid_percent": 100.0,
+   "runs": 60,
+   "status": {
+    "ok": 38,
+    "error": 22,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 63.3,
+    "error": 36.7,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 12.2,
+   "error_classes": 9,
+   "median_bytes": 4934.0
+  },
+  {
+   "arm": "native:ruby",
+   "target": "js",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 60,
+   "syntax_valid": 60,
+   "syntax_valid_percent": 100.0,
+   "runs": 60,
+   "status": {
+    "ok": 55,
+    "error": 4,
+    "timeout": 1,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 91.7,
+    "error": 6.7,
+    "timeout": 1.7,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 7.0,
+   "error_classes": 4,
+   "median_bytes": 1765.0
+  },
+  {
+   "arm": "native:ruby",
+   "target": "ruby",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 60,
+   "syntax_valid": 60,
+   "syntax_valid_percent": 100.0,
+   "runs": 60,
+   "status": {
+    "ok": 29,
+    "error": 31,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 48.3,
+    "error": 51.7,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 12.6,
+   "error_classes": 9,
+   "median_bytes": 570.5
+  },
+  {
+   "arm": "native:ruby",
+   "target": "python",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 2,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 58,
+   "syntax_valid": 58,
+   "syntax_valid_percent": 100.0,
+   "runs": 58,
+   "status": {
+    "ok": 39,
+    "error": 19,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 67.2,
+    "error": 32.8,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 12.1,
+   "error_classes": 11,
+   "median_bytes": 378.5
+  },
+  {
+   "arm": "native:python",
+   "target": "php",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 60,
+   "syntax_valid": 60,
+   "syntax_valid_percent": 100.0,
+   "runs": 60,
+   "status": {
+    "ok": 52,
+    "error": 8,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 86.7,
+    "error": 13.3,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 8.6,
+   "error_classes": 4,
+   "median_bytes": 6393.0
+  },
+  {
+   "arm": "native:python",
+   "target": "js",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 60,
+   "syntax_valid": 60,
+   "syntax_valid_percent": 100.0,
+   "runs": 60,
+   "status": {
+    "ok": 56,
+    "error": 4,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 93.3,
+    "error": 6.7,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.3,
+   "error_classes": 2,
+   "median_bytes": 3580.5
+  },
+  {
+   "arm": "native:python",
+   "target": "ruby",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 60,
+   "syntax_valid": 60,
+   "syntax_valid_percent": 100.0,
+   "runs": 60,
+   "status": {
+    "ok": 48,
+    "error": 12,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 80.0,
+    "error": 20.0,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 10.1,
+   "error_classes": 2,
+   "median_bytes": 3951.5
+  },
+  {
+   "arm": "native:python",
+   "target": "python",
+   "mode": "default",
+   "candidates": 60,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 60,
+   "syntax_valid": 60,
+   "syntax_valid_percent": 100.0,
+   "runs": 60,
+   "status": {
+    "ok": 4,
+    "error": 56,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 6.7,
+    "error": 93.3,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.3,
+   "error_classes": 3,
+   "median_bytes": 2330.0
+  },
+  {
+   "arm": "seed",
+   "target": "php",
+   "mode": "default",
+   "candidates": 160,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 160,
+   "syntax_valid": 160,
+   "syntax_valid_percent": 100.0,
+   "runs": 160,
+   "status": {
+    "ok": 127,
+    "error": 33,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 79.4,
+    "error": 20.6,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.3,
+   "error_classes": 25,
+   "median_bytes": 5014.5
+  },
+  {
+   "arm": "seed",
+   "target": "js",
+   "mode": "default",
+   "candidates": 160,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 160,
+   "syntax_valid": 160,
+   "syntax_valid_percent": 100.0,
+   "runs": 160,
+   "status": {
+    "ok": 149,
+    "error": 10,
+    "timeout": 1,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 93.1,
+    "error": 6.2,
+    "timeout": 0.6,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 3.9,
+   "error_classes": 8,
+   "median_bytes": 1907.5
+  },
+  {
+   "arm": "seed",
+   "target": "ruby",
+   "mode": "default",
+   "candidates": 160,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 160,
+   "syntax_valid": 160,
+   "syntax_valid_percent": 100.0,
+   "runs": 160,
+   "status": {
+    "ok": 141,
+    "error": 17,
+    "timeout": 2,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 88.1,
+    "error": 10.6,
+    "timeout": 1.2,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 5.0,
+   "error_classes": 8,
+   "median_bytes": 3295.0
+  },
+  {
+   "arm": "seed",
+   "target": "python",
+   "mode": "default",
+   "candidates": 160,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 160,
+   "syntax_valid": 160,
+   "syntax_valid_percent": 100.0,
+   "runs": 160,
+   "status": {
+    "ok": 69,
+    "error": 91,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 43.1,
+    "error": 56.9,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 7.7,
+   "error_classes": 22,
+   "median_bytes": 487.5
+  }
+ ],
+ "origin_mix": [
+  {
+   "group": "single origin",
+   "target": "php",
+   "candidates": 83,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 83,
+   "syntax_valid": 83,
+   "syntax_valid_percent": 100.0,
+   "runs": 83,
+   "status": {
+    "ok": 61,
+    "error": 22,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 73.5,
+    "error": 26.5,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 9.5,
+   "error_classes": 18,
+   "median_bytes": 4961
+  },
+  {
+   "group": "single origin",
+   "target": "js",
+   "candidates": 83,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 83,
+   "syntax_valid": 83,
+   "syntax_valid_percent": 100.0,
+   "runs": 83,
+   "status": {
+    "ok": 75,
+    "error": 8,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 90.4,
+    "error": 9.6,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 6.3,
+   "error_classes": 6,
+   "median_bytes": 1906
+  },
+  {
+   "group": "single origin",
+   "target": "ruby",
+   "candidates": 83,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 83,
+   "syntax_valid": 83,
+   "syntax_valid_percent": 100.0,
+   "runs": 83,
+   "status": {
+    "ok": 68,
+    "error": 15,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 81.9,
+    "error": 18.1,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 8.3,
+   "error_classes": 7,
+   "median_bytes": 1921
+  },
+  {
+   "group": "single origin",
+   "target": "python",
+   "candidates": 83,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 83,
+   "syntax_valid": 82,
+   "syntax_valid_percent": 98.8,
+   "runs": 82,
+   "status": {
+    "ok": 33,
+    "error": 49,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 40.2,
+    "error": 59.8,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 10.6,
+   "error_classes": 14,
+   "median_bytes": 507
+  },
+  {
+   "group": "two origins",
+   "target": "php",
+   "candidates": 118,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 118,
+   "syntax_valid": 118,
+   "syntax_valid_percent": 100.0,
+   "runs": 118,
+   "status": {
+    "ok": 78,
+    "error": 38,
+    "timeout": 2,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 66.1,
+    "error": 32.2,
+    "timeout": 1.7,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 8.5,
+   "error_classes": 27,
+   "median_bytes": 5391.0
+  },
+  {
+   "group": "two origins",
+   "target": "js",
+   "candidates": 118,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 118,
+   "syntax_valid": 118,
+   "syntax_valid_percent": 100.0,
+   "runs": 118,
+   "status": {
+    "ok": 93,
+    "error": 25,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 78.8,
+    "error": 21.2,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 7.4,
+   "error_classes": 18,
+   "median_bytes": 2186.0
+  },
+  {
+   "group": "two origins",
+   "target": "ruby",
+   "candidates": 118,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 118,
+   "syntax_valid": 118,
+   "syntax_valid_percent": 100.0,
+   "runs": 118,
+   "status": {
+    "ok": 77,
+    "error": 41,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 65.3,
+    "error": 34.7,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 8.6,
+   "error_classes": 19,
+   "median_bytes": 4087.0
+  },
+  {
+   "group": "two origins",
+   "target": "python",
+   "candidates": 118,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 1,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 117,
+   "syntax_valid": 115,
+   "syntax_valid_percent": 98.3,
+   "runs": 115,
+   "status": {
+    "ok": 36,
+    "error": 79,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 31.3,
+    "error": 68.7,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 8.5,
+   "error_classes": 22,
+   "median_bytes": 742
+  },
+  {
+   "group": "three origins",
+   "target": "php",
+   "candidates": 35,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 35,
+   "syntax_valid": 35,
+   "syntax_valid_percent": 100.0,
+   "runs": 35,
+   "status": {
+    "ok": 24,
+    "error": 11,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 68.6,
+    "error": 31.4,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 15.4,
+   "error_classes": 10,
+   "median_bytes": 5455
+  },
+  {
+   "group": "three origins",
+   "target": "js",
+   "candidates": 35,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 35,
+   "syntax_valid": 35,
+   "syntax_valid_percent": 100.0,
+   "runs": 35,
+   "status": {
+    "ok": 29,
+    "error": 6,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 82.9,
+    "error": 17.1,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 12.5,
+   "error_classes": 6,
+   "median_bytes": 2479
+  },
+  {
+   "group": "three origins",
+   "target": "ruby",
+   "candidates": 35,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 35,
+   "syntax_valid": 35,
+   "syntax_valid_percent": 100.0,
+   "runs": 35,
+   "status": {
+    "ok": 24,
+    "error": 11,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 68.6,
+    "error": 31.4,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 15.4,
+   "error_classes": 7,
+   "median_bytes": 5882
+  },
+  {
+   "group": "three origins",
+   "target": "python",
+   "candidates": 35,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 35,
+   "syntax_valid": 35,
+   "syntax_valid_percent": 100.0,
+   "runs": 35,
+   "status": {
+    "ok": 8,
+    "error": 27,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 22.9,
+    "error": 77.1,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 13.9,
+   "error_classes": 12,
+   "median_bytes": 883
+  },
+  {
+   "group": "four origins",
+   "target": "php",
+   "candidates": 4,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 4,
+   "syntax_valid": 4,
+   "syntax_valid_percent": 100.0,
+   "runs": 4,
+   "status": {
+    "ok": 4,
+    "error": 0,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 100.0,
+    "error": 0.0,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 0.0,
+   "error_classes": 0,
+   "median_bytes": 5212.0
+  },
+  {
+   "group": "four origins",
+   "target": "js",
+   "candidates": 4,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 4,
+   "syntax_valid": 4,
+   "syntax_valid_percent": 100.0,
+   "runs": 4,
+   "status": {
+    "ok": 4,
+    "error": 0,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 100.0,
+    "error": 0.0,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 0.0,
+   "error_classes": 0,
+   "median_bytes": 1880.0
+  },
+  {
+   "group": "four origins",
+   "target": "ruby",
+   "candidates": 4,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 4,
+   "syntax_valid": 4,
+   "syntax_valid_percent": 100.0,
+   "runs": 4,
+   "status": {
+    "ok": 3,
+    "error": 1,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 75.0,
+    "error": 25.0,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 42.4,
+   "error_classes": 1,
+   "median_bytes": 1407.5
+  },
+  {
+   "group": "four origins",
+   "target": "python",
+   "candidates": 4,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 4,
+   "syntax_valid": 4,
+   "syntax_valid_percent": 100.0,
+   "runs": 4,
+   "status": {
+    "ok": 3,
+    "error": 1,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 75.0,
+    "error": 25.0,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 42.4,
+   "error_classes": 1,
+   "median_bytes": 773.5
+  }
+ ],
+ "program_language": [
+  {
+   "group": "php",
+   "target": "php",
+   "candidates": 58,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 58,
+   "syntax_valid": 58,
+   "syntax_valid_percent": 100.0,
+   "runs": 58,
+   "status": {
+    "ok": 37,
+    "error": 21,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 63.8,
+    "error": 36.2,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 12.4,
+   "error_classes": 18,
+   "median_bytes": 4974.0
+  },
+  {
+   "group": "php",
+   "target": "js",
+   "candidates": 58,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 58,
+   "syntax_valid": 58,
+   "syntax_valid_percent": 100.0,
+   "runs": 58,
+   "status": {
+    "ok": 53,
+    "error": 5,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 91.4,
+    "error": 8.6,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 7.2,
+   "error_classes": 5,
+   "median_bytes": 1947.5
+  },
+  {
+   "group": "php",
+   "target": "ruby",
+   "candidates": 58,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 58,
+   "syntax_valid": 58,
+   "syntax_valid_percent": 100.0,
+   "runs": 58,
+   "status": {
+    "ok": 51,
+    "error": 7,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 87.9,
+    "error": 12.1,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 8.4,
+   "error_classes": 6,
+   "median_bytes": 4345.0
+  },
+  {
+   "group": "php",
+   "target": "python",
+   "candidates": 58,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 58,
+   "syntax_valid": 57,
+   "syntax_valid_percent": 98.3,
+   "runs": 57,
+   "status": {
+    "ok": 30,
+    "error": 27,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 52.6,
+    "error": 47.4,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 13.0,
+   "error_classes": 14,
+   "median_bytes": 382.0
+  },
+  {
+   "group": "js",
+   "target": "php",
+   "candidates": 54,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 54,
+   "syntax_valid": 54,
+   "syntax_valid_percent": 100.0,
+   "runs": 54,
+   "status": {
+    "ok": 30,
+    "error": 24,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 55.6,
+    "error": 44.4,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 13.3,
+   "error_classes": 22,
+   "median_bytes": 5508.0
+  },
+  {
+   "group": "js",
+   "target": "js",
+   "candidates": 54,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 54,
+   "syntax_valid": 54,
+   "syntax_valid_percent": 100.0,
+   "runs": 54,
+   "status": {
+    "ok": 34,
+    "error": 20,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 63.0,
+    "error": 37.0,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 12.9,
+   "error_classes": 13,
+   "median_bytes": 2075.5
+  },
+  {
+   "group": "js",
+   "target": "ruby",
+   "candidates": 54,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 54,
+   "syntax_valid": 54,
+   "syntax_valid_percent": 100.0,
+   "runs": 54,
+   "status": {
+    "ok": 41,
+    "error": 13,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 75.9,
+    "error": 24.1,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 11.4,
+   "error_classes": 12,
+   "median_bytes": 5916.0
+  },
+  {
+   "group": "js",
+   "target": "python",
+   "candidates": 54,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 54,
+   "syntax_valid": 53,
+   "syntax_valid_percent": 98.1,
+   "runs": 53,
+   "status": {
+    "ok": 14,
+    "error": 39,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 26.4,
+    "error": 73.6,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 11.9,
+   "error_classes": 14,
+   "median_bytes": 901.0
+  },
+  {
+   "group": "ruby",
+   "target": "php",
+   "candidates": 50,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 50,
+   "syntax_valid": 50,
+   "syntax_valid_percent": 100.0,
+   "runs": 50,
+   "status": {
+    "ok": 36,
+    "error": 12,
+    "timeout": 2,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 72.0,
+    "error": 24.0,
+    "timeout": 4.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 12.4,
+   "error_classes": 10,
+   "median_bytes": 4988.0
+  },
+  {
+   "group": "ruby",
+   "target": "js",
+   "candidates": 50,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 50,
+   "syntax_valid": 50,
+   "syntax_valid_percent": 100.0,
+   "runs": 50,
+   "status": {
+    "ok": 42,
+    "error": 8,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 84.0,
+    "error": 16.0,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 10.2,
+   "error_classes": 8,
+   "median_bytes": 1832.5
+  },
+  {
+   "group": "ruby",
+   "target": "ruby",
+   "candidates": 50,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 50,
+   "syntax_valid": 50,
+   "syntax_valid_percent": 100.0,
+   "runs": 50,
+   "status": {
+    "ok": 28,
+    "error": 22,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 56.0,
+    "error": 44.0,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 13.8,
+   "error_classes": 12,
+   "median_bytes": 686.5
+  },
+  {
+   "group": "ruby",
+   "target": "python",
+   "candidates": 50,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 1,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 49,
+   "syntax_valid": 49,
+   "syntax_valid_percent": 100.0,
+   "runs": 49,
+   "status": {
+    "ok": 27,
+    "error": 22,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 55.1,
+    "error": 44.9,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 13.9,
+   "error_classes": 13,
+   "median_bytes": 460
+  },
+  {
+   "group": "python",
+   "target": "php",
+   "candidates": 78,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 78,
+   "syntax_valid": 78,
+   "syntax_valid_percent": 100.0,
+   "runs": 78,
+   "status": {
+    "ok": 64,
+    "error": 14,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 82.1,
+    "error": 17.9,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 8.5,
+   "error_classes": 10,
+   "median_bytes": 6252.5
+  },
+  {
+   "group": "python",
+   "target": "js",
+   "candidates": 78,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 78,
+   "syntax_valid": 78,
+   "syntax_valid_percent": 100.0,
+   "runs": 78,
+   "status": {
+    "ok": 72,
+    "error": 6,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 92.3,
+    "error": 7.7,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 5.9,
+   "error_classes": 4,
+   "median_bytes": 3162.0
+  },
+  {
+   "group": "python",
+   "target": "ruby",
+   "candidates": 78,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 78,
+   "syntax_valid": 78,
+   "syntax_valid_percent": 100.0,
+   "runs": 78,
+   "status": {
+    "ok": 52,
+    "error": 26,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 66.7,
+    "error": 33.3,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 10.5,
+   "error_classes": 3,
+   "median_bytes": 4523.0
+  },
+  {
+   "group": "python",
+   "target": "python",
+   "candidates": 78,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 78,
+   "syntax_valid": 77,
+   "syntax_valid_percent": 98.7,
+   "runs": 77,
+   "status": {
+    "ok": 9,
+    "error": 68,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 11.7,
+    "error": 88.3,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 7.2,
+   "error_classes": 7,
+   "median_bytes": 2200.0
+  }
+ ],
+ "ablation": [
+  {
+   "target": "php",
+   "sample": 60,
+   "pooled": {
+    "candidates": 240,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 240,
+    "syntax_valid": 240,
+    "syntax_valid_percent": 100.0,
+    "runs": 240,
+    "status": {
+     "ok": 167,
+     "error": 71,
+     "timeout": 2,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 69.6,
+     "error": 29.6,
+     "timeout": 0.8,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 5.8,
+    "error_classes": 44,
+    "median_bytes": 5295.0,
+    "classes_in_sample": 11
+   },
+   "pooled_same_target": {
+    "candidates": 58,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 58,
+    "syntax_valid": 58,
+    "syntax_valid_percent": 100.0,
+    "runs": 58,
+    "status": {
+     "ok": 37,
+     "error": 21,
+     "timeout": 0,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 63.8,
+     "error": 36.2,
+     "timeout": 0.0,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 12.4,
+    "error_classes": 18,
+    "median_bytes": 4974.0,
+    "classes_in_sample": 18
+   },
+   "native": {
+    "candidates": 60,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 60,
+    "syntax_valid": 60,
+    "syntax_valid_percent": 100.0,
+    "runs": 60,
+    "status": {
+     "ok": 40,
+     "error": 19,
+     "timeout": 1,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 66.7,
+     "error": 31.7,
+     "timeout": 1.7,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 11.9,
+    "error_classes": 16,
+    "median_bytes": 4960.5,
+    "classes_in_sample": 16
+   }
+  },
+  {
+   "target": "js",
+   "sample": 60,
+   "pooled": {
+    "candidates": 240,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 240,
+    "syntax_valid": 240,
+    "syntax_valid_percent": 100.0,
+    "runs": 240,
+    "status": {
+     "ok": 201,
+     "error": 39,
+     "timeout": 0,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 83.8,
+     "error": 16.2,
+     "timeout": 0.0,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 4.7,
+    "error_classes": 24,
+    "median_bytes": 2121.5,
+    "classes_in_sample": 8
+   },
+   "pooled_same_target": {
+    "candidates": 54,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 54,
+    "syntax_valid": 54,
+    "syntax_valid_percent": 100.0,
+    "runs": 54,
+    "status": {
+     "ok": 34,
+     "error": 20,
+     "timeout": 0,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 63.0,
+     "error": 37.0,
+     "timeout": 0.0,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 12.9,
+    "error_classes": 13,
+    "median_bytes": 2075.5,
+    "classes_in_sample": 13
+   },
+   "native": {
+    "candidates": 60,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 60,
+    "syntax_valid": 60,
+    "syntax_valid_percent": 100.0,
+    "runs": 60,
+    "status": {
+     "ok": 36,
+     "error": 24,
+     "timeout": 0,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 60.0,
+     "error": 40.0,
+     "timeout": 0.0,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 12.4,
+    "error_classes": 11,
+    "median_bytes": 1913.0,
+    "classes_in_sample": 11
+   }
+  },
+  {
+   "target": "ruby",
+   "sample": 60,
+   "pooled": {
+    "candidates": 240,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 240,
+    "syntax_valid": 240,
+    "syntax_valid_percent": 100.0,
+    "runs": 240,
+    "status": {
+     "ok": 172,
+     "error": 68,
+     "timeout": 0,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 71.7,
+     "error": 28.3,
+     "timeout": 0.0,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 5.7,
+    "error_classes": 28,
+    "median_bytes": 3685.0,
+    "classes_in_sample": 7
+   },
+   "pooled_same_target": {
+    "candidates": 50,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 50,
+    "syntax_valid": 50,
+    "syntax_valid_percent": 100.0,
+    "runs": 50,
+    "status": {
+     "ok": 28,
+     "error": 22,
+     "timeout": 0,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 56.0,
+     "error": 44.0,
+     "timeout": 0.0,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 13.8,
+    "error_classes": 12,
+    "median_bytes": 686.5,
+    "classes_in_sample": 12
+   },
+   "native": {
+    "candidates": 60,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 60,
+    "syntax_valid": 60,
+    "syntax_valid_percent": 100.0,
+    "runs": 60,
+    "status": {
+     "ok": 29,
+     "error": 31,
+     "timeout": 0,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 48.3,
+     "error": 51.7,
+     "timeout": 0.0,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 12.6,
+    "error_classes": 9,
+    "median_bytes": 570.5,
+    "classes_in_sample": 9
+   }
+  },
+  {
+   "target": "python",
+   "sample": 60,
+   "pooled": {
+    "candidates": 240,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 1,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 239,
+    "syntax_valid": 236,
+    "syntax_valid_percent": 98.7,
+    "runs": 236,
+    "status": {
+     "ok": 80,
+     "error": 156,
+     "timeout": 0,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 33.9,
+     "error": 66.1,
+     "timeout": 0.0,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 6.0,
+    "error_classes": 30,
+    "median_bytes": 664,
+    "classes_in_sample": 12
+   },
+   "pooled_same_target": {
+    "candidates": 78,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 78,
+    "syntax_valid": 77,
+    "syntax_valid_percent": 98.7,
+    "runs": 77,
+    "status": {
+     "ok": 9,
+     "error": 68,
+     "timeout": 0,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 11.7,
+     "error": 88.3,
+     "timeout": 0.0,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 7.2,
+    "error_classes": 7,
+    "median_bytes": 2200.0,
+    "classes_in_sample": 6
+   },
+   "native": {
+    "candidates": 60,
+    "mutate_failures": 0,
+    "load_failures": 0,
+    "prepare_failures": 0,
+    "lift_failures": 0,
+    "other_failures": 0,
+    "lifted": 60,
+    "syntax_valid": 60,
+    "syntax_valid_percent": 100.0,
+    "runs": 60,
+    "status": {
+     "ok": 4,
+     "error": 56,
+     "timeout": 0,
+     "crash": 0,
+     "sanitizer": 0
+    },
+    "status_percent": {
+     "ok": 6.7,
+     "error": 93.3,
+     "timeout": 0.0,
+     "crash": 0.0,
+     "sanitizer": 0.0
+    },
+    "ok_margin": 6.3,
+    "error_classes": 3,
+    "median_bytes": 2330.0,
+    "classes_in_sample": 3
+   }
+  }
+ ],
+ "errors": {
+  "php": {
+   "distinct": 75,
+   "total": 176,
+   "rows": [
+    {
+     "class": "TypeError: Argument type mismatch",
+     "count": 23,
+     "arms": {
+      "native": 11,
+      "pooled": 8,
+      "seed": 4
+     },
+     "details": [
+      [
+       "array_map(): Argument #2 ($array) must be of type array, int given",
+       2
+      ],
+      [
+       "get_class(): Argument #1 ($object) must be of type object, array given",
+       1
+      ],
+      [
+       "round(): Argument #2 ($precision) must be of type int, string given",
+       1
+      ]
+     ],
+     "example": "native:ruby-47"
+    },
+    {
+     "class": "Error: Value of type null is not callable",
+     "count": 10,
+     "arms": {
+      "native": 6,
+      "pooled": 3,
+      "seed": 1
+     },
+     "details": [
+      [
+       "Value of type null is not callable",
+       10
+      ]
+     ],
+     "example": "native:ruby-31"
+    },
+    {
+     "class": "TypeError: Unsupported operand types",
+     "count": 10,
+     "arms": {
+      "native": 6,
+      "pooled": 3,
+      "seed": 1
+     },
+     "details": [
+      [
+       "array << int",
+       1
+      ],
+      [
+       "string >> string",
+       1
+      ],
+      [
+       "int * array",
+       1
+      ]
+     ],
+     "example": "native:php-48"
+    },
+    {
+     "class": "Error: Call to undefined function",
+     "count": 9,
+     "arms": {
+      "native": 4,
+      "pooled": 3,
+      "seed": 2
+     },
+     "details": [
+      [
+       "Callable",
+       2
+      ],
+      [
+       "s",
+       2
+      ],
+      [
+       "y",
+       2
+      ]
+     ],
+     "example": "pooled-150"
+    },
+    {
+     "class": "Error: Call to undefined method",
+     "count": 7,
+     "arms": {
+      "native": 4,
+      "pooled": 2,
+      "seed": 1
+     },
+     "details": [
+      [
+       "ReflectionClass::newLazyGhost",
+       4
+      ],
+      [
+       "C::dup",
+       1
+      ],
+      [
+       "B::undef_method",
+       1
+      ]
+     ],
+     "example": "pooled-187"
+    },
+    {
+     "class": "Error: Value of type bool is not callable",
+     "count": 7,
+     "arms": {
+      "native": 1,
+      "pooled": 4,
+      "seed": 2
+     },
+     "details": [
+      [
+       "Value of type bool is not callable",
+       7
+      ]
+     ],
+     "example": "native:python-10"
+    },
+    {
+     "class": "Error: Call to a member function on string",
+     "count": 5,
+     "arms": {
+      "native": 1,
+      "pooled": 2,
+      "seed": 2
+     },
+     "details": [
+      [
+       "method",
+       2
+      ],
+      [
+       "setFileClass",
+       1
+      ],
+      [
+       "m",
+       1
+      ]
+     ],
+     "example": "native:php-12"
+    },
+    {
+     "class": "Fatal error: Allowed memory size exhausted",
+     "count": 5,
+     "arms": {
+      "native": 3,
+      "pooled": 2
+     },
+     "details": [],
+     "example": "pooled-126"
+    },
+    {
+     "class": "ReflectionException: Class X does not exist",
+     "count": 5,
+     "arms": {
+      "native": 2,
+      "pooled": 3
+     },
+     "details": [
+      [
+       "Class \"9\" does not exist",
+       1
+      ],
+      [
+       "Class \"9223372036854775807\" does not exist",
+       1
+      ],
+      [
+       "Class \"-9223372036854775808\" does not exist",
+       1
+      ]
+     ],
+     "example": "pooled-221"
+    },
+    {
+     "class": "DivisionByZeroError: Modulo by zero",
+     "count": 4,
+     "arms": {
+      "native": 2,
+      "pooled": 2
+     },
+     "details": [
+      [
+       "Modulo by zero",
+       4
+      ]
+     ],
+     "example": "pooled-22"
+    },
+    {
+     "class": "Error: Attempt to assign property on array",
+     "count": 4,
+     "arms": {
+      "native": 1,
+      "pooled": 1,
+      "seed": 2
+     },
+     "details": [
+      [
+       "\"foo\"",
+       1
+      ],
+      [
+       "\"prototype\"",
+       1
+      ],
+      [
+       "\"__proto__\"",
+       1
+      ]
+     ],
+     "example": "seed-37"
+    },
+    {
+     "class": "TypeError: Cannot access offset on string",
+     "count": 4,
+     "arms": {
+      "native": 2,
+      "pooled": 2
+     },
+     "details": [
+      [
+       "string",
+       4
+      ]
+     ],
+     "example": "pooled-68"
+    },
+    {
+     "class": "DivisionByZeroError: Division by zero",
+     "count": 3,
+     "arms": {
+      "native": 1,
+      "seed": 2
+     },
+     "details": [
+      [
+       "Division by zero",
+       3
+      ]
+     ],
+     "example": "native:js-8"
+    },
+    {
+     "class": "Error: Attempt to assign property on null",
+     "count": 3,
+     "arms": {
+      "pooled": 2,
+      "seed": 1
+     },
+     "details": [
+      [
+       "\"v\"",
+       1
+      ],
+      [
+       "\"a\"",
+       1
+      ],
+      [
+       "\"_12_14_16_foo\"",
+       1
+      ]
+     ],
+     "example": "pooled-170"
+    },
+    {
+     "class": "Error: Attempt to assign property on string",
+     "count": 3,
+     "arms": {
+      "pooled": 2,
+      "seed": 1
+     },
+     "details": [
+      [
+       "\"length\"",
+       1
+      ],
+      [
+       "\"report_on_exception\"",
+       1
+      ],
+      [
+       "\"B_classmethod_ref\"",
+       1
+      ]
+     ],
+     "example": "pooled-46"
+    }
+   ]
+  },
+  "js": {
+   "distinct": 38,
+   "total": 86,
+   "rows": [
+    {
+     "class": "ReferenceError: x is not defined",
+     "count": 11,
+     "arms": {
+      "native": 6,
+      "pooled": 4,
+      "seed": 1
+     },
+     "details": [
+      [
+       "Temporal",
+       2
+      ],
+      [
+       "hardness",
+       1
+      ],
+      [
+       "g",
+       1
+      ]
+     ],
+     "example": "pooled-223"
+    },
+    {
+     "class": "TypeError: x is not a function",
+     "count": 11,
+     "arms": {
+      "native": 5,
+      "pooled": 5,
+      "seed": 1
+     },
+     "details": [
+      [
+       "vN",
+       3
+      ],
+      [
+       "null",
+       2
+      ],
+      [
+       "vN.fn",
+       1
+      ]
+     ],
+     "example": "native:js-14"
+    },
+    {
+     "class": "uncaught non-Error value",
+     "count": 10,
+     "arms": {
+      "native": 3,
+      "pooled": 4,
+      "seed": 3
+     },
+     "details": [
+      [
+       "Tests involvin libX11 can SEGFAULT on ASAN/MSAN builds",
+       3
+      ],
+      [
+       "{}",
+       2
+      ],
+      [
+       "3",
+       1
+      ]
+     ],
+     "example": "native:python-17"
+    },
+    {
+     "class": "TypeError: x is not iterable",
+     "count": 6,
+     "arms": {
+      "native": 3,
+      "pooled": 3
+     },
+     "details": [
+      [
+       "object null",
+       2
+      ],
+      [
+       "object",
+       1
+      ],
+      [
+       "iterable",
+       1
+      ]
+     ],
+     "example": "native:js-59"
+    },
+    {
+     "class": "TypeError: Cannot read properties of null",
+     "count": 4,
+     "arms": {
+      "native": 3,
+      "pooled": 1
+     },
+     "details": [
+      [
+       "'constructor'",
+       1
+      ],
+      [
+       "'g'",
+       1
+      ],
+      [
+       "'shift'",
+       1
+      ]
+     ],
+     "example": "native:js-13"
+    },
+    {
+     "class": "TypeError: Class constructor invoked without new",
+     "count": 4,
+     "arms": {
+      "native": 2,
+      "pooled": 1,
+      "seed": 1
+     },
+     "details": [
+      [
+       "Callable",
+       2
+      ],
+      [
+       "C",
+       1
+      ],
+      [
+       "A",
+       1
+      ]
+     ],
+     "example": "native:python-29"
+    },
+    {
+     "class": "TypeError: x is not a constructor",
+     "count": 3,
+     "arms": {
+      "native": 1,
+      "pooled": 2
+     },
+     "details": [
+      [
+       "vN",
+       3
+      ]
+     ],
+     "example": "native:js-57"
+    },
+    {
+     "class": "DOMException: function Object() X could not be cloned.",
+     "count": 2,
+     "arms": {
+      "pooled": 2
+     },
+     "details": [
+      [
+       "function Object() { [native code] } could not be cloned.",
+       2
+      ]
+     ],
+     "example": "pooled-34"
+    },
+    {
+     "class": "Error: x is not defined",
+     "count": 2,
+     "arms": {
+      "native": 1,
+      "pooled": 1
+     },
+     "details": [
+      [
+       "#1.2: -x throw ReferenceError. Actual: ReferenceError: x",
+       1
+      ],
+      [
+       "#1.2: x <= 1 throw ReferenceError. Actual: ReferenceError: x",
+       1
+      ]
+     ],
+     "example": "native:js-44"
+    },
+    {
+     "class": "RangeError: Maximum call stack size exceeded",
+     "count": 2,
+     "arms": {
+      "pooled": 1,
+      "seed": 1
+     },
+     "details": [
+      [
+       "Maximum call stack size exceeded",
+       2
+      ]
+     ],
+     "example": "pooled-126"
+    },
+    {
+     "class": "SyntaxError: Unexpected token X, X... is not valid JSON",
+     "count": 2,
+     "arms": {
+      "native": 1,
+      "seed": 1
+     },
+     "details": [
+      [
+       "Unexpected token '\u0004', \"\u0004\be:\u000fEnume\"... is not valid JSON",
+       1
+      ],
+      [
+       "Unexpected token 'a', \"a:2:{i:0;O\"... is not valid JSON",
+       1
+      ]
+     ],
+     "example": "native:ruby-18"
+    },
+    {
+     "class": "TypeError: Cannot convert undefined or null to object",
+     "count": 2,
+     "arms": {
+      "pooled": 2
+     },
+     "details": [
+      [
+       "Cannot convert undefined or null to object",
+       2
+      ]
+     ],
+     "example": "pooled-122"
+    },
+    {
+     "class": "timeout",
+     "count": 2,
+     "arms": {
+      "native": 1,
+      "seed": 1
+     },
+     "details": [],
+     "example": "native:ruby-52"
+    },
+    {
+     "class": "DOMException: Invalid character",
+     "count": 1,
+     "arms": {
+      "pooled": 1
+     },
+     "details": [
+      [
+       "Invalid character",
+       1
+      ]
+     ],
+     "example": "pooled-70"
+    },
+    {
+     "class": "Error",
+     "count": 1,
+     "arms": {
+      "pooled": 1
+     },
+     "details": [],
+     "example": "pooled-113"
+    }
+   ]
+  },
+  "ruby": {
+   "distinct": 49,
+   "total": 142,
+   "rows": [
+    {
+     "class": "NoMethodError: undefined method",
+     "count": 73,
+     "arms": {
+      "native": 28,
+      "pooled": 36,
+      "seed": 9
+     },
+     "details": [
+      [
+       "__python_true for main",
+       26
+      ],
+      [
+       "__python_op for main",
+       5
+      ],
+      [
+       "__python_try for main",
+       2
+      ]
+     ],
+     "example": "pooled-228"
+    },
+    {
+     "class": "SeqThrown: thrown value",
+     "count": 9,
+     "arms": {
+      "native": 3,
+      "pooled": 4,
+      "seed": 2
+     },
+     "details": [
+      [
+       "thrown value",
+       9
+      ]
+     ],
+     "example": "seed-133"
+    },
+    {
+     "class": "TypeError: no implicit conversion",
+     "count": 7,
+     "arms": {
+      "native": 4,
+      "pooled": 3
+     },
+     "details": [
+      [
+       "nil into String",
+       2
+      ],
+      [
+       "Encoding into Integer",
+       1
+      ],
+      [
+       "nil into Hash",
+       1
+      ]
+     ],
+     "example": "native:ruby-34"
+    },
+    {
+     "class": "NameError: uninitialized constant",
+     "count": 3,
+     "arms": {
+      "native": 3
+     },
+     "details": [
+      [
+       "Ractor::Port",
+       1
+      ],
+      [
+       "Struct::Pyramid",
+       1
+      ],
+      [
+       "M",
+       1
+      ]
+     ],
+     "example": "native:ruby-38"
+    },
+    {
+     "class": "ArgumentError: invalid value",
+     "count": 2,
+     "arms": {
+      "native": 2
+     },
+     "details": [
+      [
+       "for range",
+       2
+      ]
+     ],
+     "example": "native:ruby-8"
+    },
+    {
+     "class": "NameError: undefined method",
+     "count": 2,
+     "arms": {
+      "native": 1,
+      "pooled": 1
+     },
+     "details": [
+      [
+       "bar for class 'Object'",
+       1
+      ],
+      [
+       "foo for class 'Object'",
+       1
+      ]
+     ],
+     "example": "pooled-141"
+    },
+    {
+     "class": "NoMethodError: private method called",
+     "count": 2,
+     "arms": {
+      "native": 1,
+      "seed": 1
+     },
+     "details": [
+      [
+       "s for main",
+       1
+      ],
+      [
+       "m for an instance of C",
+       1
+      ]
+     ],
+     "example": "seed-74"
+    },
+    {
+     "class": "StandardError: bad value:",
+     "count": 2,
+     "arms": {
+      "pooled": 1,
+      "seed": 1
+     },
+     "details": [
+      [
+       "bad value:",
+       2
+      ]
+     ],
+     "example": "seed-65"
+    },
+    {
+     "class": "timeout",
+     "count": 2,
+     "arms": {
+      "seed": 2
+     },
+     "details": [],
+     "example": "seed-92"
+    },
+    {
+     "class": "ArgumentError: The given offset is bigger than the buffer size!",
+     "count": 1,
+     "arms": {
+      "pooled": 1
+     },
+     "details": [
+      [
+       "The given offset is bigger than the buffer size!",
+       1
+      ]
+     ],
+     "example": "pooled-117"
+    },
+    {
+     "class": "ArgumentError: can not isolate a Proc because it accesses outer variables (vN).",
+     "count": 1,
+     "arms": {
+      "seed": 1
+     },
+     "details": [
+      [
+       "can not isolate a Proc because it accesses outer variables (vN).",
+       1
+      ]
+     ],
+     "example": "seed-158"
+    },
+    {
+     "class": "ArgumentError: negative array size",
+     "count": 1,
+     "arms": {
+      "pooled": 1
+     },
+     "details": [
+      [
+       "negative array size",
+       1
+      ]
+     ],
+     "example": "pooled-11"
+    },
+    {
+     "class": "ArgumentError: offset can't be negative",
+     "count": 1,
+     "arms": {
+      "pooled": 1
+     },
+     "details": [
+      [
+       "offset can't be negative",
+       1
+      ]
+     ],
+     "example": "pooled-37"
+    },
+    {
+     "class": "ArgumentError: unknown pack directive X in X",
+     "count": 1,
+     "arms": {
+      "native": 1
+     },
+     "details": [
+      [
+       "unknown pack directive 'R' in 'R'",
+       1
+      ]
+     ],
+     "example": "native:ruby-58"
+    },
+    {
+     "class": "Encoding::UndefinedConversionError: X to UTFN in conversion from ASCIINBIT to UTFN to UTFNLE",
+     "count": 1,
+     "arms": {
+      "pooled": 1
+     },
+     "details": [
+      [
+       "\"\\xE3\" to UTF-8 in conversion from ASCII-8BIT to UTF-8 to UTF-16LE",
+       1
+      ]
+     ],
+     "example": "pooled-108"
+    }
+   ]
+  },
+  "python": {
+   "distinct": 44,
+   "total": 375,
+   "rows": [
+    {
+     "class": "NameError: name is not defined",
+     "count": 196,
+     "arms": {
+      "native": 62,
+      "pooled": 89,
+      "seed": 45
+     },
+     "details": [
+      [
+       "TestCase",
+       30
+      ],
+      [
+       "self",
+       17
+      ],
+      [
+       "unittest",
+       13
+      ]
+     ],
+     "example": "pooled-152"
+    },
+    {
+     "class": "AttributeError: dict object has no attribute",
+     "count": 17,
+     "arms": {
+      "native": 5,
+      "pooled": 7,
+      "seed": 5
+     },
+     "details": [
+      [
+       "x",
+       4
+      ],
+      [
+       "method",
+       2
+      ],
+      [
+       "createBuiltin",
+       2
+      ]
+     ],
+     "example": "native:php-12"
+    },
+    {
+     "class": "TypeError: exceptions must derive from BaseException",
+     "count": 14,
+     "arms": {
+      "native": 1,
+      "pooled": 9,
+      "seed": 4
+     },
+     "details": [
+      [
+       "exceptions must derive from BaseException",
+       14
+      ]
+     ],
+     "example": "pooled-223"
+    },
+    {
+     "class": "TypeError: unsupported operand types",
+     "count": 13,
+     "arms": {
+      "native": 4,
+      "pooled": 7,
+      "seed": 2
+     },
+     "details": [
+      [
+       "<<: 'NoneType' and 'int'",
+       2
+      ],
+      [
+       "<<: 'list' and 'int'",
+       1
+      ],
+      [
+       "+: 'int' and 'NoneType'",
+       1
+      ]
+     ],
+     "example": "pooled-130"
+    },
+    {
+     "class": "TypeError: object is not callable",
+     "count": 12,
+     "arms": {
+      "native": 7,
+      "pooled": 1,
+      "seed": 4
+     },
+     "details": [
+      [
+       "dict",
+       5
+      ],
+      [
+       "NoneType",
+       4
+      ],
+      [
+       "str",
+       2
+      ]
+     ],
+     "example": "seed-133"
+    },
+    {
+     "class": "AttributeError: NoneType object has no attribute",
+     "count": 11,
+     "arms": {
+      "native": 5,
+      "pooled": 3,
+      "seed": 3
+     },
+     "details": [
+      [
+       "append",
+       2
+      ],
+      [
+       "method",
+       1
+      ],
+      [
+       "valueOf",
+       1
+      ]
+     ],
+     "example": "native:ruby-49"
+    },
+    {
+     "class": "TypeError: wrong number of arguments",
+     "count": 10,
+     "arms": {
+      "native": 4,
+      "pooled": 2,
+      "seed": 4
+     },
+     "details": [
+      [
+       "foo",
+       2
+      ],
+      [
+       "prettyPrint",
+       1
+      ],
+      [
+       "DerivedUint8Array",
+       1
+      ]
+     ],
+     "example": "seed-4"
+    },
+    {
+     "class": "TypeError: can only concatenate",
+     "count": 9,
+     "arms": {
+      "native": 3,
+      "pooled": 3,
+      "seed": 3
+     },
+     "details": [
+      [
+       "str (not \"int\") to str",
+       4
+      ],
+      [
+       "str (not \"float\") to str",
+       2
+      ],
+      [
+       "list (not \"str\") to list",
+       2
+      ]
+     ],
+     "example": "pooled-201"
+    },
+    {
+     "class": "NameError: name X is not defined. Did you mean: X?",
+     "count": 8,
+     "arms": {
+      "native": 3,
+      "pooled": 4,
+      "seed": 1
+     },
+     "details": [
+      [
+       "name 'warnings' is not defined. Did you mean: 'Warning'?",
+       2
+      ],
+      [
+       "name 'gc' is not defined. Did you mean: 'g'?",
+       2
+      ],
+      [
+       "name 'vN' is not defined. Did you mean: 'vN'?",
+       2
+      ]
+     ],
+     "example": "pooled-48"
+    },
+    {
+     "class": "TypeError: object is not subscriptable",
+     "count": 7,
+     "arms": {
+      "native": 3,
+      "pooled": 2,
+      "seed": 2
+     },
+     "details": [
+      [
+       "NoneType",
+       3
+      ],
+      [
+       "int",
+       2
+      ],
+      [
+       "float",
+       1
+      ]
+     ],
+     "example": "native:php-39"
+    },
+    {
+     "class": "KeyError: N",
+     "count": 6,
+     "arms": {
+      "native": 2,
+      "pooled": 2,
+      "seed": 2
+     },
+     "details": [
+      [
+       "0",
+       4
+      ],
+      [
+       "11",
+       1
+      ],
+      [
+       "5000000",
+       1
+      ]
+     ],
+     "example": "pooled-97"
+    },
+    {
+     "class": "KeyError: missing key",
+     "count": 6,
+     "arms": {
+      "native": 1,
+      "pooled": 3,
+      "seed": 2
+     },
+     "details": [
+      [
+       "w",
+       1
+      ],
+      [
+       "fn",
+       1
+      ],
+      [
+       "var",
+       1
+      ]
+     ],
+     "example": "seed-134"
+    },
+    {
+     "class": "TypeError: X object does not support item assignment",
+     "count": 6,
+     "arms": {
+      "native": 3,
+      "pooled": 3
+     },
+     "details": [
+      [
+       "'str' object does not support item assignment",
+       2
+      ],
+      [
+       "'NoneType' object does not support item assignment",
+       2
+      ],
+      [
+       "'foo' object does not support item assignment",
+       1
+      ]
+     ],
+     "example": "pooled-132"
+    },
+    {
+     "class": "TypeError: missing key",
+     "count": 6,
+     "arms": {
+      "native": 3,
+      "pooled": 2,
+      "seed": 1
+     },
+     "details": [
+      [
+       "<' not supported between instances of 'int' and 'NoneType",
+       3
+      ],
+      [
+       ">' not supported between instances of 'dict' and 'dict",
+       1
+      ],
+      [
+       "<' not supported between instances of 'int' and 'list",
+       1
+      ]
+     ],
+     "example": "native:js-6"
+    },
+    {
+     "class": "AttributeError: type object X has no attribute X",
+     "count": 5,
+     "arms": {
+      "pooled": 2,
+      "seed": 3
+     },
+     "details": [
+      [
+       "type object 'C' has no attribute 'prototype'",
+       2
+      ],
+      [
+       "type object 'MyString' has no attribute 'prototype'",
+       1
+      ],
+      [
+       "type object 'Err' has no attribute 'prototype'",
+       1
+      ]
+     ],
+     "example": "seed-21"
+    }
+   ]
+  }
+ },
+ "builtins": [
+  {
+   "origin": "php",
+   "target": "js",
+   "rewritten": 592,
+   "unmapped": 110,
+   "distinct_unmapped": 56,
+   "coverage_percent": 84.3,
+   "top": [
+    [
+     "new ReflectionClass",
+     13
+    ],
+    [
+     "MAX_32Bit",
+     6
+    ],
+    [
+     ".b",
+     4
+    ],
+    [
+     ".getConstant",
+     4
+    ],
+    [
+     ".newLazyProxy",
+     4
+    ],
+    [
+     ".setStaticPropertyValue",
+     4
+    ],
+    [
+     "MAX_64Bit",
+     4
+    ],
+    [
+     "MIN_64Bit",
+     4
+    ],
+    [
+     ".getProperty",
+     3
+    ],
+    [
+     ".newLazyGhost",
+     3
+    ],
+    [
+     ".setRawValueWithoutLazyInitialization",
+     3
+    ],
+    [
+     "MIN_32Bit",
+     3
+    ],
+    [
+     "SplDoublyLinkedList.IT_MODE_LIFO",
+     3
+    ],
+    [
+     "http_build_query",
+     3
+    ],
+    [
+     ".__construct",
+     2
+    ],
+    [
+     ".getProperties",
+     2
+    ],
+    [
+     ".isUninitializedLazyObject",
+     2
+    ],
+    [
+     "new Random\\Engine\\Secure",
+     2
+    ],
+    [
+     "new Random\\Randomizer",
+     2
+    ],
+    [
+     "new ReflectionClassConstant",
+     2
+    ],
+    [
+     "new ReflectionObject",
+     2
+    ],
+    [
+     ".__unserialize",
+     1
+    ],
+    [
+     ".get",
+     1
+    ],
+    [
+     ".getValue",
+     1
+    ],
+    [
+     ".isAbstract",
+     1
+    ],
+    [
+     ".isCloneable",
+     1
+    ],
+    [
+     ".isConstructor",
+     1
+    ],
+    [
+     ".isDestructor",
+     1
+    ],
+    [
+     ".isFinal",
+     1
+    ],
+    [
+     ".isPrivate",
+     1
+    ]
+   ]
+  },
+  {
+   "origin": "php",
+   "target": "ruby",
+   "rewritten": 591,
+   "unmapped": 111,
+   "distinct_unmapped": 57,
+   "coverage_percent": 84.2,
+   "top": [
+    [
+     "new ReflectionClass",
+     13
+    ],
+    [
+     "MAX_32Bit",
+     6
+    ],
+    [
+     ".b",
+     4
+    ],
+    [
+     ".getConstant",
+     4
+    ],
+    [
+     ".newLazyProxy",
+     4
+    ],
+    [
+     ".setStaticPropertyValue",
+     4
+    ],
+    [
+     "MAX_64Bit",
+     4
+    ],
+    [
+     "MIN_64Bit",
+     4
+    ],
+    [
+     ".getProperty",
+     3
+    ],
+    [
+     ".newLazyGhost",
+     3
+    ],
+    [
+     ".setRawValueWithoutLazyInitialization",
+     3
+    ],
+    [
+     "MIN_32Bit",
+     3
+    ],
+    [
+     "SplDoublyLinkedList.IT_MODE_LIFO",
+     3
+    ],
+    [
+     "http_build_query",
+     3
+    ],
+    [
+     ".__construct",
+     2
+    ],
+    [
+     ".getProperties",
+     2
+    ],
+    [
+     ".isUninitializedLazyObject",
+     2
+    ],
+    [
+     "new Random\\Engine\\Secure",
+     2
+    ],
+    [
+     "new Random\\Randomizer",
+     2
+    ],
+    [
+     "new ReflectionClassConstant",
+     2
+    ],
+    [
+     "new ReflectionObject",
+     2
+    ],
+    [
+     ".__unserialize",
+     1
+    ],
+    [
+     ".get",
+     1
+    ],
+    [
+     ".getValue",
+     1
+    ],
+    [
+     ".isAbstract",
+     1
+    ],
+    [
+     ".isCloneable",
+     1
+    ],
+    [
+     ".isConstructor",
+     1
+    ],
+    [
+     ".isDestructor",
+     1
+    ],
+    [
+     ".isFinal",
+     1
+    ],
+    [
+     ".isPrivate",
+     1
+    ]
+   ]
+  },
+  {
+   "origin": "php",
+   "target": "python",
+   "rewritten": 10,
+   "unmapped": 700,
+   "distinct_unmapped": 176,
+   "coverage_percent": 1.4,
+   "top": [
+    [
+     "var_dump",
+     194
+    ],
+    [
+     "get_class",
+     35
+    ],
+    [
+     ".getMessage",
+     33
+    ],
+    [
+     "Throwable",
+     26
+    ],
+    [
+     "new ReflectionClass",
+     13
+    ],
+    [
+     "new Exception",
+     10
+    ],
+    [
+     "Exception",
+     8
+    ],
+    [
+     "date_create",
+     8
+    ],
+    [
+     "date_create_immutable",
+     8
+    ],
+    [
+     "print_r",
+     8
+    ],
+    [
+     "chr",
+     7
+    ],
+    [
+     "crypt",
+     7
+    ],
+    [
+     "MAX_32Bit",
+     6
+    ],
+    [
+     "gc_collect_cycles",
+     6
+    ],
+    [
+     "parse_ini_string",
+     6
+    ],
+    [
+     "vprintf",
+     6
+    ],
+    [
+     ".start",
+     5
+    ],
+    [
+     "Fiber.suspend",
+     5
+    ],
+    [
+     "new Fiber",
+     5
+    ],
+    [
+     "new UnhandledMatchError",
+     5
+    ],
+    [
+     "printf",
+     5
+    ],
+    [
+     "str_repeat",
+     5
+    ],
+    [
+     ".b",
+     4
+    ],
+    [
+     ".getConstant",
+     4
+    ],
+    [
+     ".newLazyProxy",
+     4
+    ],
+    [
+     ".setIteratorMode",
+     4
+    ],
+    [
+     ".setStaticPropertyValue",
+     4
+    ],
+    [
+     "ASSERT_CALLBACK",
+     4
+    ],
+    [
+     "MAX_64Bit",
+     4
+    ],
+    [
+     "MIN_64Bit",
+     4
+    ]
+   ]
+  },
+  {
+   "origin": "js",
+   "target": "php",
+   "rewritten": 553,
+   "unmapped": 47,
+   "distinct_unmapped": 26,
+   "coverage_percent": 92.2,
+   "top": [
+    [
+     ".with",
+     6
+    ],
+    [
+     "x",
+     5
+    ],
+    [
+     ".from",
+     4
+    ],
+    [
+     "ArrayBuffer.isView",
+     4
+    ],
+    [
+     "globalThis.globalThis",
+     3
+    ],
+    [
+     ".toPlainDateTime",
+     2
+    ],
+    [
+     "WebAssembly.Memory",
+     2
+    ],
+    [
+     "throw_because_this_function_is_not_defined",
+     2
+    ],
+    [
+     "w",
+     2
+    ],
+    [
+     ".exec",
+     1
+    ],
+    [
+     ".f",
+     1
+    ],
+    [
+     ".findLast",
+     1
+    ],
+    [
+     ".fn",
+     1
+    ],
+    [
+     ".set",
+     1
+    ],
+    [
+     ".sqrt",
+     1
+    ],
+    [
+     ".start",
+     1
+    ],
+    [
+     ".y",
+     1
+    ],
+    [
+     "__getRandomProperty",
+     1
+    ],
+    [
+     "func",
+     1
+    ],
+    [
+     "globalThis.ArrayBuffer",
+     1
+    ],
+    [
+     "globalThis.DataView",
+     1
+    ],
+    [
+     "globalThis.Uint8Array",
+     1
+    ],
+    [
+     "globalThis.arguments",
+     1
+    ],
+    [
+     "hardness",
+     1
+    ],
+    [
+     "u",
+     1
+    ],
+    [
+     "unresolvableReference",
+     1
+    ]
+   ]
+  },
+  {
+   "origin": "js",
+   "target": "ruby",
+   "rewritten": 533,
+   "unmapped": 48,
+   "distinct_unmapped": 27,
+   "coverage_percent": 91.7,
+   "top": [
+    [
+     ".with",
+     6
+    ],
+    [
+     "x",
+     5
+    ],
+    [
+     ".from",
+     4
+    ],
+    [
+     "ArrayBuffer.isView",
+     4
+    ],
+    [
+     "globalThis.globalThis",
+     3
+    ],
+    [
+     ".toPlainDateTime",
+     2
+    ],
+    [
+     "WebAssembly.Memory",
+     2
+    ],
+    [
+     "throw_because_this_function_is_not_defined",
+     2
+    ],
+    [
+     "w",
+     2
+    ],
+    [
+     ".exec",
+     1
+    ],
+    [
+     ".f",
+     1
+    ],
+    [
+     ".findLast",
+     1
+    ],
+    [
+     ".fn",
+     1
+    ],
+    [
+     ".set",
+     1
+    ],
+    [
+     ".sqrt",
+     1
+    ],
+    [
+     ".start",
+     1
+    ],
+    [
+     ".y",
+     1
+    ],
+    [
+     "Promise",
+     1
+    ],
+    [
+     "__getRandomProperty",
+     1
+    ],
+    [
+     "func",
+     1
+    ],
+    [
+     "globalThis.ArrayBuffer",
+     1
+    ],
+    [
+     "globalThis.DataView",
+     1
+    ],
+    [
+     "globalThis.Uint8Array",
+     1
+    ],
+    [
+     "globalThis.arguments",
+     1
+    ],
+    [
+     "hardness",
+     1
+    ],
+    [
+     "u",
+     1
+    ],
+    [
+     "unresolvableReference",
+     1
+    ]
+   ]
+  },
+  {
+   "origin": "js",
+   "target": "python",
+   "rewritten": 17,
+   "unmapped": 562,
+   "distinct_unmapped": 142,
+   "coverage_percent": 2.9,
+   "top": [
+    [
+     "new Error",
+     78
+    ],
+    [
+     ".next",
+     26
+    ],
+    [
+     ".length",
+     25
+    ],
+    [
+     "gc",
+     23
+    ],
+    [
+     "Promise.resolve",
+     20
+    ],
+    [
+     ".repeat",
+     19
+    ],
+    [
+     ".test",
+     14
+    ],
+    [
+     "eval",
+     14
+    ],
+    [
+     ".toString",
+     12
+    ],
+    [
+     "Object.getOwnPropertyDescriptor",
+     12
+    ],
+    [
+     ".hasOwnProperty",
+     11
+    ],
+    [
+     "BigInt",
+     10
+    ],
+    [
+     "Symbol",
+     10
+    ],
+    [
+     ".join",
+     9
+    ],
+    [
+     "Symbol.iterator",
+     9
+    ],
+    [
+     ".exec",
+     8
+    ],
+    [
+     "Object.defineProperty",
+     8
+    ],
+    [
+     "Object.prototype",
+     8
+    ],
+    [
+     "new RegExp",
+     8
+    ],
+    [
+     "new Array",
+     7
+    ],
+    [
+     "new Uint8Array",
+     7
+    ],
+    [
+     ".return",
+     6
+    ],
+    [
+     ".with",
+     6
+    ],
+    [
+     "Reflect.has",
+     6
+    ],
+    [
+     "new Number",
+     6
+    ],
+    [
+     "Object.setPrototypeOf",
+     5
+    ],
+    [
+     "x",
+     5
+    ],
+    [
+     ".__lookupGetter__",
+     4
+    ],
+    [
+     ".add",
+     4
+    ],
+    [
+     ".call",
+     4
+    ]
+   ]
+  },
+  {
+   "origin": "ruby",
+   "target": "php",
+   "rewritten": 742,
+   "unmapped": 106,
+   "distinct_unmapped": 62,
+   "coverage_percent": 87.5,
+   "top": [
+    [
+     ".foo",
+     6
+    ],
+    [
+     "define_method",
+     6
+    ],
+    [
+     "$i",
+     5
+    ],
+    [
+     ".closed?",
+     4
+    ],
+    [
+     ".end",
+     3
+    ],
+    [
+     ".get_string",
+     3
+    ],
+    [
+     ".hexdump",
+     3
+    ],
+    [
+     ".receive",
+     3
+    ],
+    [
+     "IO.pipe",
+     3
+    ],
+    [
+     "Random.new_seed",
+     3
+    ],
+    [
+     "RubyVM.stat",
+     3
+    ],
+    [
+     "$foo",
+     2
+    ],
+    [
+     ".descendants",
+     2
+    ],
+    [
+     ".owner",
+     2
+    ],
+    [
+     ".print",
+     2
+    ],
+    [
+     ".read",
+     2
+    ],
+    [
+     ".read_nonblock",
+     2
+    ],
+    [
+     ".receiver",
+     2
+    ],
+    [
+     ".write_nonblock",
+     2
+    ],
+    [
+     "ENV.has_value?",
+     2
+    ],
+    [
+     "ObjectSpace.each_object",
+     2
+    ],
+    [
+     "STDOUT.reopen",
+     2
+    ],
+    [
+     "new Ractor::Port",
+     2
+    ],
+    [
+     "new Struct::Pyramid",
+     2
+    ],
+    [
+     ".a",
+     1
+    ],
+    [
+     ".all_?",
+     1
+    ],
+    [
+     ".bar",
+     1
+    ],
+    [
+     ".begin",
+     1
+    ],
+    [
+     ".bind",
+     1
+    ],
+    [
+     ".bitwise_and!",
+     1
+    ]
+   ]
+  },
+  {
+   "origin": "ruby",
+   "target": "js",
+   "rewritten": 741,
+   "unmapped": 107,
+   "distinct_unmapped": 63,
+   "coverage_percent": 87.4,
+   "top": [
+    [
+     ".foo",
+     6
+    ],
+    [
+     "define_method",
+     6
+    ],
+    [
+     "$i",
+     5
+    ],
+    [
+     ".closed?",
+     4
+    ],
+    [
+     ".end",
+     3
+    ],
+    [
+     ".get_string",
+     3
+    ],
+    [
+     ".hexdump",
+     3
+    ],
+    [
+     ".receive",
+     3
+    ],
+    [
+     "IO.pipe",
+     3
+    ],
+    [
+     "Random.new_seed",
+     3
+    ],
+    [
+     "RubyVM.stat",
+     3
+    ],
+    [
+     "$foo",
+     2
+    ],
+    [
+     ".descendants",
+     2
+    ],
+    [
+     ".owner",
+     2
+    ],
+    [
+     ".print",
+     2
+    ],
+    [
+     ".read",
+     2
+    ],
+    [
+     ".read_nonblock",
+     2
+    ],
+    [
+     ".receiver",
+     2
+    ],
+    [
+     ".write_nonblock",
+     2
+    ],
+    [
+     "ENV.has_value?",
+     2
+    ],
+    [
+     "ObjectSpace.each_object",
+     2
+    ],
+    [
+     "STDOUT.reopen",
+     2
+    ],
+    [
+     "new Ractor::Port",
+     2
+    ],
+    [
+     "new Struct::Pyramid",
+     2
+    ],
+    [
+     ".a",
+     1
+    ],
+    [
+     ".all_?",
+     1
+    ],
+    [
+     ".bar",
+     1
+    ],
+    [
+     ".begin",
+     1
+    ],
+    [
+     ".bind",
+     1
+    ],
+    [
+     ".bitwise_and!",
+     1
+    ]
+   ]
+  },
+  {
+   "origin": "ruby",
+   "target": "python",
+   "rewritten": 10,
+   "unmapped": 765,
+   "distinct_unmapped": 215,
+   "coverage_percent": 1.3,
+   "top": [
+    [
+     ".value",
+     39
+    ],
+    [
+     ".times",
+     37
+    ],
+    [
+     ".to_a",
+     28
+    ],
+    [
+     "Complex",
+     24
+    ],
+    [
+     "RubyVM::InstructionSequence.compile",
+     22
+    ],
+    [
+     "Exception",
+     21
+    ],
+    [
+     ".join",
+     19
+    ],
+    [
+     ".pack",
+     17
+    ],
+    [
+     ".each",
+     16
+    ],
+    [
+     "new Class",
+     15
+    ],
+    [
+     ".unpack",
+     14
+    ],
+    [
+     "Rational",
+     14
+    ],
+    [
+     ".first",
+     13
+    ],
+    [
+     "File.expand_path",
+     13
+    ],
+    [
+     "new Thread",
+     12
+    ],
+    [
+     ".to_proc",
+     11
+    ],
+    [
+     "File.basename",
+     11
+    ],
+    [
+     ".round",
+     10
+    ],
+    [
+     "new Module",
+     10
+    ],
+    [
+     ".map",
+     9
+    ],
+    [
+     ".shuffle",
+     9
+    ],
+    [
+     ".last",
+     8
+    ],
+    [
+     ".include?",
+     7
+    ],
+    [
+     ".pop",
+     7
+    ],
+    [
+     "File.dirname",
+     7
+    ],
+    [
+     ".equal?",
+     6
+    ],
+    [
+     ".foo",
+     6
+    ],
+    [
+     ".unpack1",
+     6
+    ],
+    [
+     "Marshal.load",
+     6
+    ],
+    [
+     "define_method",
+     6
+    ]
+   ]
+  },
+  {
+   "origin": "python",
+   "target": "php",
+   "rewritten": 51,
+   "unmapped": 4014,
+   "distinct_unmapped": 588,
+   "coverage_percent": 1.3,
+   "top": [
+    [
+     ".assertEqual",
+     459
+    ],
+    [
+     ".assertRaises",
+     148
+    ],
+    [
+     ".__exit__",
+     147
+    ],
+    [
+     ".__enter__",
+     139
+    ],
+    [
+     "unittest.main",
+     96
+    ],
+    [
+     "__name__",
+     92
+    ],
+    [
+     ".assertTrue",
+     88
+    ],
+    [
+     "str",
+     82
+    ],
+    [
+     "len",
+     57
+    ],
+    [
+     "unittest.TestCase",
+     55
+    ],
+    [
+     ".dumps",
+     48
+    ],
+    [
+     ".assertIn",
+     47
+    ],
+    [
+     "slice",
+     47
+    ],
+    [
+     ".__contains__",
+     45
+    ],
+    [
+     ".assertFalse",
+     41
+    ],
+    [
+     "print",
+     38
+    ],
+    [
+     ".encode",
+     32
+    ],
+    [
+     ".assertIsInstance",
+     30
+    ],
+    [
+     ".loads",
+     30
+    ],
+    [
+     ".join",
+     27
+    ],
+    [
+     "os.path",
+     26
+    ],
+    [
+     "list",
+     25
+    ],
+    [
+     "range",
+     25
+    ],
+    [
+     ".fail",
+     24
+    ],
+    [
+     "isinstance",
+     24
+    ],
+    [
+     "stack_effect",
+     21
+    ],
+    [
+     "type",
+     21
+    ],
+    [
+     ".assertIs",
+     20
+    ],
+    [
+     "resources.files",
+     20
+    ],
+    [
+     "unittest.SkipTest",
+     20
+    ]
+   ]
+  },
+  {
+   "origin": "python",
+   "target": "js",
+   "rewritten": 51,
+   "unmapped": 4014,
+   "distinct_unmapped": 588,
+   "coverage_percent": 1.3,
+   "top": [
+    [
+     ".assertEqual",
+     459
+    ],
+    [
+     ".assertRaises",
+     148
+    ],
+    [
+     ".__exit__",
+     147
+    ],
+    [
+     ".__enter__",
+     139
+    ],
+    [
+     "unittest.main",
+     96
+    ],
+    [
+     "__name__",
+     92
+    ],
+    [
+     ".assertTrue",
+     88
+    ],
+    [
+     "str",
+     82
+    ],
+    [
+     "len",
+     57
+    ],
+    [
+     "unittest.TestCase",
+     55
+    ],
+    [
+     ".dumps",
+     48
+    ],
+    [
+     ".assertIn",
+     47
+    ],
+    [
+     "slice",
+     47
+    ],
+    [
+     ".__contains__",
+     45
+    ],
+    [
+     ".assertFalse",
+     41
+    ],
+    [
+     "print",
+     38
+    ],
+    [
+     ".encode",
+     32
+    ],
+    [
+     ".assertIsInstance",
+     30
+    ],
+    [
+     ".loads",
+     30
+    ],
+    [
+     ".join",
+     27
+    ],
+    [
+     "os.path",
+     26
+    ],
+    [
+     "list",
+     25
+    ],
+    [
+     "range",
+     25
+    ],
+    [
+     ".fail",
+     24
+    ],
+    [
+     "isinstance",
+     24
+    ],
+    [
+     "stack_effect",
+     21
+    ],
+    [
+     "type",
+     21
+    ],
+    [
+     ".assertIs",
+     20
+    ],
+    [
+     "resources.files",
+     20
+    ],
+    [
+     "unittest.SkipTest",
+     20
+    ]
+   ]
+  },
+  {
+   "origin": "python",
+   "target": "ruby",
+   "rewritten": 51,
+   "unmapped": 4014,
+   "distinct_unmapped": 588,
+   "coverage_percent": 1.3,
+   "top": [
+    [
+     ".assertEqual",
+     459
+    ],
+    [
+     ".assertRaises",
+     148
+    ],
+    [
+     ".__exit__",
+     147
+    ],
+    [
+     ".__enter__",
+     139
+    ],
+    [
+     "unittest.main",
+     96
+    ],
+    [
+     "__name__",
+     92
+    ],
+    [
+     ".assertTrue",
+     88
+    ],
+    [
+     "str",
+     82
+    ],
+    [
+     "len",
+     57
+    ],
+    [
+     "unittest.TestCase",
+     55
+    ],
+    [
+     ".dumps",
+     48
+    ],
+    [
+     ".assertIn",
+     47
+    ],
+    [
+     "slice",
+     47
+    ],
+    [
+     ".__contains__",
+     45
+    ],
+    [
+     ".assertFalse",
+     41
+    ],
+    [
+     "print",
+     38
+    ],
+    [
+     ".encode",
+     32
+    ],
+    [
+     ".assertIsInstance",
+     30
+    ],
+    [
+     ".loads",
+     30
+    ],
+    [
+     ".join",
+     27
+    ],
+    [
+     "os.path",
+     26
+    ],
+    [
+     "list",
+     25
+    ],
+    [
+     "range",
+     25
+    ],
+    [
+     ".fail",
+     24
+    ],
+    [
+     "isinstance",
+     24
+    ],
+    [
+     "stack_effect",
+     21
+    ],
+    [
+     "type",
+     21
+    ],
+    [
+     ".assertIs",
+     20
+    ],
+    [
+     "resources.files",
+     20
+    ],
+    [
+     "unittest.SkipTest",
+     20
+    ]
+   ]
+  }
+ ],
+ "dialect": [
+  {
+   "target": "php",
+   "degraded": {
+    "total": 541,
+    "top": [
+     [
+      "PyTuple",
+      218
+     ],
+     [
+      "Symbol",
+      119
+     ],
+     [
+      "Block",
+      98
+     ],
+     [
+      "RegexLit",
+      44
+     ],
+     [
+      "Range",
+      28
+     ]
+    ]
+   },
+   "pool": {
+    "total": 86,
+    "top": [
+     [
+      "Opaque",
+      86
+     ]
+    ]
+   },
+   "null": {
+    "total": 89,
+    "top": [
+     [
+      "NativeHint",
+      89
+     ]
+    ]
+   },
+   "removed": {
+    "total": 211,
+    "top": [
+     [
+      "PyTuple",
+      89
+     ],
+     [
+      "PySet",
+      62
+     ],
+     [
+      "Range",
+      27
+     ],
+     [
+      "Symbol",
+      25
+     ],
+     [
+      "Block",
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "target": "js",
+   "degraded": {
+    "total": 499,
+    "top": [
+     [
+      "PyTuple",
+      218
+     ],
+     [
+      "Symbol",
+      119
+     ],
+     [
+      "Block",
+      98
+     ],
+     [
+      "Range",
+      27
+     ],
+     [
+      "MagicConst",
+      13
+     ]
+    ]
+   },
+   "pool": {
+    "total": 102,
+    "top": [
+     [
+      "Opaque",
+      101
+     ],
+     [
+      "VarVar",
+      1
+     ]
+    ]
+   },
+   "null": {
+    "total": 0,
+    "top": []
+   },
+   "removed": {
+    "total": 214,
+    "top": [
+     [
+      "PyTuple",
+      89
+     ],
+     [
+      "PySet",
+      62
+     ],
+     [
+      "Range",
+      28
+     ],
+     [
+      "Symbol",
+      25
+     ],
+     [
+      "Block",
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "target": "ruby",
+   "degraded": {
+    "total": 284,
+    "top": [
+     [
+      "PyTuple",
+      218
+     ],
+     [
+      "Await",
+      25
+     ],
+     [
+      "MagicConst",
+      13
+     ],
+     [
+      "RefAssign",
+      6
+     ],
+     [
+      "Isset",
+      5
+     ]
+    ]
+   },
+   "pool": {
+    "total": 84,
+    "top": [
+     [
+      "Opaque",
+      53
+     ],
+     [
+      "GenYield",
+      30
+     ],
+     [
+      "VarVar",
+      1
+     ]
+    ]
+   },
+   "null": {
+    "total": 89,
+    "top": [
+     [
+      "NativeHint",
+      89
+     ]
+    ]
+   },
+   "removed": {
+    "total": 153,
+    "top": [
+     [
+      "PyTuple",
+      89
+     ],
+     [
+      "PySet",
+      62
+     ],
+     [
+      "MagicConst",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "target": "python",
+   "degraded": {
+    "total": 271,
+    "top": [
+     [
+      "Symbol",
+      112
+     ],
+     [
+      "Block",
+      80
+     ],
+     [
+      "RegexLit",
+      28
+     ],
+     [
+      "Range",
+      23
+     ],
+     [
+      "MagicConst",
+      12
+     ]
+    ]
+   },
+   "pool": {
+    "total": 104,
+    "top": [
+     [
+      "Opaque",
+      103
+     ],
+     [
+      "VarVar",
+      1
+     ]
+    ]
+   },
+   "null": {
+    "total": 93,
+    "top": [
+     [
+      "NativeHint",
+      89
+     ],
+     [
+      "TypeOf",
+      4
+     ]
+    ]
+   },
+   "removed": {
+    "total": 65,
+    "top": [
+     [
+      "Symbol",
+      31
+     ],
+     [
+      "RegexLit",
+      13
+     ],
+     [
+      "Block",
+      11
+     ],
+     [
+      "Range",
+      4
+     ],
+     [
+      "MagicConst",
+      3
+     ]
+    ]
+   }
+  }
+ ],
+ "depth": [
+  {
+   "arm": "pooled",
+   "target": "php",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "pooled",
+   "target": "js",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "pooled",
+   "target": "ruby",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "pooled",
+   "target": "python",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:php",
+   "target": "php",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:php",
+   "target": "js",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:php",
+   "target": "ruby",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:php",
+   "target": "python",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:js",
+   "target": "php",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:js",
+   "target": "js",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:js",
+   "target": "ruby",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:js",
+   "target": "python",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:ruby",
+   "target": "php",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:ruby",
+   "target": "js",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:ruby",
+   "target": "ruby",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:ruby",
+   "target": "python",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:python",
+   "target": "php",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:python",
+   "target": "js",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:python",
+   "target": "ruby",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:python",
+   "target": "python",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "seed",
+   "target": "php",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "seed",
+   "target": "js",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "seed",
+   "target": "ruby",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "seed",
+   "target": "python",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  }
+ ],
+ "syntax_failures": [
+  {
+   "id": "native:js-0",
+   "arm": "native:js",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/wave3-4lang-a4a0bf963a76-0.json"
+  },
+  {
+   "id": "native:js-2",
+   "arm": "native:js",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/wave3-4lang-7f90a3299c24-0.json"
+  },
+  {
+   "id": "native:js-16",
+   "arm": "native:js",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/wave3-4lang-d68ddc0067d0-0.json"
+  },
+  {
+   "id": "native:js-28",
+   "arm": "native:js",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/wave3-4lang-aac2c8dbf0b5-0.json"
+  },
+  {
+   "id": "native:js-46",
+   "arm": "native:js",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/wave3-4lang-22c29b93af1c-0.json"
+  },
+  {
+   "id": "pooled-1",
+   "arm": "pooled",
+   "target": "python",
+   "error_class": "SyntaxError: X outside async function",
+   "error_detail": "'await' outside async function",
+   "file": "testing/data/pilot/bugs/syntax/python/wave3-4lang-07aa6a71ba30-0.json"
+  },
+  {
+   "id": "pooled-38",
+   "arm": "pooled",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/wave3-4lang-9f14080f8429-0.json"
+  },
+  {
+   "id": "pooled-200",
+   "arm": "pooled",
+   "target": "python",
+   "error_class": "IndentationError: expected an indented block after class definition on line N",
+   "error_detail": "expected an indented block after class definition on line 59",
+   "file": "testing/data/pilot/bugs/syntax/python/wave3-4lang-50f1a34c8d7a-0.json"
+  }
+ ],
+ "stage_failures": [
+  {
+   "stage": "prepare",
+   "target": "python",
+   "type": "TypeError",
+   "message": "X object is not subscriptable",
+   "count": 3,
+   "example": "native:ruby-24",
+   "file": "testing/data/pilot/bugs/prepare/wave3-4lang-83fcf8961cc0-1.json"
+  }
+ ],
+ "findings": [],
+ "dropped": [],
+ "triage_confirmed": true,
+ "fidelity": [
+  {
+   "language": "php",
+   "source": "all",
+   "seeds": 40,
+   "original_ok": 37,
+   "lifted_ok": 36,
+   "both_ok": 36,
+   "broken": 1,
+   "repaired": 0,
+   "kept_percent": 97.3
+  },
+  {
+   "language": "php",
+   "source": "php/Zend",
+   "seeds": 14,
+   "original_ok": 11,
+   "lifted_ok": 11,
+   "both_ok": 11,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/standard",
+   "seeds": 9,
+   "original_ok": 9,
+   "lifted_ok": 9,
+   "both_ok": 9,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/date",
+   "seeds": 5,
+   "original_ok": 5,
+   "lifted_ok": 5,
+   "both_ok": 5,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/opcache",
+   "seeds": 3,
+   "original_ok": 3,
+   "lifted_ok": 3,
+   "both_ok": 3,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/spl",
+   "seeds": 3,
+   "original_ok": 3,
+   "lifted_ok": 2,
+   "both_ok": 2,
+   "broken": 1,
+   "repaired": 0,
+   "kept_percent": 66.7
+  },
+  {
+   "language": "php",
+   "source": "php/ext/mbstring",
+   "seeds": 2,
+   "original_ok": 2,
+   "lifted_ok": 2,
+   "both_ok": 2,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/tests",
+   "seeds": 2,
+   "original_ok": 2,
+   "lifted_ok": 2,
+   "both_ok": 2,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/json",
+   "seeds": 1,
+   "original_ok": 1,
+   "lifted_ok": 1,
+   "both_ok": 1,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/reflection",
+   "seeds": 1,
+   "original_ok": 1,
+   "lifted_ok": 1,
+   "both_ok": 1,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "js",
+   "source": "all",
+   "seeds": 40,
+   "original_ok": 6,
+   "lifted_ok": 36,
+   "both_ok": 4,
+   "broken": 2,
+   "repaired": 32,
+   "kept_percent": 66.7
+  },
+  {
+   "language": "js",
+   "source": "js/test262",
+   "seeds": 18,
+   "original_ok": 4,
+   "lifted_ok": 18,
+   "both_ok": 4,
+   "broken": 0,
+   "repaired": 14,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "js",
+   "source": "js/v8",
+   "seeds": 15,
+   "original_ok": 1,
+   "lifted_ok": 13,
+   "both_ok": 0,
+   "broken": 1,
+   "repaired": 13,
+   "kept_percent": 0.0
+  },
+  {
+   "language": "js",
+   "source": "js/webkit",
+   "seeds": 7,
+   "original_ok": 1,
+   "lifted_ok": 5,
+   "both_ok": 0,
+   "broken": 1,
+   "repaired": 5,
+   "kept_percent": 0.0
+  },
+  {
+   "language": "ruby",
+   "source": "all",
+   "seeds": 40,
+   "original_ok": 12,
+   "lifted_ok": 37,
+   "both_ok": 11,
+   "broken": 1,
+   "repaired": 26,
+   "kept_percent": 91.7
+  },
+  {
+   "language": "ruby",
+   "source": "ruby/test_ruby",
+   "seeds": 19,
+   "original_ok": 0,
+   "lifted_ok": 19,
+   "both_ok": 0,
+   "broken": 0,
+   "repaired": 19,
+   "kept_percent": null
+  },
+  {
+   "language": "ruby",
+   "source": "ruby/benchmark",
+   "seeds": 8,
+   "original_ok": 8,
+   "lifted_ok": 8,
+   "both_ok": 8,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "ruby",
+   "source": "ruby/spec",
+   "seeds": 7,
+   "original_ok": 0,
+   "lifted_ok": 7,
+   "both_ok": 0,
+   "broken": 0,
+   "repaired": 7,
+   "kept_percent": null
+  },
+  {
+   "language": "ruby",
+   "source": "ruby/bootstraptest",
+   "seeds": 6,
+   "original_ok": 4,
+   "lifted_ok": 3,
+   "both_ok": 3,
+   "broken": 1,
+   "repaired": 0,
+   "kept_percent": 75.0
+  },
+  {
+   "language": "python",
+   "source": "all",
+   "seeds": 40,
+   "original_ok": 18,
+   "lifted_ok": 3,
+   "both_ok": 3,
+   "broken": 15,
+   "repaired": 0,
+   "kept_percent": 16.7
+  },
+  {
+   "language": "python",
+   "source": "python/Lib/test",
+   "seeds": 40,
+   "original_ok": 18,
+   "lifted_ok": 3,
+   "both_ok": 3,
+   "broken": 15,
+   "repaired": 0,
+   "kept_percent": 16.7
+  }
+ ],
+ "fidelity_errors": {
+  "php": [
+   {
+    "class": "UnexpectedValueException: Object not found",
+    "count": 1,
+    "example": "seed-68",
+    "details": [
+     [
+      "Object not found",
+      1
+     ]
+    ]
+   }
+  ],
+  "js": [
+   {
+    "class": "TypeError: Cannot read properties of undefined",
+    "count": 1,
+    "example": "seed-1",
+    "details": [
+     [
+      "'buffer'",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "Error: Bad assertion",
+    "count": 1,
+    "example": "seed-61",
+    "details": [
+     [
+      "Bad assertion",
+      1
+     ]
+    ]
+   }
+  ],
+  "ruby": [
+   {
+    "class": "NoMethodError: private method called",
+    "count": 1,
+    "example": "seed-74",
+    "details": [
+     [
+      "m for an instance of C",
+      1
+     ]
+    ]
+   }
+  ],
+  "python": [
+   {
+    "class": "NameError: name is not defined",
+    "count": 14,
+    "example": "seed-3",
+    "details": [
+     [
+      "TestCase",
+      4
+     ],
+     [
+      "unittest",
+      2
+     ],
+     [
+      "warnings_helper",
+      2
+     ]
+    ]
+   },
+   {
+    "class": "NameError: name X is not defined. Did you mean: X?",
+    "count": 1,
+    "example": "seed-15",
+    "details": [
+     [
+      "name 'types' is not defined. Did you mean: 'type'?",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "throughput": {
+  "candidates": 640,
+  "executions": 2557,
+  "seconds": 29.9,
+  "jobs": 6,
+  "worker_failures": 0,
+  "candidates_per_second": 21.4,
+  "executions_per_second": 85.52,
+  "worker_seconds": {
+   "run": 95.0,
+   "syntax": 34.1,
+   "original": 6.1,
+   "prepare": 2.3,
+   "load": 1.8,
+   "lift": 1.4,
+   "mutate": 1.3,
+   "measure": 0.6
+  },
+  "split_percent": {
+   "run": 66.6,
+   "syntax": 23.9,
+   "original": 4.3,
+   "prepare": 1.6,
+   "load": 1.2,
+   "lift": 1.0,
+   "mutate": 0.9,
+   "measure": 0.4
+  }
+ }
+}

@@ -1,0 +1,103 @@
+{
+  "test": 524,
+  "campaign": "asan-2h-3",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "500c86ba3a532aec"
+    },
+    {
+      "language": "ruby",
+      "id": "7e295f8d391972af"
+    },
+    {
+      "language": "ruby",
+      "id": "ccc0ebbfd8e1d73b"
+    },
+    {
+      "language": "ruby",
+      "id": "b22d5a7a28db2bce"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "4:524",
+  "target": {
+    "id": "500c86ba3a532aec",
+    "language": "ruby",
+    "source": "ruby/bootstraptest"
+  },
+  "donors": [
+    {
+      "id": "7e295f8d391972af",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "ccc0ebbfd8e1d73b",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "b22d5a7a28db2bce",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 3,
+          "kind": "Literal",
+          "from": "str",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 4,
+          "kind": "StaticCall",
+          "operand": 0,
+          "value": 6,
+          "value_kind": "MethodCall",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 13,
+          "kind": "Literal",
+          "from": "str",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 17,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 17,
+    "python": 0
+  },
+  "nodes": 17,
+  "in_seed": false
+}

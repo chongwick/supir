@@ -1,0 +1,4 @@
+InternalError: out of memory
+    at v57 (/tmp/seqfuzz-work/source-iub1sqti/program.js:56:38)
+    at thrower (/tmp/seqfuzz-work/source-iub1sqti/program.js:105:18)
+    at <eval> (/tmp/seqfuzz-work/source-iub1sqti/program.js:132:22)

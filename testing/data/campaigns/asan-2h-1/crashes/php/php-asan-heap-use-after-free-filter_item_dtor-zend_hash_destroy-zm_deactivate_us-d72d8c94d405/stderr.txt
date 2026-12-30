@@ -1,0 +1,83 @@
+=================================================================
+==45161==ERROR: AddressSanitizer: heap-use-after-free on address 0xffff98404e18 at pc 0xaaaac40640a8 bp 0xffffd3b6bef0 sp 0xffffd3b6bf08
+READ of size 8 at 0xffff98404e18 thread T0
+    #0 0xaaaac40640a4 in filter_item_dtor /tmp/build/ext/standard/user_filters.c:341
+    #1 0xaaaac43924d0 in zend_hash_destroy /tmp/build/Zend/zend_hash.c:1917
+    #2 0xaaaac40620c4 in zm_deactivate_user_filters /tmp/build/ext/standard/user_filters.c:103
+    #3 0xaaaac3e68fe8 in zm_deactivate_basic /tmp/build/ext/standard/basic_functions.c:495
+    #4 0xaaaac4358904 in zend_deactivate_modules /tmp/build/Zend/zend_API.c:3159
+    #5 0xaaaac40d747c in php_request_shutdown /tmp/build/main/main.c:1915
+    #6 0xaaaac49b2e0c in do_cli /tmp/build/sapi/cli/php_cli.c:1136
+    #7 0xaaaac49b3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #8 0xffff9b7b7740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #9 0xffff9b7b7814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #10 0xaaaac34c2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+0xffff98404e18 is located 8 bytes inside of 16-byte region [0xffff98404e10,0xffff98404e20)
+freed by thread T0 here:
+    #0 0xffff9c1da5a0 in __interceptor_free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0xaaaac4228ef8 in _efree_custom /tmp/build/Zend/zend_alloc.c:2636
+    #2 0xaaaac4229270 in _efree /tmp/build/Zend/zend_alloc.c:2756
+    #3 0xaaaac40673ac in zif_stream_filter_register /tmp/build/ext/standard/user_filters.c:530
+    #4 0xaaaac442bac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #5 0xaaaac466d870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #6 0xaaaac468aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #7 0xaaaac432a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #8 0xaaaac40da6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #9 0xaaaac49b180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #10 0xaaaac49b3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #11 0xffff9b7b7740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #12 0xffff9b7b7814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #13 0xaaaac34c2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+previously allocated by thread T0 here:
+    #0 0xffff9c1db734 in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaaaac42305ac in __zend_malloc /tmp/build/Zend/zend_alloc.c:3538
+    #2 0xaaaac4228d70 in _malloc_custom /tmp/build/Zend/zend_alloc.c:2627
+    #3 0xaaaac422916c in _emalloc /tmp/build/Zend/zend_alloc.c:2746
+    #4 0xaaaac422a368 in _ecalloc /tmp/build/Zend/zend_alloc.c:2839
+    #5 0xaaaac40671a8 in zif_stream_filter_register /tmp/build/ext/standard/user_filters.c:522
+    #6 0xaaaac442bac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #7 0xaaaac466d870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #8 0xaaaac468aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #9 0xaaaac432a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #10 0xaaaac40da6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #11 0xaaaac49b180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #12 0xaaaac49b3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #13 0xffff9b7b7740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #14 0xffff9b7b7814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #15 0xaaaac34c2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /tmp/build/ext/standard/user_filters.c:341 in filter_item_dtor
+Shadow bytes around the buggy address:
+  0x200ff3080970: fa fa fd fd fa fa fd fd fa fa fd fd fa fa fd fd
+  0x200ff3080980: fa fa fd fd fa fa fd fd fa fa fd fd fa fa fd fd
+  0x200ff3080990: fa fa fd fd fa fa fd fd fa fa fd fd fa fa fd fd
+  0x200ff30809a0: fa fa fd fd fa fa fd fd fa fa fd fd fa fa fd fd
+  0x200ff30809b0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x200ff30809c0: fa fa fd[fd]fa fa fd fd fa fa fd fa fa fa fd fd
+  0x200ff30809d0: fa fa fd fa fa fa fd fa fa fa 04 fa fa fa 04 fa
+  0x200ff30809e0: fa fa fd fd fa fa 00 00 fa fa fd fa fa fa 00 00
+  0x200ff30809f0: fa fa fd fa fa fa 04 fa fa fa fd fd fa fa fd fa
+  0x200ff3080a00: fa fa 04 fa fa fa fd fd fa fa 00 fa fa fa 04 fa
+  0x200ff3080a10: fa fa fd fd fa fa 00 fa fa fa 04 fa fa fa fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==45161==ABORTING

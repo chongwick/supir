@@ -1,0 +1,103 @@
+{
+  "test": 1389,
+  "campaign": "asan-2h-4",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "27b713c01bd4f061"
+    },
+    {
+      "language": "ruby",
+      "id": "6b74fb8c6d71f9aa"
+    },
+    {
+      "language": "ruby",
+      "id": "ea2fc414ee5ecb6c"
+    },
+    {
+      "language": "ruby",
+      "id": "fefc5d8fbb4ac200"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "5:1389",
+  "target": {
+    "id": "27b713c01bd4f061",
+    "language": "ruby",
+    "source": "ruby/bootstraptest"
+  },
+  "donors": [
+    {
+      "id": "6b74fb8c6d71f9aa",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "ea2fc414ee5ecb6c",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "fefc5d8fbb4ac200",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 17,
+          "kind": "Literal",
+          "from": "str",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 16,
+          "kind": "BinaryOp",
+          "from": "mul",
+          "to": "ne",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 12,
+          "kind": "Block",
+          "body_of": 1,
+          "rewired": 0,
+          "body_of_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 27,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 27,
+    "python": 0
+  },
+  "nodes": 27,
+  "in_seed": false
+}

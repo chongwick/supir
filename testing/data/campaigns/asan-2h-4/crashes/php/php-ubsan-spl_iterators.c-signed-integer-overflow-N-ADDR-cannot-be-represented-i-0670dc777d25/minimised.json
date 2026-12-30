@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Literal",
+      "nid": 1,
+      "origin": "php",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 2,
+      "origin": "php",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "A"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 4,
+      "origin": "php",
+      "var": 4,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "B"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 5,
+      "origin": "php",
+      "var": 5,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 6,
+      "origin": "php",
+      "var": 6,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "C"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 7,
+      "origin": "php",
+      "var": 7,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 3
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 8,
+      "origin": "php",
+      "var": 8,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "D"
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 9,
+      "origin": "php",
+      "var": 9,
+      "operands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 10,
+      "origin": "php",
+      "var": 10,
+      "operands": [
+        8
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "ArrayIterator",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 11,
+      "origin": "php",
+      "var": 11,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 12,
+      "origin": "php",
+      "var": 12,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "INT_MAX"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 13,
+      "origin": "php",
+      "var": 10,
+      "operands": [
+        9,
+        10,
+        11
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "LimitIterator",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "ForEach",
+      "nid": 14,
+      "origin": "php",
+      "var": 14,
+      "operands": [
+        12
+      ],
+      "structural": [],
+      "attrs": {
+        "by_ref": false
+      }
+    }
+  ],
+  "slots": [
+    1,
+    3,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 14,
+        "items": [],
+        "isolated": false,
+        "role": "body"
+      }
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

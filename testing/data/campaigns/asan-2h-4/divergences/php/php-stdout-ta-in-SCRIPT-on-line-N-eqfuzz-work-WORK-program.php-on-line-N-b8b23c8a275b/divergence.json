@@ -1,0 +1,18 @@
+{
+  "kind": "stdout",
+  "signature": "php:stdout:ta in SCRIPT on line N <> eqfuzz-work/WORK/program.php on line N",
+  "summary": "stdout: 'ta in SCRIPT on line 145' against 'eqfuzz-work/WORK/program.php on line 145'",
+  "reproduced": "0 of 4",
+  "language": "php",
+  "reference": "interp",
+  "mode": "jit",
+  "deviating_modes": [
+    "jit"
+  ],
+  "root_seed": "3b5b0b3bb7a353e5",
+  "in_seed": true,
+  "status": {
+    "interp": "SIGABRT: no message",
+    "jit": "SIGABRT: no message"
+  }
+}

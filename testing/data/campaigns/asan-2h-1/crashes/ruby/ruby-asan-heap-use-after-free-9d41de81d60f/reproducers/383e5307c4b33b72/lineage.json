@@ -1,0 +1,90 @@
+{
+  "test": 5139,
+  "campaign": "asan-2h-1",
+  "generation": 2,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "1d4ecc97395e04e2"
+    },
+    {
+      "language": "ruby",
+      "id": "cd76c5383bff3d29"
+    },
+    {
+      "language": "ruby",
+      "id": "cc7405d7ccdd35e7"
+    },
+    {
+      "language": "ruby",
+      "id": "153ccad19ca31f58"
+    },
+    {
+      "language": "ruby",
+      "id": "8e062a773136c729"
+    },
+    {
+      "language": "ruby",
+      "id": "778df4eefb5b0f9e"
+    },
+    {
+      "language": "ruby",
+      "id": "a565cf0bb0a20cf0"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "2:5139",
+  "target": {
+    "id": "queue:1629",
+    "language": "ruby",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "8e062a773136c729",
+      "language": "ruby",
+      "source": "ruby/bootstraptest"
+    },
+    {
+      "id": "778df4eefb5b0f9e",
+      "language": "ruby",
+      "source": "ruby/benchmark"
+    },
+    {
+      "id": "a565cf0bb0a20cf0",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 16,
+          "kind": "Block",
+          "statement": 19,
+          "statement_kind": "Block",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 83,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 83,
+    "python": 0
+  },
+  "nodes": 83,
+  "in_seed": false
+}

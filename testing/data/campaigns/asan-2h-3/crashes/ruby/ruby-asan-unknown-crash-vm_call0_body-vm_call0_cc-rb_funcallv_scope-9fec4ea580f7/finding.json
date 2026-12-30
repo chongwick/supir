@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "ruby:asan:unknown-crash:vm_call0_body|vm_call0_cc|rb_funcallv_scope",
+  "summary": "AddressSanitizer: unknown-crash in vm_call0_body",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "1 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.22374104200025613,
+  "size": 857,
+  "count": 7,
+  "distinct": 5
+}

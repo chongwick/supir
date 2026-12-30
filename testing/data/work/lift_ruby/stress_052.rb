@@ -1,10 +1,3 @@
-def __js_true(value)
-    case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
-    else true
-    end
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -46,33 +39,40 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v25 = nil
+v1 = 0
 v2 = nil
-v30 = nil
-puts(0, Float::INFINITY, (-0.0), 1.5, (-0.0), Float::INFINITY, Float::NAN, "text\n\"q\" $x \#{y}", "caf\u{e9} \u{2603}", "\x00\xFF".b, true, false, "a")
-while __js_try(:<, (v30 = 0), (v2 = Float::INFINITY))
-    v40 = (0 > "a" rescue __js_op(:>, 0, "a"))
-    if v40
-        break
-        while __js_try(:<, (v25 = 0), 6)
-            v55 = 9
-            v55 = (v55 + 1 rescue __num(v55) + 1)
-            v25 = (v25 - 1 rescue __num(v25) - 1)
+puts(6)
+v15 = 0
+v34 = v15
+v15 = (v15 + 1 rescue __num(v15) + 1)
+puts(v34)
+v2 = ->(v4 = nil, *) do
+    v7 = nil
+    v22 = nil
+    v12 = v2.call(v1)
+    v9 = (v12.respond_to?(:call) ? v12.call(v12) : nil)
+    v1 = (v2 + v9 rescue __js_op(:+, v2, v9))
+    v30 = (v15 > v4 rescue __js_op(:>, v15, v4))
+    if v30
+        return
+        v20 = 0
+        puts(2, v20)
+        v35 = nil
+        v25 = (4 == v35)
+        if v25
+            return
+        end
+        while __js_try(:<, (v22 = 4), v22)
+            v15 = (v15 + 1 rescue __num(v15) + 1)
+            while (v7 = (v20 < 5 rescue __js_op(:<, v20, 5)))
+                v20 = (v20 + 1 rescue __num(v20) + 1)
+            end
+            v34 = v15
+            v15 = (v15 + 1 rescue __num(v15) + 1)
         end
     end
-    if __js_true(Float::INFINITY)
-        next
-    else
+    v7 = (v20 < 5 rescue __js_op(:<, v20, 5))
+    if v7
     end
-    v30 = (v30 + 1 rescue __num(v30) + 1)
-    next
+    return v20
 end
-puts(1208925819614629174706176)
-v17 = 9223372036854775807
-v18 = (-9223372036854775808)
-v19 = Float::MAX
-v20 = Float::EPSILON
-v21 = (-Float::INFINITY)
-v22 = ""
-v23 = []
-v24 = []

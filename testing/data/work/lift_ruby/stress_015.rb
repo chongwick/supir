@@ -1,17 +1,17 @@
-SEQ_DENIED = %w[
-    ARGF Binding Dir ENV Etc Fiddle File FileTest FileUtils Gem IO Kernel ObjectSpace Open3 PTY Pathname
-    Process RbConfig RubyVM Signal Socket Tempfile TracePoint
-].freeze
-SEQ_EVALUATORS = %w[class_eval class_exec eval instance_eval instance_exec module_eval module_exec].freeze
-SEQ_PUBLIC = %w[
-    class dup equal? freeze frozen? inspect instance_variable_defined? instance_variables is_a? itself methods
-    nil? object_id respond_to? tap to_s
-].freeze
-SEQ_TOLERATED = [
-    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
-    ZeroDivisionError
-].freeze
-SEQ_METHOD = Kernel.instance_method(:method)
+class SeqThrown < StandardError
+    attr_reader :value
+    def initialize(value)
+        @value = value
+        super("thrown value")
+    end
+end
+def __js_true(value)
+    case value
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
+    else true
+    end
+end
 def __num(value)
     case value
     when Integer, Float then value
@@ -30,6 +30,22 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
+rescue StandardError
+    0
+end
+def __js_try(op, left, right)
+    left.public_send(op, right)
+rescue StandardError
+    __js_op(op, left, right)
+end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
     __math(op, __num(left), __num(right))
@@ -45,123 +61,60 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __const(name)
-    path = name.to_s.delete_prefix("\\").gsub("\\", "::")
-    path.split("::").any? { |part| SEQ_DENIED.include?(part) } ? nil : Object.const_get(path)
-rescue NameError, LoadError
-    nil
+def __thrown(value)
+    Exception === value || (Class === value && value <= Exception) ? value : SeqThrown.new(value)
 end
-def __reach(object, name)
-    return nil if SEQ_EVALUATORS.include?(name) || !object.respond_to?(name)
-    found = SEQ_METHOD.bind_call(object, name)
-    return found if SEQ_PUBLIC.include?(name)
-    return nil if [Kernel, BasicObject, Object].include?(found.owner)
-    Kernel.method_defined?(name) && !__own?(found.source_location) ? nil : found
-rescue TypeError, NameError
-    nil
+def __caught(error)
+    SeqThrown === error ? error.value : error
 end
-def __own?(place)
-    !place.nil? && (place[0] == __FILE__ || place[0].start_with?("(eval"))
-end
-def __apply(found, args, named, block)
-    if found.arity >= 0 && args.size != found.arity && named.empty?
-        args = args.first(found.arity) + [nil] * [found.arity - args.size, 0].max
+v26 = nil
+v23 = nil
+v1 = 0
+while true
+    if __js_true(v1)
+        break
+        break
     end
-    if block || __own?(found.source_location) || found.name == :new || Proc === found.receiver || Method === found.receiver
-        return found.call(*args, **named, &block)
-    end
+    break unless 2
     begin
-        found.call(*args, **named)
-    rescue *SEQ_TOLERATED
-        return nil if args.empty? || !args.last.nil?
-        args = args.reverse.drop_while(&:nil?).reverse
+        v27 = v1
+        v1 = (v1 + 1 rescue __num(v1) + 1)
+        v27 += 1
+    rescue StandardError => v15
         retry
     end
-end
-def __clean(name)
-    clean = name.to_s.scrub("_").tr("^A-Za-z0-9_", "_")
-    clean.empty? || clean.match?(/\A[0-9]/) ? "_#{clean}" : clean
-end
-def __prop(object, name)
-    case object
-    when nil then return nil
-    when Hash
-        return object[name] if object.key?(name)
-        return object[name.to_sym] if String === name && object.key?(name.to_sym)
-    when Array
-        return object[name] if Integer === name
-        return object[name.to_i] if String === name && name.match?(/\A[0-9]{1,9}\z/)
-    when Module
-        return __const("#{object}::#{name}") if String === name && name.match?(/\A[A-Z]\w*\z/) && object.const_defined?(name)
+    if 4
+        break
+        v18 = (6 == 4)
+        raise(v18)
     end
-    ivar = :"@#{__clean(name)}"
-    return object.instance_variable_get(ivar) if object.instance_variable_defined?(ivar)
-    found = __reach(object, name.to_s)
-    return found if found.nil?
-    found.arity.between?(-1, 0) ? __apply(found, [], {}, nil) : found
-end
-def __values(object)
-    case object
-    when nil then []
-    when Hash then object.values
-    when Array then object.dup
-    when String then object.chars
-    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
+    v18 = (6 == 4)
+    if v18
+        redo
     end
-end
-class Base
-end
-class Counter_38 < Base
-    attr_accessor :n
-    STEP = nil
-    @@log = nil
-    def __fields_38
-        @n = 0
-    end
-    def initialize(v41 = 1, *)
-        __fields_38()
-        v42 = self
-        v43 = (@n = v42)
-    end
-    def bump(*)
-        v45 = self
-        v47 = (@n = (@n + 1 rescue __php_op(:+, @n, 1)))
-        v7 = nil
-        v6 = nil
-        v10 = "n"
-        v7, v6 = *"n"
-        v8 = nil
-        puts(2, v10, v8)
-        v11 = nil
-        return v11
+    v49 = nil
+    v49 += 1
+    v28 = 0
+    v9 = (v1 < v28)
+    if v9
+        next
+        while __js_true((v26 = __js_try(:<<, "done", __js_try(:>, (v23 = 0), 4))))
+            v27 = v1
+            v1 = (v1 + 1 rescue __num(v1) + 1)
+            while (v26 < v26 rescue __php_op(:<, v26, v26))
+                v46 = StandardError.new(Float::EPSILON)
+                v46 = (v46 + 1 rescue __num(v46) + 1)
+                begin
+                    raise(__thrown(v46))
+                rescue StandardError, SystemStackError => v68
+                    v68 = __caught(v68)
+                end
+            end
+            v23 = (v23 + 1 rescue __num(v23) + 1)
+        end
     end
 end
-v15 = [1, 2]
-v18 = [3]
-v19 = { "a" => v15, "b" => v18 }
-for v21 in __values(v19)
-    v22 = nil
-    v12 = "a"
-    for v24 in v12
-        v41 = nil
-        v24 = (v41 & 1 rescue __php_op(:&, v41, 1))
-    end
-    puts(3, v15)
-end
-v48 = __prop(2, "n")
-puts(Base)
-v62 = nil
-v5 = ["", v48, 2, v62]
-v6 = nil
-v7 = nil
-return
-v8 = nil
-v25 = 2
-v6, v25, *v8 = *v5
-v26 = (v24 == v24)
-if v26
-end
-v10 = "n"
-v7, v6 = *"n"
-puts(2, v10, v8)
-v11 = nil
+v2 = 0
+v38 = (0 > 4)
+v26 = ("done" << v38 rescue __js_op(:<<, "done", v38))
+puts(v26)

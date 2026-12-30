@@ -34,42 +34,36 @@ function __clone(value) {
     }
     return value;
 }
-var v8 = null;
-var v1 = 0;
-function f() {
-    var v3 = null;
-    v3 = () => {
-        var v14 = null;
-        var v6 = null;
-        var v27 = null;
-        return "again";
-        var v21 = (new Error("again"));
-        var v18 = (v21 < null);
-        if (v18) {
-            throw v21;
-            if (v8) {
-                return;
-                while ((v27 = ((v27 = "A".repeat(65536)) == (v14 = (0 < (v6 = v3())))))) {
-                    try {
-                        var v16 = (++v27);
-                    }
-                    catch (__e15) {
-                    if ((typeof Error === "function" && __e15 instanceof Error)) {
-                        var v24 = __e15;
-                        continue;
-                    }
-                    else {
-                        throw __e15;
-                    }
-                    }
-                    var v30 = (v14++);
-                }
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
             }
         }
-    };
-    v1 = 5;
-    var v6 = v3();
-    return v6;
+    } else {
+        console.log(...values);
+    }
 }
-v8 = f();
-console.log(v1);
+try {
+    throw "b";
+    console.log("a");
+    var v28 = null;
+    console.log(Infinity);
+    var v24 = null;
+    var v13 = "done";
+    console.log(v13);
+    var v7 = (typeof "boom"?.getMessage === "function" ? "boom".getMessage() : null);
+    console.log(v7);
+    var v15 = "b";
+    switch (v15) {
+        case v28:
+            __write(v28);
+    }
+    throw v24;
+}
+catch (__e1) {
+    var v30 = __e1;
+}

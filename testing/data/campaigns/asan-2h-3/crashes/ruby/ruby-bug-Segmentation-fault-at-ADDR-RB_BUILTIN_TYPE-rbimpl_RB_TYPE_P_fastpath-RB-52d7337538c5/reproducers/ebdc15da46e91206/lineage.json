@@ -1,0 +1,117 @@
+{
+  "test": 14219,
+  "campaign": "asan-2h-3",
+  "generation": 1,
+  "origin_mix": "js+php+ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "c1b5c8a3f0f0b4b8"
+    },
+    {
+      "language": "php",
+      "id": "df35f223edcfe42a"
+    },
+    {
+      "language": "js",
+      "id": "56b98cf0909931c0"
+    },
+    {
+      "language": "ruby",
+      "id": "cc8edc20a8d69aa0"
+    },
+    {
+      "language": "python",
+      "id": "c6f4d2f6d2604695"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "4:14219",
+  "target": {
+    "id": "c1b5c8a3f0f0b4b8",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "df35f223edcfe42a",
+      "language": "php",
+      "source": "php/tests"
+    },
+    {
+      "id": "56b98cf0909931c0",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "cc8edc20a8d69aa0",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "c6f4d2f6d2604695",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 3,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Class",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 27,
+          "kind": "Method",
+          "index": 2,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Class",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 41,
+          "kind": "Method",
+          "index": 1,
+          "construct": 1,
+          "rewired": 1,
+          "construct_kind": "Class",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 2,
+      "js": 39,
+      "ruby": 24,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 2,
+    "js": 39,
+    "ruby": 24,
+    "python": 0
+  },
+  "nodes": 65,
+  "in_seed": true
+}

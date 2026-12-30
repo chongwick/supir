@@ -1,0 +1,4 @@
+SyntaxError: stack overflow
+    at <input>:1:64
+    at v61 (/tmp/seqfuzz-work/source-yahnsw_z/program.js:47:19)
+    at <eval> (/tmp/seqfuzz-work/source-yahnsw_z/program.js:78:54)

@@ -1,0 +1,148 @@
+{
+  "test": 12368,
+  "campaign": "asan-2h-2",
+  "generation": 4,
+  "origin_mix": "php+ruby",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "d409c089b96cce8d"
+    },
+    {
+      "language": "php",
+      "id": "7fbabe4f0b9b0b97"
+    },
+    {
+      "language": "js",
+      "id": "f2c1c439bf54047a"
+    },
+    {
+      "language": "ruby",
+      "id": "03000e42bd4c9fe1"
+    },
+    {
+      "language": "python",
+      "id": "41b0e9396c4456db"
+    },
+    {
+      "language": "php",
+      "id": "94aa31e113ac4f8b"
+    },
+    {
+      "language": "js",
+      "id": "f1be7fd8a0a6c326"
+    },
+    {
+      "language": "ruby",
+      "id": "a5457e219854e7de"
+    },
+    {
+      "language": "python",
+      "id": "aa06b906117063ae"
+    },
+    {
+      "language": "php",
+      "id": "03cd17270b9f082d"
+    },
+    {
+      "language": "js",
+      "id": "5a63d88996f0bcbf"
+    },
+    {
+      "language": "ruby",
+      "id": "dd50f90b534a64ad"
+    },
+    {
+      "language": "python",
+      "id": "c6f4d2f6d2604695"
+    },
+    {
+      "language": "php",
+      "id": "f102d92e628cbaf7"
+    },
+    {
+      "language": "js",
+      "id": "a32b86cf56bdf1f9"
+    },
+    {
+      "language": "ruby",
+      "id": "4f5d979a767347e3"
+    },
+    {
+      "language": "python",
+      "id": "012ef830e4b120be"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "3:12368",
+  "target": {
+    "id": "queue:4239",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "f102d92e628cbaf7",
+      "language": "php",
+      "source": "php/ext/opcache"
+    },
+    {
+      "id": "a32b86cf56bdf1f9",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "4f5d979a767347e3",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "012ef830e4b120be",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 25,
+          "kind": "BinaryOp",
+          "operand": 1,
+          "value": 4,
+          "value_kind": "Symbol",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 30,
+          "kind": "Literal",
+          "from": "int",
+          "to": "bytes",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 40,
+      "js": 0,
+      "ruby": 3,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 40,
+    "js": 0,
+    "ruby": 3,
+    "python": 0
+  },
+  "nodes": 43,
+  "in_seed": true
+}

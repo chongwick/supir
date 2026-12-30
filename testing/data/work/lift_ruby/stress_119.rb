@@ -1,20 +1,3 @@
-SEQ_FUNCTIONS = %w[Array Float Integer String caller format printf rand sprintf srand].freeze
-SEQ_TOLERATED = [
-    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
-    ZeroDivisionError
-].freeze
-def __assert(actual, *expected)
-    expected.empty? ? !!actual : !!(actual == expected[0])
-rescue StandardError, SystemStackError
-    false
-end
-def __js_true(value)
-    case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
-    else true
-    end
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -33,11 +16,14 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
 rescue StandardError
     0
 end
@@ -48,55 +34,21 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __foreign(name, *args, **named, &block)
-    if SEQ_FUNCTIONS.include?(name)
-        begin
-            __send__(name, *args, **named)
-        rescue *SEQ_TOLERATED
-            nil
-        end
-    elsif !name.start_with?("__") && (Object.private_method_defined?(name, false) || Object.method_defined?(name, false))
-        __send__(name, *args, **named, &block)
-    end
+v2 = nil
+Object.define_method(:inner_9) do |*|
+    v24 = nil
+    v10 = (v24 + v2 rescue __js_op(:+, v24, v2))
+    return v10
+    return
 end
-def fact_1(v3 = 5, *)
-    v23 = nil
-    v6 = nil
-    v23 = ->(*, &v25) do
-        v61 = /^a.*z$/m
-        puts(v61)
-        v62 = nil
-        v22 = 0
-        v22 = (v22 + v62 rescue __php_op(:+, v22, v62))
-        v39 = nil
-        v33 = v23.call(v39)
-        v5 = (v3.eql?(v33))
-        if v5
-            v6 = 1
-            v34 = 0
-            v34 = (v34 + 0)
-            if v34
-                return
-                return 0
-            end
-        end
-        if __js_true(v39)
-            v30 = (v23.respond_to?(:call) ? v23.call(v25) : nil)
-            v38 = proc do |v39|
-                v34 = (v34 + 0)
-            end
-        end
-        v65 = ("a"..."f")
-        return v65
-    end
-    return v6
+v2 = nil
+puts(nil)
+v2 = 10
+puts([])
+v58 = nil
+puts(v58)
+v16 = [1, (-Float::INFINITY)]
+puts(v16)
+def late_1(v7 = nil, *v8)
+    return "builtin"
 end
-v34 = 0
-v16 = fact_1(v34)
-v3 = nil
-v11 = (v3 - 9223372036854775807 rescue __php_op(:-, v3, 9223372036854775807))
-v12 = fact_1(v11)
-v6 = (v3 * v12 rescue __php_op(:*, v3, v12))
-v18 = __assert(v16, 720)
-v20 = __foreign("strlen", "builtin")
-puts(v20)

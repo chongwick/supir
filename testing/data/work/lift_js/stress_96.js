@@ -34,19 +34,6 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
-        }
-    } else {
-        console.log(...values);
-    }
-}
 function __push(target, value) {
     if (Array.isArray(target)) {
         target.push(value);
@@ -55,21 +42,40 @@ function __push(target, value) {
     }
     return value;
 }
-var v4 = [3, 1, 2];
-var v9 = ({"a": true, "b": 2});
-try {
-    var v33 = (new Error("boom"));
-    throw v33;
+function __values(value) {
+    if (value === null || value === undefined) {
+        return [];
+    }
+    if (value instanceof Map) {
+        return value.values();
+    }
+    if (typeof value[Symbol.iterator] === "function") {
+        return value;
+    }
+    return typeof value === "object" ? Object.values(value) : [value];
 }
-finally {
-    __write("done");
-}
-var v12 = ((v4 ??= [])[0] = 9);
-var v14 = __push((v4 ??= []), 4);
-var v17 = ((v9 ??= [])["a"] += Number.MAX_VALUE);
-var v21 = (((v9 ??= [])["c"] ??= {})["a"] = 7);
-var v24 = [7, 0];
-var v26 = (delete v9?.["b"]);
+var v31 = NaN;
+var v4 = [3, 1, v31];
+var v7 = [];
+v7 = ({"a": 1, [v7]: 2});
+var v12 = ((v4 ??= [])[0] = "a");
+var v14 = __push((v4 ??= []), 0);
+var v5 = "a";
+var v36 = true;
+var v17 = ((v5 ??= [])[v36] += 5);
+var v24 = [...__values(v31), 1];
 var v28 = (v24?.[1]);
+var v21 = (((v28 ??= [])[(-0)] ??= {})["d"] = "A".repeat(65536));
+var v26 = (delete v7?.["A".repeat(65536)]);
 console.log(v28);
 var v30 = (v4 = undefined);
+v31 = 1;
+console.log(v31, v7);
+var v33 = (v17 > 0);
+if (v33) {
+    v31 = 2;
+    v31 = NaN;
+}
+else {
+    v31 = 4;
+}

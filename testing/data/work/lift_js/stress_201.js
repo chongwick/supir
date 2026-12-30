@@ -34,57 +34,105 @@ function __clone(value) {
     }
     return value;
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
-    }
-    return value;
+function __missing() {
+    return null;
 }
-var v4 = [1, "A".repeat(65536), 3];
-try {
-    var v14 = 0;
-    var v21 = (v14 | 3);
-    switch (v21) {
-        default:
-            var v13 = [];
-            var v27 = __push((v13 ??= []), v14);
-            break;
-            var v33 = 0;
-            var v34 = null;
-            v34 = (v36) => {
-                v33 |= v36;
-                return v33;
-            };
-            var v44 = v34(v33);
-            console.log(v44);
-            console.log(v33);
+function __constructible(value) {
+    try {
+        Reflect.construct(Object, [], value);
+        return value;
+    } catch (error) {
+        return Object;
     }
 }
-catch (__e19) {
-    var v48 = __e19;
-}
-var v5 = null;
-while (true) {
-    v5 = (typeof v4?.shift === "function" ? v4.shift() : null);
-    var v8 = v5;
-    if (v8) {
-        v8 = (v5 < 3);
-        v13 = [];
-        v14 = 0;
-        while ((v14 < 9)) {
-            var v18 = (++v14);
-            var v31 = (v14++);
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
         }
-        console.log(v13);
+    } else {
+        console.log(...values);
     }
-    if (!v8) {
-        break;
-    }
-    if (v8) {
-        var v36 = null;
-        var v41 = v34(v36);
-    }
-    console.log(v5);
 }
+function __parent(value) {
+    if (value === null) {
+        return value;
+    }
+    try {
+        Reflect.construct(Object, [], value);
+        if (value.prototype === null || typeof value.prototype === "object") {
+            return value;
+        }
+    } catch (error) {
+        return class {};
+    }
+    return class {};
+}
+function* await__22({w: v23, h: v25 = 2} = {}) {
+    var v26 = (String(v23) + String(v25));
+    return v26;
+}
+var Point_32 = class Point_32 {
+};
+var Base_37 = class Base_37 {
+    static hello() {
+        return "hi";
+    }
+};
+var Counter_43 = class Counter_43 extends __parent(Base_37) {
+    n = 0;
+    static STEP = 8;
+    static log = null;
+    bump() {
+        var v52 = (await__22.n += 2147483647);
+        var v50 = this;
+        var v53 = (v50?.n);
+        return v53;
+    }
+};
+var v56 = (new Counter_43(2147483647));
+var v57 = (typeof v56?.bump === "function" ? v56.bump() : null);
+console.log(v57);
+var v59 = (Counter_43?.STEP);
+console.log(v59);
+var v62 = (v56?.["n"]);
+console.log(v62);
+var v63 = null;
+var v64 = (typeof Base_37?.hello === "function" ? Base_37.hello() : null);
+console.log(v64);
+var v3 = null;
+var v11 = (v3 - 1);
+var v66 = __instanceof(v56, v11);
+__write(v66);
+function fact_1(v3 = 5) {
+    var v6 = null;
+    var v5 = (v3 <= 1);
+    if (v5) {
+        v6 = 1;
+    }
+    else {
+        var v56 = (new Counter_43(2147483647));
+        var v62 = (v56?.["n"]);
+        console.log(v62);
+        var v63 = null;
+        var v11 = (v3 - 1);
+        var v12 = fact_1(v11);
+        var v21 = (v63 * v12);
+        var v30 = await__22({ w: 3, h: 4 });
+        console.log(v30);
+        var v33 = Point_32;
+        var v34 = (new (__constructible(v33))());
+        var v35 = __clone("builtin");
+        var v36 = (delete v35?.x);
+    }
+    return v21;
+}
+var v16 = fact_1(6);
+var v18 = __assert(v16, 720);
+var v20 = (typeof strlen === "function" ? strlen : __missing)("builtin");
+console.log(v20);
+var v21 = null;

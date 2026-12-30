@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:ubsan:spl_directory.c:member access within null pointer of type 'union zend_function':spl_filesystem_file_read_line_ex|spl_filesystem_file_read_line|zim_SplFileObject_next",
+  "summary": "ubsan: spl_directory.c: member access within null pointer of type 'union zend_function' in spl_filesystem_file_read_line_ex",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.07032995800000208,
+  "size": 5812,
+  "count": 1,
+  "distinct": 1
+}

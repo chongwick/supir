@@ -1,0 +1,129 @@
+{
+  "test": 8183,
+  "campaign": "asan-2h-3",
+  "generation": 3,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "3d5647b678447529"
+    },
+    {
+      "language": "ruby",
+      "id": "ba7bf7d705fb6855"
+    },
+    {
+      "language": "ruby",
+      "id": "939e1ccf5c94e6f2"
+    },
+    {
+      "language": "ruby",
+      "id": "8404514ae4051531"
+    },
+    {
+      "language": "ruby",
+      "id": "883a422c561bfd00"
+    },
+    {
+      "language": "ruby",
+      "id": "fd9b820e0ff5a632"
+    },
+    {
+      "language": "ruby",
+      "id": "5488b4805411d41e"
+    },
+    {
+      "language": "ruby",
+      "id": "11c205a878f49752"
+    },
+    {
+      "language": "ruby",
+      "id": "3b2d7eaa684a9862"
+    },
+    {
+      "language": "ruby",
+      "id": "02562bc84ffa8294"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "4:8183",
+  "target": {
+    "id": "queue:2443",
+    "language": "ruby",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "11c205a878f49752",
+      "language": "ruby",
+      "source": "ruby/benchmark"
+    },
+    {
+      "id": "3b2d7eaa684a9862",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "02562bc84ffa8294",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 4,
+          "kind": "Case",
+          "operand": 0,
+          "value": 12,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 32,
+          "kind": "Try",
+          "index": 1,
+          "construct": 5,
+          "rewired": 0,
+          "construct_kind": "Block",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 47,
+          "kind": "UnaryOp",
+          "from": "bit_not",
+          "to": "not",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 45,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 45,
+    "python": 0
+  },
+  "nodes": 45,
+  "in_seed": true
+}

@@ -1,0 +1,130 @@
+{
+  "test": 10614,
+  "campaign": "asan-2h-1",
+  "generation": 3,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "9138ef629205d023"
+    },
+    {
+      "language": "js",
+      "id": "bb80ae388ee8e026"
+    },
+    {
+      "language": "js",
+      "id": "ec8d2cd0fbc3105c"
+    },
+    {
+      "language": "js",
+      "id": "764e70772121249c"
+    },
+    {
+      "language": "js",
+      "id": "426a8a6b387376dd"
+    },
+    {
+      "language": "js",
+      "id": "a01ad9907eb41dbd"
+    },
+    {
+      "language": "js",
+      "id": "22729a365631310e"
+    },
+    {
+      "language": "js",
+      "id": "730b97aa8c47420d"
+    },
+    {
+      "language": "js",
+      "id": "e4a537f7b609075c"
+    },
+    {
+      "language": "js",
+      "id": "ddc372690dc90aa7"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "2:10614",
+  "target": {
+    "id": "queue:4064",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "730b97aa8c47420d",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "e4a537f7b609075c",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "ddc372690dc90aa7",
+      "language": "js",
+      "source": "js/v8"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "swap_operands",
+        "target": {
+          "nid": 240,
+          "kind": "MethodCall",
+          "operands": [
+            0,
+            1
+          ],
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 116,
+          "kind": "ArrayLit",
+          "operand": 51,
+          "value": 7,
+          "value_kind": "VarRef",
+          "guards": 1
+        },
+        "donor_index": 2,
+        "donor_origin": "js"
+      },
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 182,
+          "kind": "For",
+          "value": 76,
+          "rewired": 0,
+          "value_kind": "Call",
+          "guards": 1
+        },
+        "donor_index": 2,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 373,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 373,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 373,
+  "in_seed": true
+}

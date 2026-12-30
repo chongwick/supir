@@ -1,0 +1,131 @@
+{
+  "test": 3076,
+  "campaign": "asan-2h-4",
+  "generation": 2,
+  "origin_mix": "js+php+ruby",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "7fd9deca41ca7415"
+    },
+    {
+      "language": "php",
+      "id": "59ccc9e0b06dca24"
+    },
+    {
+      "language": "js",
+      "id": "bde05840f606f641"
+    },
+    {
+      "language": "ruby",
+      "id": "89700523d1704b63"
+    },
+    {
+      "language": "python",
+      "id": "9ff2d1ba5ffaff75"
+    },
+    {
+      "language": "php",
+      "id": "bb9af7704fb605cd"
+    },
+    {
+      "language": "js",
+      "id": "304e2a466e04eb28"
+    },
+    {
+      "language": "ruby",
+      "id": "5eada98be3cae2c9"
+    },
+    {
+      "language": "python",
+      "id": "9620a66039c9adf4"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "5:3076",
+  "target": {
+    "id": "queue:1020",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "bb9af7704fb605cd",
+      "language": "php",
+      "source": "php/ext/pcre"
+    },
+    {
+      "id": "304e2a466e04eb28",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "5eada98be3cae2c9",
+      "language": "ruby",
+      "source": "ruby/bootstraptest"
+    },
+    {
+      "id": "9620a66039c9adf4",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 15,
+          "kind": "For",
+          "index": 3,
+          "statement": 52,
+          "rewired": 0,
+          "statement_kind": "StaticCall",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 25,
+          "kind": "For",
+          "index": 2,
+          "construct": 14,
+          "rewired": 0,
+          "construct_kind": "If",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 16,
+          "kind": "Literal",
+          "from": "int",
+          "to": "int",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 39,
+      "js": 5,
+      "ruby": 17,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 39,
+    "js": 5,
+    "ruby": 17,
+    "python": 0
+  },
+  "nodes": 61,
+  "in_seed": false
+}

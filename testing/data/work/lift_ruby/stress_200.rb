@@ -1,10 +1,3 @@
-def __js_true(value)
-    case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
-    else true
-    end
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -15,53 +8,25 @@ def __num(value)
     else 0
     end
 end
-def __math(op, left, right)
-    if %i[& | ^ << >>].include?(op)
-        left = __to_i(left)
-        right = __to_i(right)
-        right &= 31 if op == :<< || op == :>>
-    end
-    left.public_send(op, right)
+if __python_true(1208925819614629174706176)
 end
-def __js_op(op, left, right)
-    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
-    return "#{left}#{right}" if op == :+ && !plain
-    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
-    left = __num(left)
-    right = __num(right)
-    left = left.to_f if op == :/ || op == :% || op == :**
-    __math(op, left, right)
-rescue StandardError
-    0
-end
-def __to_i(value)
-    case value
-    when true then 1
-    when Float then value.finite? ? value.to_i : 0
-    else value.respond_to?(:to_i) ? value.to_i : 0
+v4 = [[], 20, 30]
+v9 = [1, 2, 20, false]
+v10 = 0
+puts(20)
+v21 = nil
+v23 = [v4, 40]
+puts(v23)
+puts(v21)
+puts(v9, v10)
+while true
+    next
+    return
+    v13 = (v10 < 5)
+    break unless v13
+    v10 = (v10 + 1 rescue __num(v10) + 1)
+    if v13
+        next
     end
+    next
 end
-v13 = 0
-v32 = v13
-v13 = (v13 + 1 rescue __num(v13) + 1)
-v16 = (v32 < 6 rescue __js_op(:<, v32, 6))
-v4 = [v16, 2, 3]
-v5 = nil
-if v13
-    v18 = 0
-    v31 = v18
-    v18 = (v18 + 1 rescue __num(v18) + 1)
-    v8 = (v5 < v31 rescue __js_op(:<, v5, v31))
-    while true
-        v5 = v4.shift()
-        v8 = v5
-        break unless v8
-        puts(v5)
-        if __js_true(v8)
-            next
-        end
-    end
-    if __js_true(v8)
-    end
-end
-return

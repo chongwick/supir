@@ -34,44 +34,41 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
+var v2 = null;
+function late(v7, ...v8) {
+    function inner() {
+        var v10 = (v7 + v2);
+        return v10;
+    }
+    var v12 = inner();
+    return v12;
+}
+var v4 = late(1);
+console.log(v4);
+v2 = 10;
+var v22 = 12;
+var v98 = Number(v22);
+console.log(v98);
+var v16 = [1, 2];
+var v20 = late(...v16);
+console.log(v20);
+var v108 = 0;
+__L109: while ((v108 < 6)) {
+    var v112 = (v108++);
+    var v113 = 0;
+    while ((v113 < 4)) {
+        var v118 = (v113 == 2);
+        if (v118) {
+            continue __L109;
+        }
+        else {
+            var v123 = (v108 > 3);
+            if (v123) {
+                break __L109;
             }
         }
-    } else {
-        console.log(...values);
+        var v126 = (v113++);
     }
+    var v127 = (v108++);
 }
-var v8 = null;
-var v1 = 1;
-var v3 = (v1 > 0);
-if (v3) {
-    v1 = "A".repeat(65536);
-    var v6 = "only here";
-}
-else if ((v1 < (v8 = (-5)))) {
-    v1 = 3;
-}
-else {
-    v1 = 4;
-    var v14 = "A".repeat(65536);
-    var v15 = Infinity;
-    v15 = (v17) => {
-        v14 += v8;
-        var v20 = (2 < 5);
-        if (v20) {
-            var v22 = v15(v17);
-        }
-        return v14;
-    };
-    var v25 = v15(2);
-    console.log(v25);
-    __write(v14);
-}
-__write(v1, v6);
-v15 = null;
+console.log(v108, v113);

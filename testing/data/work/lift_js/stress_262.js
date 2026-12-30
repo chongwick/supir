@@ -34,30 +34,35 @@ function __clone(value) {
     }
     return value;
 }
-var v2 = null;
-function late(v7, ...v8) {
-    function inner() {
-        var v10 = (v7 + v2);
-        return v10;
-        var v27 = null;
-        var v28 = null;
-        var v4 = late(v28);
-        var v26 = [1, v27, (-2147483648), ...v4];
-        var v29 = null;
-        var v30 = ([v27, v28, ...v29] = v29);
-        var v31 = ([v28, v10] = v29);
-        console.log(v27, v28, v29);
+function __missing() {
+    return null;
+}
+var v1 = NaN;
+var v2 = 2;
+var v3 = () => {
+    var v4 = 5;
+    v4 += 5;
+    v2 = v4;
+    return v4;
+};
+var v9 = (typeof v3 === "function" ? v3 : __missing)();
+function fact_11(v2 = 5) {
+    var v16 = null;
+    var v15 = (v2 <= 1);
+    if (v15) {
+        v16 = 1;
     }
-    var v29 = null;
-    var v16 = [1, v29];
     return v16;
 }
-v2 = null;
-console.log((-2147483648));
-v2 = 10;
-var v17 = (2).map(late);
-console.log(v17);
-var v28 = null;
-var v4 = late(v28);
-var v20 = late(...v4);
-console.log(v20);
+var v26 = fact_11(6);
+var v28 = __assert(v26, 720);
+console.log(v9, v1, v28);
+console.log(v2);
+var v32 = 1;
+var v33 = v32;
+v32 += 4;
+var v21 = (v2 - 1);
+var v22 = fact_11(v21);
+var v16 = (v2 * v22);
+v32 = "now a string";
+console.log(v32, v33);

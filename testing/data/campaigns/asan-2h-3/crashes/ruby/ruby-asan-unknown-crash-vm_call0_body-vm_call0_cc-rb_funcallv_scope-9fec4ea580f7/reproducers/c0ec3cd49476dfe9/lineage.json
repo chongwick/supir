@@ -1,0 +1,197 @@
+{
+  "test": 6520,
+  "campaign": "asan-2h-3",
+  "generation": 9,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "aff1111d264310b2"
+    },
+    {
+      "language": "ruby",
+      "id": "133de4baaad7ead9"
+    },
+    {
+      "language": "ruby",
+      "id": "9201d55dd9972d23"
+    },
+    {
+      "language": "ruby",
+      "id": "1b0cb65620df039c"
+    },
+    {
+      "language": "ruby",
+      "id": "ab3dfe92ffbd0511"
+    },
+    {
+      "language": "ruby",
+      "id": "bf265375dcb2f9a2"
+    },
+    {
+      "language": "ruby",
+      "id": "b33b639ba61c2c76"
+    },
+    {
+      "language": "ruby",
+      "id": "816bd7a51f42e2a5"
+    },
+    {
+      "language": "ruby",
+      "id": "cac62bf10763c225"
+    },
+    {
+      "language": "ruby",
+      "id": "7658e1ed5e842e10"
+    },
+    {
+      "language": "ruby",
+      "id": "0809943be79da7b3"
+    },
+    {
+      "language": "ruby",
+      "id": "0232a97d56680b93"
+    },
+    {
+      "language": "ruby",
+      "id": "50b35c5722f02a63"
+    },
+    {
+      "language": "ruby",
+      "id": "99735bc9d14703db"
+    },
+    {
+      "language": "ruby",
+      "id": "73ba52317ff9c01c"
+    },
+    {
+      "language": "ruby",
+      "id": "0df038dfebea7d1b"
+    },
+    {
+      "language": "ruby",
+      "id": "a8dfad2f8e73237b"
+    },
+    {
+      "language": "ruby",
+      "id": "00eda4ac39145f28"
+    },
+    {
+      "language": "ruby",
+      "id": "3a66ca7ba576f696"
+    },
+    {
+      "language": "ruby",
+      "id": "288e48ddf98bf63b"
+    },
+    {
+      "language": "ruby",
+      "id": "17d98fdd78894c73"
+    },
+    {
+      "language": "ruby",
+      "id": "eb3e2e6783632ba6"
+    },
+    {
+      "language": "ruby",
+      "id": "836f7f5df45cad1b"
+    },
+    {
+      "language": "ruby",
+      "id": "959dba3bd38d2ff9"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "4:6520",
+  "target": {
+    "id": "queue:1561",
+    "language": "ruby",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "eb3e2e6783632ba6",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "836f7f5df45cad1b",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "959dba3bd38d2ff9",
+      "language": "ruby",
+      "source": "ruby/benchmark"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 19,
+          "kind": "Block",
+          "statement": 23,
+          "statement_kind": "Continue",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 54,
+          "kind": "If",
+          "value": 47,
+          "rewired": 0,
+          "value_kind": "StaticCall",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 6,
+          "kind": "Literal",
+          "from": "int",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "swap_operands",
+        "target": {
+          "nid": 5,
+          "kind": "Destructure",
+          "operands": [
+            0,
+            1
+          ],
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 61,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 61,
+    "python": 0
+  },
+  "nodes": 61,
+  "in_seed": null
+}

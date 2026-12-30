@@ -1,0 +1,13 @@
+/tmp/build/ext/standard/pack.c:391:5: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
+    #0 0xaaaac8fba850 in zif_pack /tmp/build/ext/standard/pack.c:391
+    #1 0xaaaac947bac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #2 0xaaaac96bd870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #3 0xaaaac96daa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #4 0xaaaac937a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #5 0xaaaac912a6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #6 0xaaaac9a0180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #7 0xaaaac9a03ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #8 0xffffa8e87740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #9 0xffffa8e87814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #10 0xaaaac8512bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+

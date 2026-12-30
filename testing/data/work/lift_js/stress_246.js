@@ -34,92 +34,51 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
-        }
-    } else {
-        console.log(...values);
+function __missing() {
+    return null;
+}
+var v13 = null;
+function fact_20(v22 = 5) {
+    var v24 = null;
+    var v29 = (v22 - 1);
+    var v30 = fact_20(v29);
+    v24 = (5 * v30);
+    return v24;
+}
+var v1 = 1;
+var v22 = null;
+var v41 = (v43) => {
+    var v40 = 0;
+    v40 += v43;
+    var v46 = (v40 < 5);
+    if (v46) {
+        var v29 = (v22 - 1);
+        var v30 = fact_20(v29);
+        var v48 = v30(v43);
     }
-}
-var v27 = null;
-var v1 = Infinity;
-var v37 = async () => {
-    var v38 = v27;
-    var v6 = null;
-    var v8 = (v6 == 2);
-    v38 = (1 + v8);
-    var v36 = v38;
-    return v38;
-    function twice_14() {
-        var v16 = null;
-        var v4 = [1, 2, 3, 4];
-        return v4;
-        var v47 = ({"k": 1});
-        var v67 = ({});
-        var v48 = v67;
-        var v51 = ((v48 ??= [])["k"] = 2);
-        var v53 = (v47?.["zz"]);
-        var v54 = v53;
-        __write(v54);
-        var v37 = null;
-        var v57 = (v37?.["k"]);
-        var v58 = (v57 != null);
-        console.log(v58);
-        var v84 = (v47 != null);
-        var v85 = (v48 != null);
-        var v86 = (v84 && v85);
-        var v5 = 0;
-        var v87 = (v5 != null);
-        var v61 = (v86 && v87);
-        __write(v61);
-        var v6 = null;
-        var v8 = (v6 == 2);
-        if (v8) {
-        }
-        var v63 = (!v53);
-        console.log(v63);
-        var v21 = null;
-        var v1 = Infinity;
-        var v22 = (v21 * v1);
-        console.log(v22);
-        console.log(v67);
-        var v71 = null;
-        __write(null);
-        var v75 = undefined;
-try {
-    v75 = eval("((");
-}
-catch (error) {
-if (!(error instanceof SyntaxError)) {
-    throw error;
-}
-}
-        var v28 = /^a.*z$/ms;
-        console.log(v28);
-        var v24 = null;
-    }
+    return v13;
 };
-var v5 = (v6) => {
-    v1 += v6;
-};
-var v4 = [1, 2, 3, 4];
-var v13 = (typeof v4?.prototype === "function" ? v4.prototype(v5) : null);
-var v20 = (v21) => {
-    var v22 = (v21 * v1);
-    return v22;
-};
-var v38 = v27;
+var v51 = v41(2);
+var v23 = (v22 <= v51);
+if (v23) {
+    var v24 = 1;
+}
+if (v1) {
+    v1 = 2;
+    var v6 = "only here";
+    var v14 = 1;
+    var v15 = v14;
+    v14 += 4;
+    v14 = "now a string";
+    console.log(v13, v15);
+}
+else if (((v1 | 0) < (-5))) {
+}
+v1 = 3;
+var v34 = fact_20(6);
+var v36 = __assert(v34, (-2147483648));
+var v38 = (typeof strlen === "function" ? strlen : __missing)("builtin");
 console.log(v38);
-console.log("ok?");
-v27 = null;
-var v28 = /^a.*z$/ms;
-console.log(v28);
-__write(null);
-var v33 = null;
-var v34 = null;
+v1 = 4;
+console.log(v1, v6);
+v13 = null;

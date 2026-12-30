@@ -1,10 +1,3 @@
-def __js_true(value)
-    case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
-    else true
-    end
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -49,67 +42,34 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __values(object)
-    case object
-    when nil then []
-    when Hash then object.values
-    when Array then object.dup
-    when String then object.chars
-    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
+v1 = 0
+v2 = 0
+while true
+    puts(1)
+    v30 = nil
+    v13 = [10, v30, 30]
+    v29 = v13[1]
+    v8 = v29
+    v29 = (v29 + 1 rescue __num(v29) + 1)
+    v5 = (v8 < 2 rescue __js_op(:<, v8, 2))
+    break unless v5
+    v22 = (0 < 5)
+    v1 = (v22 + v2 rescue __php_op(:+, v22, v2))
+    while __python_true(2)
+        redo
+        v21 = 5
+        v21 += 1
     end
-end
-def __pairs(object)
-    case object
-    when Hash then object.to_a
-    when nil, Array, String then __values(object).each_with_index.map { |item, index| [index, item] }
-    else
-        return object.instance_variables.map { |name| [name.to_s.delete_prefix("@"), object.instance_variable_get(name)] } unless object.respond_to?(:each)
-        Enumerator.new do |sink|
-            index = -1
-            object.each { |item| sink.yield(index += 1, item) }
-        end
-    end
-end
-v13 = nil
-v4 = [v13, 2]
-v10 = nil
-puts(v10, v13)
-v20 = nil
-v7 = [v20]
-v8 = { v13 => v4, 1 => v7 }
-begin
-    v21 = 0
-    v21 += 1
-rescue StandardError => v59
-end
-v46 = nil
-v43 = Float::NAN
-v43 = (v43 + v46 rescue __js_op(:+, v43, v46))
-puts(v43)
-v42 = nil
-for v10, v11 in __pairs(v42)
-    v22 = 0
-    v41 = v22
-    v22 += 1
-    if __js_true(v41)
-        v44 = nil
-        v51 = (v44.respond_to?(:call) ? v44.call(v46) : nil)
-        v29 = (0 < 3)
-        if v29
-            v32 = StandardError.new("again")
-            raise(v32)
-        end
-    end
-    for v13 in __values(v11)
-        v15 = (v13 == 2)
-        if v15
-            nxt_9 = true
-            break
-        end
-        v13 = (v13 + 1 rescue __php_op(:+, v13, 1))
-    end
-    if nxt_9
-        nxt_9 = false
+    v7 = v1
+    v32 = [v7, 40]
+    puts(v32)
+    v33 = nil
+    v24 = (v33 == v1)
+    if v24
         next
+        break
     end
 end
+puts(1)
+v30 = nil
+puts(v1, v30)

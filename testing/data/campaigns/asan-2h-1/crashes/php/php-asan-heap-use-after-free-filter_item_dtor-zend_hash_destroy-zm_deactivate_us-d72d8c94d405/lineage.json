@@ -1,0 +1,93 @@
+{
+  "test": 2418,
+  "campaign": "asan-2h-1",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "7c64419c6892e0fd"
+    },
+    {
+      "language": "php",
+      "id": "4baea34eeddfd25c"
+    },
+    {
+      "language": "php",
+      "id": "c2c0f111971c47af"
+    },
+    {
+      "language": "php",
+      "id": "bfcaeaedce4f5eb4"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "2:2418",
+  "target": {
+    "id": "7c64419c6892e0fd",
+    "language": "php",
+    "source": "php/Zend"
+  },
+  "donors": [
+    {
+      "id": "4baea34eeddfd25c",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "c2c0f111971c47af",
+      "language": "php",
+      "source": "php/ext/opcache"
+    },
+    {
+      "id": "bfcaeaedce4f5eb4",
+      "language": "php",
+      "source": "php/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 17,
+          "kind": "MapLit",
+          "operand": 2,
+          "value": 26,
+          "value_kind": "BinaryOp",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 1,
+          "construct": 2,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 63,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 63,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 63,
+  "in_seed": true
+}

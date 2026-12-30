@@ -1,0 +1,18 @@
+{
+  "kind": "stdout",
+  "signature": "php:stdout:ing(N) X <> ng(N) X",
+  "summary": "stdout: 'ing(1) \"B\"' against 'ng(1) \"B\"'",
+  "reproduced": "0 of 4",
+  "language": "php",
+  "reference": "interp",
+  "mode": "jit",
+  "deviating_modes": [
+    "jit"
+  ],
+  "root_seed": "bf83aaf697ea95cf",
+  "in_seed": false,
+  "status": {
+    "interp": "SIGABRT: no message",
+    "jit": "SIGABRT: no message"
+  }
+}

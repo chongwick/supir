@@ -1,7 +1,16 @@
-def __assert(actual, *expected)
-    expected.empty? ? !!actual : !!(actual == expected[0])
-rescue StandardError, SystemStackError
-    false
+def __js_true(value)
+    case value
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
+    else true
+    end
+end
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
+    end
 end
 def __num(value)
     case value
@@ -32,14 +41,6 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
-rescue StandardError
-    0
-end
 def __to_i(value)
     case value
     when true then 1
@@ -47,49 +48,58 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def fact_47(v49 = nil, *)
-    v52 = nil
-    puts(method(:fact_47))
-    v12 = nil
-    puts(v12)
-    v41 = nil
-    v51 = (v41 <= method(:fact_47))
-    if v51
-        v52 = 1
-    else
-        v32 = proc do |v33|
-            v13 = 0
-            v34 = (v33 * v13)
-            next v34
+v23 = nil
+v5 = nil
+while true
+    next
+    v6 = 0
+    v9 = (3 < v6 rescue __js_op(:<, 3, v6))
+    v4 = (v9 < 5 rescue __js_op(:<, v9, 5))
+    break unless v4
+    v1 = 0
+    v23 = ->(v25 = nil, *) do
+        v16 = nil
+        v22 = (6 + v16 rescue __js_op(:+, 6, v16))
+        if __php_true(v5)
+            v33 = v23.call(2)
+            v30 = (v23.respond_to?(:call) ? v23.call(v33) : nil)
+            return
         end
-        v57 = (v32 - 1 rescue __php_op(:-, v32, 1))
-        v58 = fact_47(v57)
-        v52 = (2 * v58 rescue __js_op(:*, 2, v58))
+        return v23
     end
-    return v52
+    v20 = v23
+    v23 = (v23 + 1 rescue __num(v23) + 1)
+    v16 = (v1 > v20 rescue __js_op(:>, v1, v20))
+    if v16
+        return
+        break
+    end
+    v23 = (v23 - 1 rescue __num(v23) - 1)
+    v5 = v23
+    while __js_true((v23.respond_to?(:call) ? v23.call(v23.call(2)) : nil))
+        v22 = (6 + v16 rescue __js_op(:+, 6, v16))
+        v28 = (v22 < 5 rescue __js_op(:<, v22, 5))
+        v11 = (v9 == v28)
+        if v11
+            nxt_2 = true
+            break
+        end
+        v6 = (v6 + 1 rescue __num(v6) + 1)
+    end
+    if nxt_2
+        nxt_2 = false
+        next
+    end
 end
 v1 = 0
-v3 = 0
-while (v3 < 20 rescue __js_op(:<, v3, 20))
-    while true
-    v8 = (v3 != 2)
-    v62 = fact_47(v8)
-    v64 = __assert(v62, 720)
-    v1 = (v1 + v64 rescue __js_op(:+, v1, v64))
-    break
+puts(v1, v6)
+v23 = ->(v25 = nil, *) do
+    v16 = (v1 > v20 rescue __js_op(:>, v1, v20))
+    v22 = (6 + v16 rescue __js_op(:+, 6, v16))
+    if __php_true(v5)
+        v33 = v23.call(2)
+        v30 = (v23.respond_to?(:call) ? v23.call(v33) : nil)
+        return
     end
-    break
-    v3 = (v3 - 1 rescue __num(v3) - 1)
-end
-if 1
-end
-puts(method(:fact_47))
-v12 = nil
-v18 = nil
-v20 = (v18 == 2)
-if v20
-end
-v17 = proc do |v18|
-    v13 = 0
-    v13 = (v13 + v18)
+    return v23
 end

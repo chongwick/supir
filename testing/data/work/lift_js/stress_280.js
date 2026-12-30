@@ -34,67 +34,35 @@ function __clone(value) {
     }
     return value;
 }
-function __native(name) {
-    return function (...values) {
-        var names = values.map((_, index) => "a" + index).join(", ");
-        try {
-            return new Function(names, "return %" + name + "(" + names + ");")(...values);
-        } catch (error) {
-            return undefined;
+var v4 = null;
+var v1 = 0;
+var v2 = (-2147483648);
+var v48 = [3];
+console.log(v48);
+while ((v2 + (v4 = 3))) {
+    var v18 = (v1 == 4);
+    if (v18) {
+        continue;
+    }
+    try {
+        var v7 = (++v1);
+        var v9 = (v1 < 3);
+        if (v9) {
+            var v15 = null;
+            throw v15;
         }
-    };
+    }
+    catch (__e6) {
+    if ((typeof Error === "function" && __e6 instanceof Error)) {
+        v15 = __e6;
+        continue;
+    }
+    else {
+        throw __e6;
+    }
+    }
+    var v32 = 0;
+    var v26 = [10, v32, 30];
+    var v42 = (v26?.[1]);
+    var v21 = (v42++);
 }
-var __native_OptimizeFunctionOnNextCall = __native("OptimizeFunctionOnNextCall");
-var __native_PrepareFunctionForOptimization = __native("PrepareFunctionForOptimization");
-function hot(v2, v3) {
-    var v4 = (v2 + v3);
-    return v4;
-}
-function twice_53() {
-    var v33 = () => {
-        return 0;
-    };
-    var v55 = null;
-    return null;
-}
-var v6 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(hot) : undefined);
-var v9 = hot(1, 2);
-var v10 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(1) : undefined);
-async function run() {
-    var v27 = (await 7);
-    return v27;
-    var v40 = 0;
-    var v44 = (v45) => {
-        v40 += v45;
-    };
-    var v43 = [1, 2, 3, 4];
-    var v33 = () => {
-        return 0;
-    };
-    var v52 = (typeof v43?.each === "function" ? v43.each(v33) : null);
-    var v59 = (v60) => {
-        var v61 = (v60 * 2);
-        return v61;
-        var v45 = null;
-        var v47 = (v45 == 1);
-        if (v47) {
-            return 0;
-        }
-    };
-    var v63 = twice_53(v59);
-    console.log(v63);
-    console.log("ok?");
-    var v67 = /^a.*z$/ms;
-    console.log(v67);
-    console.log(null);
-    var v73 = null;
-}
-console.log(run);
-var v16 = (typeof 1);
-console.log(v16);
-var v18 = /a\/b+\//gi;
-var v20 = v18.test("a/bb/");
-console.log(v20);
-console.log(1);
-var v29 = run();
-var P = class P { #x = 1; };

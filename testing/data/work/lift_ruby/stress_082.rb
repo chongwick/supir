@@ -1,8 +1,8 @@
-def __js_true(value)
-    case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
-    else true
+class SeqThrown < StandardError
+    attr_reader :value
+    def initialize(value)
+        @value = value
+        super("thrown value")
     end
 end
 def __num(value)
@@ -41,44 +41,27 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v19 = nil
-v1 = 0
-v2 = 0
-while true
-    while __js_true(v2)
-        v15 = 0
-        v20 = (v15 == 6)
-        v28 = v20
-        v20 = (v20 + 1 rescue __num(v20) + 1)
-        v29 = v28
-        v28 = (v28 + 1 rescue __num(v28) + 1)
-        v29 = (v29 + 1 rescue __num(v29) + 1)
-        v14 = v29
-    end
-    v18 = (v15 > v29 rescue __js_op(:>, v15, v29))
-    v13 = (v18 < 3 rescue __js_op(:<, v18, 3))
-    if v13
-        while __js_true((v19 = 2))
-            if __js_true(0)
-                return
-                redo
-                nxt_3 = true
-                break
-            end
-            v20 = (v15 == 6)
-            v28 = v20
-            v20 = (v20 + 1 rescue __num(v20) + 1)
-        end
-        if nxt_3
-            nxt_3 = false
-            next
-        end
-        break
-    end
-    break
-    break unless __js_true(v15)
-    v1 = (2 << v14 rescue __js_op(:<<, 2, v14))
-    v7 = v15
-    v2 = (v2 + 1 rescue __num(v2) + 1)
+def __thrown(value)
+    Exception === value || (Class === value && value <= Exception) ? value : SeqThrown.new(value)
 end
-puts(v7, 10)
+def __caught(error)
+    SeqThrown === error ? error.value : error
+end
+v18 = nil
+v15 = 0
+v15 = (v15 + v18 rescue __js_op(:+, v15, v18))
+v21 = (v15 < 5 rescue __js_op(:<, v15, 5))
+v26 = (v21.respond_to?(:call) ? v21.call(5) : nil)
+puts(v26)
+v14 = nil
+begin
+    raise(v18)
+    if v15
+        v16 = []
+        v23 = (v16.respond_to?(:call) ? v16.call(v16) : nil)
+    end
+    raise(__thrown(v16))
+rescue StandardError, SystemStackError => v6
+    v6 = __caught(v6)
+    puts(v26)
+end

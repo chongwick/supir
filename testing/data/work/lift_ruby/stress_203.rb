@@ -1,10 +1,3 @@
-def __js_true(value)
-    case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
-    else true
-    end
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -34,6 +27,14 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
+def __php_op(op, left, right)
+    return right.merge(left) if op == :+ && Hash === left && Hash === right
+    __math(op, __num(left), __num(right))
+rescue ZeroDivisionError
+    raise
+rescue StandardError
+    0
+end
 def __to_i(value)
     case value
     when true then 1
@@ -41,61 +42,65 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v1 = 0
-while true
-    v64 = 0
-    while __js_true((v64 ^ 20 rescue __js_op(:^, v64, 20)))
-        while true
-        v25 = (1..4)
-        v34 = v25.each() do |v27|
-            v29 = (v27.nil? ? 2 : v27)
-            if v29
-                next 0
-            end
-            v22 = 0
-            v22 = (v22 + v27)
-        end
-        if __js_true(v34)
-            break
-        end
-        v62 = 0
-        v62 = (v62 >> v64 rescue __js_op(:>>, v62, v64))
-        break
-        end
-        (v64 = (v64 + 1 rescue __num(v64) + 1))
+def __values(object)
+    case object
+    when nil then []
+    when Hash then object.values
+    when Array then object.dup
+    when String then object.chars
+    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
     end
-    v4 = (v1 < 6 rescue __js_op(:<, v1, 6))
-    break unless v4
-    v1 = (v1 + 1 rescue __num(v1) + 1)
-    v6 = 0
-    while true
-        v49 = /^a.*z$/m
-        puts(v49)
-        v50 = nil
-        v16 = (v1 != v50)
-        if v16
-            brk_2 = true
-            break
-        end
-        v9 = (v6 >= 4 rescue __js_op(:>=, v6, 4))
-        break unless v9
-        v11 = (v6 == 2)
-        if v11
-            nxt_2 = true
-            break
-        else
-        end
-        v51 = "a"
-        v51 = (v51 + 1 rescue __num(v51) + 1)
-    end
-    if brk_2
-        brk_2 = false
-        break
-    end
-    if nxt_2
-        nxt_2 = false
-        next
-    end
-    v1 = (v1 + 1 rescue __num(v1) + 1)
 end
-puts(v1, v6)
+def __pairs(object)
+    case object
+    when Hash then object.to_a
+    when nil, Array, String then __values(object).each_with_index.map { |item, index| [index, item] }
+    else
+        return object.instance_variables.map { |name| [name.to_s.delete_prefix("@"), object.instance_variable_get(name)] } unless object.respond_to?(:each)
+        Enumerator.new do |sink|
+            index = -1
+            object.each { |item| sink.yield(index += 1, item) }
+        end
+    end
+end
+v1 = 1
+v3 = (v1 > 0 rescue __php_op(:>, v1, 0))
+v1 = 4
+v9 = (v1 < (-5) rescue __js_op(:<, v1, (-5)))
+if v3
+    return
+    while true
+        v17 = [1, Float::EPSILON]
+        v34 = 0
+        v6 = "only here"
+        puts(v34, v6)
+        v13 = nil
+        v20 = [v13]
+        v21 = { "a" => v17, v1 => v20 }
+        for v23, v24 in __pairs(v21)
+            v26 = nil
+            v28 = (v26 == 2)
+            v26 = (v26 + v28 rescue __php_op(:+, v26, v28))
+            puts(v23, v26)
+        end
+        v38 = (0 < 10)
+        break unless v38
+        v34 = (v34 + 1 rescue __js_op(:+, v34, 1))
+        v40 = v34
+        v35 = 0
+        v35 = (v35 + 1 rescue __num(v35) + 1)
+    end
+    v1 = 2
+    v6 = "only here"
+    for v26 in __values(v24)
+        v28 = (v26 == 2)
+        v26 = (v26 + v28 rescue __php_op(:+, v26, v28))
+        if v28
+            next
+        end
+    end
+elsif v9
+    v1 = 3
+end
+puts(v34, v6)
+v13 = nil

@@ -34,59 +34,42 @@ function __clone(value) {
     }
     return value;
 }
-var v2 = null;
-var v35 = null;
-var v1 = 0;
-var v10 = 0;
-__L11: while (v1) {
-    var v14 = (v10++);
-    var v15 = 0;
-    while ((v15 !== 4)) {
-        var v58 = (2 - true);
-        console.log(v58);
-        var v64 = null;
-        var v20 = (null == v64);
-        if (v20) {
-            v35 = (v36) => {
-                var v45 = null;
-                v45 = (v47) => {
-                    var v44 = 0;
-                    v44 += v47;
-                    var v50 = (10 < 5);
-                    if (v50) {
-                        var v63 = (v58 > 0);
-                        var v52 = v45(v63);
-                    }
-                    return v44;
-                };
-                var v31 = 0;
-                v31 += v36;
-                __L3: while ((v45 < v36)) {
-                    var v43 = (typeof null?.each === "function" ? null.each(v35) : null);
-                    v1 = (true + v43);
-                    var v7 = v1;
-                    var v8 = (v2++);
-                    v58 = 5;
-                    do {
-                        v58 = (2 - true);
-                        if (v15) {
-                            continue;
-                        }
-                        var v25 = (v10 > 3);
-                        if (v25) {
-                            break __L3;
-                        }
-                    } while (v64);
-                    console.log(v58);
-                    v64 = null;
-                }
-            };
-            continue __L11;
-        }
-        var v28 = (v15++);
+function __push(target, value) {
+    if (Array.isArray(target)) {
+        target.push(value);
+    } else {
+        target[Object.keys(target).length] = value;
     }
-    var v29 = (v10++);
+    return value;
 }
-console.log(v10, v15);
-v2 = 0;
-console.log(v1, v1);
+var v20 = null;
+var v11 = null;
+var v1 = 0;
+while (((v11 = 0) < 9)) {
+    var v15 = (++v11);
+    try {
+        console.log(0);
+        var v8 = null;
+        switch (v8) {
+            case (v20 = 0):
+                continue;
+        }
+    }
+    catch (__e16) {
+        var v26 = __e16;
+        var v10 = [];
+        var v28 = __push((v10 ??= []), v11);
+        break;
+    }
+    v28 = (v10++);
+}
+var v2 = 0;
+while ((v2 < 10)) {
+    v1 += v2;
+    var v7 = v1;
+    v8 = (v2++);
+    v10 = [];
+    console.log(0);
+    v8 = null;
+}
+console.log(v1, v7);

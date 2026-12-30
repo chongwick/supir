@@ -1,0 +1,103 @@
+{
+  "test": 5832,
+  "campaign": "asan-2h-4",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "981de0f2461958a6"
+    },
+    {
+      "language": "php",
+      "id": "dbb18d35f66fdf1a"
+    },
+    {
+      "language": "php",
+      "id": "749e8aae441d3676"
+    },
+    {
+      "language": "php",
+      "id": "a5356b467e6d9c36"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "5:5832",
+  "target": {
+    "id": "981de0f2461958a6",
+    "language": "php",
+    "source": "php/ext/spl"
+  },
+  "donors": [
+    {
+      "id": "dbb18d35f66fdf1a",
+      "language": "php",
+      "source": "php/ext/date"
+    },
+    {
+      "id": "749e8aae441d3676",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "a5356b467e6d9c36",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 33,
+          "kind": "IndexStore",
+          "operand": 1,
+          "value": 2,
+          "value_kind": "VarRef",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "php"
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 49,
+          "kind": "Literal",
+          "from": "str",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 21,
+          "kind": "Literal",
+          "from": "int",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 51,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 51,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 51,
+  "in_seed": true
+}

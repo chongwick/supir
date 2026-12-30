@@ -1,0 +1,6 @@
+SyntaxError: unexpected character
+    at <input>:1:4
+    at v636 (/tmp/seqfuzz-work/source-_vbkt_nh/program.js:62:32)
+    at v57 (/tmp/seqfuzz-work/source-_vbkt_nh/program.js:64:28)
+    at thrower (/tmp/seqfuzz-work/source-_vbkt_nh/program.js:101:18)
+    at <eval> (/tmp/seqfuzz-work/source-_vbkt_nh/program.js:128:22)

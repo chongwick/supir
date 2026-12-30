@@ -1,0 +1,107 @@
+{
+  "test": 9749,
+  "campaign": "asan-2h-2",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "a5d5e5b2246adebd"
+    },
+    {
+      "language": "php",
+      "id": "d0660ef9f38c4c59"
+    },
+    {
+      "language": "php",
+      "id": "93797c30f3824bbf"
+    },
+    {
+      "language": "php",
+      "id": "b083761179e36dd5"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "3:9749",
+  "target": {
+    "id": "a5d5e5b2246adebd",
+    "language": "php",
+    "source": "php/ext/standard"
+  },
+  "donors": [
+    {
+      "id": "d0660ef9f38c4c59",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "93797c30f3824bbf",
+      "language": "php",
+      "source": "php/ext/reflection"
+    },
+    {
+      "id": "b083761179e36dd5",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 8,
+          "kind": "Try",
+          "index": 1,
+          "statement": 27,
+          "rewired": 0,
+          "statement_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 14,
+          "kind": "Call",
+          "operand": 0,
+          "value": 9,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 4,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Class",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 39,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 39,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 39,
+  "in_seed": true
+}

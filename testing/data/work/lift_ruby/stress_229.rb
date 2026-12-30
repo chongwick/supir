@@ -23,14 +23,10 @@ SEQ_ALIASES = {
     "__invoke" => "call", "ceil" => "ceil", "random" => "rand"
 }.freeze
 SEQ_BLOCK_METHODS = %w[each any? all? index rindex flat_map map filter find reduce sort select sort_by].freeze
-def __instanceof(value, cls)
-    cls = __const(cls) if String === cls
-    Module === cls && cls === value
-end
-def __php_true(value)
+def __js_true(value)
     case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
     else true
     end
 end
@@ -51,6 +47,17 @@ def __math(op, left, right)
         right &= 31 if op == :<< || op == :>>
     end
     left.public_send(op, right)
+end
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
+rescue StandardError
+    0
 end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
@@ -138,46 +145,66 @@ def __foreign_send(object, name, *args, **named, &block)
     return __foreign_send(args[0], name, *args.drop(1)) if Math == object && Numeric === args[0]
     __invoke(__prop(object, name), *args, **named, &block)
 end
-class Base
-    def bump(*)
-        v14 = self
-        v75 = {}
-        puts(v75)
-        v76 = nil
-        v16 = (@n = (@n + v76 rescue __php_op(:+, @n, v76)))
-        v17 = @n
-        return v17
+def late(v7, *v8)
+    def inner_9(*)
+        v4 = late(1)
+        return v4
     end
+    v12 = inner_9()
+    return v12
 end
-if __php_true(1)
-    v37 = (-Float::INFINITY)
+v33 = proc do |v34|
+    break
+    v29 = 0
+    v29 = (v29 & method(:inner_9))
 end
-class Counter_7 < Base
-    attr_accessor :n
-    STEP = 8
-    @@log = nil
-    def __fields_7
-        @n = 0
+v2 = 9223372036854775807
+def twice()
+    while true
+        while true
+        v36 = (method(:twice) == 2)
+        v22 = ("f" - v36 rescue __js_op(:-, "f", v36))
+        if v36
+            break
+        end
+        break
+        end
+        v32 = (1..4)
+        v27 = (v22 & v32 rescue __js_op(:&, v22, v32))
+        break unless __js_true(v27)
     end
-    def self.hello(*)
-        return "hi"
+    v52 = twice() do |v49|
+        v60 = (false...1)
+        puts(v60)
+        v61 = nil
+        v29 = 0
+        v50 = (v61 * v29 rescue __php_op(:*, v61, v29))
+        next v50
     end
-    def initialize(v10 = 1, *)
-        __fields_7()
-        v11 = self
-        v37 = nil
-        v12 = (@n = v37)
-    end
+    v44 = yield(v52)
+    v36 = (method(:twice) == 2)
+    v49 = nil
+    v41 = v36.each(&v49)
+    return v41
 end
-return
-v20 = Counter_7.new(3)
-v21 = __foreign_send(Float::INFINITY, "bump")
-puts(v21)
-v23 = Counter_7::STEP
-puts(v23)
-v26 = __prop("k", "n")
-puts(v26)
-v28 = Base.hello()
-puts(v28)
-v30 = __instanceof(v20, Base)
-puts(v30)
+v4 = late(1)
+puts(v4)
+v2 = (-Float::INFINITY)
+v16 = [1, 2]
+v46 = 2
+puts(v46)
+v28 = nil
+v17 = __foreign_send(v16, "map", v28)
+puts(v17)
+v52 = twice() do |v49|
+    v60 = (false...1)
+    puts(v60)
+    v61 = nil
+    v29 = 0
+    v50 = (v61 * v29 rescue __php_op(:*, v61, v29))
+    next v50
+end
+puts(v52)
+v53 = nil
+v20 = late(v53)
+puts(v20)

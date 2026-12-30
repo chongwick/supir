@@ -34,79 +34,40 @@ function __clone(value) {
     }
     return value;
 }
-function __native(name) {
-    return function (...values) {
-        var names = values.map((_, index) => "a" + index).join(", ");
-        try {
-            return new Function(names, "return %" + name + "(" + names + ");")(...values);
-        } catch (error) {
-            return undefined;
-        }
-    };
-}
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
-        }
-    } else {
-        console.log(...values);
+function __parent(value) {
+    if (value === null) {
+        return value;
     }
+    try {
+        Reflect.construct(Object, [], value);
+        if (value.prototype === null || typeof value.prototype === "object") {
+            return value;
+        }
+    } catch (error) {
+        return class {};
+    }
+    return class {};
 }
-var __native_OptimizeFunctionOnNextCall = __native("OptimizeFunctionOnNextCall");
-var __native_PrepareFunctionForOptimization = __native("PrepareFunctionForOptimization");
-var v45 = null;
-var v43 = null;
-function hot(v2, v3) {
-    return v43;
-}
-var v6 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(hot) : undefined);
-var v9 = hot(1, 2);
-var v10 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(hot) : undefined);
-var v13 = hot(1, 1.5);
-console.log(v13);
-var v16 = (typeof 1);
-console.log(v16);
-var v18 = /a\/b+\//gi;
-var v20 = v18.test(Infinity);
-__write(v20);
-var v21 = null;
-var v22 = Math;
-var v23 = v22.PI;
-console.log(v23);
-function* _9lives() {
-    var v27 = v45;
-    return v27;
-    v45 = 5;
-    console.log(v45);
-}
-var v29 = _9lives();
-var P = class P { #x = 1; };
-var v31 = 0;
-var v32 = null;
-v32 = (v34) => {
-    v31 += v29;
-    return v31;
+var Base_1 = class Base_1 {
+    static hello() {
+        return "hi";
+    }
 };
-console.log(1);
-v43 = null;
-console.log(v31);
-var v37 = (v31 <= 5);
-if (v37) {
-    var v34 = null;
-    var v39 = v32(v34);
-    for (var __again46 = false; ; __again46 = true) {
-        if (__again46) {
-            var v27 = v45;
-            var v50 = (v43 > v27);
-            if (!v50) {
-                break;
-            }
-        }
-        v45 = (v37 + v21);
-    }
-}
+var Counter_7 = class Counter_7 extends __parent(Base_1) {
+    n = Infinity;
+    static STEP = 8;
+    static log = null;
+};
+var v20 = (new Counter_7(3));
+var v21 = (typeof v20?.bump === "function" ? v20.bump() : null);
+console.log(v21);
+var v22 = null;
+var v23 = (Counter_7?.STEP);
+console.log(v23);
+var v24 = null;
+var v26 = (v20?.["n"]);
+console.log(v26);
+console.log("b");
+var v30 = __instanceof(v20, "a");
+console.log(v30);
+console.log(v24);

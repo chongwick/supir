@@ -47,34 +47,43 @@ function __write(...values) {
         console.log(...values);
     }
 }
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
+function __parent(value) {
+    if (value === null) {
         return value;
     }
-    return typeof value === "object" ? Object.values(value) : [value];
-}
-function* gen_12() {
-    var v14 = (yield 1);
-    var v18 = [2];
-    var v16 = (yield ["key", v18]);
-    var v19 = (yield* v18);
-    for (var v22 of __values(1)) {
-        console.log(v22);
+    try {
+        Reflect.construct(Object, [], value);
+        if (value.prototype === null || typeof value.prototype === "object") {
+            return value;
+        }
+    } catch (error) {
+        return class {};
     }
+    return class {};
 }
-var v14 = 1;
-var v5 = [2147483647, v14, 3, true];
-var v6 = null;
-var v7 = null;
-var v8 = null;
-var v12 = gen_12;
-var v9 = ([v6, v12, ...v8] = v6);
-__write(v6, v7, v8);
-var v11 = null;
-var v10 = ([v5, v11] = v11);
+var v1 = 1;
+var _2b__21 = class _2b__21 {
+    static hello() {
+        return "hi";
+    }
+};
+var Counter_27 = class Counter_27 extends __parent(_2b__21) {
+    n = 0;
+    static STEP = (-Infinity);
+    static log = null;
+};
+var v7 = "b";
+switch (v7) {
+    case "b":
+        console.log("b");
+        break;
+    default:
+        console.log("none");
+    case "a":
+        console.log("a");
+}
+var v2 = v1;
+v1 += 1;
+v1 = "now a string";
+var v40 = (new Counter_27(null));
+__write(v1, v40);

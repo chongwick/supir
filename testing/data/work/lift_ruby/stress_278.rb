@@ -1,3 +1,6 @@
+def __copy(value)
+    Array === value || Hash === value ? value.dup : value
+end
 def __js_true(value)
     case value
     when nil, false, "" then false
@@ -43,43 +46,39 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v2 = nil
-v1 = 0
+v66 = nil
+v4 = [10, 20, 30]
+v65 = 2
+v9 = [(-9223372036854775808), 2, v65, 3]
+return
 v10 = 0
+v26 = [4]
+puts(v26)
+v23 = [v4, 40]
+puts(v23)
 while true
-    puts("none")
-    next
-    redo
-    v15 = 0
-    v20 = (v15 == 2)
-    break unless v20
-    v36 = nil
-    if __js_true(v36)
-        redo
-        break
-    end
-    v14 = v10
-    v10 += 1
-    while true
-        return
-        while __php_try(:<, (v2 = 0), 10)
-            v1 = (v1.nil? ? 3 : v1)
-            v7 = 3
-            v2 = (v2 + 1 rescue __num(v2) + 1)
-        end
-        break unless __js_true(3)
-        if v20
-            nxt_11 = true
-            break
-        end
-        v15 = (v15 + 1 rescue __num(v15) + 1)
-    end
-    if nxt_11
-        nxt_11 = false
-        next
-    end
+    break
+    break unless __js_true(2)
+    break
     v10 = (v10 + 1 rescue __num(v10) + 1)
+    return
 end
-puts(v10, v15)
-v2 = 0
-puts(v1, v7)
+v20 = v4[1]
+puts(v10, v20, v65)
+v73 = nil
+puts(v73)
+v43 = (0 == 2)
+if v43
+    v66 = ->(*) do
+        v67 = __copy(1)
+        v66 = nil
+        v67 = __php_try(:^, v66, Float::NAN)
+        v65 = 2
+        return v67
+    end
+    v72 = v66.call()
+    v15 = (v72 == 2)
+    if v15
+    end
+end
+puts(v9, v10)

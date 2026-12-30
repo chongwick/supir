@@ -1,0 +1,158 @@
+{
+  "test": 14078,
+  "campaign": "asan-2h-3",
+  "generation": 3,
+  "origin_mix": "js+php+python+ruby",
+  "ancestors": [
+    {
+      "language": "python",
+      "id": "b4b6595b788d7f6b"
+    },
+    {
+      "language": "php",
+      "id": "9d05f1230a5206c7"
+    },
+    {
+      "language": "js",
+      "id": "a6e3e410aa9f23ac"
+    },
+    {
+      "language": "ruby",
+      "id": "b20a6b536b1529ea"
+    },
+    {
+      "language": "python",
+      "id": "198222e72db081a0"
+    },
+    {
+      "language": "php",
+      "id": "f8734d830a39a1c7"
+    },
+    {
+      "language": "js",
+      "id": "7056ea1a57d9ed02"
+    },
+    {
+      "language": "ruby",
+      "id": "58b8e10c61891fac"
+    },
+    {
+      "language": "python",
+      "id": "5448cd954f7a3459"
+    },
+    {
+      "language": "php",
+      "id": "9014561bcb4f8b13"
+    },
+    {
+      "language": "js",
+      "id": "0698eac05a9e783b"
+    },
+    {
+      "language": "ruby",
+      "id": "954472b9f11cb9dc"
+    },
+    {
+      "language": "python",
+      "id": "33aac13a039a5b2a"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "4:14078",
+  "target": {
+    "id": "queue:5537",
+    "language": "python",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "9014561bcb4f8b13",
+      "language": "php",
+      "source": "php/ext/date"
+    },
+    {
+      "id": "0698eac05a9e783b",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "954472b9f11cb9dc",
+      "language": "ruby",
+      "source": "ruby/bootstraptest"
+    },
+    {
+      "id": "33aac13a039a5b2a",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 28,
+          "kind": "BinaryOp",
+          "from": "mod",
+          "to": "pow",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 33,
+          "kind": "Call",
+          "operand": 0,
+          "value": 26,
+          "value_kind": "PropSet",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 49,
+          "kind": "Call",
+          "operand": 0,
+          "value": 12,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 23,
+          "kind": "Call",
+          "operand": 0,
+          "value": 5,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 3,
+        "donor_origin": "python"
+      }
+    ],
+    "origins": {
+      "php": 5,
+      "js": 12,
+      "ruby": 1,
+      "python": 48
+    }
+  },
+  "origins": {
+    "php": 5,
+    "js": 12,
+    "ruby": 1,
+    "python": 48
+  },
+  "nodes": 66,
+  "in_seed": false
+}

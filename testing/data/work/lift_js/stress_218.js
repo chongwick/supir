@@ -34,9 +34,6 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
-}
 function __write(...values) {
     if (typeof process === "object" && process.stdout && process.stdout.write) {
         for (var value of values) {
@@ -50,30 +47,35 @@ function __write(...values) {
         console.log(...values);
     }
 }
-function constructor_1(v3 = 720) {
-    var v6 = [];
-    return v6;
+function __push(target, value) {
+    if (Array.isArray(target)) {
+        target.push(value);
+    } else {
+        target[Object.keys(target).length] = value;
+    }
+    return value;
 }
-var v3 = null;
-var v11 = (v3 - "a");
-var v5 = (v11 <= 1);
-var v16 = constructor_1(v5);
-var v22 = "b";
-switch (v22) {
-    default:
-        console.log("a");
-        var v27 = null;
-        __write(v27);
-        break;
-        console.log("none");
+var v22 = null;
+var v1 = [];
+var v2 = 0;
+while ((v2 < 9)) {
+    var v6 = (++v2);
+    continue;
+    try {
+        var v52 = 0;
+        for (; (v22 = 1); v52 += 2) {
+            var v9 = (v2 || 3);
+            switch (v9) {
+            }
+            console.log(v52);
+            var v57 = null;
+        }
+    }
+    catch (__e7) {
+        var v59 = __e7;
+    }
+    var v15 = __push((v1 ??= []), 1);
+    break;
+    var v19 = (v6++);
 }
-var v18 = __assert(v16, 720);
-if (v5) {
-    var v6 = 1;
-}
-else {
-    var v12 = constructor_1(1);
-    v6 = (v3 * v12);
-}
-var v20 = (typeof strlen === "function" ? strlen : __missing)("");
-console.log(v20);
+__write(v1);

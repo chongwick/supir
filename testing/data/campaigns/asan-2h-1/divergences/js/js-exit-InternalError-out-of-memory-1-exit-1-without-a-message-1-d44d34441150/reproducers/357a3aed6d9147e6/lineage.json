@@ -1,0 +1,142 @@
+{
+  "test": 11384,
+  "campaign": "asan-2h-1",
+  "generation": 4,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "9138ef629205d023"
+    },
+    {
+      "language": "js",
+      "id": "bb80ae388ee8e026"
+    },
+    {
+      "language": "js",
+      "id": "ec8d2cd0fbc3105c"
+    },
+    {
+      "language": "js",
+      "id": "764e70772121249c"
+    },
+    {
+      "language": "js",
+      "id": "426a8a6b387376dd"
+    },
+    {
+      "language": "js",
+      "id": "a01ad9907eb41dbd"
+    },
+    {
+      "language": "js",
+      "id": "22729a365631310e"
+    },
+    {
+      "language": "js",
+      "id": "730b97aa8c47420d"
+    },
+    {
+      "language": "js",
+      "id": "e4a537f7b609075c"
+    },
+    {
+      "language": "js",
+      "id": "ddc372690dc90aa7"
+    },
+    {
+      "language": "js",
+      "id": "2cf9be3227fb595d"
+    },
+    {
+      "language": "js",
+      "id": "134519f0df1feae6"
+    },
+    {
+      "language": "js",
+      "id": "6f1d5c8f329db0be"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "2:11384",
+  "target": {
+    "id": "queue:4137",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "2cf9be3227fb595d",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "134519f0df1feae6",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "6f1d5c8f329db0be",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 507,
+          "kind": "Closure",
+          "index": 1,
+          "construct": 152,
+          "rewired": 1,
+          "construct_kind": "For",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 400,
+          "kind": "Literal",
+          "from": "int",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 501,
+          "kind": "Closure",
+          "index": 1,
+          "statement": 182,
+          "rewired": 2,
+          "statement_kind": "For",
+          "guards": 3
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 462,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 462,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 462,
+  "in_seed": true
+}

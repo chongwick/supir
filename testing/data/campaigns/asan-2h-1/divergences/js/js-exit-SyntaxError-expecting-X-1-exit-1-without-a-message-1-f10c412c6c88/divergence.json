@@ -1,0 +1,19 @@
+{
+  "kind": "exit",
+  "signature": "js:exit:SyntaxError: expecting X 1 <> exit 1 without a message 1",
+  "summary": "exit: SyntaxError: expecting X 1 against exit 1 without a message 1",
+  "reproduced": "4 of 4",
+  "language": "js",
+  "reference": "default",
+  "mode": "lowmem",
+  "deviating_modes": [
+    "lowmem"
+  ],
+  "root_seed": "91ae8d0d61cc1bcf",
+  "in_seed": true,
+  "status": {
+    "default": "SyntaxError: expecting X",
+    "lowmem": "exit 1 without a message",
+    "smallstack": "SyntaxError: expecting X"
+  }
+}

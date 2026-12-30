@@ -34,36 +34,15 @@ function __clone(value) {
     }
     return value;
 }
-function __constructible(value) {
-    try {
-        Reflect.construct(Object, [], value);
-        return value;
-    } catch (error) {
-        return Object;
-    }
-}
-var Point_11 = class Point_11 {
+var v7 = () => {
+    var v8 = 1;
+    v8 += Infinity;
+    var v6 = 1;
+    return v8;
+    var v17 = () => {
+        return 0;
+    };
 };
-function area_1({w: v2, h: v4 = 2} = {}) {
-    var v16 = 4;
-    var v5 = (v2 * v4);
-    return v5;
-    v16 = 1;
-    var v21 = "only here";
-    console.log(v16, v21);
-}
-var v9 = area_1({ w: 3, h: 4 });
-console.log(v9);
-var v16 = 1;
-var v18 = (v16 > 0);
-if (v18) {
-    v16 = 2;
-    var v21 = "only here";
-}
-else if ((v16 < (-5))) {
-}
-v16 = 3;
-var v12 = Point_11;
-var v13 = (new (__constructible(v12))());
-var v14 = __clone(v13);
-var v15 = (delete v14?.x);
+var v1 = "world";
+var v3 = `hello ${v1} x${3}`;
+console.log(v3);

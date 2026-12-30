@@ -1,0 +1,104 @@
+{
+  "test": 8749,
+  "campaign": "asan-2h-3",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "4baea34eeddfd25c"
+    },
+    {
+      "language": "php",
+      "id": "ed940ad30d8dab3e"
+    },
+    {
+      "language": "php",
+      "id": "a116bb6663e61b61"
+    },
+    {
+      "language": "php",
+      "id": "586d7d6c61785d6f"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "4:8749",
+  "target": {
+    "id": "4baea34eeddfd25c",
+    "language": "php",
+    "source": "php/ext/standard"
+  },
+  "donors": [
+    {
+      "id": "ed940ad30d8dab3e",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "a116bb6663e61b61",
+      "language": "php",
+      "source": "php/ext/date"
+    },
+    {
+      "id": "586d7d6c61785d6f",
+      "language": "php",
+      "source": "php/ext/mbstring"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 7,
+          "kind": "Catch",
+          "body_of": 2,
+          "rewired": 0,
+          "body_of_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 4,
+          "kind": "Literal",
+          "from": "str",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 18,
+          "kind": "Call",
+          "operand": 0,
+          "value": 17,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 11,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 11,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 11,
+  "in_seed": true
+}

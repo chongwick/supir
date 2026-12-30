@@ -34,56 +34,61 @@ function __clone(value) {
     }
     return value;
 }
-var v1 = 0;
-function twice_36() {
-    var v38 = null;
-    return null;
+var v57 = null;
+var v4 = [3, 2, 3];
+var v5 = null;
+var v8 = v5;
+if (v8) {
+    var v22 = 0;
+    var v37 = (v22 > 3);
+    v8 = (v37 < 3);
 }
-while ((twice_36 < 3)) {
-    try {
-        var v7 = (++v1);
-        if (1) {
-            var v12 = (new Error("again"));
-            throw v12;
+var v13 = 0;
+v22 = 0;
+var v27 = (-Infinity);
+var v32 = (v27 == 2);
+if (v32) {
+    while (true) {
+        v5 = (typeof v8?.shift === "function" ? v8.shift() : null);
+        v8 = v5;
+        if (!v8) {
+            break;
         }
-        var v23 = 0;
-        var v27 = (v28) => {
-            var v30 = (v28 == 2);
-            if (v30) {
-                return 0;
-            }
-            v23 += v28;
-        };
-        var v26 = [1, 2, 3, 4];
-        var v35 = (typeof v26?.each === "function" ? v26.each(v27) : null);
-        var v42 = (v43) => {
-            var v61 = (v43++);
-            var v44 = (v43 * v61);
-            return v44;
-        };
-        var v46 = twice_36(v42);
-        console.log(v46);
-        console.log("ok?");
-        var v50 = /^a.*z$/ms;
-        console.log(v50);
-        console.log(null);
-        var v56 = null;
+        console.log(v5);
+        var v12 = null;
     }
-    catch (__e6) {
-    if ((typeof Error === "function" && __e6 instanceof Error)) {
-        var v15 = __e6;
-        continue;
+    v37 = (v22 > 3);
+    if (v37) {
     }
-    else {
-        throw __e6;
-    }
-    }
-    var v18 = (v1 == 4);
-    if (v18) {
-        continue;
-    }
-    var v2 = 0;
-    var v21 = (v2++);
 }
-v2 = 0;
-console.log(v1);
+while ((v57 = 1)) {
+    var v2 = 2;
+    var v26 = (v2++);
+    while (true) {
+        var v58 = v57;
+        if (!v58) {
+            break;
+        }
+        while ((0 < 10)) {
+            var v46 = [3, 4];
+            var v47 = (v48) => {
+                var v50 = (v48 == v27);
+                if (v50) {
+                    return 0;
+                }
+                var v43 = (4 + v48);
+            };
+            var v55 = (typeof v46?.each === "function" ? v46.each(v47) : null);
+            v13 += v55;
+            var v19 = v13;
+            var v10 = 3;
+            var v20 = (v10++);
+        }
+        var v40 = (v27++);
+    }
+    var v66 = null;
+    var v41 = (--v66);
+}
+console.log(v22, v27);
+var v14 = 0;
+console.log(v13, 2);

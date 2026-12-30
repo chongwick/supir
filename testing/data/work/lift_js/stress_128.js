@@ -34,71 +34,57 @@ function __clone(value) {
     }
     return value;
 }
-function __take(values, kind) {
-    var last = values[values.length - 1];
-    return typeof last === kind && last !== null ? values.pop() : undefined;
+function __native(name) {
+    return function (...values) {
+        var names = values.map((_, index) => "a" + index).join(", ");
+        try {
+            return new Function(names, "return %" + name + "(" + names + ");")(...values);
+        } catch (error) {
+            return undefined;
+        }
+    };
 }
-function __parent(value) {
-    if (value === null) {
-        return value;
-    }
+function __constructible(value) {
     try {
         Reflect.construct(Object, [], value);
-        if (value.prototype === null || typeof value.prototype === "object") {
-            return value;
-        }
+        return value;
     } catch (error) {
-        return class {};
+        return Object;
     }
-    return class {};
 }
-var Base = class Base {
+var __native_OptimizeFunctionOnNextCall = __native("OptimizeFunctionOnNextCall");
+var __native_PrepareFunctionForOptimization = __native("PrepareFunctionForOptimization");
+var v10 = null;
+async function run() {
+    return v10;
+}
+function hot(v2, v3) {
+    return (-2147483648);
+    async function* caf_e9__31({w: v32, h: v34 = 2} = {}) {
+        var v10 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(3) : undefined);
+        var v35 = (v10 * v34);
+        return v35;
+    }
+    var v39 = caf_e9__31({ w: 3, h: 4 });
+    console.log(v39);
+    var v42 = run;
+    var v43 = (new (__constructible(v42))());
+    var v44 = __clone(v10);
+    var v45 = (delete v44?.x);
+}
+var v6 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(hot) : undefined);
+var v27 = 7;
+var v9 = hot(1, v27);
+v10 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(3) : undefined);
+var v32 = null;
+console.log(v32);
+console.log(hot);
+var v18 = /a\/b+\//gi;
+var v20 = v18.test((-2147483648));
+console.log(v20);
+var v23 = (v27?.PI);
+console.log(v23);
+var v29 = run();
+var Point_41 = class Point_41 {
 };
-var Sink = class Sink extends __parent(Base) {
-    ["constructor"] = 1;
-    constructor(v6 = 1, ...v7) {
-        var {k: v8} = __take(v7, "object") ?? {};
-        var v9 = super(v6);
-        var p = v6;
-super.x = p; var q = new.target;
-    }
-    set a(v22 = 1) {
-        var v23 = undefined;
-        var v24 = undefined;
-        var v25 = super.a(v22);
-        var p = v22;
-super.x = p; var q = new.target;
-    }
-    ["constructor"](v30 = 1, ...v31) {
-        var {k: v32} = __take(v31, "object") ?? {};
-        var v7 = null;
-        var v33 = super.constructor(v7);
-        var p = v30;
-super.x = p; var q = new.target;
-    }
-};
-function _5b__5d__3d_(v37) {
-    var v38 = v37;
-    var v39 = v38;
-    var p = v37;
-try {
-    eval("yield p; await p; return p;");
-}
-catch (error) {
-if (!(error instanceof SyntaxError)) {
-    throw error;
-}
-}
-    switch (v39) {
-        case 1:
-            break;
-            var v47 = 5;
-            do {
-                v47 = (1 - 1);
-            } while ((v38 > 0));
-            console.log(v47);
-    }
-}
-var Base = function Base() {};
-var work = 1; var Sink = class Sink {};
-var v46 = (new Sink());
+var P = class P { #x = 1; };

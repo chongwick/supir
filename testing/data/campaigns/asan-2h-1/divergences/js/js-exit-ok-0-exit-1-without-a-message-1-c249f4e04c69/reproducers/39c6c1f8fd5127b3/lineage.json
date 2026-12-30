@@ -1,0 +1,130 @@
+{
+  "test": 3708,
+  "campaign": "asan-2h-1",
+  "generation": 2,
+  "origin_mix": "js+php+ruby",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "91ae8d0d61cc1bcf"
+    },
+    {
+      "language": "php",
+      "id": "4b157879246ff30a"
+    },
+    {
+      "language": "js",
+      "id": "f33acd6875841851"
+    },
+    {
+      "language": "ruby",
+      "id": "0500477ad85bfc79"
+    },
+    {
+      "language": "python",
+      "id": "fdf451c59a512962"
+    },
+    {
+      "language": "php",
+      "id": "313524b86c8058ef"
+    },
+    {
+      "language": "js",
+      "id": "b45441ef70ad3c09"
+    },
+    {
+      "language": "ruby",
+      "id": "b97970136266b99e"
+    },
+    {
+      "language": "python",
+      "id": "67f3d0c45657e597"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "2:3708",
+  "target": {
+    "id": "queue:903",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "313524b86c8058ef",
+      "language": "php",
+      "source": "php/ext/mbstring"
+    },
+    {
+      "id": "b45441ef70ad3c09",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "b97970136266b99e",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "67f3d0c45657e597",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 20,
+          "kind": "Call",
+          "operand": 0,
+          "value": 1,
+          "value_kind": "Func",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 25,
+          "kind": "Call",
+          "operand": 1,
+          "value": 19,
+          "value_kind": "VarRef",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 35,
+          "kind": "Throw",
+          "operand": 0,
+          "value": 5,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 13,
+      "js": 17,
+      "ruby": 1,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 13,
+    "js": 17,
+    "ruby": 1,
+    "python": 0
+  },
+  "nodes": 31,
+  "in_seed": true
+}

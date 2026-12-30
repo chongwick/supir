@@ -1,14 +1,17 @@
-class SeqThrown < StandardError
-    attr_reader :value
-    def initialize(value)
-        @value = value
-        super("thrown value")
-    end
-end
 SEQ_TOLERATED = [
     TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
     ZeroDivisionError
 ].freeze
+def __copy(value)
+    Array === value || Hash === value ? value.dup : value
+end
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
+    end
+end
 def __num(value)
     case value
     when Integer, Float then value
@@ -27,11 +30,6 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __php_try(op, left, right)
-    left.public_send(op, right)
-rescue StandardError
-    __php_op(op, left, right)
-end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
     __math(op, __num(left), __num(right))
@@ -47,77 +45,64 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __append(object, value)
-    if Hash === object
-        object[(object.keys.grep(Integer).max || -1) + 1] = value
-    elsif object.respond_to?(:<<)
-        object << value
+def __clean(name)
+    clean = name.to_s.scrub("_").tr("^A-Za-z0-9_", "_")
+    clean.empty? || clean.match?(/\A[0-9]/) ? "_#{clean}" : clean
+end
+def __prop_set(object, name, value)
+    if Hash === object || (Array === object && Integer === name)
+        object[name] = value
+    elsif object.respond_to?("#{name}=")
+        object.public_send("#{name}=", value)
+    elsif !object.frozen?
+        object.instance_variable_set(:"@#{__clean(name)}", value)
     end
     value
+end
+def __store(object, key, value)
+    case object
+    when nil, true, false, Numeric, Symbol, String then value
+    when Array then Integer === key ? value : __prop_set(object, key, value)
+    else __prop_set(object, key, value)
+    end
 rescue *SEQ_TOLERATED
     value
 end
-def __caught(error)
-    SeqThrown === error ? error.value : error
+def __put(object, key, value)
+    object[key] = value
+rescue StandardError
+    __store(object, key, value)
 end
-def __opaque(scope, text)
-    eval(text, scope)
-rescue SyntaxError
-    nil
+v3 = { 0 => 1 }
+v4 = __copy(v3)
+v36 = nil
+v39 = nil
+v39 = (v36 * v39 rescue __php_op(:*, v36, v39))
+v38 = (v36 <= 1 rescue __php_op(:<=, v36, 1))
+if v38
+    v39 = 1
 end
-v11 = nil
-v2 = nil
-v1 = []
-def gen_21(*)
-    v23 = nil
-    v25 = nil
-    v28 = nil
+def fact_34(v36 = nil, *)
+    v39 = nil
+    return v39
 end
-while (!(v2 = 0).eql?(method(:gen_21)))
-    break
-    seq_scope ||= binding
-v66 = __opaque(seq_scope, "BEGIN { }")
-    v66 = (v66 + 1 rescue __num(v66) + 1)
-    begin
-        v52 = proc do |v53|
-            next
-            next
-            v54 = __php_try(:*, v53, Float::NAN)
-            next v54
-            redo
-        end
-        return
-        v9 = (v2 % 3 rescue __php_op(:%, v2, 3))
-        sw_10 = case v9
-        when (v11 = 0) then 0
-        else 1
-        end
-        while true
-            if sw_10 <= 0
-                nxt_3 = true
-                break
-            end
-            if sw_10 <= 1
-                v37 = proc do |v38|
-                    if v9
-                        next v2
-                    end
-                    v58 = :ok?
-                    puts(v58)
-                    v59 = nil
-                    v33 = (v59 << v38)
-                end
-                v15 = __append((v1 ||= []), v37)
-            end
-            break
-        end
-        if nxt_3
-            nxt_3 = false
-            next
-        end
-    rescue StandardError, SystemStackError => v74
-        v74 = __caught(v74)
-    end
-    v2 = (v2 + 1 rescue __num(v2) + 1)
-end
-puts(0)
+v44 = (v36 - 5 rescue __php_op(:-, v36, 5))
+v45 = fact_34(v44)
+v7 = __put(v45, "k", Float::EPSILON)
+puts(("A" * 65536))
+puts(Float::NAN)
+v61 = (v3 != nil)
+v62 = (v4 != nil)
+v63 = (v61 && v62)
+v64 = (0 != nil)
+v17 = (__php_true(v63) && v64)
+puts(v17)
+v19 = (!__php_true(v3))
+puts(v19)
+puts("__FILE__")
+v22 = nil
+puts(6)
+v27 = nil
+puts(nil)
+v31 = nil
+puts(nil)

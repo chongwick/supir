@@ -34,46 +34,30 @@ function __clone(value) {
     }
     return value;
 }
-var v3 = ({"k": 1});
-var v4 = v3;
-var v7 = ((v4 ??= [])["k"] = 4);
-var v34 = 0;
-var v38 = (v34++);
-var v14 = (v38 != null);
-var v9 = (v14?.[(-2147483648)]);
-var v10 = v9;
-console.log(v10);
-console.log(v14);
-var v61 = null;
-var v68 = (v61 != null);
-var v69 = (v4 != null);
-var v70 = (v68 && v69);
-var v71 = (0 != null);
-var v17 = (v70 && v71);
-console.log(v17);
-console.log(v7);
-var v44 = (3 == 2);
-if (v44) {
-    var v49 = (v34 > 3);
-    if (v49) {
-    }
+var v8 = null;
+function f() {
+    v8 = 5;
+    var v10 = () => {
+        return v8;
+    };
+    var v13 = v8();
+    return v13;
 }
-var v21 = "__FILE__";
-console.log(v21);
-var v23 = ({});
-console.log(v23);
-v21 = null;
-var v27 = null;
-console.log(null);
-var v57 = null;
-console.log(null);
-v34 = 0;
-while ((String(v34) + String(v34))) {
-    var v39 = 0;
-    while ((v39 < 4)) {
-        var v52 = (v39++);
-    }
-    var v53 = (v34++);
+var v1 = 5;
+console.log(v1);
+var v17 = 1;
+var v22 = "only here";
+if (v22) {
+    v17 = 3;
+    v17 = 4;
+    v17 = 2;
+    v22 = "only here";
+    do {
+        v1 -= Infinity;
+        v8 = 0;
+        var v15 = f();
+        console.log(v8);
+        v22 = null;
+    } while ((v17 >= 0));
 }
-console.log(v34, v39);
-var v54 = null;
+console.log(v17, v22);

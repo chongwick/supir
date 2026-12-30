@@ -1,0 +1,19 @@
+{
+  "kind": "exit",
+  "signature": "js:exit:SyntaxError: expecting X 1 <> SyntaxError: stack overflow 1",
+  "summary": "exit: SyntaxError: expecting X 1 against SyntaxError: stack overflow 1",
+  "reproduced": "4 of 4",
+  "language": "js",
+  "reference": "default",
+  "mode": "smallstack",
+  "deviating_modes": [
+    "smallstack"
+  ],
+  "root_seed": "d409c089b96cce8d",
+  "in_seed": true,
+  "status": {
+    "default": "SyntaxError: expecting X",
+    "lowmem": "SyntaxError: expecting X",
+    "smallstack": "SyntaxError: stack overflow"
+  }
+}

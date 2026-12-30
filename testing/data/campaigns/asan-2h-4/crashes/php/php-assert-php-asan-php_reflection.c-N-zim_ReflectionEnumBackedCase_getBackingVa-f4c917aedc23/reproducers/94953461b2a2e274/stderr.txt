@@ -1,0 +1,1 @@
+php-asan: /tmp/build/ext/reflection/php_reflection.c:7021: zim_ReflectionEnumBackedCase_getBackingValue: Assertion `intern->ce->enum_backing_type != 0' failed.

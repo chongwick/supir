@@ -34,25 +34,9 @@ function __clone(value) {
     }
     return value;
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
-    }
-    return value;
-}
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
+function __take(values, kind) {
+    var last = values[values.length - 1];
+    return typeof last === kind && last !== null ? values.pop() : undefined;
 }
 function __parent(value) {
     if (value === null) {
@@ -68,53 +52,41 @@ function __parent(value) {
     }
     return class {};
 }
-var v4 = [3, 1, 2];
-var v62 = 12;
-var v63 = 5;
-var v76 = (String(v62) + String(v63));
-console.log(v76);
-var v77 = null;
-var v9 = ({"a": 1, [v77]: 2});
-var v12 = ((v4 ??= [])[0] = 9);
-var v14 = __push((v4 ??= []), 4);
-var v17 = ((v9 ??= [])["a"] += 5);
-var v21 = (((v9 ??= [])["c"] ??= {})["d"] = 7);
-var v24 = [...__values(v4), []];
-var v26 = (delete v9?.["b"]);
-var v28 = (v24?.[1]);
-console.log(v28);
-var v30 = (v4 = undefined);
-var Base_31 = class Base_31 {
-    static hello() {
-        return false;
+var v45 = null;
+var Base = class Base {
+};
+var __assert_ = class __assert_ extends __parent(Base) {
+    ["constructor"] = 1;
+    set a(v22 = null) {
+        var v23 = undefined;
+        var v24 = undefined;
+        var v60 = null;
+        var v25 = (typeof super.a === "function" ? super.a(v60) : null);
+        var p = v22;
+super.x = p; var q = new.target;
+    }
+    constructor(v6 = 1, ...v7) {
+        var {k: v8} = __take(v7, "object") ?? {};
+        switch (v45) {
+        }
+        var v9 = super(v6);
+        var p = v6;
+super.x = p; var q = new.target;
+    }
+    ["constructor"](v60 = 1, ...v31) {
+        var {k: v32} = __take(v31, "object") ?? {};
+        var v33 = super.constructor(v60);
+        var p = v60;
+super.x = p; var q = new.target;
     }
 };
-var Counter_37 = class Counter_37 extends __parent(Base_31) {
-    n = 0;
-    static STEP = 8;
-    static log = null;
-    constructor(v40 = 1) {
-        super(...arguments);
-        var v41 = this;
-        var v42 = (v41.n = v40);
-    }
-    bump() {
-        var v44 = this;
-        var v46 = (v44.n += 2);
-        var v47 = (v44?.n);
-        return v47;
-    }
+var work = async function* work(v37) {
+    var v38 = (await v37);
+    var v39 = (yield v38);
+    var p = v37;
+yield p; await p; return p;
 };
-var v50 = (new Counter_37(3));
-var v51 = (typeof v50?.bump === "function" ? v50.bump() : null);
-console.log(v51);
-var v52 = null;
-var v53 = (Counter_37?.STEP);
-console.log(v53);
-var v56 = (v50?.["n"]);
-console.log(v56);
-var v57 = null;
-var v58 = (typeof Base_31?.hello === "function" ? Base_31.hello() : null);
-console.log(v58);
-var v60 = __instanceof(v50, Base_31);
-console.log(v60);
+var Base = function Base() {};
+var work = 1; var Sink = class Sink {};
+v45 = undefined;
+var v46 = (new __assert_());

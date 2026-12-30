@@ -1,0 +1,4 @@
+TypeError: value is not iterable
+    at method (/tmp/seqfuzz-work/source-kp_uk92r/program.js:142:18)
+    at next (native)
+    at <eval> (/tmp/seqfuzz-work/source-kp_uk92r/program.js:158:19)

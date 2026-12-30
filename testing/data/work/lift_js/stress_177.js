@@ -34,60 +34,45 @@ function __clone(value) {
     }
     return value;
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
+        }
     } else {
-        target[Object.keys(target).length] = value;
+        console.log(...values);
     }
-    return value;
 }
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
+var v13 = null;
+var v18 = null;
+var v1 = 0;
+var v16 = 0;
+for (var __again15 = false; ; __again15 = true) {
+    if (__again15) {
+        console.log(v1);
+        var v14 = null;
+        v16 -= v14;
     }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
-}
-var v1 = NaN;
-var v3 = 0;
-for (; ; (v3++)) {
-    var v34 = ({"a": 1, "b": 2});
-    var v13 = 1;
-    var v46 = (((v34 ??= [])["c"] ??= {})[v13] = 7);
-    if (!v46) {
+    if (!(v18 = (v16 < 6))) {
         break;
     }
-    v1 += v3;
+    __write(v16);
 }
+var v2 = NaN;
+v2 = (v4) => {
+    var v7 = (v16 < 5);
+    if (v7) {
+        var v9 = v16(v4);
+    }
+    v1 = (v18 + v4);
+    return v13;
+};
+var v12 = v2(2);
+console.log(v12);
+v13 = null;
 console.log(v1);
-var v12 = null;
-var v29 = [3, 1, 2];
-v34 = ({"a": 1, "b": 2});
-var v37 = ((v29 ??= [])[0] = 9);
-var v51 = (delete v34?.[2147483647]);
-var v39 = __push((v51 ??= []), Number.MAX_VALUE);
-var v23 = "a";
-var v42 = ((v34 ??= [])[v23] += 5);
-v46 = (((v34 ??= [])["c"] ??= {})[v13] = 7);
-var v49 = [...__values(v29), 0];
-if (v12) {
-    v13 = 1;
-    v13 = 3;
-    v13 = NaN;
-    var v18 = (-0);
-    console.log(v13, v18);
-}
-console.log(v49);
-var v55 = (v29 = undefined);
-var v5 = (v3 * 20);
-var v15 = (v13 > v5);
-if (v15) {
-    v13 = 2;
-    v18 = (-0);
-}
+v14 = null;

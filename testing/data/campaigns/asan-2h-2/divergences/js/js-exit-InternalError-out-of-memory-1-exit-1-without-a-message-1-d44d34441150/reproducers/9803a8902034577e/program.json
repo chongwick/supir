@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "origin": "js",
+  "nodes": [
+    {
+      "kind": "Literal",
+      "nid": 1,
+      "origin": "js",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": -257
+      }
+    },
+    {
+      "kind": "RegexLit",
+      "nid": 2,
+      "origin": "js",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "flags": "g",
+        "pattern": "."
+      }
+    },
+    {
+      "kind": "Closure",
+      "nid": 3,
+      "origin": "js",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arrow": true,
+        "async": false,
+        "by_ref": false,
+        "generator": false
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 7,
+      "origin": "js",
+      "var": 7,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 8,
+      "origin": "js",
+      "var": 8,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "length"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 9,
+      "origin": "js",
+      "var": 9,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 10,
+      "origin": "js",
+      "var": 10,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 16
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 11,
+      "origin": "js",
+      "var": 11,
+      "operands": [
+        1,
+        2
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "pow"
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 12,
+      "origin": "js",
+      "var": 12,
+      "operands": [
+        3,
+        4
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Return",
+      "nid": 13,
+      "origin": "js",
+      "var": 13,
+      "operands": [
+        5
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 14,
+      "origin": "js",
+      "var": 14,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "EMPTY_STR"
+      }
+    },
+    {
+      "kind": "Return",
+      "nid": 15,
+      "origin": "js",
+      "var": 15,
+      "operands": [
+        6
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "PropSet",
+      "nid": 16,
+      "origin": "js",
+      "var": 16,
+      "operands": [
+        7,
+        8
+      ],
+      "structural": [],
+      "attrs": {
+        "member": "instance",
+        "name": "exec",
+        "op": null
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 18,
+      "origin": "js",
+      "var": 18,
+      "operands": [
+        9,
+        10
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "replace",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 106,
+      "origin": "js",
+      "var": 106,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "keys"
+      }
+    }
+  ],
+  "slots": [
+    106,
+    9,
+    10,
+    8,
+    11,
+    12,
+    14,
+    2,
+    3,
+    106,
+    2
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      1,
+      2,
+      {
+        "head": 3,
+        "items": [
+          {
+            "head": 7,
+            "items": [
+              13
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          15
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      16,
+      18
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

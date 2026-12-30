@@ -1,0 +1,92 @@
+{
+  "test": 9692,
+  "campaign": "asan-2h-1",
+  "generation": 1,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "78f2b6b754adc20a"
+    },
+    {
+      "language": "js",
+      "id": "4a4683fe5805047b"
+    },
+    {
+      "language": "js",
+      "id": "b5a28d36d382e1ce"
+    },
+    {
+      "language": "js",
+      "id": "3c7fed894ee88068"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "2:9692",
+  "target": {
+    "id": "78f2b6b754adc20a",
+    "language": "js",
+    "source": "js/webkit"
+  },
+  "donors": [
+    {
+      "id": "4a4683fe5805047b",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "b5a28d36d382e1ce",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "3c7fed894ee88068",
+      "language": "js",
+      "source": "js/webkit"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 37,
+          "kind": "MethodCall",
+          "operand": 1,
+          "value": 127,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "js"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 70,
+          "kind": "ForEach",
+          "operand": 0,
+          "value": 18,
+          "value_kind": "Closure",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 78,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 78,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 78,
+  "in_seed": false
+}

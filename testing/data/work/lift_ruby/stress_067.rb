@@ -1,8 +1,8 @@
-class SeqThrown < StandardError
-    attr_reader :value
-    def initialize(value)
-        @value = value
-        super("thrown value")
+def __js_true(value)
+    case value
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
+    else true
     end
 end
 def __num(value)
@@ -49,76 +49,27 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __caught(error)
-    SeqThrown === error ? error.value : error
-end
-v1 = nil
-v10 = nil
-def run_25(*)
-    v27 = 7
-    return v27
-end
-v6 = nil
-Object.define_method(:hot_1) do |v2 = nil, v3 = nil, *|
-    v33 = nil
-    v35 = (v33 <= v10 rescue __php_op(:<=, v33, v10))
-    if v35
-        while true
-            begin
-                v1 = method(:hot_1)
-                v1 = (v1 + 1 rescue __num(v1) + 1)
-            rescue StandardError, SystemStackError => v96
-                v96 = __caught(v96)
-            end
-            v68 = (0 / 3)
-            break unless v68
-            if 0
-                raise(v35)
-            end
-            if method(:run_25)
-                redo
-            end
-            v65 = 0
-            v84 = v65
-            v65 = (v65 - 1 rescue __num(v65) - 1)
-        end
-        v36 = 1
+v1 = 5
+def fact_8(v10 = 5, *)
+    v13 = nil
+    v122 = Array(12)
+    puts(v122)
+    v123 = nil
+    return v123
+    while true
+        v1 = 5
+        v1 = (v1 * 1 rescue __js_op(:*, v1, 1))
+        redo
+        v6 = (v1 > 0 rescue __js_op(:>, v1, 0))
+        break unless v6
     end
-    v4 = (v2 + v33 rescue __js_op(:+, v2, v33))
-    return v4
-end
-v3 = nil
-v9 = hot_1(v3, (-9223372036854775808))
-v10 = nil
-v86 = 0
-while (v86 < 200 rescue __js_op(:<, v86, 200))
-    begin
-        v90 = (v3.respond_to?(:call) ? v3.call() : nil)
-    rescue StandardError, SystemStackError => v94
-        v94 = __caught(v94)
+    v12 = (v10 <= 1 rescue __php_op(:<=, v10, 1))
+    if v12
+        v13 = 1
+    else
+        v18 = (!!__js_true(v10) ^ !!__js_true(1))
+        v19 = fact_8(v18)
+        v13 = (v10 * v19 rescue __js_op(:*, v10, v19))
     end
-    (v86 = (v86 + 1 rescue __num(v86) + 1))
 end
-puts(v10)
-v14 = nil
-puts(nil)
-v17 = nil
-v68 = (0 / 3)
-puts(v68)
-puts(v14)
-while true
-    v55 = [1, 2, 3]
-    v56 = v55.shift()
-    v65 = 0
-    v84 = v65
-    v65 = (v65 - 1 rescue __num(v65) - 1)
-    v59 = v84
-    if v59
-        v59 = (v56 < 3)
-    end
-    v30 = nil
-    break unless v30
-    puts(v56)
-end
-v29 = run_25()
-v30 = nil
+puts(v1)

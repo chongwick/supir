@@ -34,61 +34,30 @@ function __clone(value) {
     }
     return value;
 }
-function __native(name) {
-    return function (...values) {
-        var names = values.map((_, index) => "a" + index).join(", ");
-        try {
-            return new Function(names, "return %" + name + "(" + names + ");")(...values);
-        } catch (error) {
-            return undefined;
-        }
-    };
-}
-function __missing() {
-    return null;
-}
-var __native_OptimizeFunctionOnNextCall = __native("OptimizeFunctionOnNextCall");
-var __native_PrepareFunctionForOptimization = __native("PrepareFunctionForOptimization");
-function hot(v2, v3) {
-    function fact_31(v33 = 5) {
-        var v42 = 2147483647;
-        console.log(1);
-        var v24 = null;
-        var v9 = hot(v24, 1);
-        var v50 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-        console.log(v50);
-        var v51 = null;
-        var v35 = (v9 <= v51);
-        if (v35) {
-            var v36 = Number.EPSILON;
-        }
-        var v2 = null;
-        return v2;
+function __push(target, value) {
+    if (Array.isArray(target)) {
+        target.push(value);
+    } else {
+        target[Object.keys(target).length] = value;
     }
-    var v16 = /a\/b+\//gi;
-    var v20 = v16?.arguments("a/bb/");
-    var v4 = (v20 + v3);
-    return v4;
+    return value;
 }
-async function delete_() {
-    var v27 = (await 7);
-    return v27;
+var v8 = 1;
+var v32 = 0;
+v32 &= "b";
+var v34 = (v8 < v32);
+var v4 = [3, v34, 2];
+var v9 = ({[v8]: v8, "b": v8});
+v32 = 0;
+for (; v8; v32 &= "b") {
+    console.log(v32);
 }
-var v50 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-console.log(v50);
-var v51 = null;
-console.log(v51);
-var v14 = null;
-var v6 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(v14) : undefined);
-console.log(1);
-var v24 = null;
-var v9 = hot(v24, 1);
-var v10 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(hot) : undefined);
-var v33 = null;
-var v36 = (v33 * 720);
-var v16 = (typeof 1);
-console.log(v16);
-var v20 = v16?.arguments("a/bb/");
-console.log(v20);
-var v29 = delete_();
-var P = class P { #x = 1; };
+var v12 = ((v4 ??= [])[Number.MAX_VALUE] = 2);
+var v14 = __push((v4 ??= []), "b");
+var v17 = ((v9 ??= [])[false] += 5);
+var v2 = 1;
+var v21 = (((v9 ??= [])["c"] ??= {})[v2] = 3);
+var v24 = [6, 0];
+v2 = (delete v9?.[2]);
+console.log(2);
+var v30 = (v4 = undefined);

@@ -42,29 +42,48 @@ function __push(target, value) {
     }
     return value;
 }
-var v18 = null;
-var v1 = 5;
-do {
-    v1 -= 1;
-    var v8 = [];
-    var v9 = 0;
-    while ((v9 < 9)) {
-        var v13 = (++v9);
+var v2 = null;
+var v19 = null;
+function late(v47, ...v48) {
+    var v52 = inner();
+    return v52;
+    function inner() {
+        var v50 = (v47 + v19);
+        return v50;
         try {
+            var v9 = (v2 % 3);
+            switch (v9) {
+                case (-2147483648):
+                    var v21 = [];
+                    console.log(v21);
+                    var v40 = null;
+                    var v35 = __push((v21 ??= []), v40);
+            }
         }
-        catch (__e14) {
-            var v24 = __e14;
-            break;
+        catch (__e7) {
+            var v63 = __e7;
         }
-        var v26 = (v9++);
     }
-    var v16 = (0 % 3);
-    switch (v16) {
-        case (v18 = 0):
-            continue;
-        default:
-            var v22 = __push((v16 ??= []), v9);
-    }
-    console.log(v8);
-} while ((v1 > 0));
-console.log(v1);
+}
+var v1 = [];
+while ((v2 < 9)) {
+    var v15 = __push((v1 ??= []), v2);
+    var v42 = Infinity;
+    var v22 = (-Infinity);
+    var v25 = (v22 < 9);
+    var v44 = late(v25);
+    console.log(v44);
+    v42 = 10;
+    var v56 = [1, 2];
+    console.log(v56);
+    var v60 = late(...v56);
+    console.log(v60);
+    var v6 = (v2--);
+    break;
+    break;
+    var v47 = null;
+    v19 = (v47++);
+}
+v2 = false;
+var v9 = (v2 % 3);
+console.log(v9);

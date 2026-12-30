@@ -34,74 +34,37 @@ function __clone(value) {
     }
     return value;
 }
-function __take(values, kind) {
-    var last = values[values.length - 1];
-    return typeof last === kind && last !== null ? values.pop() : undefined;
-}
-function __parent(value) {
-    if (value === null) {
-        return value;
-    }
-    try {
-        Reflect.construct(Object, [], value);
-        if (value.prototype === null || typeof value.prototype === "object") {
-            return value;
-        }
-    } catch (error) {
-        return class {};
-    }
-    return class {};
-}
+var v26 = null;
+var v25 = null;
 var v2 = null;
 function late(v7, ...v8) {
+    while (true) {
+        v26 = (typeof v25?.shift === "function" ? v25.shift() : null);
+        var v29 = v26;
+        if (!v29) {
+            break;
+        }
+        if (v29) {
+            console.log(v26);
+            var v33 = null;
+            v29 = (v33 < 3);
+        }
+        console.log(v26);
+        v33 = null;
+    }
     function inner() {
         var v10 = (v7 + v2);
         return v10;
     }
-    var v12 = inner();
-    return v12;
-    var Base = class Base {
-    };
-    var Sink = class Sink extends __parent(Base) {
-        ["constructor"] = 1;
-        get a() {
-            var v41 = 1;
-            var v42 = undefined;
-            var v43 = undefined;
-            var v44 = super.a(v41);
-            var p = v41;
-super.x = p; var q = new.target;
-        }
-        set a(v49 = 1) {
-            var v50 = undefined;
-            var v51 = undefined;
-            var v52 = super.a(v49);
-            var p = v49;
-super.x = p; var q = new.target;
-        }
-        ["constructor"](v57 = 1, ...v58) {
-            var {k: v59} = __take(v58, "object") ?? {};
-            var v60 = super.constructor(v57);
-            var p = v57;
-super.x = p; var q = new.target;
-        }
-    };
-    var work = async function* work(v64) {
-        var v65 = (await v64);
-        var v66 = (yield v65);
-        var p = v64;
-yield p; await p; return p;
-    };
-    var Base = function Base() {};
-var work = 1; var Sink = class Sink {};
-    var v73 = (new Sink());
+    return 4;
 }
 var v4 = late(1);
 console.log(v4);
 v2 = 10;
-var v16 = [1, 2];
-var v17 = v16.map(late);
-console.log(v17);
-var v57 = null;
-var v20 = late(v57);
+console.log(4);
+var v7 = null;
+var v10 = (v7 + v2);
+var v20 = late(v10);
 console.log(v20);
+v25 = [Number.MAX_VALUE, 2, 3];
+v26 = null;

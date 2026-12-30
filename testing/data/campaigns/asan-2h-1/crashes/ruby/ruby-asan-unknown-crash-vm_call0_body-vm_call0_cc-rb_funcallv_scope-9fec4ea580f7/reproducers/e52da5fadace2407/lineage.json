@@ -1,0 +1,103 @@
+{
+  "test": 5298,
+  "campaign": "asan-2h-1",
+  "generation": 2,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "1d4ecc97395e04e2"
+    },
+    {
+      "language": "ruby",
+      "id": "cd76c5383bff3d29"
+    },
+    {
+      "language": "ruby",
+      "id": "cc7405d7ccdd35e7"
+    },
+    {
+      "language": "ruby",
+      "id": "153ccad19ca31f58"
+    },
+    {
+      "language": "ruby",
+      "id": "6ed34f025388a688"
+    },
+    {
+      "language": "ruby",
+      "id": "866aebe16c76c855"
+    },
+    {
+      "language": "ruby",
+      "id": "d2f455c461e87dd1"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "2:5298",
+  "target": {
+    "id": "queue:1629",
+    "language": "ruby",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "6ed34f025388a688",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "866aebe16c76c855",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "d2f455c461e87dd1",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 90,
+          "kind": "Literal",
+          "from": "special",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 106,
+          "kind": "MethodCall",
+          "operand": 1,
+          "value": 7,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 89,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 89,
+    "python": 0
+  },
+  "nodes": 89,
+  "in_seed": false
+}

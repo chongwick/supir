@@ -1,0 +1,139 @@
+{
+  "test": 11452,
+  "campaign": "asan-2h-1",
+  "generation": 6,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "9138ef629205d023"
+    },
+    {
+      "language": "js",
+      "id": "bb80ae388ee8e026"
+    },
+    {
+      "language": "js",
+      "id": "ec8d2cd0fbc3105c"
+    },
+    {
+      "language": "js",
+      "id": "764e70772121249c"
+    },
+    {
+      "language": "js",
+      "id": "426a8a6b387376dd"
+    },
+    {
+      "language": "js",
+      "id": "a01ad9907eb41dbd"
+    },
+    {
+      "language": "js",
+      "id": "22729a365631310e"
+    },
+    {
+      "language": "js",
+      "id": "730b97aa8c47420d"
+    },
+    {
+      "language": "js",
+      "id": "e4a537f7b609075c"
+    },
+    {
+      "language": "js",
+      "id": "ddc372690dc90aa7"
+    },
+    {
+      "language": "js",
+      "id": "8eca7fe4d255fc19"
+    },
+    {
+      "language": "js",
+      "id": "1f65b34b87271560"
+    },
+    {
+      "language": "js",
+      "id": "fa2a41d043beae26"
+    },
+    {
+      "language": "js",
+      "id": "bae2df81c53b5334"
+    },
+    {
+      "language": "js",
+      "id": "0277f81a789e4c7a"
+    },
+    {
+      "language": "js",
+      "id": "f5a95fd5fec522ec"
+    },
+    {
+      "language": "js",
+      "id": "ba7fe71197f2c57a"
+    },
+    {
+      "language": "js",
+      "id": "c12ff1989be4b228"
+    },
+    {
+      "language": "js",
+      "id": "f7c595bf8878a0f7"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "2:11452",
+  "target": {
+    "id": "queue:4291",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "ba7fe71197f2c57a",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "c12ff1989be4b228",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "f7c595bf8878a0f7",
+      "language": "js",
+      "source": "js/webkit"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 867,
+          "kind": "If",
+          "value": 74,
+          "rewired": 0,
+          "value_kind": "MapLit",
+          "guards": 1
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 391,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 391,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 391,
+  "in_seed": null
+}

@@ -1,0 +1,79 @@
+{
+  "test": 7380,
+  "campaign": "asan-2h-1",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "5a6ad19607ed1cab"
+    },
+    {
+      "language": "php",
+      "id": "7096866c482c002d"
+    },
+    {
+      "language": "php",
+      "id": "17994db6bc17b64d"
+    },
+    {
+      "language": "php",
+      "id": "6bdcb1833f4ae429"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "2:7380",
+  "target": {
+    "id": "5a6ad19607ed1cab",
+    "language": "php",
+    "source": "php/ext/spl"
+  },
+  "donors": [
+    {
+      "id": "7096866c482c002d",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "17994db6bc17b64d",
+      "language": "php",
+      "source": "php/ext/reflection"
+    },
+    {
+      "id": "6bdcb1833f4ae429",
+      "language": "php",
+      "source": "php/ext/reflection"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 9,
+          "kind": "If",
+          "operand": 0,
+          "value": 7,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 36,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 36,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 36,
+  "in_seed": true
+}

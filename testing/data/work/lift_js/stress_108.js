@@ -44,50 +44,68 @@ function __native(name) {
         }
     };
 }
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
+function __parent(value) {
+    if (value === null) {
         return value;
     }
-    return typeof value === "object" ? Object.values(value) : [value];
+    try {
+        Reflect.construct(Object, [], value);
+        if (value.prototype === null || typeof value.prototype === "object") {
+            return value;
+        }
+    } catch (error) {
+        return class {};
+    }
+    return class {};
 }
 var __native_OptimizeFunctionOnNextCall = __native("OptimizeFunctionOnNextCall");
 var __native_PrepareFunctionForOptimization = __native("PrepareFunctionForOptimization");
-function* __proto__(v2, v3) {
-    var v22 = Math;
-    return v22;
-    var v39 = gen_31();
-    for (var v41 of __values(v39)) {
-        function* gen_31() {
-            async function run() {
-                var v27 = (await 7);
-                return v27;
-            }
-            var v33 = (yield 1);
-            var v3 = null;
-            var v35 = (yield ["key", v3]);
-            var v6 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(__proto__) : undefined);
-            var v37 = [v6];
-            var v38 = (yield* v37);
-        }
-        console.log(1);
-    }
+async function run() {
+    var v68 = (typeof Base_41?.hello === "function" ? Base_41.hello() : null);
+    return v68;
 }
-var v6 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(__proto__) : undefined);
-var v9 = __proto__(1, 7);
-var v10 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(__proto__) : undefined);
+var Base_41 = class Base_41 {
+};
+var Counter_47 = class Counter_47 extends __parent(Base_41) {
+    n = null;
+    static STEP = 8;
+    static log = null;
+    constructor(v50 = 1) {
+        super(...arguments);
+        var v51 = this;
+        var v52 = (v51.n = v50);
+    }
+};
+function hot(v2, v3) {
+    var v4 = (run + v3);
+    return v4;
+    var v60 = (new Counter_47(3));
+    var v34 = 1;
+    v34 += 5;
+    var v32 = v34;
+    console.log(v32);
+    var v63 = (Counter_47?.STEP);
+    console.log(v63);
+    var v66 = (v60?.[(-0)]);
+    console.log(v66);
+    var v68 = (typeof Base_41?.hello === "function" ? Base_41.hello() : null);
+    console.log(v68);
+    var v70 = __instanceof(v60, Base_41);
+    console.log(v70);
+}
+var v6 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(hot) : undefined);
+var v9 = hot(run, 2);
+var v10 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(hot) : undefined);
+var v13 = hot(1, 1.5);
+console.log(v13);
+var v16 = (typeof 1);
+console.log(v16);
+var v18 = /a\/b+\//gi;
+var v20 = (typeof v18?.test === "function" ? v18.test("a/bb/") : null);
+console.log(v20);
 var v22 = Math;
 var v23 = v22.PI;
-var v13 = __proto__(1, v23);
-console.log(v13);
-console.log(v10);
-var v20 = __proto__.test("a/bb/");
-console.log(v20);
-console.log(1);
+console.log(v23);
 var v29 = run();
 var P = class P { #x = 1; };
+var v30 = undefined;

@@ -1,0 +1,18 @@
+{
+  "kind": "divergence",
+  "signature": "php:stdout:(N) X <> ing(N) X",
+  "summary": "stdout: '(1) \"B\"' against 'ing(1) \"B\"'",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 4",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "error",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 3.615530043000035,
+  "size": 8649,
+  "count": 1,
+  "distinct": 1
+}

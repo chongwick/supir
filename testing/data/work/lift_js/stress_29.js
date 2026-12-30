@@ -34,92 +34,45 @@ function __clone(value) {
     }
     return value;
 }
-function __take(values, kind) {
-    var last = values[values.length - 1];
-    return typeof last === kind && last !== null ? values.pop() : undefined;
+var v1 = "b";
+switch (v1) {
+    case "a":
+        console.log("a");
+        var v19 = (v20) => {
+            var v22 = (v20 == 2);
+            if (v22) {
+                return 0;
+            }
+            var v15 = 0;
+            v15 += v20;
+        };
+    default:
+        console.log("none");
+    case "b":
+        console.log("b");
+        break;
+        var v51 = ({"k": 1});
+        var v52 = 2;
+        var v55 = ((v52 ??= [])["k"] = 1);
+        var v57 = (v51?.["zz"]);
+        var v58 = v57;
+        console.log(v58);
+        var v61 = (v51?.["k"]);
+        var v62 = (v61 != null);
+        console.log(v62);
+        var v84 = (v51 != null);
+        var v85 = (v52 != null);
+        var v86 = (v84 && v85);
+        var v87 = (0 != null);
+        var v65 = (v86 && v87);
+        console.log(v65);
+        var v67 = (!v51);
+        console.log(v67);
+        console.log("__FILE__");
+        var v71 = ({});
+        console.log(v71);
+        var v75 = null;
+        console.log(null);
+        var v79 = null;
+        console.log(null);
 }
-function __parent(value) {
-    if (value === null) {
-        return value;
-    }
-    try {
-        Reflect.construct(Object, [], value);
-        if (value.prototype === null || typeof value.prototype === "object") {
-            return value;
-        }
-    } catch (error) {
-        return class {};
-    }
-    return class {};
-}
-var Base = class Base {
-};
-var Sink = class Sink extends __parent(Base) {
-    ["constructor"] = 1;
-    constructor(v6 = 1, ...v7) {
-        var {k: v8} = __take(v7, "object") ?? {};
-        var v9 = super(v6);
-        var p = v6;
-var gen = function gen() {};
-var gen2 = gen;
-    }
-    set a(v22 = null) {
-        var v23 = undefined;
-        var v24 = undefined;
-        var v25 = super.a(v22);
-        var p = v22;
-super.x = p; var q = new.target;
-    }
-    ["constructor"](v30 = Infinity, ...v31) {
-        var {k: v32} = __take(v31, "object") ?? {};
-        var v56 = null;
-        var v33 = super.constructor(v30);
-        var v6 = null;
-        var p = v6;
-var v34 = undefined;
-try {
-    v34 = eval("var re = /[/'\"]/g;");
-}
-catch (error) {
-if (!(error instanceof SyntaxError)) {
-    throw error;
-}
-}
-        var v47 = 0;
-        function* undefined_() {
-            var v49 = () => {
-                return v47;
-                v56 = Number.EPSILON;
-            };
-            v47 = 5;
-            var v52 = v49();
-            return v52;
-        }
-        var v54 = undefined_();
-        console.log(v47);
-        v56 = 1;
-        var v58 = (v56 > 0);
-        if (v58) {
-            v56 = 2;
-            var v61 = "only here";
-        }
-        else {
-            v56 = 4;
-        }
-        console.log(v56, v61);
-    }
-};
-var work = async function* work(v37) {
-    var v38 = (await v37);
-    var v39 = (yield v38);
-    var v31 = null;
-    var p = v31;
-yield p; await p; return p;
-    switch (v39) {
-        case 1:
-            break;
-    }
-};
-var Base = function Base() {};
-var work = 1; var Sink = class Sink {};
-var v46 = (new Sink());

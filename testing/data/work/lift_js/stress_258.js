@@ -34,31 +34,46 @@ function __clone(value) {
     }
     return value;
 }
-var v2 = null;
-var v23 = null;
-function late(v7, ...v8) {
-    return v23;
+function __missing() {
+    return null;
 }
-function inner() {
-    var v10 = (v23 >>> v2);
-    return v10;
-}
-v2 = null;
-console.log(v23);
-var v5 = null;
-v2 = 10;
-v23 = 0;
-for (; ; v23 += (-2147483648)) {
-    var v10 = (v23 >>> v2);
-    var v20 = late(v10);
-    var v25 = (v20 < 1);
-    if (!v25) {
-        break;
+function __values(value) {
+    if (value === null || value === undefined) {
+        return [];
     }
-    console.log(v23);
+    if (value instanceof Map) {
+        return value.values();
+    }
+    if (typeof value[Symbol.iterator] === "function") {
+        return value;
+    }
+    return typeof value === "object" ? Object.values(value) : [value];
 }
-var v12 = inner();
-console.log(v12);
-v20 = late(v10);
+function* gen_22() {
+    var v5 = 1;
+    var v24 = (yield v5);
+    var v26 = (yield ["key", v24]);
+    var v28 = [Infinity];
+    var v29 = (yield* v28);
+}
+function fact_1(v3 = null) {
+    var v6 = null;
+    var v11 = (v3 - fact_1);
+    var v12 = fact_1(v11);
+    v6 = (1 || v12);
+    var v30 = gen_22();
+    for (var v32 of __values(v30)) {
+        var v5 = 1;
+        var v24 = v5;
+        if (v24) {
+            v6 = 1;
+        }
+        console.log(1);
+    }
+    return 720;
+}
+var v34 = 5;
+var v16 = fact_1(v34);
+var v18 = __assert(v16, 720);
+var v20 = (typeof strlen === "function" ? strlen : __missing)(5);
 console.log(v20);
-v2 = null;

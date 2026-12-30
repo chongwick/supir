@@ -34,104 +34,70 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
+function __constructible(value) {
+    try {
+        Reflect.construct(Object, [], value);
+        return value;
+    } catch (error) {
+        return Object;
+    }
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
+function __write_back(target, key, value) {
+    if (target instanceof Map) {
+        target.set(key, value);
+    } else if (Array.isArray(target) || typeof target === "object" && target !== null
+            && typeof target[Symbol.iterator] !== "function") {
+        target[key] = value;
+    }
+}
+function* __entries(value) {
+    if (value === null || value === undefined) {
+        return;
+    }
+    if (value instanceof Map) {
+        yield* value.entries();
+    } else if (typeof value[Symbol.iterator] === "function") {
+        var index = 0;
+        for (var item of value) {
+            yield [index++, item];
+        }
     } else {
-        target[Object.keys(target).length] = value;
+        yield* Object.entries(value);
     }
-    return value;
 }
-var v90 = null;
-var v12 = null;
-function fact_44(v46 = 5) {
-    var v86 = null;
-    var v48 = null;
-    v48 = (v46 * 9);
-    var v76 = [];
-    var v77 = 0;
-    while ((v77 < v46)) {
-        var v81 = (++v77);
+function area_1({w: v2, h: v4 = 2} = {}) {
+    var v5 = (v2 * v4);
+    return v5;
+    var v19 = [1, 2];
+    var v22 = [3];
+    var v23 = ({"a": v19, "b": v22});
+}
+var v9 = area_1({ w: 3, h: Number.MAX_VALUE });
+console.log(v9);
+var Point_11 = class Point_11 {
+};
+var v19 = [1, 2];
+var v22 = [3];
+var v23 = ({"a": v19, "b": v22});
+for (var __entry24 of __entries(v23)) {
+    var v25 = __entry24[0];
+    var v26 = __entry24[1];
+    var v28 = null;
+    var v30 = (v28 == v23);
+    if (v30) {
+        continue;
+    }
+    for (var __entry27 of __entries(v26)) {
+        v28 = __entry27[1];
         try {
-            var v84 = (6 % 3);
-            switch (v84) {
-                case (v86 = 0):
-                    continue;
-                default:
-                    var v65 = async (v67) => {
-                        var v64 = 0;
-                        v64 += v67;
-                        var v70 = (v64 < 5);
-                        if (v70) {
-                            var v72 = v86(v67);
-                        }
-                        var v62 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-                        return v62;
-                    };
-                    console.log(v76);
-                    var v95 = null;
-                    var v75 = v65(2);
-                    var v47 = (v95 <= v75);
-                    if (v47) {
-                        v48 = 1;
-                    }
-                    var v61 = "builtin";
-                    var v90 = __push((v61 ??= []), v77);
-            }
+        v28 |= 1;
+        } finally {
+            __write_back(v26, __entry27[0], v28);
         }
-        catch (__e82) {
-            var v92 = __e82;
-            break;
-        }
-        var v94 = (v77++);
     }
-    console.log(v76);
-    v95 = null;
-    return v48;
+    console.log(v25, v28);
 }
-var v1 = 0;
-var v10 = 0;
-__L11: while ((v10 < (v12 = 6))) {
-    var v14 = (v10--);
-    var v15 = 0;
-    while ((v90 = (v15 < 4))) {
-        var v20 = (v15 == 2);
-        if (v20) {
-            continue __L11;
-            var v58 = fact_44(6);
-            var v60 = __assert(v58, 720);
-            console.log(v14);
-        }
-        else {
-            var v25 = (v10 > 3);
-            if (v25) {
-                break __L11;
-                var v36 = null;
-                var v38 = (String(v36) + String(2));
-                if (v38) {
-                    continue;
-                }
-            }
-        }
-        var v28 = (v15++);
-    }
-    var v29 = (v10++);
-}
-console.log(v10, v15);
-var v2 = 0;
-while ((v2 < 10)) {
-    var v35 = (v36) => {
-        var v31 = 0;
-        v31 += v36;
-    };
-    var v43 = (typeof null?.each === "function" ? null.each(v35) : null);
-    v1 += v43;
-    var v7 = v1;
-    var v8 = (v2++);
-}
-var v46 = null;
-var v48 = (v46 * 9);
-console.log(v48, v7);
+var v12 = Point_11;
+var v13 = (new (__constructible(v12))());
+var v14 = __clone(v13);
+var v15 = (delete v14?.x);

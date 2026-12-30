@@ -34,79 +34,58 @@ function __clone(value) {
     }
     return value;
 }
-function __write_back(target, key, value) {
-    if (target instanceof Map) {
-        target.set(key, value);
-    } else if (Array.isArray(target) || typeof target === "object" && target !== null
-            && typeof target[Symbol.iterator] !== "function") {
-        target[key] = value;
-    }
-}
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
-    }
-    return value;
-}
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
-}
-function* __entries(value) {
-    if (value === null || value === undefined) {
-        return;
-    }
-    if (value instanceof Map) {
-        yield* value.entries();
-    } else if (typeof value[Symbol.iterator] === "function") {
-        var index = 0;
-        for (var item of value) {
-            yield [index++, item];
+function __native(name) {
+    return function (...values) {
+        var names = values.map((_, index) => "a" + index).join(", ");
+        try {
+            return new Function(names, "return %" + name + "(" + names + ");")(...values);
+        } catch (error) {
+            return undefined;
         }
-    } else {
-        yield* Object.entries(value);
-    }
+    };
 }
-var v4 = [3, 1, 2];
-var v9 = ({"a": 1, "b": []});
-var v12 = ((v4 ??= [])[0] = 9);
-var v14 = __push((v4 ??= []), 4);
-var v17 = ((v9 ??= [])["a"] += 5);
-var v21 = (((v9 ??= [])["c"] ??= {})["d"] = 7);
-var v34 = [1, 2];
-var v37 = [3];
-var v38 = ({"a": v34, "b": v37});
-for (var __entry39 of __entries(v38)) {
-    var v40 = __entry39[0];
-    var v41 = __entry39[1];
-    var v43 = null;
-    v43 += 1;
-    console.log(v40, v43);
+var __native_OptimizeFunctionOnNextCall = __native("OptimizeFunctionOnNextCall");
+var __native_PrepareFunctionForOptimization = __native("PrepareFunctionForOptimization");
+async function* caf_e9_(v2, v3) {
+    var v18 = /a\/b+\//gi;
+    var v4 = (v18 + v3);
+    return v4;
 }
-var v24 = [...__values(v4), 0];
-var v26 = (delete v9?.["b"]);
-var v28 = (v24?.[1]);
-console.log(v28);
-for (var __entry42 of __entries(v41)) {
-    v43 = __entry42[1];
-    try {
-    var v45 = (v43 == 2);
-    if (v45) {
-        continue;
-    }
-    v43 += 1;
-    } finally {
-        __write_back(v41, __entry42[0], v43);
-    }
+function f() {
+    var v31 = null;
+    var v33 = async () => {
+        return v31;
+    };
+    v31 = 5;
+    return 2;
 }
-var v30 = (v4 = undefined);
+async function run() {
+    return f;
+    var v31 = 0;
+    var v38 = f();
+    console.log(2);
+}
+var v29 = run();
+var v6 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(v29) : undefined);
+var v2 = null;
+var v9 = caf_e9_(v2, f);
+var v10 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(1) : undefined);
+var v13 = caf_e9_(1, 1.5);
+console.log(v13);
+var v26 = (typeof 1);
+console.log(v26);
+var v27 = v26;
+var v20 = v27.test("a/bb/");
+console.log(v20);
+var v22 = Math;
+var v23 = v22.PI;
+console.log(v23);
+var v30 = undefined;
+try {
+    v30 = eval("use(); function use() { return 1; } function* more() { yield 1; }");
+}
+catch (error) {
+if (!(error instanceof SyntaxError)) {
+    throw error;
+}
+}

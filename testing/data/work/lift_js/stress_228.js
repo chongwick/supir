@@ -34,27 +34,38 @@ function __clone(value) {
     }
     return value;
 }
-var v6 = null;
-var v1 = null;
-function f() {
-    v1 = 5;
-    return v6;
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
+        }
+    } else {
+        console.log(...values);
+    }
 }
-v1 = 0;
-var v10 = 1;
-if (v10) {
-    v10 = "";
-    var v15 = "A".repeat(65536);
-    v10 = 3;
-}
-else {
-    var v3 = () => {
-        return v1;
-    };
-    v10 = 4;
-}
-var v8 = f();
-console.log(v1);
-v10 = 1;
-console.log(v10, v8);
-var v22 = null;
+var v13 = null;
+var v2 = null;
+var v1 = 0;
+v2 = (v4) => {
+    var v15 = 1;
+    v15 **= 4;
+    if (v15) {
+        var v9 = v2(v13);
+        v15 = 1;
+        var v16 = v15;
+        v15 **= 4;
+        v15 = "now a string";
+        console.log(v15, v1);
+    }
+    v1 = (v16 + v4);
+    return v1;
+};
+v2 = null;
+var v12 = v1(2);
+console.log(v12);
+v13 = null;
+__write(v2);

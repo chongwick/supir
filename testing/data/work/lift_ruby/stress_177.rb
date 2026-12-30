@@ -3,11 +3,6 @@ SEQ_TOLERATED = [
     TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
     ZeroDivisionError
 ].freeze
-def __assert(actual, *expected)
-    expected.empty? ? !!actual : !!(actual == expected[0])
-rescue StandardError, SystemStackError
-    false
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -25,6 +20,17 @@ def __math(op, left, right)
         right &= 31 if op == :<< || op == :>>
     end
     left.public_send(op, right)
+end
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
+rescue StandardError
+    0
 end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
@@ -52,28 +58,31 @@ def __foreign(name, *args, **named, &block)
         __send__(name, *args, **named, &block)
     end
 end
-class Base_22
-    def initialize(*)
+v42 = nil
+v2 = 0
+while true
+    v42 = ->(v44 = nil, *) do
+        v41 = 0
+        v41 = (v41 + v44 rescue __js_op(:+, v41, v44))
+        v47 = (v41 < 5 rescue __js_op(:<, v41, 5))
+        if v47
+            v49 = (v42.respond_to?(:call) ? v42.call(2) : nil)
+        end
+        return v41
     end
+    break
+    v8 = 1
+    v41 = 0
+    v10 = (v8 > v41 rescue __php_op(:>, v8, v41))
+    v25 = ("builtin" * v10 rescue __php_op(:*, "builtin", v10))
+    return
+    v39 = __foreign("strlen", (-0.0))
+    puts(v39)
+    v40 = nil
+    v4 = (v2 < v40 rescue __php_op(:<, v2, v40))
+    break unless v4
+    break
+    puts(v2)
+    v2 = (v2 + (-0.0) rescue __php_op(:+, v2, (-0.0)))
 end
-return
-class Point
-end
-def fact(v3 = 5)
-    v6 = nil
-    v5 = (v3 <= 1)
-    if v5
-        v6 = 1
-        v11 = (v3 - 1 rescue __php_op(:-, v3, 1))
-        v12 = fact(v11)
-        v6 = (v3 * v12 rescue __php_op(:*, v3, v12))
-    end
-    return v6
-end
-v16 = fact(1)
-v32 = self
-v31 = nil
-v33 = (@n = v31)
-v18 = __assert(v33, 720)
-v20 = __foreign("strlen", "builtin")
-puts(v20)
+v8 = 4

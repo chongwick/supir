@@ -34,46 +34,65 @@ function __clone(value) {
     }
     return value;
 }
-function __parent(value) {
-    if (value === null) {
-        return value;
-    }
-    try {
-        Reflect.construct(Object, [], value);
-        if (value.prototype === null || typeof value.prototype === "object") {
-            return value;
-        }
-    } catch (error) {
-        return class {};
-    }
-    return class {};
+function __missing() {
+    return null;
 }
-var v1 = 1;
-var v2 = v1;
-var Base_7 = class Base_7 {
-};
-var Counter_13 = class Counter_13 extends __parent(Base_7) {
-    n = 0;
-    static STEP = true;
-    static log = null;
-    static hello() {
-        return Infinity;
+function fact_1(v3 = 5) {
+    var v5 = (v3 <= 1);
+    if (v5) {
+        var v6 = 1;
+        var v11 = (v3 - 1);
+        var v12 = fact_1(v11);
+        v6 = (v3 + v12);
+        var v45 = ({"k": 1});
+        var v46 = v45;
+        var v49 = ((v46 ??= [])["zz"] = 2);
+        var v51 = (v45?.["zz"]);
+        var v52 = v51;
+        console.log(v52);
+        var v55 = (v45?.["k"]);
+        var v56 = (v55 != null);
+        console.log(v56);
+        var v78 = (v45 != null);
+        var v79 = (v46 != null);
+        var v80 = (v78 && v79);
+        var v81 = (0 != null);
+        var v59 = (v80 && v81);
+        console.log(v59);
+        var v61 = (!v45);
+        console.log(v61);
+        console.log("__FILE__");
+        var v65 = ({});
+        console.log(v65);
+        var v69 = null;
+        console.log(null);
+        var v73 = null;
+        var a = v45;
+var v74 = undefined;
+try {
+    v74 = eval("break missing;");
+}
+catch (error) {
+if (!(error instanceof SyntaxError)) {
+    throw error;
+}
+}
+        console.log(v74);
     }
-    constructor(v16 = null) {
-        super(...arguments);
-        var v17 = this;
-        var v18 = (v17.n = v16);
+    v6 = null;
+    function inner_30() {
+        var v28 = null;
+        var v23 = 10;
+        var v31 = (v28 != v23);
+        return v31;
     }
-};
-var v29 = (Counter_13?.STEP);
-v1 = (v29 + true);
-v1 = "now a string";
-console.log(v1, v2);
-var v26 = (new Counter_13(3));
-var v27 = (typeof v26?.bump === "function" ? v26.bump() : null);
-console.log(v27);
-console.log(v29);
-console.log(v29);
-var v34 = (typeof Base_7?.hello === "function" ? Base_7.hello() : null);
-console.log(v34);
-console.log(v2);
+    return v6;
+    function late(v28, ...v29) {
+        var v33 = inner_30();
+        return v33;
+    }
+}
+var v16 = fact_1(6);
+var v18 = __assert(v16, 720);
+var v20 = (typeof strlen === "function" ? strlen : __missing)("builtin");
+console.log(v20);

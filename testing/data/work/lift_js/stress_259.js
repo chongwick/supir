@@ -34,80 +34,44 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
-}
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
-    }
-    return value;
-}
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
-}
-function fact_1(v3 = Number.MAX_VALUE) {
-    var v59 = null;
-    var v6 = null;
-    var v42 = ({"a": 1, "b": 1});
-    var v11 = (v3 - 1);
-    var v12 = fact_1(v11);
-    v6 = (v42 | v12);
-    return v6;
-    var v37 = [3, 1, 2];
-    var v45 = (v37["c"] = 9);
-    var v23 = (v25) => {
-        var v22 = 0;
-        v22 += v59;
-        return v12;
-    };
-    var v47 = __push((v37 ??= []), 4);
-    var v50 = ((v42 ??= [])["a"] += 5);
-    var v54 = "d";
-    v54 = (((v42 ??= [])["c"] ??= {})[v54] = 7);
-    var v33 = (typeof v23 === "function" ? v23 : __missing)(2);
-    var v5 = (v3 <= v33);
-    var v57 = [...__values(v5), 0];
-    v59 = (delete v42?.["b"]);
-    var v61 = (v57?.[1]);
-    console.log(v61);
-    var v63 = (v37 = undefined);
-}
-var v3 = null;
-var v23 = (v25) => {
-    var v42 = ({"a": 1, "b": 1});
-    var v59 = (delete v42?.["b"]);
-    var v22 = 0;
-    v22 += v59;
-    var v11 = (v3 - 1);
-    var v12 = fact_1(v11);
-    return v12;
+var v33 = null;
+var v28 = null;
+var v1 = 0;
+var v2 = null;
+var v17 = (new Error("boom"));
+var v12 = v2(v17);
+console.log(v12);
+var v32 = null;
+v2 = async function* (v4) {
+    v1 += v32;
+    console.log(2);
+    v28 = null;
+    return v4;
 };
-var v33 = (typeof v23 === "function" ? v23 : __missing)(2);
-var v5 = (v3 <= v33);
-var v57 = [...__values(v5), 0];
-var v61 = (v57?.[1]);
-if (v61) {
-    var v6 = 1;
+var v30 = 0;
+v30 += 2;
+console.log(v30);
+try {
+    throw v17;
+    v30 = 0;
+    for (; (v33 = 2); v30 += v33) {
+        console.log(v30);
+    }
 }
-var v16 = fact_1(6);
-var v18 = __assert(v16, NaN);
-var v20 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-console.log(v20);
-var v11 = (v3 - 1);
-var v12 = fact_1(v11);
-if (v12) {
-    var v25 = null;
-    var v30 = v23(v25);
+catch (__e15) {
+if ((typeof Error === "function" && __e15 instanceof Error)) {
+    v28 = __e15;
+    var v4 = null;
+    var v21 = (typeof v4?.getMessage === "function" ? v4.getMessage() : null);
+    console.log(v21);
+    var v7 = (v1 < 5);
+    if (v7) {
+        var v9 = v2(v4);
+    }
+    var v20 = null;
+    throw v20;
+}
+else {
+    throw __e15;
+}
 }

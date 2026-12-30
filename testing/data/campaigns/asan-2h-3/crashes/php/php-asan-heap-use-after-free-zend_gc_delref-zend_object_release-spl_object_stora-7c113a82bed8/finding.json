@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:asan:heap-use-after-free:zend_gc_delref|zend_object_release|spl_object_storage_dtor",
+  "summary": "AddressSanitizer: heap-use-after-free in zend_gc_delref",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.0722469579995959,
+  "size": 4710,
+  "count": 1,
+  "distinct": 1
+}

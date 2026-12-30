@@ -34,53 +34,30 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
-        }
-    } else {
-        console.log(...values);
+function __constructible(value) {
+    try {
+        Reflect.construct(Object, [], value);
+        return value;
+    } catch (error) {
+        return Object;
     }
 }
-var v35 = null;
-var v23 = null;
-var v22 = null;
-var v2 = null;
-function late(v7, ...v8) {
-    function inner() {
-        var v10 = (v7 + v2);
-        return v10;
-    }
-    var v12 = inner();
-    return v12;
-    v23 = (v25) => {
-        v22 += v25;
-        var v28 = (v22 < (-2147483648));
-        if (v28) {
-            var v30 = v23(v25);
-            var v40 = (v35 * 5);
-        }
-        return v22;
-    };
+var v1 = 1;
+function area_7({w: v8, h: v10 = null} = {}) {
+    var v11 = (v8 * v10);
+    return v11;
 }
-var v4 = late(1);
-__write(v4);
-v2 = 10;
-var v16 = [1, 2];
-var v17 = v16.map(late);
-console.log(v17);
-var v20 = late(...v16);
-console.log(v20);
-v22 = 0;
-v23 = null;
-var v40 = null;
-var v33 = v23(v40);
-console.log(v33);
-var v34 = null;
-console.log(v22);
-v35 = null;
+var v15 = area_7({ w: 3, h: 4 });
+console.log(v15);
+var v16 = null;
+var v2 = v16;
+var _9lives_17 = class _9lives_17 {
+};
+v1 %= 4;
+v1 = "now a string";
+console.log(v1, v2);
+var v6 = null;
+var v18 = _9lives_17;
+var v19 = (new (__constructible(v18))());
+var v20 = __clone(v6);
+var v21 = (delete v20?.x);

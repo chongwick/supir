@@ -1,0 +1,79 @@
+{
+  "test": 10260,
+  "campaign": "asan-2h-1",
+  "generation": 1,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "9138ef629205d023"
+    },
+    {
+      "language": "js",
+      "id": "bb80ae388ee8e026"
+    },
+    {
+      "language": "js",
+      "id": "ec8d2cd0fbc3105c"
+    },
+    {
+      "language": "js",
+      "id": "764e70772121249c"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "2:10260",
+  "target": {
+    "id": "9138ef629205d023",
+    "language": "js",
+    "source": "js/webkit"
+  },
+  "donors": [
+    {
+      "id": "bb80ae388ee8e026",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "ec8d2cd0fbc3105c",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "764e70772121249c",
+      "language": "js",
+      "source": "js/v8"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 276,
+          "kind": "Call",
+          "operand": 1,
+          "value": 33,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 317,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 317,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 317,
+  "in_seed": true
+}

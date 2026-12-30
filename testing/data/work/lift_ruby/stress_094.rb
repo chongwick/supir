@@ -1,17 +1,7 @@
-SEQ_FUNCTIONS = %w[Array Float Integer String caller format printf rand sprintf srand].freeze
-SEQ_TOLERATED = [
-    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
-    ZeroDivisionError
-].freeze
-def __assert(actual, *expected)
-    expected.empty? ? !!actual : !!(actual == expected[0])
-rescue StandardError, SystemStackError
-    false
-end
-def __php_true(value)
+def __js_true(value)
     case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
     else true
     end
 end
@@ -33,6 +23,22 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
+rescue StandardError
+    0
+end
+def __js_try(op, left, right)
+    left.public_send(op, right)
+rescue StandardError
+    __js_op(op, left, right)
+end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
     __math(op, __num(left), __num(right))
@@ -48,36 +54,30 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __foreign(name, *args, **named, &block)
-    if SEQ_FUNCTIONS.include?(name)
-        begin
-            __send__(name, *args, **named)
-        rescue *SEQ_TOLERATED
-            nil
-        end
-    elsif !name.start_with?("__") && (Object.private_method_defined?(name, false) || Object.method_defined?(name, false))
-        __send__(name, *args, **named, &block)
+def inner_21(*)
+    v19 = nil
+    v22 = (v19 + 10 rescue __js_op(:+, v19, 10))
+    return v22
+end
+v1 = 0
+puts(v1)
+v3 = 0
+while true
+    return
+    return
+    v5 = __js_try(:<, method(:inner_21), 20)
+    break unless v5
+    v1 = (v1 + v3 rescue __php_op(:+, v1, v3))
+    break
+    def late(v19, &v20)
+        v24 = inner_21()
+        return v24
     end
-end
-def gen_22(*)
-    v24 = nil
-    v26 = nil
-    v29 = nil
-end
-def fact_1(v3 = 5, *)
-    v6 = nil
-    if __php_true("key")
-        v6 = 1
+    v8 = (v3 % 2)
+    if __js_true(v8)
+        next
     end
-    return method(:gen_22)
+    break
+    v52 = 4
+    v52 = (v52 + 1 rescue __num(v52) + 1)
 end
-v16 = fact_1(6)
-v3 = nil
-v6 = nil
-v5 = (v3 <= v6 rescue __php_op(:<=, v3, v6))
-v18 = __assert(v5, 720)
-v28 = [v16]
-v20 = __foreign("strlen", v28)
-puts(v20)
-v11 = (v3 - 1 rescue __php_op(:-, v3, 1))
-v6 = (v3 * v11 rescue __php_op(:*, v3, v11))

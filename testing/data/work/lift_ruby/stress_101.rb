@@ -1,17 +1,14 @@
-def __js_true(value)
-    case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
-    else true
+class SeqThrown < StandardError
+    attr_reader :value
+    def initialize(value)
+        @value = value
+        super("thrown value")
     end
 end
-def __php_true(value)
-    case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
-    else true
-    end
-end
+SEQ_TOLERATED = [
+    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
+    ZeroDivisionError
+].freeze
 def __num(value)
     case value
     when Integer, Float then value
@@ -41,10 +38,10 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
-def __js_try(op, left, right)
+def __php_try(op, left, right)
     left.public_send(op, right)
 rescue StandardError
-    __js_op(op, left, right)
+    __php_op(op, left, right)
 end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
@@ -61,68 +58,55 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v24 = nil
-v22 = nil
-v3 = 0
-while true
-    while __js_try(:<, (v22 = 0), (v24 = 6))
-        v26 = v22
-        v22 = (v22 + 1 rescue __num(v22) + 1)
-        v27 = 0
-        while true
-            nxt_2 = true
-            break
-            break unless __php_true(3)
-            v32 = (v27 == 2)
-            if v32
-                nxt_23 = true
-                break
-            else
-                v73 = (3 == 4)
-                v37 = (v22 != v73)
-                if v37
-                    return
-                    if __js_true(v24)
-                        next
-                    end
-                    brk_23 = true
-                    break
-                end
-            end
-            v27 = (v27 - 1 rescue __num(v27) - 1)
-        end
-        if brk_23
-            brk_23 = false
-            break
-        end
-        break if nxt_2
-        if nxt_23
-            nxt_23 = false
-            next
-        end
-        v41 = v22
-        v22 = (v22 + 1 rescue __num(v22) + 1)
+def __append(object, value)
+    if Hash === object
+        object[(object.keys.grep(Integer).max || -1) + 1] = value
+    elsif object.respond_to?(:<<)
+        object << value
     end
-    if nxt_2
-        nxt_2 = false
-        next
-    end
-    v46 = (1..4)
-    v31 = 2
-    v76 = v31
-    v31 += 1
-    v55 = v46.each(&v76)
-    v13 = 0
-    v13 = (v13 + v55 rescue __js_op(:+, v13, v55))
-    v19 = v13
-    v5 = (!!__js_true(v19) ^ !!__js_true(v26))
-    break unless v5
-    while true
-    redo
-    v1 = (v41 + v3 rescue __php_op(:+, v41, v3))
-    break
-    end
-    (v3 = (v3 - 1 rescue __num(v3) - 1))
+    value
+rescue *SEQ_TOLERATED
+    value
+end
+def __caught(error)
+    SeqThrown === error ? error.value : error
 end
 v1 = 0
-puts(v1)
+while true
+    v2 = 0
+    v40 = nil
+    v55 = v40
+    v5 = (v2 < v55 rescue __js_op(:<, v2, v55))
+    break unless v5
+    def area(w:, h: nil)
+        v45 = w
+        v47 = h
+        v25 = nil
+        v34 = nil
+        v38 = __append((v34 ||= []), 3)
+        v15 = nil
+        v16 = v15.getMessage()
+        v52 = area(w: 3, h: v16)
+        return v52
+        while __php_try(:<, (v25 = 0), v16)
+            v25 = (v25 + 1 rescue __num(v25) + 1)
+            begin
+                puts("done")
+                v32 = (10.to_s + 3.to_s)
+                sw_33 = 0
+                while true
+                    break
+                end
+            rescue StandardError, SystemStackError => v60
+                v60 = __caught(v60)
+            end
+            v25 = (v25 + 1 rescue __num(v25) + 1)
+        end
+    end
+    v1 = (v1 + v2 rescue __js_op(:+, v1, v2))
+    v7 = v1
+    break
+    v2 = (v2 - 1 rescue __num(v2) - 1)
+end
+v2 = 0
+puts(v1, v7)

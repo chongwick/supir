@@ -34,34 +34,68 @@ function __clone(value) {
     }
     return value;
 }
-var v25 = null;
-console.log("done");
-var v15 = 0;
-var v6 = null;
-var v7 = (typeof v6?.getMessage === "function" ? v6.getMessage() : null);
-console.log(v7);
-var v20 = 0;
-var v30 = (v15 > v20);
-if (v30) {
-    __L16: while (((v25 = (v20 == 2)) < 6)) {
-        var v19 = (v15++);
-        while ((v20 < 4)) {
-            try {
-                var v3 = (new Error("boom"));
-                throw v3;
-                throw v6;
-            }
-            catch (__e1) {
-                var v37 = __e1;
-            }
-            if (v25) {
-                continue __L16;
-            }
-            else {
-            }
-            var v33 = (v20++);
-        }
-        var v34 = (++v15);
-    }
+function __missing() {
+    return null;
 }
-console.log(v15, v20);
+function __parent(value) {
+    if (value === null) {
+        return value;
+    }
+    try {
+        Reflect.construct(Object, [], value);
+        if (value.prototype === null || typeof value.prototype === "object") {
+            return value;
+        }
+    } catch (error) {
+        return class {};
+    }
+    return class {};
+}
+var v3 = null;
+var v1 = 1;
+var v2 = 2;
+var v68 = (v2 < 5);
+if (v68) {
+    var v63 = null;
+    var v65 = null;
+    var v70 = v63(v65);
+}
+v2 = 2;
+v3 = () => {
+    var v44 = null;
+    var v4 = v44;
+    v4 += 5;
+    v2 = v4;
+    return v4;
+    var Base_11 = class Base_11 {
+        static hello() {
+            return "hi";
+        }
+    };
+    var Counter_17 = class Counter_17 extends __parent(Base_11) {
+        n = 0;
+        static STEP = 8;
+        static log = null;
+        constructor(v20 = 1) {
+            super(...arguments);
+            var v21 = this;
+            var v3 = null;
+            var v30 = (new Counter_17(v3));
+            var v31 = (typeof v30?.bump === "function" ? v30.bump() : null);
+            var v22 = (v21.n = v31);
+        }
+    };
+    var v30 = (new Counter_17(v3));
+    var v31 = (typeof v30?.bump === "function" ? v30.bump() : null);
+    console.log(v31);
+    var v33 = (Counter_17?.STEP);
+    console.log(v33);
+    var v36 = (v30?.["n"]);
+    console.log(v36);
+    var v38 = (typeof Base_11?.hello === "function" ? Base_11.hello() : null);
+    console.log(v38);
+    var v40 = __instanceof(v30, 5);
+    console.log(v40);
+};
+var v9 = (typeof v3 === "function" ? v3 : __missing)();
+console.log(v9, v1, v2);

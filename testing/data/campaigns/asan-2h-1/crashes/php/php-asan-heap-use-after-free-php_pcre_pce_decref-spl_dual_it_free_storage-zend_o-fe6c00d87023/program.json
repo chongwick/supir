@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "origin": "js",
+  "nodes": [
+    {
+      "kind": "MapLit",
+      "nid": 2,
+      "origin": "js",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Assign",
+      "nid": 3,
+      "origin": "js",
+      "var": 3,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "op": null
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 4,
+      "origin": "js",
+      "var": 4,
+      "operands": [
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "op": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 6,
+      "origin": "js",
+      "var": 6,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "42 "
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 7,
+      "origin": "js",
+      "var": 7,
+      "operands": [
+        2,
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "strict_ne"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 8,
+      "origin": "js",
+      "var": 8,
+      "operands": [
+        4
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Closure",
+      "nid": 185,
+      "origin": "ruby",
+      "var": 185,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arrow": false,
+        "async": false,
+        "generator": false,
+        "by_ref": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 186,
+      "origin": "ruby",
+      "var": 186,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "foo"
+      }
+    },
+    {
+      "kind": "Continue",
+      "nid": 187,
+      "origin": "ruby",
+      "var": 187,
+      "operands": [
+        5
+      ],
+      "structural": [],
+      "attrs": {
+        "level": 1
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 188,
+      "origin": "ruby",
+      "var": 188,
+      "operands": [
+        6
+      ],
+      "structural": [],
+      "attrs": {
+        "op": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 198,
+      "origin": "ruby",
+      "var": 198,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "[ruby-core:69655] [Bug #11283]"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 206,
+      "origin": "php",
+      "var": 206,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "a"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 207,
+      "origin": "php",
+      "var": 207,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "b"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 208,
+      "origin": "php",
+      "var": 208,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "c"
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 209,
+      "origin": "php",
+      "var": 209,
+      "operands": [
+        7,
+        8
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 210,
+      "origin": "php",
+      "var": 210,
+      "operands": [
+        9,
+        10
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 211,
+      "origin": "php",
+      "var": 211,
+      "operands": [
+        11
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "ArrayIterator",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 212,
+      "origin": "php",
+      "var": 212,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "/Array/"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 213,
+      "origin": "php",
+      "var": 213,
+      "operands": [
+        12,
+        13
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "RegexIterator",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 214,
+      "origin": "php",
+      "var": 214,
+      "operands": [
+        14
+      ],
+      "structural": [],
+      "attrs": {}
+    }
+  ],
+  "slots": [
+    2,
+    214,
+    198,
+    6,
+    7,
+    186,
+    2,
+    207,
+    208,
+    206,
+    209,
+    210,
+    211,
+    212,
+    213
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      2,
+      3,
+      4,
+      {
+        "head": 8,
+        "items": [
+          {
+            "head": 185,
+            "items": [
+              187
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          188
+        ],
+        "isolated": false,
+        "role": "body"
+      }
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

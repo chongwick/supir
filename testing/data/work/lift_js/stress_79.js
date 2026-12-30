@@ -34,56 +34,49 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
-        }
-    } else {
-        console.log(...values);
-    }
-}
-var v25 = null;
-var v1 = 0;
-var v3 = "";
-var v5 = (v3 < (-2147483648));
-var v17 = (typeof v5?.shift === "function" ? v5.shift() : null);
-console.log(v17);
-var v24 = null;
-var v28 = (v24 + 5);
-var v26 = v28;
-console.log(v26);
-var v12 = null;
-var v16 = [Infinity, 2, v12];
-v17 = null;
-while (true) {
-    v17 = (typeof v5?.shift === "function" ? v5.shift() : null);
-    var v20 = v24;
-    if (!v20) {
+var v3 = ({"k": 1});
+var v34 = "b";
+switch (v34) {
+    case "a":
+        console.log("a");
+        var v23 = ({});
+        var v13 = ("k"?.["k"]);
+        var v14 = (v13 != null);
+        console.log(v14);
+        var v15 = null;
+        console.log(0, (-7), [], 1.5, (-0), Infinity, NaN, "none", "caf\xe9 \u2603", v23, v15, false, null);
+        var v70 = "A".repeat(65536);
+        console.log(v70);
+        var v64 = Number.MAX_VALUE;
+        var v65 = (-2147483648);
+        var v66 = Number.MAX_VALUE;
+        var v67 = Number.EPSILON;
+        var v68 = (-Infinity);
+        var v69 = "";
+        var v71 = [];
+    default:
+        console.log("b");
         break;
-    }
+        console.log("none");
 }
-var v27 = () => {
-    v28 = v25;
-    v28 = (v24 + 5);
-    v26 = v28;
-    var v8 = (v3 % 2);
-    return v8;
-};
-v25 = 1;
-v26 = Number.EPSILON;
-__write(Infinity, v25, v26);
-if (v20) {
-    v20 = (v17 < 3);
-    for (; v5; (v1++)) {
-        var v8 = (v3 % 2);
-        if (v8) {
-            continue;
-        }
-        v1 += v3;
-    }
-}
+var v4 = v3;
+var v7 = ((v4 ??= [])["k"] = "");
+console.log(null);
+v13 = ("k"?.["k"]);
+v14 = (v13 != null);
+console.log(v14);
+v15 = null;
+var v74 = (v3 != null);
+var v75 = (Infinity != null);
+var v76 = (v74 && v75);
+var v77 = (0 != null);
+var v17 = (v76 && v77);
+console.log(v17);
+console.log(5);
+console.log("__FILE__");
+v23 = ({});
+console.log(v23);
+var v27 = null;
+console.log(null);
+var v31 = null;
+console.log(null);

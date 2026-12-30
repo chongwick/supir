@@ -1,0 +1,118 @@
+{
+  "test": 1381,
+  "campaign": "asan-2h-2",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "76f93b70e0b73489"
+    },
+    {
+      "language": "ruby",
+      "id": "ee00b8098a7f6a93"
+    },
+    {
+      "language": "ruby",
+      "id": "ec28cc03945549e4"
+    },
+    {
+      "language": "ruby",
+      "id": "e11cbf9b8516c1cf"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "3:1381",
+  "target": {
+    "id": "76f93b70e0b73489",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "ee00b8098a7f6a93",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "ec28cc03945549e4",
+      "language": "ruby",
+      "source": "ruby/benchmark"
+    },
+    {
+      "id": "e11cbf9b8516c1cf",
+      "language": "ruby",
+      "source": "ruby/bootstraptest"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "statement": 1,
+          "statement_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 0,
+          "construct": 3,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 9,
+          "kind": "Try",
+          "statement": 14,
+          "statement_kind": "MethodCall",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 0,
+          "construct": 3,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 18,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 18,
+    "python": 0
+  },
+  "nodes": 18,
+  "in_seed": false
+}

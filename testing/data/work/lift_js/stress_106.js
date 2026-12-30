@@ -34,38 +34,41 @@ function __clone(value) {
     }
     return value;
 }
-function twice_14() {
-    var v16 = null;
-    var v6 = null;
-    var v8 = (v6 == 2);
-    if (v8) {
-    }
-    return null;
-}
-var v1 = 0;
+var v1 = null;
+var v34 = null;
+var v20 = (v21) => {
+    var v5 = (v6) => {
+        var v8 = (v6 << v34);
+        if (v8) {
+            function twice_14() {
+                var v16 = null;
+                return null;
+            }
+            return v6;
+        }
+        v1 += v6;
+    };
+    var v40 = null;
+    var v41 = null;
+    var v42 = null;
+    console.log(v40, v41, v42);
+    var v45 = null;
+    var v22 = (v21 * v45);
+    return v22;
+};
+v1 = 0;
 var v5 = (v6) => {
-    var v87 = null;
-    var v36 = null;
-    var v35 = null;
-    do {
-        var v121 = 5;
-        v121 -= 1;
-    } while (((v87 = ((v35 = 12) ?? (v36 = 5))) > 0));
+    var v8 = (v6 << v34);
+    if (v8) {
+        return v6;
+    }
     v1 += v6;
 };
-var v4 = [1, 2, 3, 4];
-var v13 = (typeof v4?.each === "function" ? v4.each(v5) : null);
-var v20 = (v21) => {
-    var v22 = (v21 * v1);
-    return v22;
-    var v121 = 5;
-    console.log(v121);
-};
-var v24 = twice_14(v20);
-console.log(v24);
+var v13 = (typeof null?.eval === "function" ? null.eval(v5) : null);
+console.log(v13);
 console.log("ok?");
+var v3 = null;
 var v28 = /^a.*z$/ms;
 console.log(v28);
-console.log(null);
-var v33 = null;
-var v34 = null;
+console.log(0);
+v34 = null;

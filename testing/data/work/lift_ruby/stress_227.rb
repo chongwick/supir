@@ -23,8 +23,41 @@ SEQ_ALIASES = {
     "__invoke" => "call", "ceil" => "ceil", "random" => "rand"
 }.freeze
 SEQ_BLOCK_METHODS = %w[each any? all? index rindex flat_map map filter find reduce sort select sort_by].freeze
-def __copy(value)
-    Array === value || Hash === value ? value.dup : value
+def __num(value)
+    case value
+    when Integer, Float then value
+    when true then 1
+    when String
+        value = value[0, 64]
+        value.include?(".") ? value.to_f : value.to_i
+    else 0
+    end
+end
+def __math(op, left, right)
+    if %i[& | ^ << >>].include?(op)
+        left = __to_i(left)
+        right = __to_i(right)
+        right &= 31 if op == :<< || op == :>>
+    end
+    left.public_send(op, right)
+end
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
+rescue StandardError
+    0
+end
+def __to_i(value)
+    case value
+    when true then 1
+    when Float then value.finite? ? value.to_i : 0
+    else value.respond_to?(:to_i) ? value.to_i : 0
+    end
 end
 def __const(name)
     path = name.to_s.delete_prefix("\\").gsub("\\", "::")
@@ -81,6 +114,15 @@ def __prop(object, name)
     return found if found.nil?
     found.arity.between?(-1, 0) ? __apply(found, [], {}, nil) : found
 end
+def __values(object)
+    case object
+    when nil then []
+    when Hash then object.values
+    when Array then object.dup
+    when String then object.chars
+    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
+    end
+end
 def __invoke(value, ...)
     value.respond_to?(:call) ? value.call(...) : nil
 end
@@ -97,40 +139,24 @@ def __foreign_send(object, name, *args, **named, &block)
     return __foreign_send(args[0], name, *args.drop(1)) if Math == object && Numeric === args[0]
     __invoke(__prop(object, name), *args, **named, &block)
 end
-puts("done")
-v50 = nil
-v32 = (0 == v50)
-if v32
-    v42 = nil
-    v43 = __foreign_send(v42, "getMessage")
-    puts(v43)
-    while true
-        return
-        v19 = (0 < true)
-        break unless v19
-        v16 = 0
-        v16 += 1
-        v7 = ->(*) do
-            v8 = __copy(1)
-            v8 = (v8 + 5)
-            v6 = v8
-            return v8
-        end
-        begin
-            v15 = 0
-            v15 -= 1
-            v23 = (v15 < 3)
-            if v23
-                next
-                v26 = StandardError.new("again")
-                raise(v26)
-            end
-            break
-        rescue StandardError => v29
-            break
-            retry
-        end
+def late_13(v19 = nil, *v20)
+    def gen_1(*)
+        v3 = nil
+        v5 = nil
+        v8 = nil
     end
+    puts((-Float::INFINITY))
+    v30 = nil
+    return v30
 end
-v1 = Float::NAN
-puts(1)
+for v11 in __values(nil)
+    puts(v11)
+    v12 = nil
+end
+Object.define_method(:inner_21) do |*|
+    puts(v12)
+    v33 = nil
+    v22 = (2 + v33 rescue __js_op(:+, 2, v33))
+    v29 = __foreign_send(v22, "map", method(:late_13))
+    return v29
+end

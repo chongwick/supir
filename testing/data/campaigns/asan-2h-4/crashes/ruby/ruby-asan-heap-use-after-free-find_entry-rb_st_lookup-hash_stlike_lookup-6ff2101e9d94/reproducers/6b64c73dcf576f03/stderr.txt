@@ -1,0 +1,218 @@
+=================================================================
+==15467==ERROR: AddressSanitizer: heap-use-after-free on address 0xffff6283ab00 at pc 0xaaaaea730e48 bp 0xffffcd04d960 sp 0xffffcd04d978
+READ of size 8 at 0xffff6283ab00 thread T0
+    #0 0xaaaaea730e44 in find_entry /tmp/build/st.c:857
+    #1 0xaaaaea730e44 in rb_st_lookup /tmp/build/st.c:1074
+    #2 0xaaaaea58c508 in hash_stlike_lookup /tmp/build/hash.c:2105
+    #3 0xaaaaea58c508 in rb_hash_aref /tmp/build/hash.c:2134
+    #4 0xaaaaea7ef3fc in vm_opt_aref /tmp/build/vm_insnhelper.c:6856
+    #5 0xaaaaea831108 in vm_exec_core /tmp/build/insns.def:1482
+    #6 0xaaaaea839214 in rb_vm_exec /tmp/build/vm.c:2620
+    #7 0xaaaaea841538 in invoke_iseq_block_from_c /tmp/build/vm.c:1649
+    #8 0xaaaaea841538 in invoke_block_from_c_bh /tmp/build/vm.c:1663
+    #9 0xaaaaea8435ac in vm_yield_with_cref /tmp/build/vm.c:1700
+    #10 0xaaaaea8435ac in vm_yield /tmp/build/vm.c:1708
+    #11 0xaaaaea8435ac in rb_yield_0 /tmp/build/vm_eval.c:1343
+    #12 0xaaaaea8435ac in rb_yield /tmp/build/vm_eval.c:1359
+    #13 0xaaaaea68d674 in range_each_fixnum_loop /tmp/build/range.c:1059
+    #14 0xaaaaea693d84 in range_each /tmp/build/range.c:1096
+    #15 0xaaaaea7e919c in ractor_safe_call_cfunc_0 /tmp/build/vm_insnhelper.c:3619
+    #16 0xaaaaea809598 in vm_call_cfunc_with_frame_ /tmp/build/vm_insnhelper.c:3803
+    #17 0xaaaaea809c00 in vm_call_cfunc_with_frame /tmp/build/vm_insnhelper.c:3849
+    #18 0xaaaaea80e298 in vm_call_cfunc_other /tmp/build/vm_insnhelper.c:3875
+    #19 0xaaaaea80e950 in vm_call_cfunc /tmp/build/vm_insnhelper.c:3957
+    #20 0xaaaaea83b5a4 in vm_call_method_each_type /tmp/build/vm_insnhelper.c:4781
+    #21 0xaaaaea83faec in vm_call_method /tmp/build/vm_insnhelper.c:4907
+    #22 0xaaaaea83faec in vm_call_general /tmp/build/vm_insnhelper.c:4951
+    #23 0xaaaaea82340c in vm_sendish /tmp/build/vm_insnhelper.c:5970
+    #24 0xaaaaea835b38 in vm_exec_core /tmp/build/insns.def:854
+    #25 0xaaaaea839214 in rb_vm_exec /tmp/build/vm.c:2620
+    #26 0xaaaaea8594bc in rb_iseq_eval_main /tmp/build/vm.c:2887
+    #27 0xaaaaea532ab4 in rb_ec_exec_node /tmp/build/eval.c:292
+    #28 0xaaaaea53a400 in ruby_run_node /tmp/build/eval.c:330
+    #29 0xaaaaea52e3c8 in rb_main main.c:43
+    #30 0xaaaaea52e3c8 in main main.c:68
+    #31 0xffff81a47740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #32 0xffff81a47814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #33 0xaaaaea52e1ec in _start (/opt/seqfuzz/ruby/bin/ruby+0x14e1ec)
+
+0xffff6283ab00 is located 192 bytes inside of 384-byte region [0xffff6283aa40,0xffff6283abc0)
+freed by thread T0 here:
+    #0 0xffff81e5a5a0 in __interceptor_free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0xaaaaea56ca88 in rb_gc_impl_free gc/default/default.c:8192
+    #2 0x61aaaaea56cb20  (<unknown module>)
+    #3 0x1aaaaaea56cb5c  (<unknown module>)
+    #4 0x1aaaaaea57efa4  (<unknown module>)
+    #5 0x72aaaaea588500  (<unknown module>)
+    #6 0x19aaaaea7e919c  (<unknown module>)
+    #7 0x12aaaaea809598  (<unknown module>)
+    #8 0x4daaaaea809c00  (<unknown module>)
+    #9 0x32aaaaea82e164  (<unknown module>)
+    #10 0x28aaaaea839214  (<unknown module>)
+    #11 0x12aaaaea839fa4  (<unknown module>)
+    #12 0xeaaaaea84651c  (<unknown module>)
+    #13 0x30aaaaea84dc2c  (<unknown module>)
+    #14 0x32aaaaea63b940  (<unknown module>)
+    #15 0x52aaaaea5828e8  (<unknown module>)
+    #16 0x5eaaaaea730ee0  (<unknown module>)
+    #17 0x68aaaaea58c508  (<unknown module>)
+    #18 0x75aaaaea7ef3fc  (<unknown module>)
+    #19 0x7faaaaea831108  (<unknown module>)
+    #20 0x45aaaaea839214  (<unknown module>)
+    #21 0x1faaaaea841538  (<unknown module>)
+    #22 0x73aaaaea8435ac  (<unknown module>)
+    #23 0x5daaaaea68d674  (<unknown module>)
+    #24 0x1baaaaea693d84  (<unknown module>)
+    #25 0x5aaaaea7e919c  (<unknown module>)
+    #26 0x57aaaaea809598  (<unknown module>)
+    #27 0x24aaaaea809c00  (<unknown module>)
+    #28 0x5baaaaea80e298  (<unknown module>)
+    #29 0x30aaaaea80e950  (<unknown module>)
+
+previously allocated by thread T0 here:
+    #0 0xffff81e5b734 in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaaaaea574b8c in rb_gc_impl_malloc gc/default/default.c:8207
+    #2 0x4aaaaaea574cac  (<unknown module>)
+    #3 0x35aaaaea7303bc  (<unknown module>)
+    #4 0x47aaaaea587b18  (<unknown module>)
+    #5 0x68aaaaea58aa58  (<unknown module>)
+    #6 0x9aaaaea58abc4  (<unknown module>)
+    #7 0x7eaaaaea58ada8  (<unknown module>)
+    #8 0x9aaaaea7eefb0  (<unknown module>)
+    #9 0x13aaaaea83129c  (<unknown module>)
+    #10 0x45aaaaea839214  (<unknown module>)
+    #11 0x1faaaaea841538  (<unknown module>)
+    #12 0x73aaaaea8435ac  (<unknown module>)
+    #13 0x5daaaaea68d674  (<unknown module>)
+    #14 0x1baaaaea693d84  (<unknown module>)
+    #15 0x5aaaaea7e919c  (<unknown module>)
+    #16 0x57aaaaea809598  (<unknown module>)
+    #17 0x24aaaaea809c00  (<unknown module>)
+    #18 0x5baaaaea80e298  (<unknown module>)
+    #19 0x30aaaaea80e950  (<unknown module>)
+    #20 0x59aaaaea83b5a4  (<unknown module>)
+    #21 0x50aaaaea83faec  (<unknown module>)
+    #22 0x47aaaaea82340c  (<unknown module>)
+    #23 0x1caaaaea835b38  (<unknown module>)
+    #24 0x6caaaaea839214  (<unknown module>)
+    #25 0x10aaaaea8594bc  (<unknown module>)
+    #26 0x24aaaaea532ab4  (<unknown module>)
+    #27 0x10aaaaea53a400  (<unknown module>)
+    #28 0x42aaaaea52e3c8  (<unknown module>)
+    #29 0x39ffff81a47740  (<unknown module>)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /tmp/build/st.c:857 in find_entry
+Shadow bytes around the buggy address:
+  0x200fec507510: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200fec507520: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200fec507530: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200fec507540: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+  0x200fec507550: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+=>0x200fec507560:[fd]fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x200fec507570: fd fd fd fd fd fd fd fd fa fa fa fa fa fa fa fa
+  0x200fec507580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200fec507590: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200fec5075a0: 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa
+  0x200fec5075b0: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==15467==ABORTING
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/set.rb:397: [BUG] ASAN error
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+
+-- Control frame information -----------------------------------------------
+c:0005 p:0007 s:0038 e:000035 METHOD /opt/seqfuzz/ruby/lib/ruby/3.4.0/set.rb:397
+c:0004 p:0059 s:0031 e:000030 BLOCK  /tmp/seqfuzz-work/source-s6wbqlk_/program.rb:33 [FINISH]
+c:0003 p:---- s:0015 e:000014 CFUNC  :each
+c:0002 p:0026 s:0011 E:001608 EVAL   /tmp/seqfuzz-work/source-s6wbqlk_/program.rb:24 [FINISH]
+c:0001 p:0000 s:0003 E:000130 DUMMY  [FINISH]
+
+-- Ruby level backtrace information ----------------------------------------
+/tmp/seqfuzz-work/source-s6wbqlk_/program.rb:24:in '<main>'
+/tmp/seqfuzz-work/source-s6wbqlk_/program.rb:24:in 'each'
+/tmp/seqfuzz-work/source-s6wbqlk_/program.rb:33:in 'block in <main>'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/set.rb:397:in 'include?'
+
+-- Threading information ---------------------------------------------------
+Total ractor count: 1
+Ruby thread count for this ractor: 1
+
+-- Other runtime information -----------------------------------------------
+
+* Loaded script: /tmp/seqfuzz-work/source-s6wbqlk_/program.rb
+
+* Loaded features:
+
+    0 enumerator.so
+    1 thread.rb
+    2 fiber.so
+    3 rational.so
+    4 complex.so
+    5 ruby2_keywords.rb
+    6 /opt/seqfuzz/ruby/lib/ruby/3.4.0/aarch64-linux/enc/encdb.so
+    7 /opt/seqfuzz/ruby/lib/ruby/3.4.0/aarch64-linux/enc/trans/transdb.so
+    8 /opt/seqfuzz/ruby/lib/ruby/3.4.0/aarch64-linux/rbconfig.rb
+    9 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/compatibility.rb
+   10 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/defaults.rb
+   11 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/deprecate.rb
+   12 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/errors.rb
+   13 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/target_rbconfig.rb
+   14 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/unknown_command_spell_checker.rb
+   15 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/exceptions.rb
+   16 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/basic_specification.rb
+   17 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/stub_specification.rb
+   18 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/platform.rb
+   19 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/specification_record.rb
+   20 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/util/list.rb
+   21 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/version.rb
+   22 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/requirement.rb
+   23 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/specification.rb
+   24 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/util.rb
+   25 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/dependency.rb
+   26 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/core_ext/kernel_gem.rb
+   27 /opt/seqfuzz/ruby/lib/ruby/3.4.0/aarch64-linux/monitor.so
+   28 /opt/seqfuzz/ruby/lib/ruby/3.4.0/monitor.rb
+   29 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems.rb
+   30 /opt/seqfuzz/ruby/lib/ruby/3.4.0/bundled_gems.rb
+   31 /opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/path_support.rb
+   32 /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/version.rb
+   33 /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb
+   34 /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/formatter.rb
+   35 /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/core_ext.rb
+   36 /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight.rb
+   37 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/version.rb
+   38 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/core_ext/name_error.rb
+   39 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/levenshtein.rb
+   40 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/jaro_winkler.rb
+   41 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checker.rb
+   42 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/name_error_checkers/class_name_checker.rb
+   43 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/name_error_checkers/variable_name_checker.rb
+   44 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/name_error_checkers.rb
+   45 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/method_name_checker.rb
+   46 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/key_error_checker.rb
+   47 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/null_checker.rb
+   48 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/tree_spell_checker.rb
+   49 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/require_path_checker.rb
+   50 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/spell_checkers/pattern_key_name_checker.rb
+   51 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/formatter.rb
+   52 /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean.rb
+   53 /opt/seqfuzz/ruby/lib/ruby/3.4.0/syntax_suggest/core_ext.rb
+   54 /opt/seqfuzz/ruby/lib/ruby/3.4.0/set.rb
+

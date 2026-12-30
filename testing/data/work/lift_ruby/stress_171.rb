@@ -1,19 +1,9 @@
-def __js_true(value)
-    case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
-    else true
-    end
-end
 def __php_true(value)
     case value
     when nil, false, "", "0", [], {} then false
     when Integer, Float then value != 0
     else true
     end
-end
-def __ushr(left, right)
-    (__to_i(left) & 0xffffffff) >> (__to_i(right) & 31)
 end
 def __num(value)
     case value
@@ -44,6 +34,11 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
+def __js_try(op, left, right)
+    left.public_send(op, right)
+rescue StandardError
+    __js_op(op, left, right)
+end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
     __math(op, __num(left), __num(right))
@@ -59,135 +54,37 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __to_f(value)
-    case value
-    when true then 1.0
-    else value.respond_to?(:to_f) ? value.to_f : 0.0
+def __values(object)
+    case object
+    when nil then []
+    when Hash then object.values
+    when Array then object.dup
+    when String then object.chars
+    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
     end
 end
-def __to_object(value)
-    case value
-    when nil then {}
-    when Hash then value
-    when Array then value.each_with_index.to_h { |item, index| [index, item] }
-    when Integer, Float, String, true, false then { "scalar" => value }
-    else value
-    end
+def gen_1(*)
+    v27 = nil
+    v34 = (v27 - 1 rescue __php_op(:-, v27, 1))
+    puts(v34)
+    v3 = nil
+    return
+    v5 = nil
+    v8 = nil
 end
-v1 = 12
-v95 = ("" < 3 rescue __js_op(:<, "", 3))
-if v95
-    v2 = 5
-    v13 = (v1 ** v2 rescue __php_op(:**, v1, v2))
-    v104 = ("" == v13)
-    if v104
-        while true
-            v15 = (v1.to_s + v2.to_s)
-            puts(v15)
-            v16 = nil
-            puts(v16)
-            v80 = nil
-            v41 = (v1 & v80 rescue __php_op(:&, v1, v80))
-            v91 = (0 == v41)
-            break unless v91
-            v88 = 0
-            v88 += 1
-            next
+v9 = gen_1()
+for v11 in __values(v9)
+    puts("b")
+    v29 = 1
+    if __php_true(v29)
+        v51 = __js_try(:<, method(:gen_1), 5)
+        if v51
+            v46 = nil
+            v48 = nil
+            v53 = (v46.respond_to?(:call) ? v46.call(v48) : nil)
         end
+        v29 = 1
     end
-    v98 = StandardError.new("again")
-    raise(v98)
+    break
+    puts(v11)
 end
-v2 = 5
-v53 = (v1.nil? ? v2 : v1)
-puts(v53)
-v54 = nil
-v3 = (v1 + v54 rescue __php_op(:+, v1, v54))
-puts(v3)
-v5 = (v1 - v2 rescue __js_op(:-, v1, v2))
-puts(v5)
-v7 = (v1 * v2 rescue __php_op(:*, v1, v2))
-puts(v7)
-v9 = (v1 / v2 rescue __php_op(:/, v1, v2))
-puts(v9)
-return
-v11 = (v1 % v2 rescue __php_op(:%, v1, v2))
-puts(v11)
-v13 = (v1 ** v2 rescue __php_op(:**, v1, v2))
-puts(v13)
-v15 = (v1.to_s + v2.to_s)
-puts(v15)
-v16 = nil
-v17 = (Float::INFINITY == v2)
-puts(v17)
-v19 = (v1 != v2)
-puts(v19)
-v27 = (v7 <= v2 rescue __php_op(:<=, v7, v2))
-puts(v27)
-v23 = (!!__js_true(v1) ^ !!__js_true(v2))
-puts(v23)
-v25 = (v1 < v2 rescue __php_op(:<, v1, v2))
-puts(v25)
-v26 = nil
-puts(v27)
-v45 = (v26 ^ v2 rescue __php_op(:^, v26, v2))
-puts(v45)
-v31 = (v1 ** v2 rescue __php_op(:**, v1, v2))
-puts(v31)
-v33 = (__php_true(v1) && __php_true(v2))
-puts(v33)
-puts(v3)
-v37 = (__php_true(v1) || __php_true(v2))
-puts(v37)
-v39 = (!!__php_true(v1) ^ !!__php_true(v2))
-puts(v39)
-v41 = (v1 & v80 rescue __php_op(:&, v1, v80))
-puts(v41)
-v42 = nil
-begin
-    v87 = ""
-    v87 += 1
-rescue StandardError => v116
-end
-v43 = (v1 | v2 rescue __php_op(:|, v1, v2))
-puts(v43)
-puts(v45)
-v47 = (v1 << v15 rescue __php_op(:<<, v1, v15))
-puts(v47)
-v49 = (v1 >> v2 rescue __php_op(:>>, v1, v2))
-puts(v49)
-v51 = __ushr(v1, v2)
-puts(v51)
-v55 = (!__php_true(v1))
-puts(v55)
-v57 = (~v1 rescue ~__to_i(v1))
-puts(v57)
-v59 = (-v1 rescue -__num(v1))
-puts(v59)
-v61 = (+v1 rescue __num(v1))
-puts(v61)
-v1 = (v1 + 1 rescue __num(v1) + 1)
-v63 = v1
-puts(v63)
-v1 = (v1 - 1 rescue __num(v1) - 1)
-v65 = v1
-puts(v65)
-v67 = v42
-v42 = (v42 + 1 rescue __num(v42) + 1)
-puts(v67)
-v1 = (v1 - 1 rescue __num(v1) - 1)
-v69 = v1
-puts(v69)
-puts(4)
-v84 = nil
-puts(v84)
-v75 = __to_i(v1)
-puts(v75)
-v77 = __to_f(v1)
-puts(v77)
-puts(v16)
-v80 = nil
-v81 = (!!__php_true(v1))
-puts(v81)
-v85 = __to_object(v1)
-puts(v85)

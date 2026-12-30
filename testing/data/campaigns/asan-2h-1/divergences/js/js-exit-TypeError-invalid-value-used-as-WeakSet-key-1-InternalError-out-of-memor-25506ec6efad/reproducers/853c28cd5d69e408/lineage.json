@@ -1,0 +1,159 @@
+{
+  "test": 3477,
+  "campaign": "asan-2h-1",
+  "generation": 4,
+  "origin_mix": "js+php+ruby",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "1327c2f007a1d61e"
+    },
+    {
+      "language": "php",
+      "id": "863bf50109ea5b3b"
+    },
+    {
+      "language": "js",
+      "id": "c2495b2d3b2427a6"
+    },
+    {
+      "language": "ruby",
+      "id": "11fb8cd8fa419678"
+    },
+    {
+      "language": "python",
+      "id": "b9672c0ee8a932b3"
+    },
+    {
+      "language": "php",
+      "id": "f53cc6cef8cc270f"
+    },
+    {
+      "language": "js",
+      "id": "a50e0cf3920bcf6b"
+    },
+    {
+      "language": "ruby",
+      "id": "12347bc56ccf92fb"
+    },
+    {
+      "language": "python",
+      "id": "b5fbd5a90d6db51d"
+    },
+    {
+      "language": "php",
+      "id": "8b5f47ec8f213547"
+    },
+    {
+      "language": "js",
+      "id": "0d4026c19a855499"
+    },
+    {
+      "language": "ruby",
+      "id": "3e2560eac454150b"
+    },
+    {
+      "language": "python",
+      "id": "eb434551d6fceeb3"
+    },
+    {
+      "language": "php",
+      "id": "0366814b77bd474b"
+    },
+    {
+      "language": "js",
+      "id": "1976b71cfc287c0e"
+    },
+    {
+      "language": "ruby",
+      "id": "c4bdda533365e3b1"
+    },
+    {
+      "language": "python",
+      "id": "37a865f7ac50e542"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "2:3477",
+  "target": {
+    "id": "queue:1002",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "0366814b77bd474b",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "1976b71cfc287c0e",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "c4bdda533365e3b1",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "37a865f7ac50e542",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 201,
+          "kind": "Literal",
+          "from": "int",
+          "to": "int",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 39,
+          "kind": "Literal",
+          "from": "str",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "statement": 13,
+          "statement_kind": "BinaryOp",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 23,
+      "js": 8,
+      "ruby": 5,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 23,
+    "js": 8,
+    "ruby": 5,
+    "python": 0
+  },
+  "nodes": 36,
+  "in_seed": true
+}

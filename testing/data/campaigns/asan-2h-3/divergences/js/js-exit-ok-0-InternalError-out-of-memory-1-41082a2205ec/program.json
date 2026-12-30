@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Literal",
+      "nid": 1,
+      "origin": "php",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "a"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 2,
+      "origin": "php",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 100
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1024
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 4,
+      "origin": "php",
+      "var": 4,
+      "operands": [
+        0,
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "mul"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 5,
+      "origin": "php",
+      "var": 5,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1024
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 6,
+      "origin": "php",
+      "var": 6,
+      "operands": [
+        2,
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "mul"
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 7,
+      "origin": "php",
+      "var": 7,
+      "operands": [
+        4,
+        5
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "repeat",
+        "safe": false,
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 13,
+      "origin": "php",
+      "var": 13,
+      "operands": [
+        6
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "String",
+        "dynamic": false,
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 14,
+      "origin": "php",
+      "var": 14,
+      "operands": [
+        7
+      ],
+      "structural": [],
+      "attrs": {
+        "cls": "console",
+        "name": "log",
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 88,
+      "origin": "python",
+      "var": 88,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 89,
+      "origin": "python",
+      "var": 89,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 4
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 90,
+      "origin": "python",
+      "var": 90,
+      "operands": [
+        8
+      ],
+      "structural": [],
+      "attrs": {
+        "op": null
+      }
+    },
+    {
+      "kind": "ForEach",
+      "nid": 91,
+      "origin": "python",
+      "var": 91,
+      "operands": [
+        9
+      ],
+      "structural": [],
+      "attrs": {
+        "by_ref": false
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 92,
+      "origin": "python",
+      "var": 92,
+      "operands": [],
+      "structural": [
+        91
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "value",
+        "type": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 93,
+      "origin": "python",
+      "var": 93,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 94,
+      "origin": "python",
+      "var": 94,
+      "operands": [
+        10,
+        11
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "add"
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 95,
+      "origin": "python",
+      "var": 95,
+      "operands": [
+        12,
+        13
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "mul"
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 96,
+      "origin": "python",
+      "var": 96,
+      "operands": [
+        14,
+        15
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "IndexStore",
+      "nid": 97,
+      "origin": "python",
+      "var": 97,
+      "operands": [
+        16,
+        17
+      ],
+      "structural": [],
+      "attrs": {
+        "append": true,
+        "op": null
+      }
+    }
+  ],
+  "slots": [
+    2,
+    3,
+    4,
+    5,
+    1,
+    6,
+    7,
+    13,
+    89,
+    90,
+    92,
+    93,
+    92,
+    94,
+    94,
+    95,
+    88,
+    96
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      7,
+      14,
+      88,
+      {
+        "head": 91,
+        "items": [
+          92,
+          94,
+          97
+        ],
+        "isolated": false,
+        "role": "body"
+      }
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

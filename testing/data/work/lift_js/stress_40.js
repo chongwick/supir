@@ -34,42 +34,52 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
-        }
-    } else {
-        console.log(...values);
+function __parent(value) {
+    if (value === null) {
+        return value;
     }
-}
-for (var __again2 = false; ; __again2 = true) {
-    if (__again2) {
-        __write(1);
-        var v23 = null;
-        if (!v23) {
-            break;
+    try {
+        Reflect.construct(Object, [], value);
+        if (value.prototype === null || typeof value.prototype === "object") {
+            return value;
         }
+    } catch (error) {
+        return class {};
     }
-    var v1 = false;
-    v1 -= Number.EPSILON;
-    var v8 = 0;
-    var v9 = 0;
-    var v14 = v1;
-    console.log(v8, v14);
+    return class {};
 }
-while ((v9 && 10)) {
-    v8 += v9;
-    do {
-        var v17 = (-Infinity);
-        v17 *= 1;
-    } while (v14);
-    v14 = v1;
-    var v15 = (++v9);
-}
-v1 = false;
-console.log(1);
+var Base_1 = class Base_1 {
+};
+var Counter_7 = class Counter_7 extends __parent(Base_1) {
+    n = 0;
+    static STEP = 8;
+    static log = null;
+    constructor(v10 = 1) {
+        super(...arguments);
+        var v32 = 1;
+        var v34 = (v32 > 0);
+        if (v34) {
+            v32 = NaN;
+            var v37 = "only here";
+        }
+        var v11 = this;
+        var v12 = (v11.n = v10);
+    }
+    bump() {
+        var v14 = this;
+        var v16 = (v14.n += 2);
+        var v17 = (v14?.n);
+        return v17;
+    }
+};
+var v20 = (new Counter_7(3));
+var v21 = (typeof v20?.bump === "function" ? v20.bump() : null);
+console.log(v21);
+var v23 = (Counter_7?.STEP);
+console.log(v23);
+var v26 = (v20?.["n"]);
+console.log(v26);
+var v28 = (typeof Base_1?.hello === "function" ? Base_1.hello() : null);
+console.log(v28);
+var v30 = __instanceof(v20, Base_1);
+console.log(v30);

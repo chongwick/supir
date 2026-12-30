@@ -1,0 +1,4 @@
+SyntaxError: expecting '}'
+    at <input>:1:12324
+    at parse (native)
+    at <eval> (/tmp/seqfuzz-work/source-7ndyvmq5/program.js:60:69)

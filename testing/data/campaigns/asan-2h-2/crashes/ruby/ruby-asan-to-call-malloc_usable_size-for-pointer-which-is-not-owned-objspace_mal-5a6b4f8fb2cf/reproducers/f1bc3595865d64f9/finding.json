@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "ruby:asan:to call malloc_usable_size() for pointer which is not owned:objspace_malloc_size|rb_gc_impl_realloc|ruby_sized_xrealloc2_body",
+  "summary": "AddressSanitizer: to call malloc_usable_size() for pointer which is not owned in objspace_malloc_size",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.12077816700002586,
+  "size": 599
+}

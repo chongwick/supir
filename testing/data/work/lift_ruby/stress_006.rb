@@ -1,7 +1,14 @@
-def __js_true(value)
+SEQ_TOLERATED = [
+    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
+    ZeroDivisionError
+].freeze
+def __copy(value)
+    Array === value || Hash === value ? value.dup : value
+end
+def __php_true(value)
     case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
     else true
     end
 end
@@ -23,14 +30,11 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __js_op(op, left, right)
-    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
-    return "#{left}#{right}" if op == :+ && !plain
-    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
-    left = __num(left)
-    right = __num(right)
-    left = left.to_f if op == :/ || op == :% || op == :**
-    __math(op, left, right)
+def __php_op(op, left, right)
+    return right.merge(left) if op == :+ && Hash === left && Hash === right
+    __math(op, __num(left), __num(right))
+rescue ZeroDivisionError
+    raise
 rescue StandardError
     0
 end
@@ -41,31 +45,44 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v1 = 5
-puts(v1)
-v27 = proc do |v28|
-    next 1
+def __append(object, value)
+    if Hash === object
+        object[(object.keys.grep(Integer).max || -1) + 1] = value
+    elsif object.respond_to?(:<<)
+        object << value
+    end
+    value
+rescue *SEQ_TOLERATED
+    value
 end
-if v27
-    def late_42(v48 = nil, *, **v49)
-        return
-        return 2
+v1 = 1
+v2 = 2
+v3 = ->(*) do
+    v4 = __copy(v1)
+    v31 = []
+    puts(v1)
+    v61 = nil
+    v4 = (v61 + v31 rescue __php_op(:+, v61, v31))
+    v2 = __copy(v4)
+    return v4
+end
+puts(nil, 0, "zz")
+v69 = (!__php_true(nil))
+puts(v69)
+v70 = nil
+sw_40 = case v70
+when (v70 = (v70 + 1 rescue __num(v70) + 1)) then 0
+else 1
+end
+while true
+    if sw_40 <= 0
+        break
     end
-    def twice()
-        while true
-            v23 = yield(1)
-            v1 = (v23 + 0 rescue __js_op(:+, v23, 0))
-            redo
-            next
-            next
-            Object.define_method(:inner_50) do |*|
-                puts(v23)
-                v32 = nil
-                return v32
-            end
-            break unless __js_true(4)
-        end
-        v23 = yield(1)
-        return 10
+    if sw_40 <= 1
+        puts("__FILE__")
+        v80 = nil
+        v64 = (v80 != nil)
+        v45 = __append((v64 ||= []), "k")
     end
+    break
 end

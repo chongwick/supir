@@ -1,0 +1,132 @@
+{
+  "test": 9017,
+  "campaign": "asan-2h-1",
+  "generation": 3,
+  "origin_mix": "js+php",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "1327c2f007a1d61e"
+    },
+    {
+      "language": "php",
+      "id": "863bf50109ea5b3b"
+    },
+    {
+      "language": "js",
+      "id": "c2495b2d3b2427a6"
+    },
+    {
+      "language": "ruby",
+      "id": "11fb8cd8fa419678"
+    },
+    {
+      "language": "python",
+      "id": "b9672c0ee8a932b3"
+    },
+    {
+      "language": "php",
+      "id": "02d667ee4011c273"
+    },
+    {
+      "language": "js",
+      "id": "29d13ab83af2822d"
+    },
+    {
+      "language": "ruby",
+      "id": "98f142d70f672d58"
+    },
+    {
+      "language": "python",
+      "id": "50387115a0029ac8"
+    },
+    {
+      "language": "php",
+      "id": "da70f311c803e31d"
+    },
+    {
+      "language": "js",
+      "id": "8212666c7f3a8afe"
+    },
+    {
+      "language": "ruby",
+      "id": "1b062079437f6250"
+    },
+    {
+      "language": "python",
+      "id": "0884e043ff77c41e"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "2:9017",
+  "target": {
+    "id": "queue:854",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "da70f311c803e31d",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "8212666c7f3a8afe",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "1b062079437f6250",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "0884e043ff77c41e",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 11,
+          "kind": "BinaryOp",
+          "operand": 0,
+          "value": 21,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 13,
+          "kind": "BinaryOp",
+          "from": "concat",
+          "to": "bit_and",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 13,
+      "js": 6,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 13,
+    "js": 6,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 19,
+  "in_seed": null
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:asan:heap-use-after-free:php_pcre_pce_decref|spl_dual_it_free_storage|zend_objects_store_del",
+  "summary": "AddressSanitizer: heap-use-after-free in php_pcre_pce_decref",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.07280629200067779,
+  "size": 7192
+}

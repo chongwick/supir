@@ -34,81 +34,39 @@ function __clone(value) {
     }
     return value;
 }
-function __take(values, kind) {
-    var last = values[values.length - 1];
-    return typeof last === kind && last !== null ? values.pop() : undefined;
-}
-function __parent(value) {
-    if (value === null) {
-        return value;
+function __push(target, value) {
+    if (Array.isArray(target)) {
+        target.push(value);
+    } else {
+        target[Object.keys(target).length] = value;
     }
+    return value;
+}
+var v4 = null;
+var v1 = [];
+var v2 = 0;
+while ((v2 < (v4 = 9))) {
+    var v6 = (++v2);
     try {
-        Reflect.construct(Object, [], value);
-        if (value.prototype === null || typeof value.prototype === "object") {
-            return value;
+        var v9 = (v2 % 3);
+        switch (v9) {
+            case 0:
+                continue;
+            default:
+                var v15 = __push((v1 ??= []), v2);
         }
-    } catch (error) {
-        return class {};
     }
-    return class {};
-}
-function __super_method(value, name) {
-    try {
-        var method = Object.getPrototypeOf(Object.getPrototypeOf(value))[name];
-        if (typeof method === "function" && name !== "__constructor") {
-            return method.bind(value);
-        }
-    } catch (error) {
-        return function () {};
+    catch (__e7) {
+        var v17 = __e7;
+        break;
+        var v25 = [1, 2, 3, 4];
+        var v26 = null;
+        var v27 = null;
+        var v28 = null;
+        var v29 = ([v26, v27, ...v28] = v25);
+        var v30 = ([v27, v26] = v25);
+        console.log(v26, v27, v28);
     }
-    return function () {};
+    var v19 = (v2++);
 }
-var v1 = 5;
-do {
-    v1 -= 1;
-} while ((!v1 !== !0));
-var v59 = null;
-console.log(v59);
-var Base = class Base {
-};
-var Sink = class Sink extends __parent(Base) {
-    ["constructor"] = 1;
-    constructor(v13 = 1, ...v14) {
-        var {k: v15} = __take(v14, "object") ?? {};
-        var v16 = super(v13);
-        var p = v13;
-super.x = p; var q = new.target;
-var v17 = undefined;
-    }
-    get a() {
-        var v21 = 1;
-        var v22 = undefined;
-        var v23 = undefined;
-        var v24 = super.a(v21);
-        var p = v21;
-super.x = p; var q = new.target;
-    }
-    ["constructor"](v37 = null, ...v38) {
-        var {k: v39} = __take(v38, "object") ?? {};
-        var v40 = super.constructor(v37);
-        var p = v37;
-super.x = p; var q = new.target;
-    }
-};
-var v52 = undefined;
-try {
-    v52 = eval("return 5;");
-}
-catch (error) {
-if (!(error instanceof SyntaxError)) {
-    throw error;
-}
-}
-var v53 = (new Sink());
-var v21 = null;
-var v24 = __super_method(this, "a")(v21);
-console.log(v24);
-throw v59;
-var v22 = null;
-console.log(v22);
-var v67 = null;
+console.log(v1);

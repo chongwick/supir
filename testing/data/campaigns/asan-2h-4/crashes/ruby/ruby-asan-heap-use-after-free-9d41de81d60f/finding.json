@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "ruby:asan:heap-use-after-free",
+  "summary": "AddressSanitizer: heap-use-after-free",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGILL",
+  "duration": 0.22572245800256496,
+  "size": 582,
+  "count": 1,
+  "distinct": 1
+}

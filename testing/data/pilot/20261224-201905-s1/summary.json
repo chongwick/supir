@@ -1,0 +1,3231 @@
+{
+ "meta": {
+  "run": "20261224-201905-s1",
+  "seed": 1,
+  "timeout": 5.0,
+  "modes": [
+   "default"
+  ],
+  "arms": [
+   "native:php",
+   "native:ruby",
+   "native:python"
+  ],
+  "jobs": 8,
+  "corpus": {
+   "php": 9208,
+   "js": 25884,
+   "ruby": 10806,
+   "python": 707
+  },
+  "weights": {
+   "ruby/spec": 0.2,
+   "js/webkit": 0.4
+  },
+  "lost": [],
+  "seconds": 65.8
+ },
+ "arms": [
+  {
+   "arm": "native:php",
+   "target": "php",
+   "mode": "default",
+   "candidates": 500,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 500,
+   "syntax_valid": 500,
+   "syntax_valid_percent": 100.0,
+   "runs": 500,
+   "status": {
+    "ok": 291,
+    "error": 205,
+    "timeout": 3,
+    "crash": 1,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 58.2,
+    "error": 41.0,
+    "timeout": 0.6,
+    "crash": 0.2,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 4.3,
+   "error_classes": 60,
+   "median_bytes": 5036.5
+  },
+  {
+   "arm": "native:php",
+   "target": "js",
+   "mode": "default",
+   "candidates": 500,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 500,
+   "syntax_valid": 500,
+   "syntax_valid_percent": 100.0,
+   "runs": 500,
+   "status": {
+    "ok": 467,
+    "error": 31,
+    "timeout": 2,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 93.4,
+    "error": 6.2,
+    "timeout": 0.4,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 2.2,
+   "error_classes": 22,
+   "median_bytes": 2107.0
+  },
+  {
+   "arm": "native:php",
+   "target": "ruby",
+   "mode": "default",
+   "candidates": 500,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 500,
+   "syntax_valid": 500,
+   "syntax_valid_percent": 100.0,
+   "runs": 500,
+   "status": {
+    "ok": 471,
+    "error": 26,
+    "timeout": 3,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 94.2,
+    "error": 5.2,
+    "timeout": 0.6,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 2.0,
+   "error_classes": 20,
+   "median_bytes": 5120.5
+  },
+  {
+   "arm": "native:php",
+   "target": "python",
+   "mode": "default",
+   "candidates": 500,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 500,
+   "syntax_valid": 500,
+   "syntax_valid_percent": 100.0,
+   "runs": 500,
+   "status": {
+    "ok": 304,
+    "error": 196,
+    "timeout": 0,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 60.8,
+    "error": 39.2,
+    "timeout": 0.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 4.3,
+   "error_classes": 37,
+   "median_bytes": 431.0
+  },
+  {
+   "arm": "native:ruby",
+   "target": "php",
+   "mode": "default",
+   "candidates": 500,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 500,
+   "syntax_valid": 500,
+   "syntax_valid_percent": 100.0,
+   "runs": 500,
+   "status": {
+    "ok": 354,
+    "error": 142,
+    "timeout": 4,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 70.8,
+    "error": 28.4,
+    "timeout": 0.8,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 4.0,
+   "error_classes": 33,
+   "median_bytes": 4886.5
+  },
+  {
+   "arm": "native:ruby",
+   "target": "js",
+   "mode": "default",
+   "candidates": 500,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 500,
+   "syntax_valid": 500,
+   "syntax_valid_percent": 100.0,
+   "runs": 500,
+   "status": {
+    "ok": 473,
+    "error": 23,
+    "timeout": 4,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 94.6,
+    "error": 4.6,
+    "timeout": 0.8,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 2.0,
+   "error_classes": 19,
+   "median_bytes": 1675.0
+  },
+  {
+   "arm": "native:ruby",
+   "target": "ruby",
+   "mode": "default",
+   "candidates": 500,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 500,
+   "syntax_valid": 500,
+   "syntax_valid_percent": 100.0,
+   "runs": 500,
+   "status": {
+    "ok": 267,
+    "error": 229,
+    "timeout": 4,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 53.4,
+    "error": 45.8,
+    "timeout": 0.8,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 4.4,
+   "error_classes": 62,
+   "median_bytes": 541.5
+  },
+  {
+   "arm": "native:ruby",
+   "target": "python",
+   "mode": "default",
+   "candidates": 500,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 500,
+   "syntax_valid": 500,
+   "syntax_valid_percent": 100.0,
+   "runs": 500,
+   "status": {
+    "ok": 283,
+    "error": 214,
+    "timeout": 3,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 56.6,
+    "error": 42.8,
+    "timeout": 0.6,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 4.3,
+   "error_classes": 37,
+   "median_bytes": 429.5
+  },
+  {
+   "arm": "native:python",
+   "target": "php",
+   "mode": "default",
+   "candidates": 500,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 500,
+   "syntax_valid": 500,
+   "syntax_valid_percent": 100.0,
+   "runs": 500,
+   "status": {
+    "ok": 279,
+    "error": 218,
+    "timeout": 3,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 55.8,
+    "error": 43.6,
+    "timeout": 0.6,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 4.4,
+   "error_classes": 30,
+   "median_bytes": 5257.5
+  },
+  {
+   "arm": "native:python",
+   "target": "js",
+   "mode": "default",
+   "candidates": 500,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 500,
+   "syntax_valid": 500,
+   "syntax_valid_percent": 100.0,
+   "runs": 500,
+   "status": {
+    "ok": 333,
+    "error": 163,
+    "timeout": 4,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 66.6,
+    "error": 32.6,
+    "timeout": 0.8,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 4.1,
+   "error_classes": 6,
+   "median_bytes": 2125.0
+  },
+  {
+   "arm": "native:python",
+   "target": "ruby",
+   "mode": "default",
+   "candidates": 500,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 500,
+   "syntax_valid": 500,
+   "syntax_valid_percent": 100.0,
+   "runs": 500,
+   "status": {
+    "ok": 331,
+    "error": 165,
+    "timeout": 4,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 66.2,
+    "error": 33.0,
+    "timeout": 0.8,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 4.1,
+   "error_classes": 3,
+   "median_bytes": 2175.0
+  },
+  {
+   "arm": "native:python",
+   "target": "python",
+   "mode": "default",
+   "candidates": 500,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 500,
+   "syntax_valid": 499,
+   "syntax_valid_percent": 99.8,
+   "runs": 499,
+   "status": {
+    "ok": 174,
+    "error": 320,
+    "timeout": 5,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 34.9,
+    "error": 64.1,
+    "timeout": 1.0,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 4.2,
+   "error_classes": 75,
+   "median_bytes": 734.0
+  }
+ ],
+ "origin_mix": [],
+ "program_language": [],
+ "ablation": [],
+ "errors": {
+  "php": {
+   "distinct": 92,
+   "total": 576,
+   "rows": [
+    {
+     "class": "Error: Call to undefined function",
+     "count": 102,
+     "arms": {
+      "native": 102
+     },
+     "details": [
+      [
+       "A",
+       27
+      ],
+      [
+       "C",
+       9
+      ],
+      [
+       "TestFloat",
+       6
+      ]
+     ],
+     "example": "native:php-356"
+    },
+    {
+     "class": "TypeError: Argument type mismatch",
+     "count": 99,
+     "arms": {
+      "native": 99
+     },
+     "details": [
+      [
+       "count(): Argument #1 ($value) must be of type Countable|array, string given",
+       5
+      ],
+      [
+       "count(): Argument #1 ($value) must be of type Countable|array, null given",
+       3
+      ],
+      [
+       "array_values(): Argument #1 ($array) must be of type array, int given",
+       3
+      ]
+     ],
+     "example": "native:python-231"
+    },
+    {
+     "class": "TypeError: Unsupported operand types",
+     "count": 57,
+     "arms": {
+      "native": 57
+     },
+     "details": [
+      [
+       "array - array",
+       14
+      ],
+      [
+       "array * int",
+       7
+      ],
+      [
+       "string - string",
+       4
+      ]
+     ],
+     "example": "native:php-483"
+    },
+    {
+     "class": "Error: Call to undefined method",
+     "count": 24,
+     "arms": {
+      "native": 24
+     },
+     "details": [
+      [
+       "ReflectionClass::newLazyGhost",
+       7
+      ],
+      [
+       "ReflectionClass::resetAsLazyGhost",
+       3
+      ],
+      [
+       "ReflectionClass::newLazyProxy",
+       1
+      ]
+     ],
+     "example": "native:ruby-144"
+    },
+    {
+     "class": "Error: Cannot use object as array",
+     "count": 16,
+     "arms": {
+      "native": 16
+     },
+     "details": [
+      [
+       "stdClass",
+       7
+      ],
+      [
+       "Closure",
+       4
+      ],
+      [
+       "AA",
+       1
+      ]
+     ],
+     "example": "native:ruby-436"
+    },
+    {
+     "class": "__Thrown: stdClass",
+     "count": 16,
+     "arms": {
+      "native": 16
+     },
+     "details": [
+      [
+       "stdClass",
+       16
+      ]
+     ],
+     "example": "native:python-227"
+    },
+    {
+     "class": "Error: Attempt to assign property on null",
+     "count": 15,
+     "arms": {
+      "native": 15
+     },
+     "details": [
+      [
+       "\"x\"",
+       3
+      ],
+      [
+       "\"stdin\"",
+       2
+      ],
+      [
+       "\"does_not_exist\"",
+       2
+      ]
+     ],
+     "example": "native:python-18"
+    },
+    {
+     "class": "Error: Value of type null is not callable",
+     "count": 15,
+     "arms": {
+      "native": 15
+     },
+     "details": [
+      [
+       "Value of type null is not callable",
+       15
+      ]
+     ],
+     "example": "native:ruby-372"
+    },
+    {
+     "class": "DivisionByZeroError: Modulo by zero",
+     "count": 13,
+     "arms": {
+      "native": 13
+     },
+     "details": [
+      [
+       "Modulo by zero",
+       13
+      ]
+     ],
+     "example": "native:python-287"
+    },
+    {
+     "class": "ReflectionException: Class X does not exist",
+     "count": 13,
+     "arms": {
+      "native": 13
+     },
+     "details": [
+      [
+       "Class \"9\" does not exist",
+       1
+      ],
+      [
+       "Class \"9223372036854775807\" does not exist",
+       1
+      ],
+      [
+       "Class \"Thu, 01 Jan 1970 00:00:00 +0000\" does not exist",
+       1
+      ]
+     ],
+     "example": "native:php-193"
+    },
+    {
+     "class": "Error: Cannot use a scalar value as an array",
+     "count": 11,
+     "arms": {
+      "native": 11
+     },
+     "details": [
+      [
+       "Cannot use a scalar value as an array",
+       11
+      ]
+     ],
+     "example": "native:python-305"
+    },
+    {
+     "class": "TypeError: Argument value rejected",
+     "count": 11,
+     "arms": {
+      "native": 11
+     },
+     "details": [
+      [
+       "get_class_vars(): Argument #1 ($class) must be a valid class name, given",
+       1
+      ],
+      [
+       "call_user_func(): Argument #1 ($callback) must be a valid callback, class \"42 \" not found",
+       1
+      ],
+      [
+       "call_user_func(): Argument #1 ($callback) must be a valid callback, array callback must have exactly two members",
+       1
+      ]
+     ],
+     "example": "native:ruby-495"
+    },
+    {
+     "class": "ValueError: Argument value rejected",
+     "count": 10,
+     "arms": {
+      "native": 10
+     },
+     "details": [
+      [
+       "explode(): Argument #1 ($separator) cannot be empty",
+       2
+      ],
+      [
+       "mb_encode_mimeheader(): Argument #2 ($charset) must be a valid encoding, \"-9223372036854775808\" given",
+       1
+      ],
+      [
+       "class_alias(): Argument #1 ($class) must be a user-defined class name, internal class name given",
+       1
+      ]
+     ],
+     "example": "native:php-136"
+    },
+    {
+     "class": "timeout",
+     "count": 10,
+     "arms": {
+      "native": 10
+     },
+     "details": [],
+     "example": "native:php-288"
+    },
+    {
+     "class": "Error: Call to a member function on null",
+     "count": 9,
+     "arms": {
+      "native": 9
+     },
+     "details": [
+      [
+       "getMessage",
+       4
+      ],
+      [
+       "getName",
+       2
+      ],
+      [
+       "getArguments",
+       1
+      ]
+     ],
+     "example": "native:php-345"
+    }
+   ]
+  },
+  "js": {
+   "distinct": 40,
+   "total": 227,
+   "rows": [
+    {
+     "class": "TypeError: Class constructor invoked without new",
+     "count": 107,
+     "arms": {
+      "native": 107
+     },
+     "details": [
+      [
+       "A",
+       32
+      ],
+      [
+       "C",
+       9
+      ],
+      [
+       "TestFloat",
+       6
+      ]
+     ],
+     "example": "native:python-120"
+    },
+    {
+     "class": "uncaught non-Error value",
+     "count": 34,
+     "arms": {
+      "native": 34
+     },
+     "details": [
+      [
+       "[Function: Object]",
+       21
+      ],
+      [
+       "{}",
+       3
+      ],
+      [
+       "msg",
+       3
+      ]
+     ],
+     "example": "native:python-338"
+    },
+    {
+     "class": "TypeError: Cannot convert undefined or null to object",
+     "count": 13,
+     "arms": {
+      "native": 13
+     },
+     "details": [
+      [
+       "Cannot convert undefined or null to object",
+       13
+      ]
+     ],
+     "example": "native:python-421"
+    },
+    {
+     "class": "TypeError: Cannot set properties of null",
+     "count": 10,
+     "arms": {
+      "native": 10
+     },
+     "details": [
+      [
+       "'x'",
+       4
+      ],
+      [
+       "'stdin'",
+       2
+      ],
+      [
+       "'does_not_exist'",
+       2
+      ]
+     ],
+     "example": "native:python-18"
+    },
+    {
+     "class": "timeout",
+     "count": 10,
+     "arms": {
+      "native": 10
+     },
+     "details": [],
+     "example": "native:ruby-52"
+    },
+    {
+     "class": "TypeError: x is not a function",
+     "count": 6,
+     "arms": {
+      "native": 6
+     },
+     "details": [
+      [
+       "vN.min",
+       2
+      ],
+      [
+       "vN.sumPrecise",
+       2
+      ],
+      [
+       "object",
+       1
+      ]
+     ],
+     "example": "native:ruby-19"
+    },
+    {
+     "class": "RangeError: Maximum call stack size exceeded",
+     "count": 3,
+     "arms": {
+      "native": 3
+     },
+     "details": [
+      [
+       "Maximum call stack size exceeded",
+       3
+      ]
+     ],
+     "example": "native:ruby-467"
+    },
+    {
+     "class": "TypeError: x is not iterable",
+     "count": 3,
+     "arms": {
+      "native": 3
+     },
+     "details": [
+      [
+       "object",
+       2
+      ],
+      [
+       "undefined",
+       1
+      ]
+     ],
+     "example": "native:php-471"
+    },
+    {
+     "class": "DOMException: Invalid character",
+     "count": 2,
+     "arms": {
+      "native": 2
+     },
+     "details": [
+      [
+       "Invalid character",
+       2
+      ]
+     ],
+     "example": "native:php-496"
+    },
+    {
+     "class": "Error",
+     "count": 2,
+     "arms": {
+      "native": 2
+     },
+     "details": [],
+     "example": "native:php-285"
+    },
+    {
+     "class": "Error: original",
+     "count": 2,
+     "arms": {
+      "native": 2
+     },
+     "details": [
+      [
+       "original",
+       2
+      ]
+     ],
+     "example": "native:ruby-218"
+    },
+    {
+     "class": "RangeError: Invalid string length",
+     "count": 2,
+     "arms": {
+      "native": 2
+     },
+     "details": [
+      [
+       "Invalid string length",
+       2
+      ]
+     ],
+     "example": "native:php-348"
+    },
+    {
+     "class": "SyntaxError: Unexpected token X, X is not valid JSON",
+     "count": 2,
+     "arms": {
+      "native": 2
+     },
+     "details": [
+      [
+       "Unexpected token '\u0004', \"\u0004\b/\b\\\\u\u0000\" is not valid JSON",
+       2
+      ]
+     ],
+     "example": "native:ruby-342"
+    },
+    {
+     "class": "SyntaxError: Unexpected token X, X... is not valid JSON",
+     "count": 2,
+     "arms": {
+      "native": 2
+     },
+     "details": [
+      [
+       "Unexpected token 'c', \"class T\"... is not valid JSON",
+       1
+      ],
+      [
+       "Unexpected token '\u0004', \"\u0004\be:\u000fEnume\"... is not valid JSON",
+       1
+      ]
+     ],
+     "example": "native:ruby-18"
+    },
+    {
+     "class": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
+     "count": 2,
+     "arms": {
+      "native": 2
+     },
+     "details": [
+      [
+       "Cannot mix BigInt and other types, use explicit conversions",
+       2
+      ]
+     ],
+     "example": "native:ruby-433"
+    }
+   ]
+  },
+  "ruby": {
+   "distinct": 76,
+   "total": 431,
+   "rows": [
+    {
+     "class": "NoMethodError: undefined method",
+     "count": 239,
+     "arms": {
+      "native": 239
+     },
+     "details": [
+      [
+       "__python_op for main",
+       59
+      ],
+      [
+       "__python_true for main",
+       57
+      ],
+      [
+       "__python_try for main",
+       22
+      ]
+     ],
+     "example": "native:ruby-473"
+    },
+    {
+     "class": "TypeError: no implicit conversion",
+     "count": 33,
+     "arms": {
+      "native": 33
+     },
+     "details": [
+      [
+       "Integer into String",
+       7
+      ],
+      [
+       "nil into String",
+       4
+      ],
+      [
+       "String into Integer",
+       4
+      ]
+     ],
+     "example": "native:ruby-34"
+    },
+    {
+     "class": "SeqThrown: thrown value",
+     "count": 23,
+     "arms": {
+      "native": 23
+     },
+     "details": [
+      [
+       "thrown value",
+       23
+      ]
+     ],
+     "example": "native:python-127"
+    },
+    {
+     "class": "ArgumentError: invalid value",
+     "count": 14,
+     "arms": {
+      "native": 14
+     },
+     "details": [
+      [
+       "for range",
+       10
+      ],
+      [
+       "for Integer(): \"pqrstuvwxyz\"",
+       1
+      ],
+      [
+       "for convert(): \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+       1
+      ]
+     ],
+     "example": "native:ruby-8"
+    },
+    {
+     "class": "ArgumentError: wrong number of arguments",
+     "count": 11,
+     "arms": {
+      "native": 11
+     },
+     "details": [
+      [
+       "(given 1, expected 0)",
+       3
+      ],
+      [
+       "(given 0, expected 1)",
+       1
+      ],
+      [
+       "(given 1, expected 2)",
+       1
+      ]
+     ],
+     "example": "native:ruby-368"
+    },
+    {
+     "class": "timeout",
+     "count": 11,
+     "arms": {
+      "native": 11
+     },
+     "details": [],
+     "example": "native:ruby-454"
+    },
+    {
+     "class": "NameError: uninitialized constant",
+     "count": 8,
+     "arms": {
+      "native": 8
+     },
+     "details": [
+      [
+       "RubyVM::Shape",
+       2
+      ],
+      [
+       "Ractor::Port",
+       1
+      ],
+      [
+       "Struct::Pyramid",
+       1
+      ]
+     ],
+     "example": "native:ruby-369"
+    },
+    {
+     "class": "TypeError: x is not a symbol",
+     "count": 7,
+     "arms": {
+      "native": 7
+     },
+     "details": [
+      [
+       "2",
+       1
+      ],
+      [
+       "nil",
+       1
+      ],
+      [
+       "#<TracePoint:disabled>",
+       1
+      ]
+     ],
+     "example": "native:ruby-498"
+    },
+    {
+     "class": "TypeError: x can't be coerced into y",
+     "count": 5,
+     "arms": {
+      "native": 5
+     },
+     "details": [
+      [
+       "Array can't be coerced into Integer",
+       3
+      ],
+      [
+       "nil can't be coerced into Integer",
+       1
+      ],
+      [
+       "Object can't be coerced into Integer",
+       1
+      ]
+     ],
+     "example": "native:ruby-360"
+    },
+    {
+     "class": "NoMethodError: private method called",
+     "count": 4,
+     "arms": {
+      "native": 4
+     },
+     "details": [
+      [
+       "s for main",
+       1
+      ],
+      [
+       "b for main",
+       1
+      ],
+      [
+       "test for an instance of Object",
+       1
+      ]
+     ],
+     "example": "native:ruby-248"
+    },
+    {
+     "class": "ArgumentError: comparison failed",
+     "count": 3,
+     "arms": {
+      "native": 3
+     },
+     "details": [
+      [
+       "comparison of String with 0",
+       1
+      ],
+      [
+       "comparison of NilClass with 1.0",
+       1
+      ],
+      [
+       "comparison of String with Integer",
+       1
+      ]
+     ],
+     "example": "native:ruby-397"
+    },
+    {
+     "class": "StandardError: StandardError",
+     "count": 3,
+     "arms": {
+      "native": 3
+     },
+     "details": [
+      [
+       "StandardError",
+       3
+      ]
+     ],
+     "example": "native:php-285"
+    },
+    {
+     "class": "SystemStackError: stack level too deep",
+     "count": 3,
+     "arms": {
+      "native": 3
+     },
+     "details": [
+      [
+       "stack level too deep",
+       3
+      ]
+     ],
+     "example": "native:ruby-467"
+    },
+    {
+     "class": "TypeError: not an Integer",
+     "count": 3,
+     "arms": {
+      "native": 3
+     },
+     "details": [
+      [
+       "not an Integer",
+       3
+      ]
+     ],
+     "example": "native:ruby-13"
+    },
+    {
+     "class": "NameError: local variable X is not defined for X",
+     "count": 2,
+     "arms": {
+      "native": 2
+     },
+     "details": [
+      [
+       "local variable 'number' is not defined for #<Binding:ADDR>",
+       1
+      ],
+      [
+       "local variable '_c' is not defined for #<Binding:ADDR>",
+       1
+      ]
+     ],
+     "example": "native:ruby-406"
+    }
+   ]
+  },
+  "python": {
+   "distinct": 101,
+   "total": 738,
+   "rows": [
+    {
+     "class": "NameError: name is not defined",
+     "count": 178,
+     "arms": {
+      "native": 178
+     },
+     "details": [
+      [
+       "sys",
+       28
+      ],
+      [
+       "self",
+       25
+      ],
+      [
+       "array",
+       22
+      ]
+     ],
+     "example": "native:ruby-252"
+    },
+    {
+     "class": "TypeError: unsupported operand types",
+     "count": 71,
+     "arms": {
+      "native": 71
+     },
+     "details": [
+      [
+       "-: 'dict' and 'list'",
+       15
+      ],
+      [
+       "+: 'NoneType' and 'str'",
+       3
+      ],
+      [
+       "+: 'dict' and 'str'",
+       3
+      ]
+     ],
+     "example": "native:php-234"
+    },
+    {
+     "class": "TypeError: object is not callable",
+     "count": 50,
+     "arms": {
+      "native": 50
+     },
+     "details": [
+      [
+       "dict",
+       17
+      ],
+      [
+       "NoneType",
+       8
+      ],
+      [
+       "str",
+       7
+      ]
+     ],
+     "example": "native:ruby-372"
+    },
+    {
+     "class": "TypeError: wrong number of arguments",
+     "count": 48,
+     "arms": {
+      "native": 48
+     },
+     "details": [
+      [
+       "__cl_7",
+       4
+      ],
+      [
+       "__cl_4",
+       4
+      ],
+      [
+       "__cl_3",
+       4
+      ]
+     ],
+     "example": "native:ruby-124"
+    },
+    {
+     "class": "TypeError: can only concatenate",
+     "count": 32,
+     "arms": {
+      "native": 32
+     },
+     "details": [
+      [
+       "str (not \"int\") to str",
+       12
+      ],
+      [
+       "str (not \"NoneType\") to str",
+       6
+      ],
+      [
+       "str (not \"dict\") to str",
+       3
+      ]
+     ],
+     "example": "native:php-460"
+    },
+    {
+     "class": "TypeError: object is not iterable",
+     "count": 29,
+     "arms": {
+      "native": 29
+     },
+     "details": [
+      [
+       "NoneType",
+       10
+      ],
+      [
+       "int",
+       9
+      ],
+      [
+       "bool",
+       6
+      ]
+     ],
+     "example": "native:php-455"
+    },
+    {
+     "class": "TypeError: missing key",
+     "count": 27,
+     "arms": {
+      "native": 27
+     },
+     "details": [
+      [
+       "<' not supported between instances of 'int' and 'str",
+       4
+      ],
+      [
+       "<' not supported between instances of 'str' and 'int",
+       3
+      ],
+      [
+       ">' not supported between instances of 'str' and 'int",
+       3
+      ]
+     ],
+     "example": "native:php-484"
+    },
+    {
+     "class": "TypeError: object is not subscriptable",
+     "count": 24,
+     "arms": {
+      "native": 24
+     },
+     "details": [
+      [
+       "int",
+       8
+      ],
+      [
+       "NoneType",
+       6
+      ],
+      [
+       "function",
+       3
+      ]
+     ],
+     "example": "native:php-39"
+    },
+    {
+     "class": "NameError: name X is not defined. Did you mean: X?",
+     "count": 22,
+     "arms": {
+      "native": 22
+     },
+     "details": [
+      [
+       "name 'io' is not defined. Did you mean: 'id'?",
+       13
+      ],
+      [
+       "name 'aes' is not defined. Did you mean: 'abs'?",
+       4
+      ],
+      [
+       "name 'Pin' is not defined. Did you mean: 'bin'?",
+       1
+      ]
+     ],
+     "example": "native:python-305"
+    },
+    {
+     "class": "TypeError: indices must be integers",
+     "count": 18,
+     "arms": {
+      "native": 18
+     },
+     "details": [
+      [
+       "list",
+       10
+      ],
+      [
+       "string",
+       6
+      ],
+      [
+       "byte",
+       1
+      ]
+     ],
+     "example": "native:php-121"
+    },
+    {
+     "class": "AttributeError: int object has no attribute",
+     "count": 14,
+     "arms": {
+      "native": 14
+     },
+     "details": [
+      [
+       "x",
+       2
+      ],
+      [
+       "prop",
+       1
+      ],
+      [
+       "append",
+       1
+      ]
+     ],
+     "example": "native:php-214"
+    },
+    {
+     "class": "KeyError: missing key",
+     "count": 13,
+     "arms": {
+      "native": 13
+     },
+     "details": [
+      [
+       "foo",
+       2
+      ],
+      [
+       "bam",
+       1
+      ],
+      [
+       "list3",
+       1
+      ]
+     ],
+     "example": "native:php-122"
+    },
+    {
+     "class": "AttributeError: str object has no attribute",
+     "count": 12,
+     "arms": {
+      "native": 12
+     },
+     "details": [
+      [
+       "date",
+       1
+      ],
+      [
+       "append",
+       1
+      ],
+      [
+       "FOO",
+       1
+      ]
+     ],
+     "example": "native:php-237"
+    },
+    {
+     "class": "TypeError: X object does not support item assignment",
+     "count": 12,
+     "arms": {
+      "native": 12
+     },
+     "details": [
+      [
+       "'NoneType' object does not support item assignment",
+       4
+      ],
+      [
+       "'type' object does not support item assignment",
+       4
+      ],
+      [
+       "'str' object does not support item assignment",
+       2
+      ]
+     ],
+     "example": "native:ruby-286"
+    },
+    {
+     "class": "AttributeError: NoneType object has no attribute",
+     "count": 10,
+     "arms": {
+      "native": 10
+     },
+     "details": [
+      [
+       "args",
+       5
+      ],
+      [
+       "test",
+       1
+      ],
+      [
+       "a",
+       1
+      ]
+     ],
+     "example": "native:php-370"
+    }
+   ]
+  }
+ },
+ "builtins": [
+  {
+   "origin": "php",
+   "target": "js",
+   "rewritten": 3695,
+   "unmapped": 612,
+   "distinct_unmapped": 197,
+   "coverage_percent": 85.8,
+   "top": [
+    [
+     "new ReflectionClass",
+     64
+    ],
+    [
+     ".getProperty",
+     18
+    ],
+    [
+     ".newInstance",
+     14
+    ],
+    [
+     "MAX_32Bit",
+     13
+    ],
+    [
+     ".__construct",
+     12
+    ],
+    [
+     "A.Case",
+     12
+    ],
+    [
+     "new ReflectionMethod",
+     12
+    ],
+    [
+     "new ReflectionProperty",
+     12
+    ],
+    [
+     ".getName",
+     10
+    ],
+    [
+     ".invoke",
+     10
+    ],
+    [
+     ".newLazyGhost",
+     10
+    ],
+    [
+     ".newLazyProxy",
+     10
+    ],
+    [
+     ".isOptional",
+     9
+    ],
+    [
+     ".isSubclassOf",
+     9
+    ],
+    [
+     "MAX_64Bit",
+     9
+    ],
+    [
+     "new ReflectionParameter",
+     9
+    ],
+    [
+     "y",
+     9
+    ],
+    [
+     ".getAttributes",
+     8
+    ],
+    [
+     ".getHook",
+     8
+    ],
+    [
+     "MIN_64Bit",
+     8
+    ],
+    [
+     ".getParameters",
+     7
+    ],
+    [
+     ".skipLazyInitialization",
+     7
+    ],
+    [
+     ".isInstantiable",
+     6
+    ],
+    [
+     "MIN_32Bit",
+     6
+    ],
+    [
+     "date_parse_from_format",
+     6
+    ],
+    [
+     "ob_get_level",
+     6
+    ],
+    [
+     "stream_context_get_params",
+     6
+    ],
+    [
+     ".call",
+     5
+    ],
+    [
+     ".getDocComment",
+     5
+    ],
+    [
+     ".getModifiers",
+     5
+    ]
+   ]
+  },
+  {
+   "origin": "php",
+   "target": "ruby",
+   "rewritten": 3691,
+   "unmapped": 613,
+   "distinct_unmapped": 198,
+   "coverage_percent": 85.8,
+   "top": [
+    [
+     "new ReflectionClass",
+     64
+    ],
+    [
+     ".getProperty",
+     18
+    ],
+    [
+     ".newInstance",
+     14
+    ],
+    [
+     "MAX_32Bit",
+     13
+    ],
+    [
+     ".__construct",
+     12
+    ],
+    [
+     "A.Case",
+     12
+    ],
+    [
+     "new ReflectionMethod",
+     12
+    ],
+    [
+     "new ReflectionProperty",
+     12
+    ],
+    [
+     ".getName",
+     10
+    ],
+    [
+     ".invoke",
+     10
+    ],
+    [
+     ".newLazyGhost",
+     10
+    ],
+    [
+     ".newLazyProxy",
+     10
+    ],
+    [
+     ".isOptional",
+     9
+    ],
+    [
+     ".isSubclassOf",
+     9
+    ],
+    [
+     "MAX_64Bit",
+     9
+    ],
+    [
+     "new ReflectionParameter",
+     9
+    ],
+    [
+     "y",
+     9
+    ],
+    [
+     ".getAttributes",
+     8
+    ],
+    [
+     ".getHook",
+     8
+    ],
+    [
+     "MIN_64Bit",
+     8
+    ],
+    [
+     ".getParameters",
+     7
+    ],
+    [
+     ".skipLazyInitialization",
+     7
+    ],
+    [
+     ".isInstantiable",
+     6
+    ],
+    [
+     "MIN_32Bit",
+     6
+    ],
+    [
+     "date_parse_from_format",
+     6
+    ],
+    [
+     "ob_get_level",
+     6
+    ],
+    [
+     "stream_context_get_params",
+     6
+    ],
+    [
+     ".call",
+     5
+    ],
+    [
+     ".getDocComment",
+     5
+    ],
+    [
+     ".getModifiers",
+     5
+    ]
+   ]
+  },
+  {
+   "origin": "php",
+   "target": "python",
+   "rewritten": 551,
+   "unmapped": 3753,
+   "distinct_unmapped": 527,
+   "coverage_percent": 12.8,
+   "top": [
+    [
+     "var_dump",
+     1196
+    ],
+    [
+     "get_class",
+     200
+    ],
+    [
+     "Throwable",
+     130
+    ],
+    [
+     "PHP_EOL",
+     72
+    ],
+    [
+     "new ReflectionClass",
+     64
+    ],
+    [
+     "mb_encode_mimeheader",
+     42
+    ],
+    [
+     "chr",
+     40
+    ],
+    [
+     "new Exception",
+     39
+    ],
+    [
+     "str_repeat",
+     39
+    ],
+    [
+     "Exception",
+     37
+    ],
+    [
+     "ValueError",
+     35
+    ],
+    [
+     ".format",
+     33
+    ],
+    [
+     "printf",
+     27
+    ],
+    [
+     "explode",
+     25
+    ],
+    [
+     "mb_convert_encoding",
+     25
+    ],
+    [
+     "bin2hex",
+     24
+    ],
+    [
+     "print_r",
+     22
+    ],
+    [
+     "strcmp",
+     22
+    ],
+    [
+     ".getProperty",
+     18
+    ],
+    [
+     "new DateTime",
+     18
+    ],
+    [
+     "str_starts_with",
+     18
+    ],
+    [
+     "call_user_func",
+     17
+    ],
+    [
+     "serialize",
+     16
+    ],
+    [
+     "unserialize",
+     16
+    ],
+    [
+     "date_sunrise",
+     15
+    ],
+    [
+     ".newInstance",
+     14
+    ],
+    [
+     "Error",
+     13
+    ],
+    [
+     "Fiber.suspend",
+     13
+    ],
+    [
+     "MAX_32Bit",
+     13
+    ],
+    [
+     "array_chunk",
+     13
+    ]
+   ]
+  },
+  {
+   "origin": "ruby",
+   "target": "php",
+   "rewritten": 3651,
+   "unmapped": 563,
+   "distinct_unmapped": 241,
+   "coverage_percent": 86.6,
+   "top": [
+    [
+     ".foo",
+     52
+    ],
+    [
+     "define_method",
+     14
+    ],
+    [
+     "$a",
+     11
+    ],
+    [
+     ".cycle",
+     10
+    ],
+    [
+     ".fnmatch",
+     9
+    ],
+    [
+     ".implicit_parameter_defined?",
+     8
+    ],
+    [
+     ".implicit_parameter_get",
+     8
+    ],
+    [
+     ".send",
+     8
+    ],
+    [
+     "IO.pipe",
+     8
+    ],
+    [
+     "Timeout.timeout",
+     8
+    ],
+    [
+     "m",
+     8
+    ],
+    [
+     ".define_singleton_method",
+     7
+    ],
+    [
+     ".errno",
+     6
+    ],
+    [
+     ".name",
+     6
+    ],
+    [
+     ".set_backtrace",
+     6
+    ],
+    [
+     "$foo",
+     5
+    ],
+    [
+     "$i",
+     5
+    ],
+    [
+     ".hexdump",
+     5
+    ],
+    [
+     ".t",
+     5
+    ],
+    [
+     "RubyVM::Shape.class_max_iv_count",
+     5
+    ],
+    [
+     ".bar",
+     4
+    ],
+    [
+     ".bind_call",
+     4
+    ],
+    [
+     ".closed?",
+     4
+    ],
+    [
+     ".eval",
+     4
+    ],
+    [
+     ".get_value",
+     4
+    ],
+    [
+     ".not_fnmatch",
+     4
+    ],
+    [
+     ".read",
+     4
+    ],
+    [
+     ".result",
+     4
+    ],
+    [
+     ".storage",
+     4
+    ],
+    [
+     ".to_binary",
+     4
+    ]
+   ]
+  },
+  {
+   "origin": "ruby",
+   "target": "js",
+   "rewritten": 3647,
+   "unmapped": 565,
+   "distinct_unmapped": 242,
+   "coverage_percent": 86.6,
+   "top": [
+    [
+     ".foo",
+     52
+    ],
+    [
+     "define_method",
+     14
+    ],
+    [
+     "$a",
+     11
+    ],
+    [
+     ".cycle",
+     10
+    ],
+    [
+     ".fnmatch",
+     9
+    ],
+    [
+     ".implicit_parameter_defined?",
+     8
+    ],
+    [
+     ".implicit_parameter_get",
+     8
+    ],
+    [
+     ".send",
+     8
+    ],
+    [
+     "IO.pipe",
+     8
+    ],
+    [
+     "Timeout.timeout",
+     8
+    ],
+    [
+     "m",
+     8
+    ],
+    [
+     ".define_singleton_method",
+     7
+    ],
+    [
+     ".errno",
+     6
+    ],
+    [
+     ".name",
+     6
+    ],
+    [
+     ".set_backtrace",
+     6
+    ],
+    [
+     "$foo",
+     5
+    ],
+    [
+     "$i",
+     5
+    ],
+    [
+     ".hexdump",
+     5
+    ],
+    [
+     ".t",
+     5
+    ],
+    [
+     "RubyVM::Shape.class_max_iv_count",
+     5
+    ],
+    [
+     ".bar",
+     4
+    ],
+    [
+     ".bind_call",
+     4
+    ],
+    [
+     ".closed?",
+     4
+    ],
+    [
+     ".eval",
+     4
+    ],
+    [
+     ".get_value",
+     4
+    ],
+    [
+     ".not_fnmatch",
+     4
+    ],
+    [
+     ".read",
+     4
+    ],
+    [
+     ".result",
+     4
+    ],
+    [
+     ".storage",
+     4
+    ],
+    [
+     ".to_binary",
+     4
+    ]
+   ]
+  },
+  {
+   "origin": "ruby",
+   "target": "python",
+   "rewritten": 831,
+   "unmapped": 3368,
+   "distinct_unmapped": 567,
+   "coverage_percent": 19.8,
+   "top": [
+    [
+     "new Set",
+     160
+    ],
+    [
+     ".dup",
+     120
+    ],
+    [
+     "RubyVM::InstructionSequence.compile",
+     73
+    ],
+    [
+     "Exception",
+     72
+    ],
+    [
+     "sprintf",
+     57
+    ],
+    [
+     "Rational",
+     53
+    ],
+    [
+     ".foo",
+     52
+    ],
+    [
+     ".force_encoding",
+     51
+    ],
+    [
+     "Complex",
+     49
+    ],
+    [
+     "new Class",
+     48
+    ],
+    [
+     ".encode",
+     47
+    ],
+    [
+     ".ljust",
+     46
+    ],
+    [
+     "eval",
+     46
+    ],
+    [
+     ".to_i",
+     40
+    ],
+    [
+     ".byterindex",
+     39
+    ],
+    [
+     ".freeze",
+     39
+    ],
+    [
+     "new Array",
+     36
+    ],
+    [
+     ".pack",
+     35
+    ],
+    [
+     ".unpack",
+     34
+    ],
+    [
+     ".first",
+     33
+    ],
+    [
+     "new RuntimeError",
+     32
+    ],
+    [
+     ".equal?",
+     31
+    ],
+    [
+     ".frozen?",
+     31
+    ],
+    [
+     ".=~",
+     30
+    ],
+    [
+     "Marshal.dump",
+     29
+    ],
+    [
+     "new Regexp",
+     27
+    ],
+    [
+     ".gsub",
+     25
+    ],
+    [
+     "rand",
+     25
+    ],
+    [
+     ".match?",
+     24
+    ],
+    [
+     ".singleton_class",
+     24
+    ]
+   ]
+  },
+  {
+   "origin": "python",
+   "target": "php",
+   "rewritten": 410,
+   "unmapped": 9463,
+   "distinct_unmapped": 398,
+   "coverage_percent": 4.2,
+   "top": [
+    [
+     "print",
+     4393
+    ],
+    [
+     "SystemExit",
+     228
+    ],
+    [
+     "range",
+     228
+    ],
+    [
+     "TypeError",
+     176
+    ],
+    [
+     "ValueError",
+     159
+    ],
+    [
+     ".format",
+     149
+    ],
+    [
+     "ImportError",
+     143
+    ],
+    [
+     "bytearray",
+     135
+    ],
+    [
+     "float",
+     127
+    ],
+    [
+     "type",
+     118
+    ],
+    [
+     "slice",
+     115
+    ],
+    [
+     "AttributeError",
+     103
+    ],
+    [
+     "array.array",
+     79
+    ],
+    [
+     "str",
+     78
+    ],
+    [
+     "Exception",
+     75
+    ],
+    [
+     "int",
+     67
+    ],
+    [
+     "StopIteration",
+     66
+    ],
+    [
+     "next",
+     65
+    ],
+    [
+     "array",
+     59
+    ],
+    [
+     "repr",
+     58
+    ],
+    [
+     "bytes",
+     57
+    ],
+    [
+     "__floordiv",
+     56
+    ],
+    [
+     ".count",
+     52
+    ],
+    [
+     ".find",
+     51
+    ],
+    [
+     ".rfind",
+     48
+    ],
+    [
+     "tuple",
+     48
+    ],
+    [
+     "set",
+     45
+    ],
+    [
+     ".fill",
+     43
+    ],
+    [
+     ".partition",
+     39
+    ],
+    [
+     ".write",
+     37
+    ]
+   ]
+  },
+  {
+   "origin": "python",
+   "target": "js",
+   "rewritten": 410,
+   "unmapped": 9463,
+   "distinct_unmapped": 398,
+   "coverage_percent": 4.2,
+   "top": [
+    [
+     "print",
+     4393
+    ],
+    [
+     "SystemExit",
+     228
+    ],
+    [
+     "range",
+     228
+    ],
+    [
+     "TypeError",
+     176
+    ],
+    [
+     "ValueError",
+     159
+    ],
+    [
+     ".format",
+     149
+    ],
+    [
+     "ImportError",
+     143
+    ],
+    [
+     "bytearray",
+     135
+    ],
+    [
+     "float",
+     127
+    ],
+    [
+     "type",
+     118
+    ],
+    [
+     "slice",
+     115
+    ],
+    [
+     "AttributeError",
+     103
+    ],
+    [
+     "array.array",
+     79
+    ],
+    [
+     "str",
+     78
+    ],
+    [
+     "Exception",
+     75
+    ],
+    [
+     "int",
+     67
+    ],
+    [
+     "StopIteration",
+     66
+    ],
+    [
+     "next",
+     65
+    ],
+    [
+     "array",
+     59
+    ],
+    [
+     "repr",
+     58
+    ],
+    [
+     "bytes",
+     57
+    ],
+    [
+     "__floordiv",
+     56
+    ],
+    [
+     ".count",
+     52
+    ],
+    [
+     ".find",
+     51
+    ],
+    [
+     ".rfind",
+     48
+    ],
+    [
+     "tuple",
+     48
+    ],
+    [
+     "set",
+     45
+    ],
+    [
+     ".fill",
+     43
+    ],
+    [
+     ".partition",
+     39
+    ],
+    [
+     ".write",
+     37
+    ]
+   ]
+  },
+  {
+   "origin": "python",
+   "target": "ruby",
+   "rewritten": 410,
+   "unmapped": 9463,
+   "distinct_unmapped": 398,
+   "coverage_percent": 4.2,
+   "top": [
+    [
+     "print",
+     4393
+    ],
+    [
+     "SystemExit",
+     228
+    ],
+    [
+     "range",
+     228
+    ],
+    [
+     "TypeError",
+     176
+    ],
+    [
+     "ValueError",
+     159
+    ],
+    [
+     ".format",
+     149
+    ],
+    [
+     "ImportError",
+     143
+    ],
+    [
+     "bytearray",
+     135
+    ],
+    [
+     "float",
+     127
+    ],
+    [
+     "type",
+     118
+    ],
+    [
+     "slice",
+     115
+    ],
+    [
+     "AttributeError",
+     103
+    ],
+    [
+     "array.array",
+     79
+    ],
+    [
+     "str",
+     78
+    ],
+    [
+     "Exception",
+     75
+    ],
+    [
+     "int",
+     67
+    ],
+    [
+     "StopIteration",
+     66
+    ],
+    [
+     "next",
+     65
+    ],
+    [
+     "array",
+     59
+    ],
+    [
+     "repr",
+     58
+    ],
+    [
+     "bytes",
+     57
+    ],
+    [
+     "__floordiv",
+     56
+    ],
+    [
+     ".count",
+     52
+    ],
+    [
+     ".find",
+     51
+    ],
+    [
+     ".rfind",
+     48
+    ],
+    [
+     "tuple",
+     48
+    ],
+    [
+     "set",
+     45
+    ],
+    [
+     ".fill",
+     43
+    ],
+    [
+     ".partition",
+     39
+    ],
+    [
+     ".write",
+     37
+    ]
+   ]
+  }
+ ],
+ "dialect": [
+  {
+   "target": "php",
+   "degraded": {
+    "total": 2256,
+    "top": [
+     [
+      "PyTuple",
+      777
+     ],
+     [
+      "Symbol",
+      611
+     ],
+     [
+      "Block",
+      588
+     ],
+     [
+      "RegexLit",
+      111
+     ],
+     [
+      "Range",
+      92
+     ]
+    ]
+   },
+   "pool": {
+    "total": 145,
+    "top": [
+     [
+      "Opaque",
+      142
+     ],
+     [
+      "BlockYield",
+      3
+     ]
+    ]
+   },
+   "null": {
+    "total": 0,
+    "top": []
+   },
+   "removed": {
+    "total": 535,
+    "top": [
+     [
+      "Range",
+      255
+     ],
+     [
+      "Symbol",
+      169
+     ],
+     [
+      "Opaque",
+      38
+     ],
+     [
+      "PyTuple",
+      31
+     ],
+     [
+      "PySet",
+      29
+     ]
+    ]
+   }
+  },
+  {
+   "target": "js",
+   "degraded": {
+    "total": 2322,
+    "top": [
+     [
+      "PyTuple",
+      777
+     ],
+     [
+      "Symbol",
+      619
+     ],
+     [
+      "Block",
+      588
+     ],
+     [
+      "Range",
+      112
+     ],
+     [
+      "MagicConst",
+      65
+     ]
+    ]
+   },
+   "pool": {
+    "total": 248,
+    "top": [
+     [
+      "Opaque",
+      240
+     ],
+     [
+      "VarVar",
+      5
+     ],
+     [
+      "BlockYield",
+      3
+     ]
+    ]
+   },
+   "null": {
+    "total": 0,
+    "top": []
+   },
+   "removed": {
+    "total": 513,
+    "top": [
+     [
+      "Range",
+      235
+     ],
+     [
+      "Symbol",
+      161
+     ],
+     [
+      "Opaque",
+      38
+     ],
+     [
+      "PyTuple",
+      31
+     ],
+     [
+      "PySet",
+      29
+     ]
+    ]
+   }
+  },
+  {
+   "target": "ruby",
+   "degraded": {
+    "total": 1030,
+    "top": [
+     [
+      "PyTuple",
+      777
+     ],
+     [
+      "MagicConst",
+      65
+     ],
+     [
+      "RefAssign",
+      45
+     ],
+     [
+      "PySet",
+      36
+     ],
+     [
+      "Isset",
+      35
+     ]
+    ]
+   },
+   "pool": {
+    "total": 265,
+    "top": [
+     [
+      "GenYield",
+      162
+     ],
+     [
+      "Opaque",
+      98
+     ],
+     [
+      "VarVar",
+      5
+     ]
+    ]
+   },
+   "null": {
+    "total": 0,
+    "top": []
+   },
+   "removed": {
+    "total": 77,
+    "top": [
+     [
+      "PyTuple",
+      31
+     ],
+     [
+      "PySet",
+      29
+     ],
+     [
+      "MagicConst",
+      6
+     ],
+     [
+      "GenYield",
+      6
+     ],
+     [
+      "VarVar",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "target": "python",
+   "degraded": {
+    "total": 1483,
+    "top": [
+     [
+      "Symbol",
+      599
+     ],
+     [
+      "Block",
+      565
+     ],
+     [
+      "Range",
+      100
+     ],
+     [
+      "MagicConst",
+      63
+     ],
+     [
+      "RefAssign",
+      46
+     ]
+    ]
+   },
+   "pool": {
+    "total": 247,
+    "top": [
+     [
+      "Opaque",
+      239
+     ],
+     [
+      "VarVar",
+      5
+     ],
+     [
+      "BlockYield",
+      3
+     ]
+    ]
+   },
+   "null": {
+    "total": 0,
+    "top": []
+   },
+   "removed": {
+    "total": 594,
+    "top": [
+     [
+      "Range",
+      247
+     ],
+     [
+      "Symbol",
+      181
+     ],
+     [
+      "RegexLit",
+      81
+     ],
+     [
+      "Opaque",
+      39
+     ],
+     [
+      "Block",
+      32
+     ]
+    ]
+   }
+  }
+ ],
+ "depth": [
+  {
+   "arm": "native:php",
+   "target": "php",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:php",
+   "target": "js",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:php",
+   "target": "ruby",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:php",
+   "target": "python",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:ruby",
+   "target": "php",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:ruby",
+   "target": "js",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:ruby",
+   "target": "ruby",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:ruby",
+   "target": "python",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:python",
+   "target": "php",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:python",
+   "target": "js",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:python",
+   "target": "ruby",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "native:python",
+   "target": "python",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  }
+ ],
+ "syntax_failures": [
+  {
+   "id": "native:python-36",
+   "arm": "native:python",
+   "target": "python",
+   "error_class": "SyntaxError: X outside async function",
+   "error_detail": "'await' outside async function",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-201905-s1-2d0857568247-0.json"
+  }
+ ],
+ "stage_failures": [],
+ "findings": [],
+ "dropped": [
+  {
+   "id": "native:php-347",
+   "target": "php",
+   "mode": "interp",
+   "backtrace": [],
+   "bare": true,
+   "kind": "crash",
+   "reason": "stack exhaustion",
+   "reproduced": null,
+   "signature": "php:SIGSEGV:da39a3ee5e6b",
+   "summary": "killed by SIGSEGV",
+   "survived_big_stack": null
+  }
+ ],
+ "triage_confirmed": true,
+ "fidelity": [],
+ "fidelity_errors": {
+  "php": [],
+  "js": [],
+  "ruby": [],
+  "python": []
+ },
+ "throughput": {
+  "candidates": 1500,
+  "executions": 6000,
+  "seconds": 65.8,
+  "jobs": 8,
+  "worker_failures": 0,
+  "candidates_per_second": 22.8,
+  "executions_per_second": 91.19,
+  "worker_seconds": {
+   "run": 353.4,
+   "syntax": 85.3,
+   "confirm": 19.9,
+   "prepare": 8.3,
+   "load": 4.5,
+   "mutate": 3.6,
+   "lift": 3.4,
+   "measure": 1.2
+  },
+  "split_percent": {
+   "run": 73.7,
+   "syntax": 17.8,
+   "confirm": 4.1,
+   "prepare": 1.7,
+   "load": 0.9,
+   "mutate": 0.7,
+   "lift": 0.7,
+   "measure": 0.2
+  }
+ }
+}

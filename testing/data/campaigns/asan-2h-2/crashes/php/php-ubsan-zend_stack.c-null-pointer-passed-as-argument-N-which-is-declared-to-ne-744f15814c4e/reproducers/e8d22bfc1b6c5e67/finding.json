@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:ubsan:zend_stack.c:null pointer passed as argument N, which is declared to never be null:zend_stack_push|php_output_handler_start|php_output_start_user",
+  "summary": "ubsan: zend_stack.c: null pointer passed as argument 1, which is declared to never be null in zend_stack_push",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.070678291999684,
+  "size": 5803
+}

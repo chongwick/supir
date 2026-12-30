@@ -1,0 +1,18 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:RBASIC_CLASS|opt_equality_specialized|opt_equality",
+  "summary": "[BUG] Segmentation fault at 0x0000000000000318 in RBASIC_CLASS",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "0 of 3",
+  "survived_big_stack": true,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.22170874999983425,
+  "size": 1133,
+  "count": 1,
+  "distinct": 1
+}

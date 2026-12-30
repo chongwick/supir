@@ -34,61 +34,54 @@ function __clone(value) {
     }
     return value;
 }
-function __parent(value) {
-    if (value === null) {
-        return value;
-    }
-    try {
-        Reflect.construct(Object, [], value);
-        if (value.prototype === null || typeof value.prototype === "object") {
-            return value;
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
         }
-    } catch (error) {
-        return class {};
+    } else {
+        console.log(...values);
     }
-    return class {};
 }
-var v77 = null;
-var v75 = null;
-function f() {
-    v75 = 5;
-    var v80 = v77();
-    return v80;
-}
-var Base_1 = class Base_1 {
-    static async *"caf\xe9"() {
-        return "hi";
+var v1 = 0;
+var v5 = (v6) => {
+    v1 += v6;
+};
+var v13 = (typeof null?.each === "function" ? null.each(v5) : null);
+function twice_14() {
+    var v35 = 0;
+    if (v35) {
     }
-};
-v75 = 0;
-v77 = () => {
-    return v75;
-};
-var v82 = f();
-console.log(v75);
-var Counter_7 = class Counter_7 extends __parent(Base_1) {
-    n = 0;
-    static STEP = 8;
-    static log = null;
-    bump() {
-        var v14 = this;
-        var v16 = (v14.n += f);
-        var v17 = (v14?.n);
-        return v17;
-    }
-};
-var v56 = (0 == NaN);
-if (v56) {
+    var v16 = null;
+    return null;
 }
-var v20 = (new Counter_7(Infinity));
-var v21 = (typeof v20?.bump === "function" ? v20.bump() : null);
-console.log(v21);
-var v23 = (Counter_7?.STEP);
-console.log(v23);
-var v24 = null;
-var v26 = (v20?.["n"]);
-console.log(v26);
-var v28 = (typeof Base_1?.hello === "function" ? Base_1.hello() : null);
+var v20 = (v21) => {
+    var v24 = null;
+    var v36 = null;
+    while (((v36 = 0) < (v24 = "A".repeat(65536)))) {
+        var v35 = 0;
+        v35 += v36;
+        var v41 = v35;
+        v5 = (v6) => {
+            v1 += v6;
+        };
+        var v42 = (v36--);
+    }
+    var v28 = /^a.*z$/ms;
+    var v8 = (v42 == v28);
+    var v22 = (v8 * v1);
+    return v22;
+    v35 = 0;
+    console.log(v35, v41);
+};
+var v24 = twice_14(v20);
+console.log(v24);
+console.log("ok?");
+var v28 = /^a.*z$/ms;
 console.log(v28);
-var v30 = __instanceof(v20, Base_1);
-console.log(v30);
+__write(v1);
+var v34 = null;

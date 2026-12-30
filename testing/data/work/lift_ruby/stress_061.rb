@@ -1,4 +1,3 @@
-SEQ_FUNCTIONS = %w[Array Float Integer String caller format printf rand sprintf srand].freeze
 SEQ_DENIED = %w[
     ARGF Binding Dir ENV Etc Fiddle File FileTest FileUtils Gem IO Kernel ObjectSpace Open3 PTY Pathname
     Process RbConfig RubyVM Signal Socket Tempfile TracePoint
@@ -13,26 +12,15 @@ SEQ_TOLERATED = [
     ZeroDivisionError
 ].freeze
 SEQ_METHOD = Kernel.instance_method(:method)
-SEQ_ALIASES = {
-    "getMessage" => "message", "toString" => "to_s", "__toString" => "to_s", "forEach" => "each",
-    "indexOf" => "index", "lastIndexOf" => "rindex", "toUpperCase" => "upcase", "toLowerCase" => "downcase",
-    "charAt" => "slice", "charCodeAt" => "getbyte", "includes" => "include?", "has" => "include?",
-    "hasOwnProperty" => "key?", "some" => "any?", "every" => "all?", "findIndex" => "index",
-    "trim" => "strip", "test" => "match?", "exec" => "match", "startsWith" => "start_with?",
-    "endsWith" => "end_with?", "substring" => "slice", "replaceAll" => "gsub", "add" => "push",
-    "get" => "fetch", "set" => "store", "toFixed" => "round", "valueOf" => "itself", "flatMap" => "flat_map",
-    "__invoke" => "call", "ceil" => "ceil", "random" => "rand"
-}.freeze
-SEQ_BLOCK_METHODS = %w[each any? all? index rindex flat_map map filter find reduce sort select sort_by].freeze
-def __copy(value)
-    Array === value || Hash === value ? value.dup : value
-end
-def __php_true(value)
+def __js_true(value)
     case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
     else true
     end
+end
+def __js_and(left, right)
+    __js_true(left) ? right : left
 end
 def __num(value)
     case value
@@ -52,16 +40,14 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __php_try(op, left, right)
-    left.public_send(op, right)
-rescue StandardError
-    __php_op(op, left, right)
-end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
 rescue StandardError
     0
 end
@@ -127,74 +113,67 @@ def __prop(object, name)
     return found if found.nil?
     found.arity.between?(-1, 0) ? __apply(found, [], {}, nil) : found
 end
-def __foreign(name, *args, **named, &block)
-    if SEQ_FUNCTIONS.include?(name)
-        begin
-            __send__(name, *args, **named)
-        rescue *SEQ_TOLERATED
-            nil
+def __prop_set(object, name, value)
+    if Hash === object || (Array === object && Integer === name)
+        object[name] = value
+    elsif object.respond_to?("#{name}=")
+        object.public_send("#{name}=", value)
+    elsif !object.frozen?
+        object.instance_variable_set(:"@#{__clean(name)}", value)
+    end
+    value
+end
+class Base_1
+    def initialize(*)
+    end
+    def self.hello(*)
+        return 3
+    end
+end
+class Counter_7 < Base_1
+    attr_accessor :n
+    STEP = 8
+    @@log = nil
+    def __fields_7
+        @n = 0
+    end
+    def initialize(v10 = nil, *)
+        __fields_7()
+        v32 = 5
+        v32 = __js_and(v32, 1)
+        v37 = (v32 > "a" rescue __js_op(:>, v32, "a"))
+        v12 = __prop_set(v37, "n", v10)
+        while true
+            while true
+            v32 = __js_and(v32, 1)
+            break
+            break
+            end
+            break unless v37
         end
-    elsif !name.start_with?("__") && (Object.private_method_defined?(name, false) || Object.method_defined?(name, false))
-        __send__(name, *args, **named, &block)
     end
 end
-def __invoke(value, ...)
-    value.respond_to?(:call) ? value.call(...) : nil
+v73 = :ok?
+v55 = (2 == 9223372036854775807)
+v60 = v73.each(&v55)
+v20 = Counter_7.new(v60)
+v41 = ->(*) do
+    v39 = 0
+    return v39
 end
-def __foreign_send(object, name, *args, **named, &block)
-    found = __reach(object, name)
-    if found.nil? && SEQ_ALIASES.key?(name)
-        name = SEQ_ALIASES[name]
-        found = __reach(object, name)
+v21 = (v41.respond_to?(:bump, true) ? v41.bump() : nil)
+puts(v21)
+puts(1)
+v26 = __prop(v20, "n")
+puts(v26)
+v28 = Base_1.hello()
+puts(v28)
+Object.define_method(:f_40) do |*|
+    v39 = nil
+    v41 = ->(*) do
+        return v39
     end
-    if block.nil? && (Proc === args.last || Method === args.last) && SEQ_BLOCK_METHODS.include?(name)
-        block = args.pop.to_proc
-    end
-    return __apply(found, args, named, block) if found
-    return __foreign_send(args[0], name, *args.drop(1)) if Math == object && Numeric === args[0]
-    __invoke(__prop(object, name), *args, **named, &block)
+    v39 = (-0.0)
+    return 3
 end
-def inner_19(*)
-    return
-    v34 = nil
-    v22 = inner_19()
-    v42 = (v34 - v22 rescue __php_op(:-, v34, v22))
-    return v42
-end
-def fact_32(v34 = 5, *)
-    v37 = nil
-    v26 = [1, 2]
-    v47 = fact_32(6)
-    v27 = __foreign_send(v26, "map", v47)
-    puts(v27)
-    v28 = nil
-    v4 = __copy(v28)
-    return v4
-end
-v1 = 1
-v2 = 2
-v3 = ->(*) do
-    v26 = [1, 2]
-    v47 = fact_32(6)
-    v27 = __foreign_send(v26, "map", v47)
-    puts(v27)
-    v28 = nil
-    v4 = __copy(v28)
-    v4 = __php_try(:+, method(:inner_19), (-0.0))
-    def late(v17, *v18)
-        v51 = __foreign("strlen", "builtin")
-        puts(v51)
-        v52 = nil
-        return v52
-    end
-    v2 = __copy(v4)
-    return 2
-    v37 = 1
-    if __php_true(v37)
-        v37 = 1
-    else
-        v17 = nil
-        v37 = (2 * v17 rescue __php_op(:*, 2, v17))
-    end
-end
-puts(10, v1, v2)
+puts(method(:f_40))

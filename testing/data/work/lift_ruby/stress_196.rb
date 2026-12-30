@@ -1,8 +1,3 @@
-def __assert(actual, *expected)
-    expected.empty? ? !!actual : !!(actual == expected[0])
-rescue StandardError, SystemStackError
-    false
-end
 def __php_true(value)
     case value
     when nil, false, "", "0", [], {} then false
@@ -43,26 +38,58 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def fact_1(v3 = 6, *)
-    v6 = nil
-    v46 = 4
-    puts(v46, 20)
-    v58 = nil
-    v22 = 0
-    v22 = (v22 + v58)
-    if __php_true(v22)
-        v6 = 1
-    else
-        v6 = (v3 * 2 rescue __php_op(:*, v3, 2))
+def __values(object)
+    case object
+    when nil then []
+    when Hash then object.values
+    when Array then object.dup
+    when String then object.chars
+    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
     end
-    return v6
 end
-v46 = 4
-puts(v46, 20)
-v58 = nil
-v16 = fact_1(v58)
-v46 = 3
-v3 = nil
-v18 = __assert(v3, 720)
-puts("builtin")
-return
+def __pairs(object)
+    case object
+    when Hash then object.to_a
+    when nil, Array, String then __values(object).each_with_index.map { |item, index| [index, item] }
+    else
+        return object.instance_variables.map { |name| [name.to_s.delete_prefix("@"), object.instance_variable_get(name)] } unless object.respond_to?(:each)
+        Enumerator.new do |sink|
+            index = -1
+            object.each { |item| sink.yield(index += 1, item) }
+        end
+    end
+end
+v4 = [Float::MAX, 2]
+v7 = [2]
+v8 = { "a" => v4, "b" => v7 }
+for v10, v11 in __pairs(v8)
+    for v13 in __values(v11)
+        v13 = (v13.nil? ? 1 : v13)
+        v15 = (v13 == Float::NAN)
+        if v15
+            def fact_49(v51 = 5, *)
+                v54 = nil
+                if __php_true((-Float::INFINITY))
+                    v54 = Float::EPSILON
+                else
+                    v59 = (v51 - 1 rescue __php_op(:-, v51, 1))
+                    v60 = fact_49(v59)
+                    v54 = (v51 * v60 rescue __php_op(:*, v51, v60))
+                    if __python_true(Float::NAN)
+                    end
+                end
+                v11 = nil
+                return v11
+                return
+            end
+            nxt_9 = true
+            break
+        end
+    end
+    if nxt_9
+        nxt_9 = false
+        next
+    end
+    redo
+    puts(v10, v7)
+end

@@ -34,23 +34,28 @@ function __clone(value) {
     }
     return value;
 }
-function __constructible(value) {
-    try {
-        Reflect.construct(Object, [], value);
-        return value;
-    } catch (error) {
-        return Object;
+var v2 = null;
+var v16 = [2, 2];
+function late(v7, ...v8) {
+    var v23 = null;
+    var v28 = (v23 < 5);
+    if (v28) {
+        v23 = (v25) => {
+            var v22 = (String(v8) + String(v16));
+            return v22;
+        };
+        var v25 = null;
+        var v30 = v23(v25);
     }
+    var v22 = 0;
+    return v22;
 }
-function area_1({w: v2, h: v4 = 2} = {}) {
-    var v5 = (v2 * v4);
-    return v5;
+var v17 = v16?.Object(late);
+console.log(v17);
+var v18 = null;
+console.log(v18);
+v2 = 10;
+function inner() {
+    return late;
 }
-var v9 = area_1({ w: area_1, h: 4 });
-console.log(v9);
-var Point_11 = class Point_11 {
-};
-var v12 = Point_11;
-var v13 = (new (__constructible(v12))());
-var v14 = __clone(v13);
-var v15 = (delete v14?.x);
+console.log(v18);

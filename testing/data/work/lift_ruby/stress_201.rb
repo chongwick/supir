@@ -1,12 +1,10 @@
-SEQ_FUNCTIONS = %w[Array Float Integer String caller format printf rand sprintf srand].freeze
-SEQ_TOLERATED = [
-    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
-    ZeroDivisionError
-].freeze
-def __php_true(value)
+def __copy(value)
+    Array === value || Hash === value ? value.dup : value
+end
+def __js_true(value)
     case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
     else true
     end
 end
@@ -28,11 +26,14 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
 rescue StandardError
     0
 end
@@ -43,55 +44,24 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __values(object)
-    case object
-    when nil then []
-    when Hash then object.values
-    when Array then object.dup
-    when String then object.chars
-    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
+v1 = 0
+v107 = __copy(Float::INFINITY)
+puts(v107)
+v3 = 0
+while true
+    break
+    v5 = (v1 < 20 rescue __js_op(:<, v1, 20))
+    break unless v5
+    while true
+    redo
+    break
+    v1 = (v1 + v3 rescue __js_op(:+, v1, v3))
+    v8 = (v3 % 2 rescue __js_op(:%, v3, 2))
+    if __js_true(v8)
+        break
+        break
     end
-end
-def __foreign(name, *args, **named, &block)
-    if SEQ_FUNCTIONS.include?(name)
-        begin
-            __send__(name, *args, **named)
-        rescue *SEQ_TOLERATED
-            nil
-        end
-    elsif !name.start_with?("__") && (Object.private_method_defined?(name, false) || Object.method_defined?(name, false))
-        __send__(name, *args, **named, &block)
+    break
     end
-end
-return
-v1 = "b"
-v54 = __foreign("strlen", "builtin")
-puts(v54)
-v55 = nil
-def fact(*v37)
-    v40 = nil
-    v1 = "b"
-    if __php_true(v1)
-        v40 = 1
-    end
-    v27 = ("b" + method(:fact))
-    return v27
-end
-v45 = (6 - 1)
-v46 = fact(v45)
-v40 = (v55 * v46 rescue __php_op(:*, v55, v46))
-v29 = (v40 == v40)
-if v29
-end
-puts(v46)
-v14 = nil
-puts(v14)
-v50 = fact(v1)
-for v27 in __values(v50)
-    v27 = ("b" + method(:fact))
-end
-case v40
-    when v14
-        puts(v46)
-    else
+    (v3 = (v3 + 1 rescue __num(v3) + 1))
 end

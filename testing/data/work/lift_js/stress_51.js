@@ -34,47 +34,20 @@ function __clone(value) {
     }
     return value;
 }
-var v14 = null;
-var v8 = null;
-var v7 = null;
-var v22 = null;
-var v1 = Number.MAX_VALUE;
-var v3 = 0;
-__L2: for (; (v3 < 20); (v3++)) {
-    while ((((v22 = 0) > 3) < 6)) {
-        var v26 = (v22++);
-        var v27 = 2147483647;
-        var v32 = (v27 == 2);
-        if (v32) {
-            continue __L2;
-        }
-        while ((v8 = (v3 % (v7 = 2)))) {
-            while (((v14 = 0) > 10)) {
-                var v49 = 2;
-                var v13 = 0;
-                v13 += v49;
-                var v19 = v13;
-                var v20 = (v14++);
-            }
-            v49 = (v48) => {
-                var v50 = (v48 == v20);
-                if (v50) {
-                    return 0;
-                }
-                var v43 = 0;
-                v43 += v7;
-            };
-            var v40 = (v27++);
-        }
-        var v41 = (v22++);
-    }
-    v8 = (v3 % 2);
-    if (v8) {
-        if (v49) {
-            break;
-        }
-        continue;
-    }
-    v1 += v3;
+var v15 = 0;
+async function _5b__5d__3d_() {
+    var v1 = 5;
+    return v15;
 }
-console.log(v1);
+v15 = _5b__5d__3d_();
+var v2 = "A".repeat(65536);
+console.log(v2);
+var v10 = () => {
+    var v3 = null;
+    var v1 = null;
+    v2 = "A".repeat(65536);
+    for (; ((v1 = 5) & (v3 = 6)); v2 >>= 2) {
+        console.log(v3);
+    }
+    return v15;
+};

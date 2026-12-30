@@ -1,0 +1,18 @@
+{
+  "kind": "assertion",
+  "signature": "php:assert:php-asan: php_reflection.c:N: zim_ReflectionEnumBackedCase_getBackingValue: Assertion `intern->ce->enum_backing_type != N' failed.",
+  "summary": "php-asan: /tmp/build/ext/reflection/php_reflection.c:7021: zim_ReflectionEnumBackedCase_getBackingValue: Assertion `intern->ce->enum_backing_type != 0' failed.",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.0377483750016836,
+  "size": 6153,
+  "count": 1,
+  "distinct": 1
+}

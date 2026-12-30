@@ -34,45 +34,43 @@ function __clone(value) {
     }
     return value;
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
+var v20 = null;
+var v4 = [1, 2, 3];
+var v5 = null;
+var v13 = 4;
+var v8 = v5;
+if (v8) {
+    v8 = ((-5) < 9223372036854775807);
+    v13 = 1;
+    var v18 = Number.MAX_VALUE;
+    var v15 = (v18 > 0);
+    if (v15) {
+        v13 = 2;
     }
-    return value;
+    else if ((2147483647 < (v20 = (-5)))) {
+        v13 = 3;
+        var v27 = (-7);
+        var v41 = null;
+        console.log(0, v27, 9223372036854775807, "\x00\xff", v13, v4, (-Infinity), "text\n\"q\" $x #{y}", 9223372036854775807, v20, true, false, v41);
+        console.log(1208925819614629174706176n);
+        v41 = null;
+        var v42 = 2147483647;
+        var v43 = (-2147483648);
+        var v44 = Number.MAX_VALUE;
+        var v45 = Number.EPSILON;
+        var v46 = (-Infinity);
+        var v47 = "";
+        var v48 = "A".repeat(65536);
+        var v49 = [];
+    }
+    console.log(v13, v18);
 }
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
+while (true) {
+    v5 = (typeof v4?.shift === "function" ? v4.shift() : null);
+    v8 = v5;
+    if (!v8) {
+        break;
     }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
-}
-var v1 = 0;
-var v2 = 0;
-var v7 = v1;
-console.log(v1, v7);
-var v9 = null;
-var v13 = [3, 1, 2];
-var v18 = ({"a": 0, [Infinity]: Number.EPSILON});
-var v21 = ((v13 ??= [])[0] = 9);
-var v23 = __push((v13 ??= []), 4);
-var v26 = ((v18 ??= [])["A".repeat(65536)] += 5);
-var v33 = [...__values(1), 0];
-var v37 = (v33?.[v23]);
-console.log(v37);
-var v38 = null;
-var v5 = (v2 < v38);
-var v30 = (((v5 ??= [])[v9] ??= {})["d"] = 4);
-var v35 = (delete v18?.["b"]);
-var v39 = (v13 = undefined);
-while (v5) {
-    v1 += v2;
-    var v8 = (v2++);
+    console.log(v5);
+    v27 = null;
 }

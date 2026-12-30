@@ -1,0 +1,79 @@
+{
+  "test": 8311,
+  "campaign": "asan-2h-2",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "865cc1e5558fbd54"
+    },
+    {
+      "language": "php",
+      "id": "2eaf443b0c8eae35"
+    },
+    {
+      "language": "php",
+      "id": "055ce4d2410e45fa"
+    },
+    {
+      "language": "php",
+      "id": "4f685a95d402e2e0"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "3:8311",
+  "target": {
+    "id": "865cc1e5558fbd54",
+    "language": "php",
+    "source": "php/ext/spl"
+  },
+  "donors": [
+    {
+      "id": "2eaf443b0c8eae35",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "055ce4d2410e45fa",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "4f685a95d402e2e0",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 12,
+          "kind": "MethodCall",
+          "operand": 2,
+          "value": 1,
+          "value_kind": "Func",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 55,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 55,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 55,
+  "in_seed": false
+}

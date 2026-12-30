@@ -34,13 +34,37 @@ function __clone(value) {
     }
     return value;
 }
-console.log(0, (-7), 9223372036854775807, 1.5, (-0), Infinity, NaN, "text\n\"q\" $x #{y}", "caf\xe9 \u2603", 2147483647, true, false, null);
-console.log(2147483647);
-var v17 = 2147483647;
-var v18 = (-2147483648);
-var v19 = Number.MAX_VALUE;
-var v20 = Number.EPSILON;
-var v21 = (-Infinity);
-var v22 = "";
-var v23 = "A".repeat(65536);
-var v24 = [];
+var v23 = null;
+var v2 = null;
+function late(v7, ...v8) {
+    function inner() {
+        var v10 = (v7 + v2);
+        return v10;
+    }
+    var v12 = inner();
+    return v12;
+}
+v2 = null;
+var v31 = "b";
+switch (v31) {
+    case "a":
+        console.log("a");
+        while (((v23 = 0) < inner)) {
+            var v22 = 0;
+            v22 += v23;
+            var v28 = v22;
+            var v29 = (v23++);
+        }
+    case "b":
+        console.log("b");
+        break;
+    default:
+        console.log("none");
+}
+console.log(late);
+v2 = 10;
+var v17 = (10).map(late);
+console.log(v17);
+var v20 = late(...late);
+console.log(v20);
+var v21 = null;

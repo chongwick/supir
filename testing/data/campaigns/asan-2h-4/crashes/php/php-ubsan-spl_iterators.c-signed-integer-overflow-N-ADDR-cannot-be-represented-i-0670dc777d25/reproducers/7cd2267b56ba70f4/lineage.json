@@ -1,0 +1,131 @@
+{
+  "test": 14118,
+  "campaign": "asan-2h-4",
+  "generation": 1,
+  "origin_mix": "php+python",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "605cbf6eada38cc1"
+    },
+    {
+      "language": "php",
+      "id": "7d6e1df9b56f2968"
+    },
+    {
+      "language": "js",
+      "id": "62f9109c045c3afd"
+    },
+    {
+      "language": "ruby",
+      "id": "e2a26b1b3bce2e38"
+    },
+    {
+      "language": "python",
+      "id": "8ef7869d546f3165"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "5:14118",
+  "target": {
+    "id": "605cbf6eada38cc1",
+    "language": "php",
+    "source": "php/ext/spl"
+  },
+  "donors": [
+    {
+      "id": "7d6e1df9b56f2968",
+      "language": "php",
+      "source": "php/ext/date"
+    },
+    {
+      "id": "62f9109c045c3afd",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "e2a26b1b3bce2e38",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "8ef7869d546f3165",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "swap_operands",
+        "target": {
+          "nid": 9,
+          "kind": "MapLit",
+          "operands": [
+            1,
+            2
+          ],
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 2,
+          "statement": 10,
+          "rewired": 0,
+          "statement_kind": "New",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 1,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 3,
+        "donor_origin": "python"
+      },
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 37,
+          "kind": "Try",
+          "index": 1,
+          "statement": 28,
+          "rewired": 0,
+          "statement_kind": "New",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 38,
+      "js": 0,
+      "ruby": 0,
+      "python": 9
+    }
+  },
+  "origins": {
+    "php": 38,
+    "js": 0,
+    "ruby": 0,
+    "python": 9
+  },
+  "nodes": 47,
+  "in_seed": true
+}

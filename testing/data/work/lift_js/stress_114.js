@@ -34,44 +34,61 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
+var v59 = null;
+var v26 = null;
+var v4 = [10, 20, 30];
+var v9 = [1, 2, 2, (-2147483648)];
+var v10 = 0;
+var v20 = (v4?.[1]);
+console.log(v20);
+var v15 = (v10 == 2);
+if (v15) {
+    var v29 = 0;
+    var v38 = 0;
+    while ((v38 < 6)) {
+        var v42 = (v38++);
+        var v53 = (v38 > 3);
+        if (v53) {
+            break;
         }
-    } else {
-        console.log(...values);
+        var v43 = 0;
+        while (((v26 = [4]) < 4)) {
+            var v56 = (v43++);
+        }
+        var v48 = (v43 == false);
+        if (v48) {
+            continue;
+        }
+        while ((v10 < 5)) {
+            var v18 = (v10++);
+        }
+        var v57 = (v38++);
+        var v72 = 5;
+        do {
+            v72 /= 1;
+        } while ((v72 > 0));
+        console.log(v72);
     }
-}
-var v14 = null;
-var v1 = 2147483647;
-var v7 = (v1 < 5);
-if (v7) {
-    var v2 = null;
-    var v4 = null;
-    var v9 = v2(v4);
-    var v15 = 0;
-    function f() {
-        var v17 = async function () {
-            return v14;
+    while ((v59 = 0)) {
+        var v63 = (v64) => {
+            var v66 = (v15 == 2);
+            if (v66) {
+                return 0;
+            }
+            v59 += v64;
         };
-        v15 = NaN;
-        return v17;
+        v53 = (v38 > 3);
+        v29 += v53;
+        var v35 = v29;
+        var v30 = 0;
+        var v36 = (v30++);
     }
-    var v22 = f();
-    __write(v15);
-    var v23 = null;
+    console.log(v38, v43);
+    v30 = 0;
+    console.log(v29, v35);
 }
-v2 = null;
-v2 = (v4) => {
-    v1 = ("" ** v9);
-    return v23;
-};
-console.log(v15);
-var v8 = null;
-console.log(v1);
-v14 = null;
+var v23 = [v4, 40];
+console.log(v23);
+v26 = [4];
+console.log(v26);
+console.log(v9, v10);

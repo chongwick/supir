@@ -34,46 +34,79 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
-}
-var v9 = null;
-var v6 = null;
-var v24 = null;
-var v22 = null;
-function f() {
-    v22 = 5;
-    var v27 = (typeof v24 === "function" ? v24 : __missing)();
-    return v27;
-}
-__L2: while ((v9 = ((v6 = 0) < NaN))) {
-    do {
-        var v31 = 5;
-        v31 -= 1;
-    } while ((v31 >> 0));
-    var v1 = 0;
-    var v5 = (++v1);
-    while (v9) {
-        var v11 = (v6 == 2);
-        if (v11) {
-            continue __L2;
+function __native(name) {
+    return function (...values) {
+        var names = values.map((_, index) => "a" + index).join(", ");
+        try {
+            return new Function(names, "return %" + name + "(" + names + ");")(...values);
+        } catch (error) {
+            return undefined;
         }
-        var v19 = (v6++);
-        v22 = Infinity;
-        var v16 = (v1 > 3);
-        if (v16) {
-            break __L2;
-            v24 = () => {
-                return v22;
-                v31 = 5;
-                console.log(2);
-            };
+    };
+}
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
         }
-        var v29 = f();
-        console.log(v19);
+    } else {
+        console.log(...values);
     }
-    var v20 = (v1++);
 }
-v1 = 0;
-var v4 = (v1 < 6);
-console.log(v1, v4);
+var __native_OptimizeFunctionOnNextCall = __native("OptimizeFunctionOnNextCall");
+var __native_PrepareFunctionForOptimization = __native("PrepareFunctionForOptimization");
+var v59 = null;
+async function run() {
+    var v62 = (await 7);
+    return v62;
+}
+var v4 = [10, run, 30];
+var v9 = [1, 2, 2, 3];
+var v10 = Number.MAX_VALUE;
+var v53 = /a\/b+\//gi;
+var v55 = v53?.["caf\xe9"]("a/bb/");
+console.log(v55);
+var v56 = null;
+var v20 = (v56?.[2]);
+console.log(v20);
+var v26 = [4];
+console.log(v26);
+var v27 = null;
+var v29 = 5;
+var v23 = [v27, v29];
+console.log(v23);
+var v33 = null;
+while ((v10 < 5)) {
+    function hot(v37, v38) {
+        var v39 = (v37 + v59);
+        return v39;
+    }
+    var v15 = (v10 == 2);
+    if (v15) {
+        break;
+        do {
+            v29 -= 1;
+            var v41 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(hot) : undefined);
+            var v44 = hot(1, 2);
+            var v45 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(hot) : undefined);
+            var v48 = hot(1, v33);
+            console.log(v48);
+            var v49 = null;
+            console.log(v49);
+            var v57 = Math;
+            var v58 = v57.PI;
+            console.log(v58);
+            v59 = null;
+            var v64 = run();
+            var P = class P { #x = 1; };
+        } while ((v29 > v33));
+    }
+    var v18 = (v10++);
+    v29 = 5;
+    __write(v29);
+}
+console.log(v9, v10);

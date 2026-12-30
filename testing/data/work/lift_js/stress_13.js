@@ -34,76 +34,53 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
+var v59 = [4];
+var v3 = ({[v59]: 1});
+var v4 = v3;
+var v7 = ((v3 ??= [])["k"] = 2);
+console.log("dyn");
+var v22 = null;
+var v10 = v22;
+console.log(v10);
+var v13 = (v3?.["k"]);
+var v14 = (v13 != null);
+console.log(v14);
+var v64 = (v3 != null);
+var v65 = (v4 != null);
+var v66 = (v64 && v65);
+var v67 = (0 != null);
+var v17 = (v66 && v67);
+console.log(v17);
+var v19 = (!3);
+console.log(v19);
+var v50 = 0;
+var v48 = (v50 == 2);
+console.log(v48);
+var v27 = null;
+console.log(null);
+var v31 = undefined;
+try {
+    v31 = eval("export default 1;");
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
-    }
-    return value;
+catch (error) {
+if (!(error instanceof SyntaxError)) {
+    throw error;
 }
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
 }
-var v39 = 3;
-var v4 = [v39, 1, 2];
-var v9 = ({"a": 1, "b": 2});
-var v6 = 1;
-var v12 = ((v6 ??= [])[0] = 9);
-var v14 = __push((v4 ??= []), 4);
-var v17 = ((v9 ??= [])["a"] += 5);
-var v21 = (((v9 ??= [])["c"] ??= {})["d"] = 7);
-var v24 = [...__values(0), 0];
-var v26 = (delete v9?.[true]);
-var v28 = (v24?.[1]);
-console.log(v28);
-var v30 = (v4 = undefined);
-var v31 = 0;
-var v32 = null;
-var v42 = (1)(2);
-console.log(v42);
-var v43 = null;
-console.log(v31);
-function fact_45(v47 = 5) {
-    var v49 = null;
-    var v24 = [...__values(0), 0];
-    if (v24) {
-        var v32 = (v34) => {
-            var v31 = 0;
-            v31 += v34;
-            return v31;
-        };
-        v49 = 1;
-    }
-    else {
-        var v54 = (v47 - 1);
-        var v55 = fact_45(v54);
-        v49 = (v47 * v55);
-    }
-    var v34 = null;
-    var v31 = 0;
-    v31 += v34;
-    var v37 = (v31 < 5);
-    if (v37) {
-        var v39 = (typeof v32 === "function" ? v32 : __missing)(v34);
-    }
-    return v49;
+console.log(null);
+while ((v50 < v3)) {
+    var v32 = null;
+    var v51 = (v32++);
 }
-var v59 = fact_45(6);
-var v47 = null;
-var v48 = (v47 <= v43);
-var v61 = __assert(v59, v48);
-var v63 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-console.log(v63);
+var v37 = [10, [], 30];
+var v42 = [1, 2, 2, v22];
+v50 = 0;
+var v53 = (v37?.[(-2147483648)]);
+console.log(v53);
+var v54 = null;
+var v56 = [v37, 40];
+console.log(v56);
+if (v48) {
+}
+console.log(0);
+console.log(v10, v50);

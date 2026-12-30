@@ -34,126 +34,64 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
-        }
-    } else {
-        console.log(...values);
-    }
+function __take(values, kind) {
+    var last = values[values.length - 1];
+    return typeof last === kind && last !== null ? values.pop() : undefined;
 }
-function __cmp(left, right) {
-    return left < right ? -1 : left > right ? 1 : 0;
-}
-function __array(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (Array.isArray(value)) {
+function __parent(value) {
+    if (value === null) {
         return value;
     }
-    if (typeof value !== "object") {
-        return [value];
-    }
-    if (typeof value[Symbol.iterator] !== "function") {
-        return Object.values(value);
-    }
-    var items = [];
-    for (var item of value) {
-        if (items.push(item) >= 65536) {
-            break;
+    try {
+        Reflect.construct(Object, [], value);
+        if (value.prototype === null || typeof value.prototype === "object") {
+            return value;
         }
+    } catch (error) {
+        return class {};
     }
-    return items;
+    return class {};
 }
-var v1 = 12;
-var v2 = 5;
-var v3 = (v1 + v2);
-console.log(v3);
-var v5 = (v1 - v2);
-console.log(v5);
-var v7 = (v1 * v2);
-console.log(v7);
-var v9 = (v1 / v2);
-console.log(v9);
-var v11 = (v1 % v2);
-console.log(v11);
-var v13 = (v1 ** v2);
-console.log(v13);
-var v15 = (String(v1) + String(v2));
-console.log(v15);
-var v17 = (v1 == v2);
-console.log(v17);
-var v19 = (v1 != v2);
-console.log(v19);
-var v21 = (v1 === v2);
-console.log(v21);
-var v23 = (v1 !== v2);
-console.log(v23);
-var v25 = (v1 < v2);
-console.log(v25);
-var v27 = (v1 <= v2);
-console.log(v27);
-var v29 = (v1 > v2);
-console.log(v29);
-var v31 = (v1 >= v2);
-console.log(v31);
-var v33 = __cmp(v1, v2);
-console.log(v33);
-var v35 = (v1 && v2);
-console.log(v35);
-var v37 = (v1 || v2);
-console.log(v37);
-var v87 = null;
-var v39 = (!v1 !== !v2);
-console.log(v39);
-var v41 = (v1 & v2);
-console.log(v41);
-var v43 = (v1 | v2);
-__write(v43);
-var v45 = (v1 ^ v2);
-console.log(v45);
-var v47 = (v1 << v2);
-console.log(v47);
-var v49 = (v1 >> v2);
-console.log(v49);
-var v51 = (v1 >>> v2);
-console.log(v51);
-var v53 = (v1 ?? v2);
-console.log(v53);
-var v55 = (!v1);
-console.log(v55);
-var v57 = (~v1);
-console.log(v57);
-var v59 = (-v1);
-console.log(v59);
-v87 = 4;
-var v61 = (+v1);
-console.log(v61);
-var v63 = (++v1);
-console.log(v63);
-var v65 = (--v1);
-console.log(v65);
-var v67 = (v1++);
-console.log(v67);
-var v69 = (v1--);
-console.log(v69);
-var v73 = (v1 ? "yes" : "no");
-console.log(v73);
-var v75 = Math.trunc(Number(v1));
-console.log(v75);
-var v77 = Number(v1);
-console.log(v77);
-var v79 = String(v1);
-console.log(v79);
-var v81 = Boolean(v1);
-console.log(v81);
-var v83 = __array(v1);
-console.log(v83);
-var v85 = Boolean(v1);
-console.log(v85);
+var v5 = [(-Infinity), 2, 3, 4];
+var v33 = null;
+var v7 = null;
+var v8 = Number.MAX_VALUE;
+var Base = class Base {
+};
+var v12 = Base;
+var v36 = ([v33, v12, ...v8] = v5);
+var v10 = ([v7, v33] = v5);
+console.log(v33, v7, v8);
+var Base = function Base() {};
+var work = 1; var Sink = class Sink {};
+var v56 = undefined;
+var Sink = class Sink extends __parent(Base) {
+    ["constructor"] = 1;
+    constructor(v17 = null, ...v18) {
+        var {k: v19} = __take(v18, "object") ?? {};
+        var v20 = super(v17);
+        var p = v17;
+super.x = p; var q = new.target;
+    }
+    set a(v33 = []) {
+        var v34 = undefined;
+        var v35 = undefined;
+        v36 = super.a(v33);
+        var p = v33;
+super.x = p; var q = new.target;
+    }
+    ["constructor"](v41 = null, ...v42) {
+        var {k: v43} = __take(v42, "object") ?? {};
+        var v35 = null;
+        var v44 = super.constructor(v35);
+        var v48 = null;
+        var v49 = v48;
+        var v50 = v49;
+        switch (v50) {
+        }
+        v56 = Sink;
+        var p = v56;
+super.x = p; var q = new.target;
+    }
+};
+var v57 = (new Sink());

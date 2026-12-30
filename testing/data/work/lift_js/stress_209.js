@@ -34,41 +34,47 @@ function __clone(value) {
     }
     return value;
 }
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
+function __push(target, value) {
+    if (Array.isArray(target)) {
+        target.push(value);
+    } else {
+        target[Object.keys(target).length] = value;
     }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
+    return value;
 }
-var v2 = null;
-var v11 = null;
-for (v11 of __values(v11)) {
-    console.log(v11);
-    var v28 = 2147483647;
-    for (; ((v2 = 1) < 6); v28 += 2) {
-        var v16 = null;
-        var v13 = 0;
-        v13 += v16;
-        var v19 = (v13 < 5);
-        if (v19) {
-            var v14 = (v16) => {
-                v13 += v16;
-                return v13;
-            };
-            var v21 = v14(v16);
-        }
-        function* gen_1() {
-            var v3 = (yield 1);
-            var v5 = (yield ["key", v3]);
-            var v9 = gen_1();
-            var v8 = (yield* v9);
-        }
-        console.log(v28);
+var v55 = null;
+var v4 = [10, 20, []];
+var v9 = [1, 2, 2, 3];
+var v10 = 0;
+var v20 = (v4?.[1]);
+console.log(v20);
+var v21 = null;
+var v16 = 2;
+var v37 = ({"a": 1, "b": v16});
+var v49 = (((v37 ??= [])["c"] ??= {})["d"] = 7);
+console.log(v49);
+var v26 = [4];
+console.log(v26);
+while (((v10++) < 5)) {
+    var v18 = (v10++);
+}
+console.log(v9, v10);
+var v31 = 2;
+var v32 = [3, 1, v31];
+var v40 = ((v32 ??= [])[v31] = 9);
+var v42 = __push((v32 ??= []), []);
+var v44 = "a";
+v44 = ((v37 ??= [])[v44] += 5);
+var v52 = [v42, 0];
+var v54 = (delete v37?.["b"]);
+var v56 = (v52?.[""]);
+console.log(v56);
+var v58 = (v32 = undefined);
+if (v21) {
+    while (((v55 = "") < 10)) {
+        var v60 = 0;
+        var v59 = (v9 + v60);
+        var v65 = v59;
+        var v66 = (v60++);
     }
 }

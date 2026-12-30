@@ -34,33 +34,59 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
-}
-var v17 = null;
-var v1 = 0;
-var v2 = "";
-var v12 = v1(2);
-console.log(v12);
-var v13 = null;
-console.log(v1);
-var v15 = Number.MAX_VALUE;
-v17 = async function* () {
-    var v18 = v15;
-    v2 = (v4) => {
-        v1 = (2 << v4);
-        var v23 = (typeof v17 === "function" ? v17 : __missing)();
-        return v23;
-    };
-    var v8 = (v18 + 5);
-    var v16 = v17;
-    var v7 = (v13 << 5);
-    if (v7) {
-        var v9 = v2(v7);
+function __write_back(target, key, value) {
+    if (target instanceof Map) {
+        target.set(key, value);
+    } else if (Array.isArray(target) || typeof target === "object" && target !== null
+            && typeof target[Symbol.iterator] !== "function") {
+        target[key] = value;
     }
-    return v8;
-};
-var v4 = [];
-var v23 = (typeof v17 === "function" ? v17 : __missing)();
-var v7 = (v13 << 5);
-console.log(v23, v7, v4);
+}
+function* __entries(value) {
+    if (value === null || value === undefined) {
+        return;
+    }
+    if (value instanceof Map) {
+        yield* value.entries();
+    } else if (typeof value[Symbol.iterator] === "function") {
+        var index = 0;
+        for (var item of value) {
+            yield [index++, item];
+        }
+    } else {
+        yield* Object.entries(value);
+    }
+}
+var v1 = NaN;
+console.log(v1);
+console.log(0, 2147483647, 9223372036854775807, 1.5, (-0), Infinity, NaN, "text\n\"q\" $x #{y}", "caf\xe9 \u2603", "\x00\xff", true, false, null);
+console.log(2147483647);
+var v49 = null;
+var v51 = (v49 == "text\n\"q\" $x #{y}");
+if (v51) {
+    var v47 = null;
+    for (var __entry48 of __entries(v47)) {
+        v49 = __entry48[1];
+        try {
+        v49 += 1;
+        } finally {
+            __write_back(v47, __entry48[0], v49);
+        }
+    }
+}
+var v29 = 2147483647;
+var v30 = (-2147483648);
+var v31 = Number.MAX_VALUE;
+var v32 = Number.EPSILON;
+var v33 = (-Infinity);
+var v3 = 0;
+for (; (v3 < 20); (v3++)) {
+    var v8 = (1 % 2);
+    if (v8) {
+        continue;
+    }
+    v1 += v3;
+}
+var v34 = "";
+var v35 = "A".repeat(65536);
+var v36 = [];

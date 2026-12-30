@@ -1,3 +1,17 @@
+class SeqThrown < StandardError
+    attr_reader :value
+    def initialize(value)
+        @value = value
+        super("thrown value")
+    end
+end
+def __js_true(value)
+    case value
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
+    else true
+    end
+end
 def __num(value)
     case value
     when Integer, Float then value
@@ -16,11 +30,14 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
 rescue StandardError
     0
 end
@@ -31,26 +48,26 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v1 = 1
-v3 = (v1 > 2 rescue __php_op(:>, v1, 2))
-if v3
-    v1 = 2
-    v6 = "only here"
-else
-    v1 = 4
-    def twice()
-        v42 = yield(1)
-        v44 = yield(2)
-        return v44
-    end
-    v1 = ""
-    return
+def __thrown(value)
+    Exception === value || (Class === value && value <= Exception) ? value : SeqThrown.new(value)
 end
-v1 = 1
-v14 = (-0.0)
-v22 = (v14 < v3 rescue __php_op(:<, v14, v3))
-v27 = 0
-puts(v27)
-v87 = nil
-v39 = v22.each(&v87)
-puts(v39, v6)
+def __caught(error)
+    SeqThrown === error ? error.value : error
+end
+begin
+    v6 = nil
+    v51 = (v6 << 3 rescue __js_op(:<<, v6, 3))
+    if v51
+        puts("")
+        puts((-Float::INFINITY))
+        v14 = nil
+        if __js_true(v6)
+        end
+        return
+    end
+    v3 = StandardError.new("boom")
+    raise(__thrown(v3))
+rescue TypeError, ArgumentError => v6
+    v6 = __caught(v6)
+    raise(__thrown(v6))
+end

@@ -34,47 +34,57 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
-}
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
-        }
+function __push(target, value) {
+    if (Array.isArray(target)) {
+        target.push(value);
     } else {
-        console.log(...values);
+        target[Object.keys(target).length] = value;
+    }
+    return value;
+}
+function __values(value) {
+    if (value === null || value === undefined) {
+        return [];
+    }
+    if (value instanceof Map) {
+        return value.values();
+    }
+    if (typeof value[Symbol.iterator] === "function") {
+        return value;
+    }
+    return typeof value === "object" ? Object.values(value) : [value];
+}
+var v4 = [3, 1, 2];
+var v30 = (v4 = undefined);
+var v9 = ({"a": v30, "b": 2});
+var v12 = ((v4 ??= [])[0] = 9);
+var v14 = __push((v4 ??= []), v12);
+var v17 = ((v9 ??= [])["a"] += 2);
+var v21 = (((v9 ??= [])["c"] ??= {})["d"] = 7);
+var v24 = [...__values(3), []];
+var v26 = (delete v9?.["b"]);
+var v28 = (v24?.[1]);
+console.log(v28);
+var v46 = [true, 2, 3];
+var v33 = null;
+for (; 5; (v33++)) {
+    var v31 = 0;
+    v31 <<= v33;
+}
+var v47 = null;
+while (true) {
+    v47 = (typeof v46?.shift === "function" ? v46.shift() : null);
+    var v50 = v31;
+    var v35 = (v33 < 20);
+    if (!v35) {
+        break;
+    }
+    if (v50) {
+        v50 = (v47 < NaN);
+    }
+    console.log(v47);
+    var v38 = (v47 % 2);
+    if (v38) {
+        continue;
     }
 }
-var v23 = null;
-__L2: while (((v23 = 5) < 6)) {
-    var v1 = 0;
-    var v5 = (v1++);
-    var v6 = "A".repeat(65536);
-    while (true) {
-        var v41 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-        var v24 = null;
-        var v9 = (v41 < v24);
-        if (!v9) {
-            break;
-        }
-        var v11 = (v6 >= 2);
-        if (v11) {
-            continue __L2;
-        }
-        else {
-        }
-        var v19 = (v6++);
-    }
-    var v20 = (v1--);
-}
-v1 = 0;
-var v32 = (v24 - 1);
-var v16 = (v1 > v32);
-if (v16) {
-}
-__write(v1, v6);

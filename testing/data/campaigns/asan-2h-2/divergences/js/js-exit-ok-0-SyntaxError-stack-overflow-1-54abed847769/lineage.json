@@ -1,0 +1,103 @@
+{
+  "test": 15472,
+  "campaign": "asan-2h-2",
+  "generation": 2,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "d409c089b96cce8d"
+    },
+    {
+      "language": "php",
+      "id": "7fbabe4f0b9b0b97"
+    },
+    {
+      "language": "js",
+      "id": "f2c1c439bf54047a"
+    },
+    {
+      "language": "ruby",
+      "id": "03000e42bd4c9fe1"
+    },
+    {
+      "language": "python",
+      "id": "41b0e9396c4456db"
+    },
+    {
+      "language": "php",
+      "id": "673320181e26028c"
+    },
+    {
+      "language": "js",
+      "id": "de2d2bd0e5e8143e"
+    },
+    {
+      "language": "ruby",
+      "id": "fdd10df7bf7ad19a"
+    },
+    {
+      "language": "python",
+      "id": "2244571aa59d43cc"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "3:15472",
+  "target": {
+    "id": "queue:2215",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "673320181e26028c",
+      "language": "php",
+      "source": "php/ext/pcre"
+    },
+    {
+      "id": "de2d2bd0e5e8143e",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "fdd10df7bf7ad19a",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "2244571aa59d43cc",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 11,
+          "kind": "For",
+          "statement": 20,
+          "statement_kind": "Assign",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 35,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 35,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 35,
+  "in_seed": true
+}

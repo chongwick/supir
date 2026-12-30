@@ -1,0 +1,130 @@
+{
+  "test": 12092,
+  "campaign": "asan-2h-2",
+  "generation": 2,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "5c5ed8a411ba4988"
+    },
+    {
+      "language": "php",
+      "id": "c8a2828a025ce61d"
+    },
+    {
+      "language": "php",
+      "id": "234fe067d7e34f9b"
+    },
+    {
+      "language": "php",
+      "id": "d576fcdf684bd934"
+    },
+    {
+      "language": "php",
+      "id": "9db024a84acadf0d"
+    },
+    {
+      "language": "php",
+      "id": "92027118c183b3e2"
+    },
+    {
+      "language": "php",
+      "id": "713fee87067a658c"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "3:12092",
+  "target": {
+    "id": "queue:4756",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "9db024a84acadf0d",
+      "language": "php",
+      "source": "php/ext/spl"
+    },
+    {
+      "id": "92027118c183b3e2",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "713fee87067a658c",
+      "language": "php",
+      "source": "php/ext/standard"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "swap_operands",
+        "target": {
+          "nid": 41,
+          "kind": "Print",
+          "operands": [
+            1,
+            2
+          ],
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 6,
+          "kind": "Literal",
+          "from": "str",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 32,
+          "kind": "Literal",
+          "from": "str",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 0,
+          "construct": 24,
+          "rewired": 0,
+          "construct_kind": "ForEach",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 55,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 55,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 55,
+  "in_seed": true
+}

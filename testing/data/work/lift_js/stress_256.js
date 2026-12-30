@@ -34,39 +34,82 @@ function __clone(value) {
     }
     return value;
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
+function __values(value) {
+    if (value === null || value === undefined) {
+        return [];
     }
-    return value;
+    if (value instanceof Map) {
+        return value.values();
+    }
+    if (typeof value[Symbol.iterator] === "function") {
+        return value;
+    }
+    return typeof value === "object" ? Object.values(value) : [value];
 }
-var v1 = Number.EPSILON;
-var v13 = (3 % 3);
-var v21 = null;
-var v3 = `hello ${v13} x${v21}`;
-console.log(v3);
-var v5 = [];
-var v6 = 0;
-while (true) {
-    console.log(v5);
-    var v24 = null;
-    if (!v24) {
+var v4 = null;
+var v34 = null;
+var v57 = null;
+function inner() {
+    var v62 = null;
+    var v65 = (v62 << v57);
+    return v65;
+}
+var v1 = 0;
+var v10 = 0;
+function late(v62, ...v63) {
+    var v67 = inner();
+    return v67;
+}
+while (((v34 = [1, 2, 3, 4]) < Number.MAX_VALUE)) {
+    var v14 = (v10++);
+    var v15 = 0;
+    var v29 = (v10++);
+    var v36 = null;
+    var v20 = (v36 == 2);
+    if (v20) {
+        continue;
+    }
+}
+console.log(v10, v15);
+var v2 = 0;
+while ((v2 < (v4 = 10))) {
+    var v35 = (v36) => {
+        var v31 = 0;
+        v31 += v36;
+    };
+    var v43 = (typeof v34?.each === "function" ? v34.each(v35) : null);
+    v1 += v43;
+    var v7 = v1;
+    var v8 = (v2++);
+    var v38 = (v36 == 2);
+    if (v38) {
+        continue;
+        while ((v15 < 4)) {
+            var v28 = (v15++);
+            function* gen_44() {
+                var v46 = (yield 1);
+                var v48 = (yield ["key", v46]);
+                var v50 = [2];
+                var v51 = (yield* v50);
+            }
+            var v52 = gen_44();
+            for (var v54 of __values(v52)) {
+                console.log(v54);
+            }
+            var v70 = null;
+            var v59 = late(1);
+            console.log(v59);
+            v57 = 10;
+            var v71 = [1, v70];
+            var v72 = v71.map(late);
+            console.log(v72);
+            var v75 = late(...v71);
+            console.log(v75);
+        }
+    }
+    var v25 = (v10 > v4);
+    if (v25) {
         break;
     }
-    try {
-    }
-    catch (__e11) {
-        var v26 = __e11;
-    }
-    var v10 = (++v6);
-    continue;
-    var v19 = __push((v5 ??= []), v24);
-    break;
-    switch (v13) {
-    }
-    var v23 = (v6++);
 }
-console.log(v5);
-v24 = null;
+console.log(v1, v7);

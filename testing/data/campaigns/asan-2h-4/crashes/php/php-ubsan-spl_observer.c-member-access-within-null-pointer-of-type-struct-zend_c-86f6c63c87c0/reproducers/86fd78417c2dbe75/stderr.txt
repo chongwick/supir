@@ -1,0 +1,14 @@
+/tmp/build/ext/spl/spl_observer.c:1257:3: runtime error: member access within null pointer of type 'struct zend_class_iterator_funcs'
+    #0 0xaaaae7395724 in spl_multiple_iterator_get_all /tmp/build/ext/spl/spl_observer.c:1257
+    #1 0xaaaae739625c in zim_MultipleIterator_key /tmp/build/ext/spl/spl_observer.c:1333
+    #2 0xaaaae7a52d88 in ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1951
+    #3 0xaaaae7c8dc3c in execute_ex /tmp/build/Zend/zend_vm_execute.h:56175
+    #4 0xaaaae7caaa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #5 0xaaaae794a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #6 0xaaaae76fa6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #7 0xaaaae7fd180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #8 0xaaaae7fd3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #9 0xffff94bb7740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #10 0xffff94bb7814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #11 0xaaaae6ae2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+

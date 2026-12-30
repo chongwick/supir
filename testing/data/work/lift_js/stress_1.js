@@ -47,33 +47,47 @@ function __write(...values) {
         console.log(...values);
     }
 }
-var v21 = null;
-var v1 = Number.MAX_VALUE;
-var v2 = v1;
-var v22 = null;
-var v12 = null;
-v1 = (v12 + v22);
-v1 = "now a string";
-console.log(v1, v12);
+var v1 = 0;
+var v2 = 0;
+var v7 = v1;
+console.log(v1, v7);
+var v12 = ({"k": 1});
+var v13 = 1;
+console.log("__FILE__");
+var v31 = null;
+var v22 = (v1?.["k"]);
+var v23 = (v22 != null);
+var v16 = ((v7 ??= [])[v23] = v31);
+var v18 = (v12?.["zz"]);
+var v19 = v18;
+console.log(v19);
+console.log(v23);
+var v45 = (v13 != null);
+var v46 = (v13 != null);
+var v47 = (v45 && v46);
+var v48 = (false != null);
+var v26 = (v47 && v48);
+__write(v26);
+console.log(2);
+var v32 = ({});
+console.log(v32);
+var v36 = null;
+while (v22) {
+    v1 = (v32 + v2);
+    var v8 = (v2++);
+}
+var v28 = (!v12);
+console.log(v28);
+var v40 = null;
+var v14 = 2;
+var a = v14;
+var v41 = undefined;
 try {
-    throw NaN;
+    v41 = eval("new.target;");
 }
-finally {
-    throw v12;
-    v22 = (v24) => {
-        v21 ??= v24;
-        var v27 = (v21 * v1);
-        if (v27) {
-            var v29 = v22(v24);
-        }
-        return v21;
-    };
-    var v13 = (typeof v22?.getMessage === "function" ? v22.getMessage() : null);
-    console.log(v13);
-    var v14 = null;
-    __write("done");
+catch (error) {
+if (!(error instanceof SyntaxError)) {
+    throw error;
 }
-v21 = 0;
-v22 = null;
-console.log(v14);
-__write(v21);
+}
+console.log(v41);

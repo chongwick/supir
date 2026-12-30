@@ -1,0 +1,29 @@
+{
+ "run": "wave3-4lang",
+ "seed": 1,
+ "timeout": 5.0,
+ "modes": [
+  "default"
+ ],
+ "arms": [
+  "pooled",
+  "native:php",
+  "native:js",
+  "native:ruby",
+  "native:python",
+  "seed"
+ ],
+ "jobs": 6,
+ "corpus": {
+  "php": 9208,
+  "js": 25884,
+  "ruby": 10806,
+  "python": 224
+ },
+ "weights": {
+  "ruby/spec": 0.2,
+  "js/webkit": 0.4
+ },
+ "lost": [],
+ "seconds": 29.9
+}

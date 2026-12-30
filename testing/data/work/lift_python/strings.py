@@ -1,0 +1,7 @@
+print("")
+print("plain")
+print("\"q\" 'q'")
+print("back\\slash")
+print("\tc\x00d\x1b\x7f")
+print("caf\xe9 \u2603 \U0001f600")
+print("tab\there")

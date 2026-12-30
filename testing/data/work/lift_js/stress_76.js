@@ -34,40 +34,63 @@ function __clone(value) {
     }
     return value;
 }
-var v2 = null;
-function late(v7, ...v8) {
-    var v36 = null;
-    var v27 = null;
-    while (((v27 = 0) < 4)) {
-        var v32 = (v27 == 2);
-        if (v32) {
-            continue;
-        }
-        else {
-        }
-        var v40 = (v27++);
+function __write_back(target, key, value) {
+    if (target instanceof Map) {
+        target.set(key, value);
+    } else if (Array.isArray(target) || typeof target === "object" && target !== null
+            && typeof target[Symbol.iterator] !== "function") {
+        target[key] = value;
     }
-    function inner() {
-        var v12 = inner();
-        return v12;
-    }
-    return 1;
-    var v22 = false;
-    while ((v22 < (v36 = 3))) {
-        var v26 = (v22++);
-        var v41 = (v22++);
-    }
-    console.log(v22, v27);
 }
-var v4 = late(1);
-console.log(v4);
-v2 = 10;
-var v12 = [1, NaN];
-var v17 = v12.undefined(late);
-console.log(v17);
-var v20 = late(...v12);
-console.log(v20);
-var v22 = false;
-var v37 = (v22 > 3);
-if (v37) {
+function* __entries(value) {
+    if (value === null || value === undefined) {
+        return;
+    }
+    if (value instanceof Map) {
+        yield* value.entries();
+    } else if (typeof value[Symbol.iterator] === "function") {
+        var index = 0;
+        for (var item of value) {
+            yield [index++, item];
+        }
+    } else {
+        yield* Object.entries(value);
+    }
 }
+var v1 = 0;
+var v2 = 0;
+__L3: while (true) {
+    var v7 = v1;
+    console.log(v1, v7);
+    var v9 = null;
+    if (!v9) {
+        break;
+    }
+    v1 += v2;
+    var v13 = [1, 2];
+    var v16 = [3];
+    var v17 = ({"a": v13, "b": v16});
+    for (var __entry18 of __entries(v17)) {
+        var v19 = __entry18[0];
+        var v20 = __entry18[1];
+        var v24 = (v19 == false);
+        if (v24) {
+            continue __L3;
+        }
+        for (var __entry21 of __entries(v20)) {
+            var v22 = __entry21[1];
+            try {
+            v22 += 1;
+            } finally {
+                __write_back(v20, __entry21[0], v22);
+            }
+        }
+        console.log(v1, v7);
+    }
+    var v8 = (v22++);
+}
+console.log(v1, v7);
+v9 = null;
+v13 = [1, 2];
+v16 = [3];
+v17 = ({"a": v13, "b": v16});

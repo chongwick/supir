@@ -27,11 +27,6 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
-def __php_try(op, left, right)
-    left.public_send(op, right)
-rescue StandardError
-    __php_op(op, left, right)
-end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
     __math(op, __num(left), __num(right))
@@ -47,22 +42,51 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v1 = 5
-begin
-    v1 = (v1 - 1 rescue __js_op(:-, v1, 1))
-    v11 = nil
-    v8 = 0
-    v8 = (v8 + v11 rescue __js_op(:+, v8, v11))
-    v14 = (v8 < 5 rescue __js_op(:<, v8, 5))
-    if v14
-        v47 = 0
-        while __php_try(:<, v47, "\x00\xFF".b)
-            puts(1)
-            v47 = (5 + 2)
-            redo
-        end
-        v9 = nil
-        v16 = (v9.respond_to?(:call) ? v9.call(v11) : nil)
+def __values(object)
+    case object
+    when nil then []
+    when Hash then object.values
+    when Array then object.dup
+    when String then object.chars
+    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
     end
-end while (1.5 > "" rescue __js_op(:>, 1.5, ""))
-puts(v1)
+end
+def __pairs(object)
+    case object
+    when Hash then object.to_a
+    when nil, Array, String then __values(object).each_with_index.map { |item, index| [index, item] }
+    else
+        return object.instance_variables.map { |name| [name.to_s.delete_prefix("@"), object.instance_variable_get(name)] } unless object.respond_to?(:each)
+        Enumerator.new do |sink|
+            index = -1
+            object.each { |item| sink.yield(index += 1, item) }
+        end
+    end
+end
+for v17, v18 in __pairs(nil)
+    v20 = nil
+    v20 = (v20 + 1 rescue __php_op(:+, v20, 1))
+    puts(v17, v20)
+    v27 = nil
+end
+for v20 in __values(v27)
+    v22 = (v20 == 2)
+    if v22
+        next
+        next
+    end
+    v20 = (v20 + 1 rescue __php_op(:+, v20, 1))
+end
+v2 = 0
+while true
+    next
+    v4 = (v2 < 6 rescue __js_op(:<, v2, 6))
+    break unless v4
+    v28 = (nil - 1 rescue __js_op(:-, nil, 1))
+    puts(v28)
+    v34 = nil
+    puts(v34)
+    break
+    v2 = (v2.to_s + 2.to_s)
+    return
+end

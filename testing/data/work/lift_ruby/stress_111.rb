@@ -1,16 +1,21 @@
-def __js_true(value)
-    case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
-    else true
-    end
-end
-def __php_true(value)
-    case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
-    else true
-    end
+SEQ_DENIED = %w[
+    ARGF Binding Dir ENV Etc Fiddle File FileTest FileUtils Gem IO Kernel ObjectSpace Open3 PTY Pathname
+    Process RbConfig RubyVM Signal Socket Tempfile TracePoint
+].freeze
+SEQ_EVALUATORS = %w[class_eval class_exec eval instance_eval instance_exec module_eval module_exec].freeze
+SEQ_PUBLIC = %w[
+    class dup equal? freeze frozen? inspect instance_variable_defined? instance_variables is_a? itself methods
+    nil? object_id respond_to? tap to_s
+].freeze
+SEQ_TOLERATED = [
+    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
+    ZeroDivisionError
+].freeze
+SEQ_METHOD = Kernel.instance_method(:method)
+def __clone(value)
+    value.dup
+rescue StandardError
+    value
 end
 def __num(value)
     case value
@@ -41,11 +46,6 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
-def __js_try(op, left, right)
-    left.public_send(op, right)
-rescue StandardError
-    __js_op(op, left, right)
-end
 def __to_i(value)
     case value
     when true then 1
@@ -53,18 +53,103 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v3 = nil
-v2 = 0
-while __php_true(__js_try(:%, v2, (v3 = 6)))
-    puts(v3)
-    next
-    puts("b")
-    break
-    v2 = (v2 + 2)
-    v15 = (0 % 2 rescue __js_op(:%, 0, 2))
-    if __js_true(v15)
-        break
-        break
-        next
+def __const(name)
+    path = name.to_s.delete_prefix("\\").gsub("\\", "::")
+    path.split("::").any? { |part| SEQ_DENIED.include?(part) } ? nil : Object.const_get(path)
+rescue NameError, LoadError
+    nil
+end
+def __reach(object, name)
+    return nil if SEQ_EVALUATORS.include?(name) || !object.respond_to?(name)
+    found = SEQ_METHOD.bind_call(object, name)
+    return found if SEQ_PUBLIC.include?(name)
+    return nil if [Kernel, BasicObject, Object].include?(found.owner)
+    Kernel.method_defined?(name) && !__own?(found.source_location) ? nil : found
+rescue TypeError, NameError
+    nil
+end
+def __own?(place)
+    !place.nil? && (place[0] == __FILE__ || place[0].start_with?("(eval"))
+end
+def __apply(found, args, named, block)
+    if found.arity >= 0 && args.size != found.arity && named.empty?
+        args = args.first(found.arity) + [nil] * [found.arity - args.size, 0].max
+    end
+    if block || __own?(found.source_location) || found.name == :new || Proc === found.receiver || Method === found.receiver
+        return found.call(*args, **named, &block)
+    end
+    begin
+        found.call(*args, **named)
+    rescue *SEQ_TOLERATED
+        return nil if args.empty? || !args.last.nil?
+        args = args.reverse.drop_while(&:nil?).reverse
+        retry
     end
 end
+def __clean(name)
+    clean = name.to_s.scrub("_").tr("^A-Za-z0-9_", "_")
+    clean.empty? || clean.match?(/\A[0-9]/) ? "_#{clean}" : clean
+end
+def __prop(object, name)
+    case object
+    when nil then return nil
+    when Hash
+        return object[name] if object.key?(name)
+        return object[name.to_sym] if String === name && object.key?(name.to_sym)
+    when Array
+        return object[name] if Integer === name
+        return object[name.to_i] if String === name && name.match?(/\A[0-9]{1,9}\z/)
+    when Module
+        return __const("#{object}::#{name}") if String === name && name.match?(/\A[A-Z]\w*\z/) && object.const_defined?(name)
+    end
+    ivar = :"@#{__clean(name)}"
+    return object.instance_variable_get(ivar) if object.instance_variable_defined?(ivar)
+    found = __reach(object, name.to_s)
+    return found if found.nil?
+    found.arity.between?(-1, 0) ? __apply(found, [], {}, nil) : found
+end
+def __at(object, key)
+    object[key]
+rescue StandardError
+    __prop(object, key)
+end
+def __unset(object, keys, name = nil)
+    last = name.nil? ? keys.pop : nil
+    keys.each { |key| object = __at(object, key) }
+    if Hash === object
+        object.delete(name.nil? ? last : name)
+    elsif object.frozen?
+        nil
+    elsif !name.nil?
+        ivar = :"@#{__clean(name)}"
+        object.remove_instance_variable(ivar) if object.instance_variable_defined?(ivar)
+    elsif Array === object && Integer === last && last.abs < object.size
+        object[last] = nil
+    end
+    nil
+end
+class Point
+end
+def late(v22, *v23)
+    v27 = inner_24()
+    return v27
+end
+def inner_24(*)
+    v22 = nil
+    v25 = (v22 + 10 rescue __js_op(:+, v22, 10))
+    return v25
+end
+def area(w:, h: 2)
+    v2 = w
+    v4 = h
+    v5 = (v2 * v4)
+    return v5
+end
+v12 = method(:inner_24)
+v13 = v12.new()
+v14 = __clone(v13)
+v9 = area(w: 3, h: v14)
+puts(v9)
+v31 = [1, 2]
+v35 = late(*v31)
+v15 = __unset(v35, [], "x")

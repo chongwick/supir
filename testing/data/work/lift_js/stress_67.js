@@ -34,6 +34,9 @@ function __clone(value) {
     }
     return value;
 }
+function __missing() {
+    return null;
+}
 function __write(...values) {
     if (typeof process === "object" && process.stdout && process.stdout.write) {
         for (var value of values) {
@@ -47,16 +50,51 @@ function __write(...values) {
         console.log(...values);
     }
 }
-var v2 = null;
-var v1 = "world";
-var v3 = `hello ${3} x${3}`;
-console.log(v3);
-var v4 = null;
-var v5 = (-Infinity);
-var v6 = 0;
-while ((v2 = 3)) {
-    v5 = (v4 + v6);
-    var v11 = v5;
-    var v12 = (v6++);
+function fact_35(v37 = 5) {
+    var v40 = null;
+    var v16 = null;
+    var v39 = (v16 <= 1);
+    if (v39) {
+        v40 = 1;
+    }
+    return v40;
 }
-__write(v5, v11);
+var v1 = 0;
+var v5 = (v6) => {
+    if (Infinity) {
+        return 0;
+        var v50 = fact_35(6);
+        var v52 = __assert(v50, 720);
+        var v54 = (typeof strlen === "function" ? strlen : __missing)("builtin");
+        __write(v54);
+    }
+    v1 += v6;
+    var v20 = (v21) => {
+        var v22 = (v21 * v1);
+        return v22;
+        var v37 = null;
+        var v45 = (6 - 1);
+        var v46 = fact_35(v45);
+        var v40 = (v37 * v46);
+    };
+};
+var v13 = (typeof null?.each === "function" ? null.each(v5) : null);
+function twice_14() {
+    var v16 = null;
+    return null;
+}
+var v20 = (v21) => {
+    var v22 = (v21 * v1);
+    return v22;
+    var v37 = null;
+    var v45 = (6 - 1);
+    var v46 = fact_35(v45);
+    var v40 = (v37 * v46);
+};
+var v24 = twice_14(v20);
+console.log(v24);
+console.log("ok?");
+var v28 = /^a.*z$/ms;
+console.log(v28);
+console.log(null);
+var v34 = null;

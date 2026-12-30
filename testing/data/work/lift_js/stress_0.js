@@ -46,85 +46,66 @@ function __native(name) {
 }
 var __native_OptimizeFunctionOnNextCall = __native("OptimizeFunctionOnNextCall");
 var __native_PrepareFunctionForOptimization = __native("PrepareFunctionForOptimization");
-var v2 = null;
+function hot(v36, v37) {
+    var v38 = (v36 + v37);
+    return v38;
+}
 var v1 = 0;
-var v10 = 0;
-__L11: while ((v10 < 6)) {
-    var v14 = (v10++);
-    var v15 = 0;
-    while ((v15 < 4)) {
-        var v20 = (v15 == 2);
-        if (v20) {
-            continue __L11;
+var v2 = 0;
+while ((v2 < null)) {
+    try {
+        var v7 = (++v1);
+        var v9 = (v1 < 3);
+        if (v9) {
+            var v12 = (new Error("again"));
+            throw v12;
         }
-        else {
-            while (((v2 = 0) < null)) {
-                var v34 = [1, 2, 3, 4, 5, 6, 7];
-                var v35 = (v36) => {
-                    var v38 = (v36 == 2);
-                    if (v38) {
-                        return 0;
-                    }
-                    var v31 = 0;
-                    v31 += 2;
-                };
-                var v43 = (typeof v34?.each === "function" ? v34.each(v35) : null);
-                var v46 = 0;
-                var v44 = 0;
-                v44 += v46;
-                v1 = (v44 + v43);
-                var v7 = v1;
-                var v8 = (v2++);
-            }
-            var v25 = (v10 > 3);
-            if (v25) {
-                break __L11;
-            }
-        }
-        var v28 = (v15++);
-        function hot(v57, v58) {
-            var v59 = (v57 + v58);
-            return v59;
-        }
-        var v61 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(hot) : undefined);
-        var v64 = hot(1, 2);
-        var v65 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(hot) : undefined);
-        var v68 = hot(1, 1.5);
-        console.log(v68);
-        var v71 = (typeof 1);
-        console.log(v71);
-        var v73 = /a\/b+\//gi;
-        var v75 = v73.test("a/bb/");
-        console.log(v75);
-        var v77 = Math;
-        var v78 = v77.PI;
-        console.log(v78);
+        var v40 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(hot) : undefined);
+        var v43 = hot(1, 2);
+        var v44 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(hot) : undefined);
+        var v47 = hot(1, 1.5);
+        console.log(v47);
+        var v25 = 0;
+        var v28 = (v25++);
+        console.log(v28);
+        var v52 = /a\/b+\//gi;
+        var v54 = v52.test("a/bb/");
+        console.log(v54);
+        var v56 = Math;
+        var v57 = v56.PI;
+        console.log(v57);
+        var v58 = null;
         async function run() {
-            var v82 = (await 7);
-            return v82;
-            v35 = (v36) => {
-                var v38 = (v36 == 2);
-                if (v38) {
-                    return 0;
-                }
-                var v31 = 0;
-                v31 += 2;
-            };
+            var v61 = (await 7);
+            return v61;
         }
-        var v84 = run();
+        var v63 = run();
         var P = class P { #x = 1; };
-var v85 = undefined;
     }
-    v46 = 0;
-    for (; (v46 < 20); (v46++)) {
-        var v51 = (v85 % 2);
-        if (v51) {
+    catch (__e6) {
+    if ((typeof Error === "function" && __e6 instanceof Error)) {
+        var v15 = __e6;
+        if (v58) {
+            var v23 = 0;
+            v23 += v25;
+            console.log(v23);
+            var v34 = null;
+            var v18 = (v34 == 4);
+            if (v18) {
+                continue;
+            }
             continue;
         }
-        v44 += v46;
+        continue;
     }
-    var v29 = (v10++);
+    else {
+        throw __e6;
+    }
+    }
+    v25 = 0;
+    for (; (v23 < 20); v28 = (v25++)) {
+        v23 += v25;
+    }
+    var v21 = (v2++);
 }
-console.log(v10, v15);
-v2 = 0;
-console.log(v1, v7);
+console.log(v1);

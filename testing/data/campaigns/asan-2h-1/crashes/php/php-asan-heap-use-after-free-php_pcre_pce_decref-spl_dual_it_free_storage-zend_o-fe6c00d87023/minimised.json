@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "origin": "js",
+  "nodes": [
+    {
+      "kind": "Assign",
+      "nid": 4,
+      "origin": "js",
+      "var": 4,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "op": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 206,
+      "origin": "php",
+      "var": 206,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "a"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 207,
+      "origin": "php",
+      "var": 207,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "b"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 208,
+      "origin": "php",
+      "var": 208,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "c"
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 209,
+      "origin": "php",
+      "var": 209,
+      "operands": [
+        1,
+        2
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 210,
+      "origin": "php",
+      "var": 210,
+      "operands": [
+        3,
+        4
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 211,
+      "origin": "php",
+      "var": 211,
+      "operands": [
+        5
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "ArrayIterator",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 212,
+      "origin": "php",
+      "var": 212,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "/Array/"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 213,
+      "origin": "php",
+      "var": 213,
+      "operands": [
+        6,
+        7
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "RegexIterator",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 214,
+      "origin": "php",
+      "var": 214,
+      "operands": [
+        8
+      ],
+      "structural": [],
+      "attrs": {}
+    }
+  ],
+  "slots": [
+    214,
+    207,
+    208,
+    206,
+    209,
+    210,
+    211,
+    212,
+    213
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      4
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

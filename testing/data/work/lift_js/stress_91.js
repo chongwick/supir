@@ -34,81 +34,53 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
+var v13 = null;
+var v5 = null;
+var v18 = null;
+var v17 = null;
+var v15 = null;
+var v44 = null;
+var v1 = 0;
+while ((v44 = "now a string")) {
+    var v10 = 0;
+    var v25 = (v10 > 3);
+    if (v25) {
+        while ((v5 = ((v18 = ((v15 = 0) < (v17 = 4))) < 10))) {
+            console.log(v10, v5);
+            var v30 = null;
+            v1 += v30;
+            while ((v13 = (4 < 6))) {
+                var v14 = (v10++);
+                v18 = (v10++);
             }
+            var v7 = v13;
+            var v2 = 0;
+            var v8 = (v2++);
         }
-    } else {
-        console.log(...values);
+        break;
     }
-}
-var v41 = null;
-var v27 = null;
-var v3 = ({"k": 6});
-var v4 = v3;
-__write(null);
-var v73 = null;
-var v7 = ((v73 ??= [])["k"] = null);
-var v9 = (v3?.["zz"]);
-var v10 = v9;
-console.log(v10);
-var v11 = null;
-console.log("ok?");
-var v67 = null;
-console.log(v67);
-var v76 = (v3 != null);
-var v77 = (v4 != null);
-var v78 = (v76 && v77);
-var v79 = (0 != null);
-var v17 = (v78 && v79);
-console.log(v17);
-var v45 = (v46) => {
-    if (null) {
-        return 0;
-        var v60 = (v61) => {
-            return v27;
+    if (v18) {
+        var v35 = (v36) => {
+            if (1) {
+                return v44;
+            }
+            var v31 = null;
+            v31 += v36;
         };
-        var v35 = (-2147483648);
-        for (; ; v35 += 2) {
-            var v61 = null;
-            var v37 = (v35 < v61);
-            if (!v37) {
-                break;
-            }
-            console.log(v35);
-            var v40 = null;
-        }
+        continue;
     }
-    v41 += v46;
-};
-var v19 = (!v45);
-console.log(v19);
-console.log("__FILE__");
-console.log(v11);
-v27 = null;
-function twice_54() {
-    var v56 = null;
-    var v35 = (-2147483648);
-    v35 += 2;
-    console.log(v35);
-    var v40 = null;
-    return v40;
+    else {
+        v44 = 1;
+        var v45 = v44;
+        v44 = (4 + 4);
+        v44 = "now a string";
+        console.log(v44, v45);
+    }
+    var v28 = (v15++);
 }
-var v60 = (v61) => {
-    return v27;
-};
-var v64 = twice_54(v60);
-console.log(v64);
-var v31 = null;
-console.log(null);
-v41 = 0;
-var v53 = (typeof null?.each === "function" ? null.each(v45) : null);
-__write(v64);
-var v68 = /^a.*z$/ms;
-console.log(v68);
-var v74 = null;
+v10 = 0;
+v5 = (v18 < 10);
+console.log(v10, v5);
+v30 = null;
+v2 = 0;
+console.log(v1, v7);

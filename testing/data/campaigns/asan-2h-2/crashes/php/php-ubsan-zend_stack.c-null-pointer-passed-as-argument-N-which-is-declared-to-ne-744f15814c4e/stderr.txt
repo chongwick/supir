@@ -1,0 +1,18 @@
+/tmp/build/Zend/zend_stack.c:40:2: runtime error: null pointer passed as argument 1, which is declared to never be null
+    #0 0xaaaaced570fc in zend_stack_push /tmp/build/Zend/zend_stack.c:40
+    #1 0xaaaaceb6fdb0 in php_output_handler_start /tmp/build/main/output.c:574
+    #2 0xaaaaceb6e968 in php_output_start_user /tmp/build/main/output.c:458
+    #3 0xaaaaceb76608 in zif_ob_start /tmp/build/main/output.c:1322
+    #4 0xaaaacee6bac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #5 0xaaaacf0ad870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #6 0xaaaaced0669c in zend_call_function /tmp/build/Zend/zend_execute_API.c:969
+    #7 0xaaaace8b9598 in user_shutdown_function_call /tmp/build/ext/standard/basic_functions.c:1662
+    #8 0xaaaacedd6bd4 in zend_hash_apply /tmp/build/Zend/zend_hash.c:2224
+    #9 0xaaaace8b9d40 in php_call_shutdown_functions /tmp/build/ext/standard/basic_functions.c:1723
+    #10 0xaaaaceb171e4 in php_request_shutdown /tmp/build/main/main.c:1895
+    #11 0xaaaacf3f2e0c in do_cli /tmp/build/sapi/cli/php_cli.c:1136
+    #12 0xaaaacf3f3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #13 0xffffaf557740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #14 0xffffaf557814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #15 0xaaaacdf02bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+

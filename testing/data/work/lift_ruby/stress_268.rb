@@ -1,13 +1,7 @@
-SEQ_FUNCTIONS = %w[Array Float Integer String caller format printf rand sprintf srand].freeze
 SEQ_TOLERATED = [
     TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
     ZeroDivisionError
 ].freeze
-def __assert(actual, *expected)
-    expected.empty? ? !!actual : !!(actual == expected[0])
-rescue StandardError, SystemStackError
-    false
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -41,48 +35,48 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __foreign(name, *args, **named, &block)
-    if SEQ_FUNCTIONS.include?(name)
+def __append(object, value)
+    if Hash === object
+        object[(object.keys.grep(Integer).max || -1) + 1] = value
+    elsif object.respond_to?(:<<)
+        object << value
+    end
+    value
+rescue *SEQ_TOLERATED
+    value
+end
+v15 = nil
+v1 = []
+sw_2 = case v1
+when 3 then 0
+when (v15 = []) then 2
+else 1
+end
+while true
+    if sw_2 <= 0
         begin
-            __send__(name, *args, **named)
-        rescue *SEQ_TOLERATED
-            nil
+            return
+            return
+            sw_24 = 0
+            while true
+                if sw_24 <= 0
+                    return
+                    v29 = __append((v15 ||= []), 0)
+                end
+                break
+            end
+        rescue StandardError => v42
         end
-    elsif !name.start_with?("__") && (Object.private_method_defined?(name, false) || Object.method_defined?(name, false))
-        __send__(name, *args, **named, &block)
+        puts("a")
     end
+    if sw_2 <= 1
+        break
+        v23 = (0 % "a" rescue __php_op(:%, 0, "a"))
+        puts(v23)
+    end
+    if sw_2 <= 2
+        puts("a")
+        break
+    end
+    break
 end
-def fact_1(v3 = 5, *)
-    def f_23(*)
-        v22 = 5
-        v24 = ->(*) do
-            return v22
-        end
-        v27 = v24.call()
-        return v27
-    end
-    v6 = nil
-    return v6
-    v121 = [1, 2, 3, 1]
-    v122 = nil
-    v123 = nil
-    v41 = (12 % 5 rescue __php_op(:%, 12, 5))
-    puts(v41)
-    v42 = nil
-    v125 = v121
-    v122, v123, *v42 = *v121
-    v5 = (v125 <= 1 rescue __php_op(:<=, v125, 1))
-    if v5
-        v6 = 1
-    else
-        v61 = (12 >= 5)
-        puts(v61)
-        v62 = nil
-        v12 = fact_1(v62)
-        v6 = (v3 * v12 rescue __php_op(:*, v3, v12))
-    end
-end
-v16 = fact_1(6)
-v18 = __assert(v16, 720)
-v20 = __foreign("strlen", "builtin")
-puts(v20)

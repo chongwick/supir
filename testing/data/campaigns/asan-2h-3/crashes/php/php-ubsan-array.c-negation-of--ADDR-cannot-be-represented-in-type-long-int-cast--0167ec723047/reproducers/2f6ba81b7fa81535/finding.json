@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:ubsan:array.c:negation of -ADDR cannot be represented in type 'long int'; cast to an unsigned type to negate this value to itself:zif_array_pad|ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER|execute_ex",
+  "summary": "ubsan: array.c: negation of -9223372036854775808 cannot be represented in type 'long int'; cast to an unsigned type to negate this value to itself in zif_array_pad",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.07025704199986649,
+  "size": 5333
+}

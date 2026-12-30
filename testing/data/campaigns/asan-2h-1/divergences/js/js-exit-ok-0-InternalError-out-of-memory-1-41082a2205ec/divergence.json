@@ -1,0 +1,19 @@
+{
+  "kind": "exit",
+  "signature": "js:exit:ok 0 <> InternalError: out of memory 1",
+  "summary": "exit: ok 0 against InternalError: out of memory 1",
+  "reproduced": "4 of 4",
+  "language": "js",
+  "reference": "default",
+  "mode": "lowmem",
+  "deviating_modes": [
+    "lowmem"
+  ],
+  "root_seed": "d3f4c7954aeda0dd",
+  "in_seed": null,
+  "status": {
+    "default": "ok",
+    "lowmem": "InternalError: out of memory",
+    "smallstack": "ok"
+  }
+}

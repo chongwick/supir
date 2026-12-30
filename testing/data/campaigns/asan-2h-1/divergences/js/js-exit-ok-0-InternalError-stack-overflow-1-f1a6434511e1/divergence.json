@@ -1,0 +1,19 @@
+{
+  "kind": "exit",
+  "signature": "js:exit:ok 0 <> InternalError: stack overflow 1",
+  "summary": "exit: ok 0 against InternalError: stack overflow 1",
+  "reproduced": "4 of 4",
+  "language": "js",
+  "reference": "default",
+  "mode": "smallstack",
+  "deviating_modes": [
+    "smallstack"
+  ],
+  "root_seed": "3cac5587ae6159de",
+  "in_seed": false,
+  "status": {
+    "default": "ok",
+    "lowmem": "ok",
+    "smallstack": "InternalError: stack overflow"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "ruby:asan:use-after-poison",
+  "summary": "AddressSanitizer: use-after-poison",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGILL",
+  "duration": 0.12309116699998413,
+  "size": 1103
+}

@@ -1,0 +1,4 @@
+SyntaxError: unexpected character
+    at <input>:1:5137
+    at parse (native)
+    at <eval> (/tmp/seqfuzz-work/source-6t8ooh9h/program.js:60:69)

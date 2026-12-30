@@ -1,0 +1,36 @@
+/tmp/seqfuzz-work/source-rnb4lik7/program.rb:3: warning: Ractor is experimental, and the behavior may change in future versions of Ruby! Also there are many implementation issues.
+=================================================================
+==91006==ERROR: AddressSanitizer: heap-use-after-free on address 0xffff88200710 at pc 0xaaaae44b22c8 bp 0xffff47801470 sp 0xffff47801488
+READ of size 8 at 0xffff88200710 thread T3
+/tmp/seqfuzz-work/source-rnb4lik7/program.rb:17: [BUG] Illegal instruction at 0x0000ffff8b45e388
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+
+-- Control frame information -----------------------------------------------
+c:0005 p:---- s:0028 e:000027 CFUNC  :bind_call
+c:0004 p:0021 s:0023 e:000022 BLOCK  /tmp/seqfuzz-work/source-rnb4lik7/program.rb:17
+c:0003 p:0024 s:0016 e:000015 METHOD <internal:numeric>:257
+c:0002 p:0028 s:0011 e:000010 BLOCK  /tmp/seqfuzz-work/source-rnb4lik7/program.rb:13 [FINISH]
+c:0001 p:---- s:0003 e:000002 DUMMY  [FINISH]
+
+-- Ruby level backtrace information ----------------------------------------
+/tmp/seqfuzz-work/source-rnb4lik7/program.rb:13:in 'block (2 levels) in <main>'
+<internal:numeric>:257:in 'times'
+/tmp/seqfuzz-work/source-rnb4lik7/program.rb:17:in 'block (3 levels) in <main>'
+/tmp/seqfuzz-work/source-rnb4lik7/program.rb:17:in 'bind_call'
+
+-- Threading information ---------------------------------------------------
+Total ractor count: 3
+Ruby thread count for this ractor: 1
+
+-- Machine register context ------------------------------------------------
+  x0: 0x0000000000000000  x1: 0x0000aaaae49add7a  x2: 0x0000000000000000
+  x3: 0x000015555c935baf  x4: 0x0000000000000000  x5: 0x000000000000000b
+  x6: 0x0000000000000000  x7: 0x7f7f7f7f7f7f7f7f x18: 0x0000000000000000
+ x19: 0x0000000000000001 x20: 0x0000ffff477ff3c0 x21: 0x0000ffff47803060
+ x22: 0x0000ffff477ffe20 x23: 0x0000ffff8b8f61a0 x24: 0x0000ffff47703000
+ x25: 0x0000000000000000 x26: 0x0000ffff47802ff0 x27: 0x0000000000000001
+ x28: 0x10000000000fffff x29: 0x0000ffff477ff2f0  sp: 0x0000ffff477ff2f0
+ fau: 0x0000000000000000
+
+-- Other runtime information -----------------------------------------------
+

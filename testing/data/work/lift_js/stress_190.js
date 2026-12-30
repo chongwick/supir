@@ -34,31 +34,27 @@ function __clone(value) {
     }
     return value;
 }
-var v16 = (typeof ""?.getMessage === "function" ? "".getMessage() : null);
-console.log(v16);
-var v13 = 0;
-while (true) {
-    var v15 = null;
-    var v5 = (v15 < "boom");
-    if (!v5) {
-        break;
+var v2 = null;
+function late(v7, ...v8) {
+    var Point_32 = class Point_32 {
+    };
+    function area_22({w: v23, h: v25 = 10} = {}) {
+        var v26 = (v23 * Point_32);
+        return v26;
     }
-    var v2 = true;
-    var v1 = (v13 + v2);
-    var v7 = v15;
-    try {
-        throw v2;
+    function* _5c_Foo_5c_Bar() {
+        var v10 = (Point_32 + v2);
+        return v10;
     }
-    catch (__e10) {
-    if ((typeof TypeError === "function" && __e10 instanceof TypeError) || (typeof RangeError === "function" && __e10 instanceof RangeError)) {
-        v15 = __e10;
-        throw v16;
-    }
-    else {
-        throw __e10;
-    }
-    }
-    var v8 = (v16++);
+    var v12 = _5c_Foo_5c_Bar();
+    return v12;
 }
-v2 = true;
-console.log(v1, v7);
+v2 = null;
+var v16 = [1, 2];
+var v17 = v16.map(late);
+var v4 = late(v17);
+console.log(v4);
+v2 = 10;
+console.log(v17);
+var v20 = late(...v16);
+console.log(v20);

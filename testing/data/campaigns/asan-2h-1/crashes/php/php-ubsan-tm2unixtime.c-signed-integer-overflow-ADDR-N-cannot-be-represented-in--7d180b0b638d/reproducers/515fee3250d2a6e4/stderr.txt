@@ -1,0 +1,15 @@
+/tmp/build/ext/date/lib/tm2unixtime.c:480:50: runtime error: signed integer overflow: 375299968958557 * 43200 cannot be represented in type 'long long int'
+    #0 0xaaaae9c55d94 in timelib_update_ts /tmp/build/ext/date/lib/tm2unixtime.c:480
+    #1 0xaaaae9b567d0 in php_mktime /tmp/build/ext/date/php_date.c:1180
+    #2 0xaaaae9b56a70 in zif_mktime /tmp/build/ext/date/php_date.c:1202
+    #3 0xaaaaeaaabac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #4 0xaaaaeaced870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #5 0xaaaaead0aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #6 0xaaaaea9aa8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #7 0xaaaaea75a6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #8 0xaaaaeb03180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #9 0xaaaaeb033ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #10 0xffff8b707740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #11 0xffff8b707814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #12 0xaaaae9b42bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+

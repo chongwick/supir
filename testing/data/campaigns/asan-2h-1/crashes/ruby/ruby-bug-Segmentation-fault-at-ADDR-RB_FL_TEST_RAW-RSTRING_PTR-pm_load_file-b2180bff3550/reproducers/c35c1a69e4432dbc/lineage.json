@@ -1,0 +1,141 @@
+{
+  "test": 2653,
+  "campaign": "asan-2h-1",
+  "generation": 3,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "3dbe07e68c517279"
+    },
+    {
+      "language": "ruby",
+      "id": "fdc094bae0fc78ea"
+    },
+    {
+      "language": "ruby",
+      "id": "a5435b433edb7455"
+    },
+    {
+      "language": "ruby",
+      "id": "3e0077fd7391621a"
+    },
+    {
+      "language": "ruby",
+      "id": "4ec324d84e8b4fb5"
+    },
+    {
+      "language": "ruby",
+      "id": "dce5c6891cdbfe8f"
+    },
+    {
+      "language": "ruby",
+      "id": "7a898977d83a033a"
+    },
+    {
+      "language": "ruby",
+      "id": "a6582e9173cb66f1"
+    },
+    {
+      "language": "ruby",
+      "id": "fbf53cf6c773f01e"
+    },
+    {
+      "language": "ruby",
+      "id": "f42f01adcc308154"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "2:2653",
+  "target": {
+    "id": "queue:734",
+    "language": "ruby",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "a6582e9173cb66f1",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "fbf53cf6c773f01e",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "f42f01adcc308154",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 1,
+          "kind": "Try",
+          "index": 5,
+          "construct": 3,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 1,
+          "kind": "Try",
+          "statement": 21,
+          "statement_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 6,
+          "kind": "Literal",
+          "from": "special",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 35,
+          "kind": "StaticCall",
+          "operand": 0,
+          "value": 4,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 24,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 24,
+    "python": 0
+  },
+  "nodes": 24,
+  "in_seed": false
+}

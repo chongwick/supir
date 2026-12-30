@@ -1,0 +1,22 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:onigenc_is_mbc_newline_0x0a|match_at|onig_search_gpos",
+  "summary": "[BUG] Segmentation fault at 0x0000000000000000 in onigenc_is_mbc_newline_0x0a",
+  "bare": false,
+  "backtrace": [
+    "onigenc_is_mbc_newline_0x0a",
+    "match_at",
+    "onig_search_gpos"
+  ],
+  "reproduced": "3 of 3",
+  "survived_big_stack": true,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.12065241700111073,
+  "size": 1166,
+  "count": 1,
+  "distinct": 1
+}

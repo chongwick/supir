@@ -57,32 +57,28 @@ function* __entries(value) {
         yield* Object.entries(value);
     }
 }
-var v4 = [1, 2];
-var v8 = ({"a": v4, "b": null});
-console.log(0, (-7), 9223372036854775807, 1.5, (-0), Infinity, NaN, "text\n\"q\" $x #{y}", "caf\xe9 \u2603", "\x00\xff", true, (-7), null);
-console.log(1208925819614629174706176n);
-var v37 = 2147483647;
-__L9: for (var __entry9 of __entries(v8)) {
-    var v10 = __entry9[0];
-    var v11 = __entry9[1];
-    for (var __entry12 of __entries(v11)) {
-        var v13 = __entry12[1];
-        try {
-        var v15 = (v13 == 2);
-        if (v15) {
-            continue __L9;
-        }
-        v13 += 9223372036854775807;
-        } finally {
-            __write_back(v11, __entry12[0], v13);
-        }
+var v7 = [3];
+var v8 = ({"a": 1, "b": v7});
+var v11 = null;
+for (var __entry12 of __entries(v11)) {
+    var v13 = __entry12[1];
+    try {
+    console.log(1);
+    var v26 = null;
+    var v15 = ([] == 2);
+    if (v15) {
+        console.log(v8);
+        break;
+        continue;
     }
-    console.log(v10, v13);
+    v13 += 1;
+    console.log("none");
+    } finally {
+        __write_back(v11, __entry12[0], v13);
+    }
 }
-var v38 = (-2147483648);
-var v39 = Number.MAX_VALUE;
-var v40 = Number.EPSILON;
-var v41 = (-Infinity);
-var v42 = "";
-var v43 = "A".repeat(65536);
-var v44 = [];
+for (var __entry9 of __entries(v8)) {
+    var v10 = __entry9[0];
+    v11 = __entry9[1];
+    console.log("a", v13);
+}

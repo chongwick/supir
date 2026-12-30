@@ -5,12 +5,6 @@ def __js_true(value)
     else true
     end
 end
-def __js_and(left, right)
-    __js_true(left) ? right : left
-end
-def __js_or(left, right)
-    __js_true(left) ? left : right
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -40,19 +34,6 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
-def __js_try(op, left, right)
-    left.public_send(op, right)
-rescue StandardError
-    __js_op(op, left, right)
-end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
-rescue StandardError
-    0
-end
 def __to_i(value)
     case value
     when true then 1
@@ -69,89 +50,23 @@ def __values(object)
     else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
     end
 end
-def __pairs(object)
-    case object
-    when Hash then object.to_a
-    when nil, Array, String then __values(object).each_with_index.map { |item, index| [index, item] }
-    else
-        return object.instance_variables.map { |name| [name.to_s.delete_prefix("@"), object.instance_variable_get(name)] } unless object.respond_to?(:each)
-        Enumerator.new do |sink|
-            index = -1
-            object.each { |item| sink.yield(index += 1, item) }
-        end
-    end
-end
-v47 = nil
-v44 = nil
-v18 = nil
-v22 = nil
-v22 = ->(v24 = nil, *) do
-    v21 = 0
-    v21 = __js_or(v21, v24)
-    v27 = (v21 < 5 rescue __js_op(:<, v21, 5))
-    if v27
-        v32 = nil
-        puts(v32)
-        v33 = nil
-        v29 = (v22.respond_to?(:call) ? v22.call(v33) : nil)
-    end
-    return v21
-end
-puts(0, 4)
-v64 = nil
-v32 = v22.call(v64)
-v4 = [1, 4]
-v11 = nil
-v8 = { v32 => v4, "b" => v11 }
-while true
-    for v10, v11 in __pairs(v8)
-        v13 = nil
-        v13 = (v13 + 1 rescue __php_op(:+, v13, 1))
-        puts(v10, v13)
-    end
-    v7 = [3]
-    v52 = (v7 < 4 rescue __js_op(:<, v7, 4))
-    break unless v52
-    v49 = 0
-    v54 = (v49 == 2)
-    if v54
+def gen_1(*)
+    v3 = nil
+    while true
+        redo
         next
-        v70 = nil
-        v72 = (v70 == 1)
-        if v72
-            next
+        v18 = nil
+        for v11 in __values(v18)
+            puts(v11)
         end
+        v27 = 0
+        v27 = (v27 / v27 rescue __js_op(:/, v27, v27))
+        v33 = v27
+        break unless __js_true(v33)
+        v27 = (v27 / v27 rescue __js_op(:/, v27, v27))
+        v28 = 0
+        v28 = (v28 + 1 rescue __num(v28) + 1)
     end
-    while __js_try(:<, (v18 = 1), 10)
-        v68 = (1..4)
-        v77 = v68.each() do |v70|
-            v65 = Float::NAN
-            v65 = (v65 + v70)
-        end
-        v35 = __js_and(1, v77)
-        v41 = v35
-        v36 = 0
-        v36 = (v36 + 1 rescue __num(v36) + 1)
-    end
-    v49 = (v49 + 1 rescue __num(v49) + 1)
-end
-while (v47 = __js_try(:<=, (v44 = 0), "a"))
-    v2 = 1
-    v2 = (v2 + 1 rescue __num(v2) + 1)
-    v49 = 0
-    for v13 in __values(v11)
-        v13 = (v13 + 1 rescue __php_op(:+, v13, 1))
-    end
-    v7 = [3]
-    if __js_true(v7)
-        break
-        v47 = (v47 - 1 rescue __num(v47) - 1)
-        v63 = v47
-        v15 = (v13 == v63)
-        if v15
-            next
-        end
-    end
-    v47 = (v47 - 1 rescue __num(v47) - 1)
-    v63 = v47
+    v5 = nil
+    v8 = nil
 end

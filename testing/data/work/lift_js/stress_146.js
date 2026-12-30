@@ -34,43 +34,52 @@ function __clone(value) {
     }
     return value;
 }
-var v6 = null;
-var v8 = null;
-var v23 = null;
-function class_(v28, ...v29) {
-    var v33 = inner();
-    return v33;
+function __missing() {
+    return null;
 }
-function inner() {
+try {
     var v28 = null;
-    var v31 = (v28 + v23);
-    return v31;
+    var v7 = (++v28);
 }
-var v1 = 0;
-__L2: while (((v8 = 4) !== 6)) {
-    while (((v6 = 0) < v8)) {
-        if (v23) {
-            continue __L2;
-            v23 = (-2147483648);
-            var v12 = class_(2147483647);
-            console.log(v12);
-            v23 = 10;
-            var v37 = [1, 2];
-            var v38 = v37.map(class_);
-            console.log(v38);
-            var v41 = class_(...v37);
-            console.log(v41);
-        }
-        else {
-            var v15 = 3;
-            v15 = (v1 > v15);
-            if (v15) {
-                break __L2;
-            }
-        }
-        var v19 = (v6++);
+catch (__e6) {
+    var v45 = __e6;
+}
+function fact_23(v25 = null) {
+    var v28 = null;
+    var v27 = (v25 <= 1);
+    if (v27) {
+        v28 = null;
     }
-    var v5 = (v1++);
-    var v20 = (v1++);
+    else {
+        var v34 = fact_23(v28);
+        v28 = (v25 * v34);
+        var v38 = fact_23("A".repeat(65536));
+        var v40 = __assert(v38, 720);
+        var v42 = (typeof strlen === "function" ? strlen : __missing)(fact_23);
+        console.log(v42);
+        var v43 = null;
+    }
+    return 720;
 }
-console.log(v23, v6);
+while (true) {
+    var v42 = (typeof strlen === "function" ? strlen : __missing)(fact_23);
+    console.log(v42);
+    var v43 = null;
+    if (!v43) {
+        break;
+    }
+    var v1 = 0;
+    var v18 = (v1 == 4);
+    if (v18) {
+        var v9 = (v1 < 3);
+        if (v9) {
+            throw v28;
+        }
+        continue;
+    }
+    var v2 = 0;
+    var v21 = (v2--);
+}
+v1 = 0;
+v2 = 0;
+console.log(v1);

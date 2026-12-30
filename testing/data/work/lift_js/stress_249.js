@@ -34,44 +34,38 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
-}
-function fact_1(v3 = 5) {
-    var v6 = null;
-    var v23 = null;
-    v23 = (v25) => {
-        var v22 = 0;
-        v22 += v25;
-        if (2) {
-            var v30 = v23(v23);
-            var v5 = (v22 <= v30);
-            if (v5) {
-                v6 = 1;
-                var v34 = 1;
-                var v35 = v34;
-                v34 += 2147483647;
-                v34 = "now a string";
-                console.log(v34, v35);
-                var v39 = null;
-            }
-            else {
-                var v12 = fact_1(v39);
-                v6 = (v3 * v12);
-            }
+var v4 = [10, 20, 30];
+var v9 = [1, 2, 2, 3];
+var v10 = 0;
+while ((v10 < 5)) {
+    var v15 = (v10 == 2);
+    if (v15) {
+        break;
+        var v64 = null;
+        var v66 = (v64 == 2);
+        if (v66) {
+            continue;
         }
-        return v35;
-    };
-    v6 = null;
-    var v34 = 1;
-    v34 += 2147483647;
-    return v34;
+    }
+    var v18 = (v10++);
 }
-var v16 = fact_1(6);
-var v22 = 0;
-var v23 = null;
-var v30 = v23(v23);
-var v5 = (v22 <= v30);
-var v18 = __assert(v16, v5);
-var v20 = (typeof strlen === "function" ? strlen : __missing)(v16);
+var v46 = (0 < 4);
+var v20 = (v46?.[1]);
 console.log(v20);
+var v23 = [v4, 40];
+console.log(v23);
+var v26 = [4];
+console.log(v26);
+console.log(10, v10);
+while (v46) {
+    var v48 = (0 == 2);
+    if (v48) {
+        continue;
+        var v53 = (v9 > 3);
+        if (v53) {
+            break;
+        }
+    }
+    var v30 = (-2147483648);
+    var v56 = (v30++);
+}

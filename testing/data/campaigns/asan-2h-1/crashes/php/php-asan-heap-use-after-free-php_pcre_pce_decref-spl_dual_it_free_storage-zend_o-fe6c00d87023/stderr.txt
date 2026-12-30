@@ -1,0 +1,92 @@
+=================================================================
+==44491==ERROR: AddressSanitizer: heap-use-after-free on address 0xffffa6e286d8 at pc 0xaaaaaee39024 bp 0xffffeb476340 sp 0xffffeb476358
+READ of size 4 at 0xffffa6e286d8 thread T0
+    #0 0xaaaaaee39020 in php_pcre_pce_decref /tmp/build/ext/pcre/php_pcre.c:3137
+    #1 0xaaaaaf30490c in spl_dual_it_free_storage /tmp/build/ext/spl/spl_iterators.c:2139
+    #2 0xaaaaafd5d784 in zend_objects_store_del /tmp/build/Zend/zend_objects_API.c:200
+    #3 0xaaaaaf9198fc in rc_dtor_func /tmp/build/Zend/zend_variables.c:57
+    #4 0xaaaaaf9196b0 in i_zval_ptr_dtor /tmp/build/Zend/zend_variables.h:44
+    #5 0xaaaaaf919d48 in zval_ptr_dtor /tmp/build/Zend/zend_variables.c:84
+    #6 0xaaaaaf98eb08 in _zend_hash_del_el_ex /tmp/build/Zend/zend_hash.c:1641
+    #7 0xaaaaaf98f0b0 in _zend_hash_del_el /tmp/build/Zend/zend_hash.c:1668
+    #8 0xaaaaaf996674 in zend_hash_graceful_reverse_destroy /tmp/build/Zend/zend_hash.c:2193
+    #9 0xaaaaaf8bb6b8 in zend_shutdown_executor_values /tmp/build/Zend/zend_execute_API.c:284
+    #10 0xaaaaaf8be8a4 in shutdown_executor /tmp/build/Zend/zend_execute_API.c:430
+    #11 0xaaaaaf92457c in zend_deactivate /tmp/build/Zend/zend.c:1275
+    #12 0xaaaaaf6d7804 in php_request_shutdown /tmp/build/main/main.c:1940
+    #13 0xaaaaaffb2e0c in do_cli /tmp/build/sapi/cli/php_cli.c:1136
+    #14 0xaaaaaffb3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #15 0xffffa8c87740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #16 0xffffa8c87814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #17 0xaaaaaeac2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+0xffffa6e286d8 is located 24 bytes inside of 32-byte region [0xffffa6e286c0,0xffffa6e286e0)
+freed by thread T0 here:
+    #0 0xffffa96aa5a0 in __interceptor_free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0xaaaaaf828ef8 in _efree_custom /tmp/build/Zend/zend_alloc.c:2636
+    #2 0xaaaaaf829270 in _efree /tmp/build/Zend/zend_alloc.c:2756
+    #3 0xaaaaaee20004 in php_efree_pcre_cache /tmp/build/ext/pcre/php_pcre.c:181
+    #4 0xaaaaaf9924d0 in zend_hash_destroy /tmp/build/Zend/zend_hash.c:1917
+    #5 0xaaaaaee2131c in zm_deactivate_pcre /tmp/build/ext/pcre/php_pcre.c:503
+    #6 0xaaaaaf958904 in zend_deactivate_modules /tmp/build/Zend/zend_API.c:3159
+    #7 0xaaaaaf6d747c in php_request_shutdown /tmp/build/main/main.c:1915
+    #8 0xaaaaaffb2e0c in do_cli /tmp/build/sapi/cli/php_cli.c:1136
+    #9 0xaaaaaffb3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #10 0xffffa8c87740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #11 0xffffa8c87814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #12 0xaaaaaeac2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+previously allocated by thread T0 here:
+    #0 0xffffa96ab734 in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaaaaaf8305ac in __zend_malloc /tmp/build/Zend/zend_alloc.c:3538
+    #2 0xaaaaaf828d70 in _malloc_custom /tmp/build/Zend/zend_alloc.c:2627
+    #3 0xaaaaaf82916c in _emalloc /tmp/build/Zend/zend_alloc.c:2746
+    #4 0xaaaaaee1dcb8 in zend_hash_add_new_mem /tmp/build/Zend/zend_hash.h:785
+    #5 0xaaaaaee2376c in pcre_get_compiled_regex_cache_ex /tmp/build/ext/pcre/php_pcre.c:882
+    #6 0xaaaaaee23814 in pcre_get_compiled_regex_cache /tmp/build/ext/pcre/php_pcre.c:896
+    #7 0xaaaaaf2f8ef8 in spl_dual_it_construct /tmp/build/ext/spl/spl_iterators.c:1438
+    #8 0xaaaaaf2feb28 in zim_RegexIterator___construct /tmp/build/ext/spl/spl_iterators.c:1807
+    #9 0xaaaaafa318bc in ZEND_DO_FCALL_SPEC_RETVAL_UNUSED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1842
+    #10 0xaaaaafc6dbd0 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56171
+    #11 0xaaaaafc8aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #12 0xaaaaaf92a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #13 0xaaaaaf6da6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #14 0xaaaaaffb180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #15 0xaaaaaffb3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #16 0xffffa8c87740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #17 0xffffa8c87814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #18 0xaaaaaeac2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /tmp/build/ext/pcre/php_pcre.c:3137 in php_pcre_pce_decref
+Shadow bytes around the buggy address:
+  0x200ff4dc5080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff4dc5090: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff4dc50a0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff4dc50b0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff4dc50c0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x200ff4dc50d0: fa fa 00 00 00 01 fa fa fd fd fd[fd]fa fa 00 00
+  0x200ff4dc50e0: 00 fa fa fa fd fd fd fd fa fa fd fd fd fa fa fa
+  0x200ff4dc50f0: 00 00 00 00 fa fa 00 00 00 00 fa fa 00 00 00 00
+  0x200ff4dc5100: fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa 00 00
+  0x200ff4dc5110: 00 00 fa fa 00 00 00 fa fa fa fd fd fd fd fa fa
+  0x200ff4dc5120: 00 00 00 00 fa fa fd fd fd fa fa fa 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==44491==ABORTING

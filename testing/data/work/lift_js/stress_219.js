@@ -34,34 +34,53 @@ function __clone(value) {
     }
     return value;
 }
-var v23 = null;
-var v1 = [];
-__L2: while (true) {
-    var v11 = (6 == 2);
-    console.log(v11);
-    var v28 = null;
-    var v4 = (v1 < v28);
-    if (!v4) {
-        break;
-    }
-    var v14 = (--v1);
-    var v6 = 0;
-    var v27 = 2;
-    var v20 = (v27++);
-    while ((v23 = (v20 >> 4))) {
-        if (v11) {
-            continue __L2;
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
         }
-        else {
-            do {
-                var v22 = 5;
-                v22 -= v1;
-            } while (v20);
-        }
-        var v19 = (v6++);
+    } else {
+        console.log(...values);
     }
 }
-if (v20) {
+var v42 = null;
+var v24 = [];
+var v20 = Number.EPSILON;
+__write(Infinity);
+var v50 = null;
+console.log(0, v42, 9223372036854775807, 1.5, 2, v24, Infinity, "text\n\"q\" $x #{y}", "caf\xe9 \u2603", v20, v42, false, v50);
+console.log(1208925819614629174706176n);
+var v17 = 2147483647;
+var v18 = (-2147483648);
+var v19 = Number.MAX_VALUE;
+try {
+    while (true) {
+        var v21 = (-Infinity);
+        var v28 = [v21, 2, 3];
+        var v29 = (typeof v28?.arguments === "function" ? v28.arguments() : null);
+        var v23 = "A".repeat(65536);
+        var v32 = v23;
+        var v43 = (typeof v42?.getMessage === "function" ? v42.getMessage() : null);
+        if (v43) {
+            v32 = (v29 < Infinity);
+        }
+        if (!v32) {
+            break;
+        }
+        console.log(v18);
+    }
+    v43 = (typeof v42?.getMessage === "function" ? v42.getMessage() : null);
+    console.log(v43);
+    throw v42;
+    throw (-0);
 }
-console.log(v1, v6);
-var v21 = null;
+catch (__e37) {
+    var v52 = __e37;
+}
+v21 = (-Infinity);
+var v22 = "";
+v23 = "A".repeat(65536);

@@ -5,6 +5,13 @@ def __js_true(value)
     else true
     end
 end
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
+    end
+end
 def __num(value)
     case value
     when Integer, Float then value
@@ -23,21 +30,10 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __js_op(op, left, right)
-    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
-    return "#{left}#{right}" if op == :+ && !plain
-    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
-    left = __num(left)
-    right = __num(right)
-    left = left.to_f if op == :/ || op == :% || op == :**
-    __math(op, left, right)
-rescue StandardError
-    0
-end
-def __js_try(op, left, right)
+def __php_try(op, left, right)
     left.public_send(op, right)
 rescue StandardError
-    __js_op(op, left, right)
+    __php_op(op, left, right)
 end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
@@ -54,37 +50,34 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v20 = nil
-v14 = nil
-v2 = nil
-v6 = nil
-v5 = [v6, 3, 3, 6]
-v7 = nil
-v8 = nil
-v19 = 4
-v6, v19, *v8 = *4
-v17 = 0
-v21 = 2
-v21, v6 = *v17
-if __js_true(3)
-    while __js_try(:<, (v2 = 2), (v14 = 6))
-        v12 = 0
-        v12 = (v12 - 1 rescue __num(v12) - 1)
-        while (v20 = (v17 < v21 rescue __js_op(:<, v17, v21)))
-            v22 = (v17 ** v21 rescue __php_op(:**, v17, v21))
-            if __js_true(v22)
-                nxt_13 = true
-                break
-            else
-            end
-            v2 = (v2 - 1 rescue __num(v2) - 1)
-        end
-        if nxt_13
-            nxt_13 = false
+v13 = nil
+v1 = 0
+v41 = (0 > 3)
+if v41
+end
+v3 = 0
+while true
+    redo
+    v5 = (v3 < 20)
+    v15 = __php_try(:>, v5, Float::INFINITY)
+    if v15
+        v13 = 2
+        v18 = "only here"
+        v36 = (0 == 2)
+        if v36
             next
         end
-        v2 = (v2 + 1 rescue __num(v2) + 1)
+    elsif __php_true(__php_try(:/, (v13 = 2), (-5)))
+        v13 = 3
     end
+    break unless __js_true(v18)
+    v34 = (0 == 4)
+    v36 = (0 == 2)
+    v1 = (v36 || v34)
+    if __js_true(3)
+        next
+    end
+    v31 = 0
+    v31 = (v31 - 1 rescue __num(v31) - 1)
 end
-v20 = (v17 < v21 rescue __js_op(:<, v17, v21))
-puts(v20, v7, v8)
+puts(v13)

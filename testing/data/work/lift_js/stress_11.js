@@ -34,58 +34,72 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
+function __write_back(target, key, value) {
+    if (target instanceof Map) {
+        target.set(key, value);
+    } else if (Array.isArray(target) || typeof target === "object" && target !== null
+            && typeof target[Symbol.iterator] !== "function") {
+        target[key] = value;
+    }
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
+function __push(target, value) {
+    if (Array.isArray(target)) {
+        target.push(value);
+    } else {
+        target[Object.keys(target).length] = value;
+    }
+    return value;
+}
+function __values(value) {
+    if (value === null || value === undefined) {
+        return [];
+    }
+    if (value instanceof Map) {
+        return value.values();
+    }
+    if (typeof value[Symbol.iterator] === "function") {
+        return value;
+    }
+    return typeof value === "object" ? Object.values(value) : [value];
+}
+function* __entries(value) {
+    if (value === null || value === undefined) {
+        return;
+    }
+    if (value instanceof Map) {
+        yield* value.entries();
+    } else if (typeof value[Symbol.iterator] === "function") {
+        var index = 0;
+        for (var item of value) {
+            yield [index++, item];
         }
     } else {
-        console.log(...values);
+        yield* Object.entries(value);
     }
 }
-function fact_13(v15 = 5) {
-    var v17 = null;
-    var v22 = (v15 - 1);
-    var v23 = fact_13(v22);
-    v17 = (v15 * v23);
-    return v17;
-}
-var v4 = [fact_13, 2147483647, 3];
-var v5 = null;
-while (true) {
-    var v15 = null;
-    var v22 = (v15 - 1);
-    v5 = (typeof v22?.shift === "function" ? v22.shift() : null);
-    var v6 = v5;
-    if (v6) {
-        var v8 = (v5 < 3);
-    }
-    if (!v8) {
-        break;
-    }
-    var v34 = (v36) => {
-        var v33 = 0;
-        v33 += v36;
-        if (0) {
-            var v41 = v5(v36);
+var v4 = [3, 1, 2];
+var v43 = null;
+var v45 = (v43 == 2);
+var v34 = [1, v45];
+var v8 = 2;
+var v9 = ({[v34]: null, [v43]: v8});
+var v12 = ((v4 ??= [])[0] = 9);
+var v14 = __push((v4 ??= []), 4);
+var v17 = ((v9 ??= [])[(-0)] += 5);
+if (v45) {
+    for (var __entry42 of __entries(v8)) {
+        v43 = __entry42[1];
+        try {
+        v43 = ((-0) + "b");
+        } finally {
+            __write_back(v8, __entry42[0], v43);
         }
-        return v33;
-    };
-    var v44 = v34(2);
-    var v16 = (v15 <= v44);
-    if (v16) {
-        var v17 = 1;
     }
-    console.log(v5);
-    var v27 = fact_13(6);
-    var v31 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-    var v29 = __assert(v31, 720);
-    __write(v31);
 }
+var v21 = (((v4 ??= [])[v8] ??= {})[true] = 7);
+var v24 = [...__values(v4), (-2147483648)];
+var v27 = 1;
+var v26 = (delete v27?.["b"]);
+var v28 = (v24?.[v27]);
+console.log(v28);
+var v30 = (v4 = undefined);

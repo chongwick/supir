@@ -34,61 +34,26 @@ function __clone(value) {
     }
     return value;
 }
-function __parent(value) {
-    if (value === null) {
-        return value;
-    }
-    try {
-        Reflect.construct(Object, [], value);
-        if (value.prototype === null || typeof value.prototype === "object") {
-            return value;
-        }
-    } catch (error) {
-        return class {};
-    }
-    return class {};
+function __callable(value) {
+    return typeof value === "function" ? value : function () { return null; };
 }
-var Base_1 = class Base_1 {
-    static hello() {
-        return "hi";
+var v2 = null;
+var v1 = null;
+var v3 = () => {
+    var v20 = null;
+    var v4 = v1;
+    while (((v20 = 0) < 5)) {
+        var v28 = (v20++);
     }
+    var v19 = [1, 2, "", 3];
+    v4 = (v19 + 5);
+    v2 = v4;
+    return v4;
 };
-var v32 = "b";
-switch (v32) {
-    case "b":
-        console.log("a");
-    case "b":
-        var v20 = (new Counter_7(Infinity));
-        var v26 = (v20?.["n"]);
-        console.log(v26);
-        var v41 = null;
-        break;
-    default:
-        console.log("none");
+v1 = 1;
+v2 = Infinity;
+var v25 = (0 == 2);
+if (v25) {
 }
-var Counter_7 = class Counter_7 extends __parent(Base_1) {
-    n = null;
-    static STEP = 8;
-    static log = null;
-    bump() {
-        var v14 = this;
-        var v16 = (v14.n += Infinity);
-        var v20 = (new Counter_7(Infinity));
-        var v26 = (v20?.["n"]);
-        console.log(v26);
-        var v41 = null;
-        return v41;
-    }
-};
-v20 = (new Counter_7(Infinity));
-var v21 = (typeof v20?.bump === "function" ? v20.bump() : null);
-console.log(v21);
-var v23 = (Counter_7?.STEP);
-console.log(v23);
-v26 = (v20?.["n"]);
-console.log(v26);
-var v10 = null;
-console.log(v10);
-var v30 = __instanceof(v20, v41);
-console.log(v30);
-var v31 = null;
+var v9 = __callable(1)();
+console.log(v9, v1, v2);

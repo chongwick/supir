@@ -34,51 +34,57 @@ function __clone(value) {
     }
     return value;
 }
-function __parent(value) {
-    if (value === null) {
-        return value;
+var v35 = null;
+var v5 = [true, (-0), 3, 4];
+var v6 = null;
+var v48 = "A".repeat(65536);
+var v8 = null;
+var v13 = 0;
+var v12 = 0;
+v12 += v13;
+var v18 = v12;
+var v9 = ([v6, v18, ...v8] = v5);
+var v10 = ([v48, v6] = v5);
+console.log(v6, v48, v8);
+var v21 = 0;
+var v30 = 0;
+while (true) {
+    var v55 = (v56) => {
+        var v51 = 0;
+        v51 += v56;
+    };
+    if (!v55) {
+        break;
     }
-    try {
-        Reflect.construct(Object, [], value);
-        if (value.prototype === null || typeof value.prototype === "object") {
-            return value;
+    var v56 = null;
+    var v58 = (v56 !== 2);
+    if (v58) {
+        continue;
+        while (((v35 = 0) < 4)) {
+            v48 = (--v35);
         }
-    } catch (error) {
-        return class {};
     }
-    return class {};
+    var v34 = (v30++);
+    v35 = 0;
+    var v49 = (v30++);
 }
-var Base_1 = class Base_1 {
-};
-var class__7 = class class__7 extends __parent(Base_1) {
-    n = (-0);
-    static STEP = 8;
-    static log = null;
-    static *Object(v10 = 2) {
-        var v7 = null;
-        var v21 = null;
-        var v20 = null;
-        var v26 = v20[v20];
-        var v12 = (v26.n = v10);
-        var v33 = [];
-        for (; (v7 = (v33 ^ (v21 = (typeof v20?.["empty?"] === "function" ? v20["empty?"]() : null)))); v33 += 2) {
-            console.log(v33);
-        }
-    }
-    static hello() {
-        return 8;
-    }
-};
-var v20 = (new class__7(NaN));
-var v21 = (typeof v20?.["empty?"] === "function" ? v20["empty?"]() : null);
-console.log(v21);
-var v23 = (NaN?.STEP);
-console.log(v23);
-var v26 = v20[v20];
-console.log(v26);
-var v28 = (typeof Base_1?.hello === "function" ? Base_1.hello() : null);
-console.log(v28);
-var v14 = this;
-var v16 = (v14.n += "hi");
-var v30 = __instanceof(v16, Base_1);
-console.log(v30);
+console.log(v30, v35);
+var v22 = 0;
+while ((v22 < 10)) {
+    v55 = (v56) => {
+        var v51 = 0;
+        v51 += v56;
+    };
+    var v54 = [1, 2, 3, 4];
+    var v63 = (typeof v54?.prototype === "function" ? v54.prototype(2) : null);
+    v21 += v63;
+    var v27 = v21;
+    var v28 = (v22++);
+}
+var v45 = (v30 > 2);
+if (v45) {
+}
+var v40 = (v35 == 3);
+if (v40) {
+}
+console.log(v48, v27);

@@ -1,0 +1,2700 @@
+{
+ "meta": {
+  "run": "20261224-202113-s1",
+  "seed": 1,
+  "timeout": 5.0,
+  "modes": [
+   "default"
+  ],
+  "arms": [
+   "seed"
+  ],
+  "jobs": 8,
+  "corpus": {
+   "php": 9208,
+   "js": 25884,
+   "ruby": 10806,
+   "python": 707
+  },
+  "weights": {
+   "ruby/spec": 0.2,
+   "js/webkit": 0.4
+  },
+  "lost": [],
+  "seconds": 126.3
+ },
+ "arms": [
+  {
+   "arm": "seed",
+   "target": "php",
+   "mode": "default",
+   "candidates": 2900,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 2900,
+   "syntax_valid": 2900,
+   "syntax_valid_percent": 100.0,
+   "runs": 2900,
+   "status": {
+    "ok": 2149,
+    "error": 735,
+    "timeout": 14,
+    "crash": 2,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 74.1,
+    "error": 25.3,
+    "timeout": 0.5,
+    "crash": 0.1,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 1.6,
+   "error_classes": 150,
+   "median_bytes": 4916.0
+  },
+  {
+   "arm": "seed",
+   "target": "js",
+   "mode": "default",
+   "candidates": 2900,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 2900,
+   "syntax_valid": 2900,
+   "syntax_valid_percent": 100.0,
+   "runs": 2900,
+   "status": {
+    "ok": 2598,
+    "error": 285,
+    "timeout": 17,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 89.6,
+    "error": 9.8,
+    "timeout": 0.6,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 1.1,
+   "error_classes": 67,
+   "median_bytes": 1731.0
+  },
+  {
+   "arm": "seed",
+   "target": "ruby",
+   "mode": "default",
+   "candidates": 2900,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 2900,
+   "syntax_valid": 2900,
+   "syntax_valid_percent": 100.0,
+   "runs": 2900,
+   "status": {
+    "ok": 2499,
+    "error": 362,
+    "timeout": 32,
+    "crash": 7,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 86.2,
+    "error": 12.5,
+    "timeout": 1.1,
+    "crash": 0.2,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 1.3,
+   "error_classes": 105,
+   "median_bytes": 2004.5
+  },
+  {
+   "arm": "seed",
+   "target": "python",
+   "mode": "default",
+   "candidates": 2900,
+   "mutate_failures": 0,
+   "load_failures": 0,
+   "prepare_failures": 0,
+   "lift_failures": 0,
+   "other_failures": 0,
+   "lifted": 2900,
+   "syntax_valid": 2871,
+   "syntax_valid_percent": 99.0,
+   "runs": 2871,
+   "status": {
+    "ok": 1765,
+    "error": 1098,
+    "timeout": 8,
+    "crash": 0,
+    "sanitizer": 0
+   },
+   "status_percent": {
+    "ok": 61.5,
+    "error": 38.2,
+    "timeout": 0.3,
+    "crash": 0.0,
+    "sanitizer": 0.0
+   },
+   "ok_margin": 1.8,
+   "error_classes": 73,
+   "median_bytes": 428.0
+  }
+ ],
+ "origin_mix": [],
+ "program_language": [],
+ "ablation": [],
+ "errors": {
+  "php": {
+   "distinct": 152,
+   "total": 751,
+   "rows": [
+    {
+     "class": "Error: Call to undefined function",
+     "count": 111,
+     "arms": {
+      "seed": 111
+     },
+     "details": [
+      [
+       "A",
+       26
+      ],
+      [
+       "C",
+       11
+      ],
+      [
+       "Foo",
+       6
+      ]
+     ],
+     "example": "seed-1717"
+    },
+    {
+     "class": "TypeError: Argument type mismatch",
+     "count": 96,
+     "arms": {
+      "seed": 96
+     },
+     "details": [
+      [
+       "array_values(): Argument #1 ($array) must be of type array, int given",
+       10
+      ],
+      [
+       "array_values(): Argument #1 ($array) must be of type array, Generator given",
+       10
+      ],
+      [
+       "count(): Argument #1 ($value) must be of type Countable|array, string given",
+       8
+      ]
+     ],
+     "example": "seed-1918"
+    },
+    {
+     "class": "TypeError: Unsupported operand types",
+     "count": 49,
+     "arms": {
+      "seed": 49
+     },
+     "details": [
+      [
+       "array - array",
+       21
+      ],
+      [
+       "array * int",
+       5
+      ],
+      [
+       "array & array",
+       4
+      ]
+     ],
+     "example": "seed-1223"
+    },
+    {
+     "class": "Error: Call to undefined method",
+     "count": 44,
+     "arms": {
+      "seed": 44
+     },
+     "details": [
+      [
+       "ReflectionClass::newLazyGhost",
+       10
+      ],
+      [
+       "C::method",
+       9
+      ],
+      [
+       "ReflectionClass::newLazyProxy",
+       4
+      ]
+     ],
+     "example": "seed-2781"
+    },
+    {
+     "class": "Error: Value of type null is not callable",
+     "count": 41,
+     "arms": {
+      "seed": 41
+     },
+     "details": [
+      [
+       "Value of type null is not callable",
+       41
+      ]
+     ],
+     "example": "seed-1898"
+    },
+    {
+     "class": "Error: Cannot use object as array",
+     "count": 32,
+     "arms": {
+      "seed": 32
+     },
+     "details": [
+      [
+       "stdClass",
+       17
+      ],
+      [
+       "C",
+       4
+      ],
+      [
+       "Closure",
+       4
+      ]
+     ],
+     "example": "seed-1670"
+    },
+    {
+     "class": "__Thrown: stdClass",
+     "count": 26,
+     "arms": {
+      "seed": 26
+     },
+     "details": [
+      [
+       "stdClass",
+       26
+      ]
+     ],
+     "example": "seed-19"
+    },
+    {
+     "class": "DivisionByZeroError: Modulo by zero",
+     "count": 20,
+     "arms": {
+      "seed": 20
+     },
+     "details": [
+      [
+       "Modulo by zero",
+       20
+      ]
+     ],
+     "example": "seed-291"
+    },
+    {
+     "class": "Error: Attempt to assign property on null",
+     "count": 20,
+     "arms": {
+      "seed": 20
+     },
+     "details": [
+      [
+       "\"x\"",
+       6
+      ],
+      [
+       "\"_private_u24\"",
+       2
+      ],
+      [
+       "\"foo\"",
+       2
+      ]
+     ],
+     "example": "seed-1341"
+    },
+    {
+     "class": "Error: Call to a member function on string",
+     "count": 18,
+     "arms": {
+      "seed": 18
+     },
+     "details": [
+      [
+       "method",
+       7
+      ],
+      [
+       "_S",
+       4
+      ],
+      [
+       "m",
+       3
+      ]
+     ],
+     "example": "seed-709"
+    },
+    {
+     "class": "Error: Attempt to assign property on string",
+     "count": 16,
+     "arms": {
+      "seed": 16
+     },
+     "details": [
+      [
+       "\"lastIndex\"",
+       3
+      ],
+      [
+       "\"x\"",
+       3
+      ],
+      [
+       "\"default_internal\"",
+       2
+      ]
+     ],
+     "example": "seed-1403"
+    },
+    {
+     "class": "DivisionByZeroError: Division by zero",
+     "count": 15,
+     "arms": {
+      "seed": 15
+     },
+     "details": [
+      [
+       "Division by zero",
+       15
+      ]
+     ],
+     "example": "seed-766"
+    },
+    {
+     "class": "timeout",
+     "count": 14,
+     "arms": {
+      "seed": 14
+     },
+     "details": [],
+     "example": "seed-334"
+    },
+    {
+     "class": "Fatal error: Allowed memory size exhausted",
+     "count": 13,
+     "arms": {
+      "seed": 13
+     },
+     "details": [],
+     "example": "seed-451"
+    },
+    {
+     "class": "Error: Undefined constant",
+     "count": 11,
+     "arms": {
+      "seed": 11
+     },
+     "details": [
+      [
+       "BAR",
+       2
+      ],
+      [
+       "stdClass::N",
+       1
+      ],
+      [
+       "test\\TEST",
+       1
+      ]
+     ],
+     "example": "seed-2676"
+    }
+   ]
+  },
+  "js": {
+   "distinct": 68,
+   "total": 302,
+   "rows": [
+    {
+     "class": "TypeError: Class constructor invoked without new",
+     "count": 100,
+     "arms": {
+      "seed": 100
+     },
+     "details": [
+      [
+       "A",
+       26
+      ],
+      [
+       "C",
+       11
+      ],
+      [
+       "Foo",
+       5
+      ]
+     ],
+     "example": "seed-2135"
+    },
+    {
+     "class": "uncaught non-Error value",
+     "count": 32,
+     "arms": {
+      "seed": 32
+     },
+     "details": [
+      [
+       "[Function: Object]",
+       19
+      ],
+      [
+       "{}",
+       3
+      ],
+      [
+       "msg",
+       3
+      ]
+     ],
+     "example": "seed-2849"
+    },
+    {
+     "class": "TypeError: Cannot convert undefined or null to object",
+     "count": 23,
+     "arms": {
+      "seed": 23
+     },
+     "details": [
+      [
+       "Cannot convert undefined or null to object",
+       23
+      ]
+     ],
+     "example": "seed-2829"
+    },
+    {
+     "class": "ReferenceError: x is not defined",
+     "count": 20,
+     "arms": {
+      "seed": 20
+     },
+     "details": [
+      [
+       "Sandbox",
+       4
+      ],
+      [
+       "Realm",
+       3
+      ],
+      [
+       "x",
+       3
+      ]
+     ],
+     "example": "seed-1761"
+    },
+    {
+     "class": "timeout",
+     "count": 17,
+     "arms": {
+      "seed": 17
+     },
+     "details": [],
+     "example": "seed-929"
+    },
+    {
+     "class": "TypeError: Cannot read properties of null",
+     "count": 10,
+     "arms": {
+      "seed": 10
+     },
+     "details": [
+      [
+       "'deref'",
+       2
+      ],
+      [
+       "'superGenerator'",
+       1
+      ],
+      [
+       "'toString'",
+       1
+      ]
+     ],
+     "example": "seed-414"
+    },
+    {
+     "class": "TypeError: Cannot set properties of null",
+     "count": 7,
+     "arms": {
+      "seed": 7
+     },
+     "details": [
+      [
+       "'x'",
+       5
+      ],
+      [
+       "'0'",
+       1
+      ],
+      [
+       "'2'",
+       1
+      ]
+     ],
+     "example": "seed-1995"
+    },
+    {
+     "class": "Error",
+     "count": 6,
+     "arms": {
+      "seed": 6
+     },
+     "details": [],
+     "example": "seed-1773"
+    },
+    {
+     "class": "SyntaxError: Unexpected token X, X... is not valid JSON",
+     "count": 5,
+     "arms": {
+      "seed": 5
+     },
+     "details": [
+      [
+       "Unexpected token 'a', \"a:2:{i:0;O\"... is not valid JSON",
+       3
+      ],
+      [
+       "Unexpected token '\u0004', \"\u0004\b:\u0002,\u0001bigb\"... is not valid JSON",
+       1
+      ],
+      [
+       "Unexpected token '\u0004', \"\u0004\bo:\u000eExcep\"... is not valid JSON",
+       1
+      ]
+     ],
+     "example": "seed-1138"
+    },
+    {
+     "class": "TypeError: Set.prototype.isSubsetOf argument must be an object",
+     "count": 5,
+     "arms": {
+      "seed": 5
+     },
+     "details": [
+      [
+       "Set.prototype.isSubsetOf argument must be an object",
+       5
+      ]
+     ],
+     "example": "seed-2597"
+    },
+    {
+     "class": "TypeError: x is not a function",
+     "count": 5,
+     "arms": {
+      "seed": 5
+     },
+     "details": [
+      [
+       "vN",
+       2
+      ],
+      [
+       "Promise resolver foo",
+       1
+      ],
+      [
+       "vN.setFromBase64",
+       1
+      ]
+     ],
+     "example": "seed-485"
+    },
+    {
+     "class": "Error: Unhandled match case",
+     "count": 4,
+     "arms": {
+      "seed": 4
+     },
+     "details": [
+      [
+       "Unhandled match case",
+       4
+      ]
+     ],
+     "example": "seed-676"
+    },
+    {
+     "class": "TypeError: Cannot read properties of undefined",
+     "count": 4,
+     "arms": {
+      "seed": 4
+     },
+     "details": [
+      [
+       "'buffer'",
+       1
+      ],
+      [
+       "'1'",
+       1
+      ],
+      [
+       "'a'",
+       1
+      ]
+     ],
+     "example": "seed-342"
+    },
+    {
+     "class": "DOMException: function Object() X could not be cloned.",
+     "count": 3,
+     "arms": {
+      "seed": 3
+     },
+     "details": [
+      [
+       "function Object() { [native code] } could not be cloned.",
+       3
+      ]
+     ],
+     "example": "seed-822"
+    },
+    {
+     "class": "TypeError: x is not iterable",
+     "count": 3,
+     "arms": {
+      "seed": 3
+     },
+     "details": [
+      [
+       "object",
+       2
+      ],
+      [
+       "undefined",
+       1
+      ]
+     ],
+     "example": "seed-360"
+    }
+   ]
+  },
+  "ruby": {
+   "distinct": 109,
+   "total": 401,
+   "rows": [
+    {
+     "class": "NoMethodError: undefined method",
+     "count": 176,
+     "arms": {
+      "seed": 176
+     },
+     "details": [
+      [
+       "__python_op for main",
+       66
+      ],
+      [
+       "__python_true for main",
+       56
+      ],
+      [
+       "__python_try for main",
+       18
+      ]
+     ],
+     "example": "seed-1898"
+    },
+    {
+     "class": "timeout",
+     "count": 32,
+     "arms": {
+      "seed": 32
+     },
+     "details": [],
+     "example": "seed-2482"
+    },
+    {
+     "class": "SeqThrown: thrown value",
+     "count": 23,
+     "arms": {
+      "seed": 23
+     },
+     "details": [
+      [
+       "thrown value",
+       23
+      ]
+     ],
+     "example": "seed-133"
+    },
+    {
+     "class": "StandardError: StandardError",
+     "count": 12,
+     "arms": {
+      "seed": 12
+     },
+     "details": [
+      [
+       "StandardError",
+       12
+      ]
+     ],
+     "example": "seed-1941"
+    },
+    {
+     "class": "ArgumentError: wrong number of arguments",
+     "count": 10,
+     "arms": {
+      "seed": 10
+     },
+     "details": [
+      [
+       "(given 0, expected 1)",
+       2
+      ],
+      [
+       "(given 1, expected 0)",
+       2
+      ],
+      [
+       "(given 2, expected 1; required keyword: c)",
+       2
+      ]
+     ],
+     "example": "seed-1135"
+    },
+    {
+     "class": "NameError: uninitialized constant",
+     "count": 7,
+     "arms": {
+      "seed": 7
+     },
+     "details": [
+      [
+       "Ractor::Port",
+       4
+      ],
+      [
+       "EMPTY",
+       1
+      ],
+      [
+       "Const",
+       1
+      ]
+     ],
+     "example": "seed-930"
+    },
+    {
+     "class": "StandardError: bad value:",
+     "count": 7,
+     "arms": {
+      "seed": 7
+     },
+     "details": [
+      [
+       "bad value:",
+       7
+      ]
+     ],
+     "example": "seed-2061"
+    },
+    {
+     "class": "NoMethodError: private method called",
+     "count": 5,
+     "arms": {
+      "seed": 5
+     },
+     "details": [
+      [
+       "m for an instance of C",
+       1
+      ],
+      [
+       "sb for main",
+       1
+      ],
+      [
+       "s for main",
+       1
+      ]
+     ],
+     "example": "seed-74"
+    },
+    {
+     "class": "SystemStackError: stack level too deep",
+     "count": 5,
+     "arms": {
+      "seed": 5
+     },
+     "details": [
+      [
+       "stack level too deep",
+       5
+      ]
+     ],
+     "example": "seed-451"
+    },
+    {
+     "class": "TypeError: no implicit conversion",
+     "count": 5,
+     "arms": {
+      "seed": 5
+     },
+     "details": [
+      [
+       "Array into Integer",
+       1
+      ],
+      [
+       "nil into String",
+       1
+      ],
+      [
+       "nil to integer",
+       1
+      ]
+     ],
+     "example": "seed-902"
+    },
+    {
+     "class": "StandardError: Unhandled match case",
+     "count": 4,
+     "arms": {
+      "seed": 4
+     },
+     "details": [
+      [
+       "Unhandled match case",
+       4
+      ]
+     ],
+     "example": "seed-556"
+    },
+    {
+     "class": "TypeError: can't dump anonymous class X",
+     "count": 4,
+     "arms": {
+      "seed": 4
+     },
+     "details": [
+      [
+       "can't dump anonymous class #<Class:ADDR>",
+       4
+      ]
+     ],
+     "example": "seed-1142"
+    },
+    {
+     "class": "FiberError: attempt to yield on a not resumed fiber",
+     "count": 3,
+     "arms": {
+      "seed": 3
+     },
+     "details": [
+      [
+       "attempt to yield on a not resumed fiber",
+       3
+      ]
+     ],
+     "example": "seed-2585"
+    },
+    {
+     "class": "SIGABRT: no message",
+     "count": 3,
+     "arms": {
+      "seed": 3
+     },
+     "details": [],
+     "example": "seed-1950"
+    },
+    {
+     "class": "SIGSEGV: no message",
+     "count": 3,
+     "arms": {
+      "seed": 3
+     },
+     "details": [],
+     "example": "seed-2010"
+    }
+   ]
+  },
+  "python": {
+   "distinct": 74,
+   "total": 1106,
+   "rows": [
+    {
+     "class": "NameError: name is not defined",
+     "count": 256,
+     "arms": {
+      "seed": 256
+     },
+     "details": [
+      [
+       "self",
+       43
+      ],
+      [
+       "sys",
+       27
+      ],
+      [
+       "array",
+       27
+      ]
+     ],
+     "example": "seed-931"
+    },
+    {
+     "class": "TypeError: wrong number of arguments",
+     "count": 108,
+     "arms": {
+      "seed": 108
+     },
+     "details": [
+      [
+       "C.method",
+       18
+      ],
+      [
+       "__cl_4",
+       7
+      ],
+      [
+       "__cl_3",
+       5
+      ]
+     ],
+     "example": "seed-4"
+    },
+    {
+     "class": "TypeError: unsupported operand types",
+     "count": 84,
+     "arms": {
+      "seed": 84
+     },
+     "details": [
+      [
+       "-: 'dict' and 'list'",
+       20
+      ],
+      [
+       "+: 'dict' and 'str'",
+       6
+      ],
+      [
+       "+: 'NoneType' and 'int'",
+       4
+      ]
+     ],
+     "example": "seed-656"
+    },
+    {
+     "class": "TypeError: object is not callable",
+     "count": 74,
+     "arms": {
+      "seed": 74
+     },
+     "details": [
+      [
+       "dict",
+       26
+      ],
+      [
+       "str",
+       15
+      ],
+      [
+       "NoneType",
+       12
+      ]
+     ],
+     "example": "seed-298"
+    },
+    {
+     "class": "TypeError: exceptions must derive from BaseException",
+     "count": 66,
+     "arms": {
+      "seed": 66
+     },
+     "details": [
+      [
+       "exceptions must derive from BaseException",
+       66
+      ]
+     ],
+     "example": "seed-1272"
+    },
+    {
+     "class": "AttributeError: dict object has no attribute",
+     "count": 47,
+     "arms": {
+      "seed": 47
+     },
+     "details": [
+      [
+       "x",
+       11
+      ],
+      [
+       "a",
+       9
+      ],
+      [
+       "f",
+       4
+      ]
+     ],
+     "example": "seed-2120"
+    },
+    {
+     "class": "KeyError: missing key",
+     "count": 40,
+     "arms": {
+      "seed": 40
+     },
+     "details": [
+      [
+       "x",
+       4
+      ],
+      [
+       "cover",
+       3
+      ],
+      [
+       "a",
+       3
+      ]
+     ],
+     "example": "seed-1612"
+    },
+    {
+     "class": "NameError: name X is not defined. Did you mean: X?",
+     "count": 40,
+     "arms": {
+      "seed": 40
+     },
+     "details": [
+      [
+       "name 'io' is not defined. Did you mean: 'id'?",
+       19
+      ],
+      [
+       "name 'aes' is not defined. Did you mean: 'abs'?",
+       5
+      ],
+      [
+       "name 'var4' is not defined. Did you mean: 'vars'?",
+       4
+      ]
+     ],
+     "example": "seed-1995"
+    },
+    {
+     "class": "TypeError: can only concatenate",
+     "count": 36,
+     "arms": {
+      "seed": 36
+     },
+     "details": [
+      [
+       "str (not \"int\") to str",
+       21
+      ],
+      [
+       "str (not \"dict\") to str",
+       3
+      ],
+      [
+       "list (not \"str\") to list",
+       3
+      ]
+     ],
+     "example": "seed-2396"
+    },
+    {
+     "class": "AttributeError: type object X has no attribute X",
+     "count": 28,
+     "arms": {
+      "seed": 28
+     },
+     "details": [
+      [
+       "type object 'C' has no attribute 'prototype'",
+       13
+      ],
+      [
+       "type object 'A' has no attribute 'prototype'",
+       2
+      ],
+      [
+       "type object 'C' has no attribute 'undef_method'",
+       2
+      ]
+     ],
+     "example": "seed-1012"
+    },
+    {
+     "class": "TypeError: X object does not support item assignment",
+     "count": 28,
+     "arms": {
+      "seed": 28
+     },
+     "details": [
+      [
+       "'NoneType' object does not support item assignment",
+       8
+      ],
+      [
+       "'object' object does not support item assignment",
+       7
+      ],
+      [
+       "'type' object does not support item assignment",
+       4
+      ]
+     ],
+     "example": "seed-1670"
+    },
+    {
+     "class": "AttributeError: NoneType object has no attribute",
+     "count": 24,
+     "arms": {
+      "seed": 24
+     },
+     "details": [
+      [
+       "append",
+       3
+      ],
+      [
+       "name",
+       3
+      ],
+      [
+       "stress",
+       3
+      ]
+     ],
+     "example": "seed-1341"
+    },
+    {
+     "class": "TypeError: object is not subscriptable",
+     "count": 24,
+     "arms": {
+      "seed": 24
+     },
+     "details": [
+      [
+       "NoneType",
+       12
+      ],
+      [
+       "TypeError",
+       3
+      ],
+      [
+       "function",
+       3
+      ]
+     ],
+     "example": "seed-288"
+    },
+    {
+     "class": "ValueError: not enough values to unpack (expected N, got N)",
+     "count": 22,
+     "arms": {
+      "seed": 22
+     },
+     "details": [
+      [
+       "not enough values to unpack (expected 1, got 0)",
+       12
+      ],
+      [
+       "not enough values to unpack (expected 2, got 0)",
+       8
+      ],
+      [
+       "not enough values to unpack (expected 3, got 2)",
+       1
+      ]
+     ],
+     "example": "seed-1597"
+    },
+    {
+     "class": "TypeError: indices must be integers",
+     "count": 21,
+     "arms": {
+      "seed": 21
+     },
+     "details": [
+      [
+       "string",
+       12
+      ],
+      [
+       "list",
+       9
+      ]
+     ],
+     "example": "seed-1844"
+    }
+   ]
+  }
+ },
+ "builtins": [],
+ "dialect": [
+  {
+   "target": "php",
+   "degraded": {
+    "total": 0,
+    "top": []
+   },
+   "pool": {
+    "total": 0,
+    "top": []
+   },
+   "null": {
+    "total": 0,
+    "top": []
+   },
+   "removed": {
+    "total": 0,
+    "top": []
+   }
+  },
+  {
+   "target": "js",
+   "degraded": {
+    "total": 0,
+    "top": []
+   },
+   "pool": {
+    "total": 0,
+    "top": []
+   },
+   "null": {
+    "total": 0,
+    "top": []
+   },
+   "removed": {
+    "total": 0,
+    "top": []
+   }
+  },
+  {
+   "target": "ruby",
+   "degraded": {
+    "total": 0,
+    "top": []
+   },
+   "pool": {
+    "total": 0,
+    "top": []
+   },
+   "null": {
+    "total": 0,
+    "top": []
+   },
+   "removed": {
+    "total": 0,
+    "top": []
+   }
+  },
+  {
+   "target": "python",
+   "degraded": {
+    "total": 0,
+    "top": []
+   },
+   "pool": {
+    "total": 0,
+    "top": []
+   },
+   "null": {
+    "total": 0,
+    "top": []
+   },
+   "removed": {
+    "total": 0,
+    "top": []
+   }
+  }
+ ],
+ "depth": [
+  {
+   "arm": "seed",
+   "target": "php",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "seed",
+   "target": "js",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "seed",
+   "target": "ruby",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  },
+  {
+   "arm": "seed",
+   "target": "python",
+   "error_runs": 0,
+   "measured": 0,
+   "mean_percent": null,
+   "median_percent": null,
+   "nothing_percent": null,
+   "last_statement_percent": null
+  }
+ ],
+ "syntax_failures": [
+  {
+   "id": "seed-397",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-f111c0a3d2e3-0.json"
+  },
+  {
+   "id": "seed-473",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-6fe7d642d10c-0.json"
+  },
+  {
+   "id": "seed-477",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-41ed397ef63f-0.json"
+  },
+  {
+   "id": "seed-653",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-804b72e91d4d-0.json"
+  },
+  {
+   "id": "seed-701",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-aa083f7d86f4-0.json"
+  },
+  {
+   "id": "seed-717",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-9a5ebc6e58ff-0.json"
+  },
+  {
+   "id": "seed-801",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-10764cdb58a8-0.json"
+  },
+  {
+   "id": "seed-813",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-12134ada505f-0.json"
+  },
+  {
+   "id": "seed-973",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-70e03a676aba-0.json"
+  },
+  {
+   "id": "seed-989",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-38d703b7050d-0.json"
+  },
+  {
+   "id": "seed-1069",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-30982873add8-0.json"
+  },
+  {
+   "id": "seed-1501",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-bc9bee9e181d-0.json"
+  },
+  {
+   "id": "seed-1509",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-aa0accfd2ad4-0.json"
+  },
+  {
+   "id": "seed-1541",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-459a4cafcc47-0.json"
+  },
+  {
+   "id": "seed-1769",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-6aea07f3d08f-0.json"
+  },
+  {
+   "id": "seed-1871",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: X outside async function",
+   "error_detail": "'await' outside async function",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-d96560ae3dea-0.json"
+  },
+  {
+   "id": "seed-1947",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: no binding for nonlocal X found",
+   "error_detail": "no binding for nonlocal 'method' found",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-cc7992b99d8a-0.json"
+  },
+  {
+   "id": "seed-2081",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-c1407e095e86-0.json"
+  },
+  {
+   "id": "seed-2097",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-5a2c42faaf40-0.json"
+  },
+  {
+   "id": "seed-2121",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-ec99a44aa91a-0.json"
+  },
+  {
+   "id": "seed-2189",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-770067af8a39-0.json"
+  },
+  {
+   "id": "seed-2193",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-1d9d70fffe8a-0.json"
+  },
+  {
+   "id": "seed-2387",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: no binding for nonlocal X found",
+   "error_detail": "no binding for nonlocal 'method' found",
+   "file": null
+  },
+  {
+   "id": "seed-2433",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-ed6e71903451-0.json"
+  },
+  {
+   "id": "seed-2465",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-3e1b1ecaf69d-0.json"
+  },
+  {
+   "id": "seed-2473",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-ca579e0e9cad-0.json"
+  },
+  {
+   "id": "seed-2569",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-ff0f2cf32314-0.json"
+  },
+  {
+   "id": "seed-2641",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": "testing/data/pilot/bugs/syntax/python/20261224-202113-s1-3c08fbfd05bd-0.json"
+  },
+  {
+   "id": "seed-2669",
+   "arm": "seed",
+   "target": "python",
+   "error_class": "SyntaxError: starred assignment target must be in a list or tuple",
+   "error_detail": "starred assignment target must be in a list or tuple",
+   "file": null
+  }
+ ],
+ "stage_failures": [],
+ "findings": [
+  {
+   "id": "seed-586",
+   "target": "ruby",
+   "mode": "interp",
+   "seed": {
+    "id": "2b2b9c73b76e59c1",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+   },
+   "mutated": false,
+   "original": "error",
+   "backtrace": [],
+   "bare": false,
+   "crashing_parents": null,
+   "directory": "testing/data/pilot/20261224-202113-s1/crashes/ruby/ruby-bug-Segmentation-fault-at-ADDR-objspace_malloc_size-rb_gc_impl_realloc-hand-320a1590428d",
+   "kind": "crash",
+   "reproduced": "3 of 3",
+   "reproduces": true,
+   "signature": "ruby:bug:Segmentation fault at ADDR:objspace_malloc_size|rb_gc_impl_realloc|handle_malloc_failure",
+   "summary": "[BUG] Segmentation fault at 0x0079232375d2f7ad in objspace_malloc_size",
+   "survived_big_stack": true
+  },
+  {
+   "id": "seed-1024",
+   "target": "php",
+   "mode": "interp",
+   "seed": {
+    "id": "2e8b90e7aaf22d00",
+    "language": "php",
+    "source": "php/ext/reflection"
+   },
+   "mutated": false,
+   "original": "ok",
+   "backtrace": [
+    "php8.2+0x1ab278",
+    "php8.2+0x1ab234",
+    "php8.2+0x1b5fa8",
+    "php8.2+0x1b9dc4",
+    "php8.2+0x1ba494",
+    "zend_call_function",
+    "zend_call_known_function",
+    "zend_std_cast_object_tostring",
+    "zval_get_string_func",
+    "php8.2+0x328ae4",
+    "execute_ex",
+    "zend_execute",
+    "zend_execute_scripts",
+    "php_execute_script",
+    "php8.2+0x3f4c9c",
+    "php8.2+0x110ad4",
+    "libc.so.6+0x27744",
+    "__libc_start_main",
+    "_start"
+   ],
+   "bare": true,
+   "crashing_parents": null,
+   "directory": "testing/data/pilot/20261224-202113-s1/crashes/php/php-SIGSEGV-native-php8.2-0x1ab278-php8.2-0x1ab234-php8.2-0x1b5fa8-cb2f16ddcd00",
+   "kind": "crash",
+   "reproduced": "3 of 3",
+   "reproduces": true,
+   "signature": "php:SIGSEGV:native:php8.2+0x1ab278|php8.2+0x1ab234|php8.2+0x1b5fa8",
+   "summary": "killed by SIGSEGV in php8.2+0x1ab278",
+   "survived_big_stack": true
+  },
+  {
+   "id": "seed-1118",
+   "target": "ruby",
+   "mode": "interp",
+   "seed": {
+    "id": "27fafa2f4ee21e72",
+    "language": "ruby",
+    "source": "ruby/bootstraptest"
+   },
+   "mutated": false,
+   "original": "crash",
+   "backtrace": [],
+   "bare": false,
+   "crashing_parents": null,
+   "directory": "testing/data/pilot/20261224-202113-s1/crashes/ruby/ruby-bug-Segmentation-fault-at-ADDR-2f70a85694d7",
+   "kind": "crash",
+   "reproduced": "0 of 3",
+   "reproduces": false,
+   "signature": "ruby:bug:Segmentation fault at ADDR",
+   "summary": "[BUG] Segmentation fault at 0x0000000000000000",
+   "survived_big_stack": true
+  },
+  {
+   "id": "seed-1354",
+   "target": "ruby",
+   "mode": "interp",
+   "seed": {
+    "id": "a58f8d6a037770fe",
+    "language": "ruby",
+    "source": "ruby/bootstraptest"
+   },
+   "mutated": false,
+   "original": "crash",
+   "backtrace": [],
+   "bare": false,
+   "crashing_parents": null,
+   "directory": "testing/data/pilot/20261224-202113-s1/crashes/ruby/ruby-bug-Segmentation-fault-at-ADDR-2f70a85694d7",
+   "kind": "crash",
+   "reproduced": "2 of 3",
+   "reproduces": true,
+   "signature": "ruby:bug:Segmentation fault at ADDR",
+   "summary": "[BUG] Segmentation fault at 0x0000aaaadba0c000",
+   "survived_big_stack": true
+  },
+  {
+   "id": "seed-1950",
+   "target": "ruby",
+   "mode": "interp",
+   "seed": {
+    "id": "970206237357b113",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+   },
+   "mutated": false,
+   "original": "error",
+   "backtrace": [],
+   "bare": false,
+   "crashing_parents": null,
+   "directory": "testing/data/pilot/20261224-202113-s1/crashes/ruby/ruby-bug-Stack-consistency-error-sp-N-bp-N-rb_bug_without_die_internal-vm_stack_-8cee8cb79314",
+   "kind": "internal_error",
+   "reproduced": "3 of 3",
+   "reproduces": true,
+   "signature": "ruby:bug:Stack consistency error (sp: N, bp: N):rb_bug_without_die_internal|vm_stack_consistency_error|vm_cc_call",
+   "summary": "[BUG] Stack consistency error (sp: 20, bp: 18) in rb_bug_without_die_internal",
+   "survived_big_stack": null
+  },
+  {
+   "id": "seed-2010",
+   "target": "ruby",
+   "mode": "interp",
+   "seed": {
+    "id": "c1b5c8a3f0f0b4b8",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+   },
+   "mutated": false,
+   "original": "crash",
+   "backtrace": [],
+   "bare": false,
+   "crashing_parents": null,
+   "directory": "testing/data/pilot/20261224-202113-s1/crashes/ruby/ruby-bug-Segmentation-fault-at-ADDR-RB_BUILTIN_TYPE-RB_IMMEDIATE_P-rbimpl_RB_TYP-125e95680e53",
+   "kind": "crash",
+   "reproduced": "3 of 3",
+   "reproduces": true,
+   "signature": "ruby:bug:Segmentation fault at ADDR:RB_BUILTIN_TYPE|RB_IMMEDIATE_P|rbimpl_RB_TYPE_P_fastpath",
+   "summary": "[BUG] Segmentation fault at 0x005cffffaedb1f98 in RB_BUILTIN_TYPE",
+   "survived_big_stack": true
+  },
+  {
+   "id": "seed-2100",
+   "target": "php",
+   "mode": "interp",
+   "seed": {
+    "id": "36a8d28e1d2941ad",
+    "language": "php",
+    "source": "php/ext/reflection"
+   },
+   "mutated": false,
+   "original": "ok",
+   "backtrace": [
+    "php8.2+0x1ab278",
+    "php8.2+0x1ab234",
+    "php8.2+0x1b5fa8",
+    "php8.2+0x1b9dc4",
+    "php8.2+0x1ba494",
+    "zend_call_function",
+    "zend_call_known_function",
+    "zend_std_cast_object_tostring",
+    "zval_get_string_func",
+    "php8.2+0x328ae4",
+    "execute_ex",
+    "zend_execute",
+    "zend_execute_scripts",
+    "php_execute_script",
+    "php8.2+0x3f4c9c",
+    "php8.2+0x110ad4",
+    "libc.so.6+0x27744",
+    "__libc_start_main",
+    "_start"
+   ],
+   "bare": true,
+   "crashing_parents": null,
+   "directory": "testing/data/pilot/20261224-202113-s1/crashes/php/php-SIGSEGV-native-php8.2-0x1ab278-php8.2-0x1ab234-php8.2-0x1b5fa8-cb2f16ddcd00",
+   "kind": "crash",
+   "reproduced": "3 of 3",
+   "reproduces": true,
+   "signature": "php:SIGSEGV:native:php8.2+0x1ab278|php8.2+0x1ab234|php8.2+0x1b5fa8",
+   "summary": "killed by SIGSEGV in php8.2+0x1ab278",
+   "survived_big_stack": true
+  },
+  {
+   "id": "seed-2770",
+   "target": "ruby",
+   "mode": "interp",
+   "seed": {
+    "id": "d4a188fc56c15d1f",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+   },
+   "mutated": false,
+   "original": "error",
+   "backtrace": [],
+   "bare": false,
+   "crashing_parents": null,
+   "directory": "testing/data/pilot/20261224-202113-s1/crashes/ruby/ruby-bug-Segmentation-fault-at-ADDR-RBASIC_CLASS-opt_equality_specialized-opt_eq-f9a8e84dd3b5",
+   "kind": "crash",
+   "reproduced": "0 of 3",
+   "reproduces": false,
+   "signature": "ruby:bug:Segmentation fault at ADDR:RBASIC_CLASS|opt_equality_specialized|opt_equality",
+   "summary": "[BUG] Segmentation fault at 0x0000000000000318 in RBASIC_CLASS",
+   "survived_big_stack": true
+  },
+  {
+   "id": "seed-2866",
+   "target": "ruby",
+   "mode": "interp",
+   "seed": {
+    "id": "4d8c65e66d44b242",
+    "language": "ruby",
+    "source": "ruby/bootstraptest"
+   },
+   "mutated": false,
+   "original": "crash",
+   "backtrace": [],
+   "bare": false,
+   "crashing_parents": null,
+   "directory": "testing/data/pilot/20261224-202113-s1/crashes/ruby/ruby-bug-rb_gc_mark-unknown-data-type-ADDR-ADDR-non-object-7f303cd4e9d8",
+   "kind": "internal_error",
+   "reproduced": "0 of 3",
+   "reproduces": false,
+   "signature": "ruby:bug:rb_gc_mark(): unknown data type ADDR(ADDR) non object",
+   "summary": "[BUG] rb_gc_mark(): unknown data type 0x13(0x0000aaaaf9663720) non object",
+   "survived_big_stack": null
+  }
+ ],
+ "dropped": [],
+ "triage_confirmed": true,
+ "fidelity": [
+  {
+   "language": "php",
+   "source": "all",
+   "seeds": 725,
+   "original_ok": 623,
+   "lifted_ok": 612,
+   "both_ok": 595,
+   "broken": 28,
+   "repaired": 17,
+   "kept_percent": 95.5
+  },
+  {
+   "language": "php",
+   "source": "php/Zend",
+   "seeds": 296,
+   "original_ok": 228,
+   "lifted_ok": 224,
+   "both_ok": 210,
+   "broken": 18,
+   "repaired": 14,
+   "kept_percent": 92.1
+  },
+  {
+   "language": "php",
+   "source": "php/ext/standard",
+   "seeds": 156,
+   "original_ok": 151,
+   "lifted_ok": 151,
+   "both_ok": 151,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/opcache",
+   "seeds": 55,
+   "original_ok": 43,
+   "lifted_ok": 44,
+   "both_ok": 42,
+   "broken": 1,
+   "repaired": 2,
+   "kept_percent": 97.7
+  },
+  {
+   "language": "php",
+   "source": "php/ext/date",
+   "seeds": 52,
+   "original_ok": 49,
+   "lifted_ok": 49,
+   "both_ok": 49,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/spl",
+   "seeds": 44,
+   "original_ok": 42,
+   "lifted_ok": 40,
+   "both_ok": 40,
+   "broken": 2,
+   "repaired": 0,
+   "kept_percent": 95.2
+  },
+  {
+   "language": "php",
+   "source": "php/ext/reflection",
+   "seeds": 39,
+   "original_ok": 31,
+   "lifted_ok": 29,
+   "both_ok": 28,
+   "broken": 3,
+   "repaired": 1,
+   "kept_percent": 90.3
+  },
+  {
+   "language": "php",
+   "source": "php/tests",
+   "seeds": 39,
+   "original_ok": 37,
+   "lifted_ok": 33,
+   "both_ok": 33,
+   "broken": 4,
+   "repaired": 0,
+   "kept_percent": 89.2
+  },
+  {
+   "language": "php",
+   "source": "php/ext/mbstring",
+   "seeds": 22,
+   "original_ok": 21,
+   "lifted_ok": 21,
+   "both_ok": 21,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/pcre",
+   "seeds": 11,
+   "original_ok": 10,
+   "lifted_ok": 10,
+   "both_ok": 10,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/json",
+   "seeds": 6,
+   "original_ok": 6,
+   "lifted_ok": 6,
+   "both_ok": 6,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/ctype",
+   "seeds": 3,
+   "original_ok": 3,
+   "lifted_ok": 3,
+   "both_ok": 3,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "php",
+   "source": "php/ext/random",
+   "seeds": 2,
+   "original_ok": 2,
+   "lifted_ok": 2,
+   "both_ok": 2,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "js",
+   "source": "all",
+   "seeds": 725,
+   "original_ok": 108,
+   "lifted_ok": 664,
+   "both_ok": 98,
+   "broken": 10,
+   "repaired": 566,
+   "kept_percent": 90.7
+  },
+  {
+   "language": "js",
+   "source": "js/test262",
+   "seeds": 398,
+   "original_ok": 64,
+   "lifted_ok": 381,
+   "both_ok": 60,
+   "broken": 4,
+   "repaired": 321,
+   "kept_percent": 93.8
+  },
+  {
+   "language": "js",
+   "source": "js/v8",
+   "seeds": 244,
+   "original_ok": 28,
+   "lifted_ok": 228,
+   "both_ok": 26,
+   "broken": 2,
+   "repaired": 202,
+   "kept_percent": 92.9
+  },
+  {
+   "language": "js",
+   "source": "js/webkit",
+   "seeds": 83,
+   "original_ok": 16,
+   "lifted_ok": 55,
+   "both_ok": 12,
+   "broken": 4,
+   "repaired": 43,
+   "kept_percent": 75.0
+  },
+  {
+   "language": "ruby",
+   "source": "all",
+   "seeds": 725,
+   "original_ok": 266,
+   "lifted_ok": 657,
+   "both_ok": 253,
+   "broken": 13,
+   "repaired": 404,
+   "kept_percent": 95.1
+  },
+  {
+   "language": "ruby",
+   "source": "ruby/test_ruby",
+   "seeds": 293,
+   "original_ok": 2,
+   "lifted_ok": 267,
+   "both_ok": 2,
+   "broken": 0,
+   "repaired": 265,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "ruby",
+   "source": "ruby/benchmark",
+   "seeds": 153,
+   "original_ok": 152,
+   "lifted_ok": 143,
+   "both_ok": 143,
+   "broken": 9,
+   "repaired": 0,
+   "kept_percent": 94.1
+  },
+  {
+   "language": "ruby",
+   "source": "ruby/spec",
+   "seeds": 146,
+   "original_ok": 0,
+   "lifted_ok": 139,
+   "both_ok": 0,
+   "broken": 0,
+   "repaired": 139,
+   "kept_percent": null
+  },
+  {
+   "language": "ruby",
+   "source": "ruby/bootstraptest",
+   "seeds": 126,
+   "original_ok": 107,
+   "lifted_ok": 103,
+   "both_ok": 103,
+   "broken": 4,
+   "repaired": 0,
+   "kept_percent": 96.3
+  },
+  {
+   "language": "ruby",
+   "source": "ruby/sample",
+   "seeds": 7,
+   "original_ok": 5,
+   "lifted_ok": 5,
+   "both_ok": 5,
+   "broken": 0,
+   "repaired": 0,
+   "kept_percent": 100.0
+  },
+  {
+   "language": "python",
+   "source": "all",
+   "seeds": 725,
+   "original_ok": 725,
+   "lifted_ok": 477,
+   "both_ok": 477,
+   "broken": 248,
+   "repaired": 0,
+   "kept_percent": 65.8
+  },
+  {
+   "language": "python",
+   "source": "python/tests",
+   "seeds": 725,
+   "original_ok": 725,
+   "lifted_ok": 477,
+   "both_ok": 477,
+   "broken": 248,
+   "repaired": 0,
+   "kept_percent": 65.8
+  }
+ ],
+ "fidelity_errors": {
+  "php": [
+   {
+    "class": "Error: Call to a member function on null",
+    "count": 4,
+    "example": "seed-1212",
+    "details": [
+     [
+      "newInstance",
+      1
+     ],
+     [
+      "getArguments",
+      1
+     ],
+     [
+      "getName",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "Exception",
+    "count": 3,
+    "example": "seed-720",
+    "details": [
+     [
+      "",
+      3
+     ]
+    ]
+   },
+   {
+    "class": "Error: Cannot use object as array",
+    "count": 3,
+    "example": "seed-2380",
+    "details": [
+     [
+      "Peoples",
+      1
+     ],
+     [
+      "Test",
+      1
+     ],
+     [
+      "set",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "Error: Undefined constant",
+    "count": 2,
+    "example": "seed-500",
+    "details": [
+     [
+      "test\\TEST",
+      1
+     ],
+     [
+      "D",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "SIGSEGV: no message",
+    "count": 2,
+    "example": "seed-1024",
+    "details": [
+     [
+      null,
+      2
+     ]
+    ]
+   },
+   {
+    "class": "TypeError: Cannot access offset on string",
+    "count": 2,
+    "example": "seed-2400",
+    "details": [
+     [
+      "string",
+      2
+     ]
+    ]
+   },
+   {
+    "class": "UnexpectedValueException: Object not found",
+    "count": 1,
+    "example": "seed-68",
+    "details": [
+     [
+      "Object not found",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "Error: Class name must be a valid object or a string",
+    "count": 1,
+    "example": "seed-300",
+    "details": [
+     [
+      "Class name must be a valid object or a string",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "Error: Can use X only with arrays and Traversables",
+    "count": 1,
+    "example": "seed-684",
+    "details": [
+     [
+      "Can use \"yield from\" only with arrays and Traversables",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "Error: Cannot access protected property C::$y",
+    "count": 1,
+    "example": "seed-1452",
+    "details": [
+     [
+      "Cannot access protected property C::$y",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "Error: Object could not be converted to string",
+    "count": 1,
+    "example": "seed-1484",
+    "details": [
+     [
+      "ArrayObject",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "ReflectionException: Function A\\B\\foo() does not exist",
+    "count": 1,
+    "example": "seed-1496",
+    "details": [
+     [
+      "Function A\\B\\foo() does not exist",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "Error: Class not found",
+    "count": 1,
+    "example": "seed-1904",
+    "details": [
+     [
+      "Test",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "Error: Unknown named parameter $a",
+    "count": 1,
+    "example": "seed-1992",
+    "details": [
+     [
+      "Unknown named parameter $a",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "TypeError: Argument type mismatch",
+    "count": 1,
+    "example": "seed-2168",
+    "details": [
+     [
+      "array_slice(): Argument #1 ($array) must be of type array, null given",
+      1
+     ]
+    ]
+   }
+  ],
+  "js": [
+   {
+    "class": "ReferenceError: x is not defined",
+    "count": 3,
+    "example": "seed-1245",
+    "details": [
+     [
+      "x",
+      2
+     ],
+     [
+      "o",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "Error: bad value: undefined",
+    "count": 2,
+    "example": "seed-1549",
+    "details": [
+     [
+      "bad value: undefined",
+      2
+     ]
+    ]
+   },
+   {
+    "class": "TypeError: Cannot read properties of undefined",
+    "count": 1,
+    "example": "seed-1",
+    "details": [
+     [
+      "'buffer'",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "Error: Bad assertion",
+    "count": 1,
+    "example": "seed-61",
+    "details": [
+     [
+      "Bad assertion",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "TypeError: Cannot assign to read only property X of object X",
+    "count": 1,
+    "example": "seed-713",
+    "details": [
+     [
+      "Cannot assign to read only property 'test' of object '#<Child>'",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "Error: #N: x = X; x /= undefined; x === Not-a-Number. Actual: Infinity",
+    "count": 1,
+    "example": "seed-1421",
+    "details": [
+     [
+      "#1: x = \"1\"; x /= undefined; x === Not-a-Number. Actual: Infinity",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "Error: #N: true - undefined === Not-a-Number. Actual: N",
+    "count": 1,
+    "example": "seed-2581",
+    "details": [
+     [
+      "#1: true - undefined === Not-a-Number. Actual: 1",
+      1
+     ]
+    ]
+   }
+  ],
+  "ruby": [
+   {
+    "class": "NoMethodError: private method called",
+    "count": 5,
+    "example": "seed-74",
+    "details": [
+     [
+      "m for an instance of C",
+      1
+     ],
+     [
+      "sb for main",
+      1
+     ],
+     [
+      "s for main",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "TypeError: can't dump anonymous class X",
+    "count": 4,
+    "example": "seed-1142",
+    "details": [
+     [
+      "can't dump anonymous class #<Class:ADDR>",
+      4
+     ]
+    ]
+   },
+   {
+    "class": "NameError: uninitialized constant",
+    "count": 3,
+    "example": "seed-182",
+    "details": [
+     [
+      "EMPTY",
+      1
+     ],
+     [
+      "Const",
+      1
+     ],
+     [
+      "Flags",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "ArgumentError: missing keyword: :a",
+    "count": 1,
+    "example": "seed-1530",
+    "details": [
+     [
+      "missing keyword: :a",
+      1
+     ]
+    ]
+   }
+  ],
+  "python": [
+   {
+    "class": "NameError: name is not defined",
+    "count": 191,
+    "example": "seed-3",
+    "details": [
+     [
+      "sys",
+      27
+     ],
+     [
+      "array",
+      26
+     ],
+     [
+      "re",
+      18
+     ]
+    ]
+   },
+   {
+    "class": "NameError: name X is not defined. Did you mean: X?",
+    "count": 33,
+    "example": "seed-135",
+    "details": [
+     [
+      "name 'io' is not defined. Did you mean: 'id'?",
+      19
+     ],
+     [
+      "name 'aes' is not defined. Did you mean: 'abs'?",
+      5
+     ],
+     [
+      "name 'var4' is not defined. Did you mean: 'vars'?",
+      4
+     ]
+    ]
+   },
+   {
+    "class": "TypeError: wrong number of arguments",
+    "count": 5,
+    "example": "seed-63",
+    "details": [
+     [
+      "Base.foo",
+      2
+     ],
+     [
+      "fN",
+      2
+     ],
+     [
+      "C.g",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "timeout",
+    "count": 4,
+    "example": "seed-147",
+    "details": [
+     [
+      null,
+      4
+     ]
+    ]
+   },
+   {
+    "class": "TypeError: object int canXawait' expression",
+    "count": 2,
+    "example": "seed-7",
+    "details": [
+     [
+      "object int can't be used in 'await' expression",
+      2
+     ]
+    ]
+   },
+   {
+    "class": "TypeError: gen() got an unexpected keyword argument X",
+    "count": 2,
+    "example": "seed-683",
+    "details": [
+     [
+      "gen() got an unexpected keyword argument 'v'",
+      2
+     ]
+    ]
+   },
+   {
+    "class": "KeyError: missing key",
+    "count": 2,
+    "example": "seed-1235",
+    "details": [
+     [
+      "x",
+      1
+     ],
+     [
+      "\u03b1",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "TypeError: unsupported operand types",
+    "count": 2,
+    "example": "seed-1355",
+    "details": [
+     [
+      "-: 'NoneType' and 'Cud'",
+      2
+     ]
+    ]
+   },
+   {
+    "class": "SyntaxError: no binding for nonlocal X found",
+    "count": 2,
+    "example": "seed-1947",
+    "details": [
+     [
+      "no binding for nonlocal 'method' found",
+      2
+     ]
+    ]
+   },
+   {
+    "class": "TypeError: foo() got an unexpected keyword argument X",
+    "count": 1,
+    "example": "seed-699",
+    "details": [
+     [
+      "foo() got an unexpected keyword argument 'b'",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "AttributeError: float object has no attribute",
+    "count": 1,
+    "example": "seed-823",
+    "details": [
+     [
+      "__contains__",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "TypeError: dict expected at most N argument, got N",
+    "count": 1,
+    "example": "seed-1591",
+    "details": [
+     [
+      "dict expected at most 1 argument, got 3",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "SyntaxError: X outside async function",
+    "count": 1,
+    "example": "seed-1871",
+    "details": [
+     [
+      "'await' outside async function",
+      1
+     ]
+    ]
+   },
+   {
+    "class": "TypeError: f.<locals>.g() got an unexpected keyword argument X",
+    "count": 1,
+    "example": "seed-2419",
+    "details": [
+     [
+      "f.<locals>.g() got an unexpected keyword argument 'z'",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "throughput": {
+  "candidates": 2900,
+  "executions": 11600,
+  "seconds": 126.3,
+  "jobs": 8,
+  "worker_failures": 0,
+  "candidates_per_second": 22.96,
+  "executions_per_second": 91.84,
+  "worker_seconds": {
+   "run": 646.8,
+   "syntax": 163.2,
+   "original": 113.9,
+   "prepare": 13.4,
+   "confirm": 13.1,
+   "lift": 6.4,
+   "load": 4.7,
+   "measure": 2.2
+  },
+  "split_percent": {
+   "run": 67.1,
+   "syntax": 16.9,
+   "original": 11.8,
+   "prepare": 1.4,
+   "confirm": 1.4,
+   "lift": 0.7,
+   "load": 0.5,
+   "measure": 0.2
+  }
+ }
+}

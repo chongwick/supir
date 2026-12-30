@@ -1,24 +1,22 @@
-class SeqThrown < StandardError
-    attr_reader :value
-    def initialize(value)
-        @value = value
-        super("thrown value")
-    end
-end
-SEQ_DENIED = %w[
-    ARGF Binding Dir ENV Etc Fiddle File FileTest FileUtils Gem IO Kernel ObjectSpace Open3 PTY Pathname
-    Process RbConfig RubyVM Signal Socket Tempfile TracePoint
-].freeze
-SEQ_EVALUATORS = %w[class_eval class_exec eval instance_eval instance_exec module_eval module_exec].freeze
-SEQ_PUBLIC = %w[
-    class dup equal? freeze frozen? inspect instance_variable_defined? instance_variables is_a? itself methods
-    nil? object_id respond_to? tap to_s
-].freeze
+SEQ_FUNCTIONS = %w[Array Float Integer String caller format printf rand sprintf srand].freeze
 SEQ_TOLERATED = [
     TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
     ZeroDivisionError
 ].freeze
-SEQ_METHOD = Kernel.instance_method(:method)
+def __js_true(value)
+    case value
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
+    else true
+    end
+end
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
+    end
+end
 def __num(value)
     case value
     when Integer, Float then value
@@ -48,6 +46,19 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
+def __js_try(op, left, right)
+    left.public_send(op, right)
+rescue StandardError
+    __js_op(op, left, right)
+end
+def __php_op(op, left, right)
+    return right.merge(left) if op == :+ && Hash === left && Hash === right
+    __math(op, __num(left), __num(right))
+rescue ZeroDivisionError
+    raise
+rescue StandardError
+    0
+end
 def __to_i(value)
     case value
     when true then 1
@@ -55,106 +66,54 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __regex(source, flags)
-    options = (flags.include?("i") ? 1 : 0) | (flags.include?("x") ? 2 : 0) | (flags.include?("m") ? 4 : 0)
-    Regexp.new(source, options)
-rescue RegexpError, ArgumentError
-    Regexp.new(Regexp.escape(source))
-end
-def __const(name)
-    path = name.to_s.delete_prefix("\\").gsub("\\", "::")
-    path.split("::").any? { |part| SEQ_DENIED.include?(part) } ? nil : Object.const_get(path)
-rescue NameError, LoadError
-    nil
-end
-def __reach(object, name)
-    return nil if SEQ_EVALUATORS.include?(name) || !object.respond_to?(name)
-    found = SEQ_METHOD.bind_call(object, name)
-    return found if SEQ_PUBLIC.include?(name)
-    return nil if [Kernel, BasicObject, Object].include?(found.owner)
-    Kernel.method_defined?(name) && !__own?(found.source_location) ? nil : found
-rescue TypeError, NameError
-    nil
-end
-def __own?(place)
-    !place.nil? && (place[0] == __FILE__ || place[0].start_with?("(eval"))
-end
-def __apply(found, args, named, block)
-    if found.arity >= 0 && args.size != found.arity && named.empty?
-        args = args.first(found.arity) + [nil] * [found.arity - args.size, 0].max
-    end
-    if block || __own?(found.source_location) || found.name == :new || Proc === found.receiver || Method === found.receiver
-        return found.call(*args, **named, &block)
-    end
-    begin
-        found.call(*args, **named)
-    rescue *SEQ_TOLERATED
-        return nil if args.empty? || !args.last.nil?
-        args = args.reverse.drop_while(&:nil?).reverse
-        retry
+def __foreign(name, *args, **named, &block)
+    if SEQ_FUNCTIONS.include?(name)
+        begin
+            __send__(name, *args, **named)
+        rescue *SEQ_TOLERATED
+            nil
+        end
+    elsif !name.start_with?("__") && (Object.private_method_defined?(name, false) || Object.method_defined?(name, false))
+        __send__(name, *args, **named, &block)
     end
 end
-def __clean(name)
-    clean = name.to_s.scrub("_").tr("^A-Za-z0-9_", "_")
-    clean.empty? || clean.match?(/\A[0-9]/) ? "_#{clean}" : clean
+v34 = nil
+def fact_13(v15 = 5, *)
+    v17 = nil
+    v47 = { "k" => v17 }
+    v63 = (!__php_true(v47))
+    v22 = __js_try(:-, v63, [])
+    v23 = fact_13(v22)
+    v17 = (v22 * v23 rescue __php_op(:*, v22, v23))
+    return
+    return
+    return v17
 end
-def __prop(object, name)
-    case object
-    when nil then return nil
-    when Hash
-        return object[name] if object.key?(name)
-        return object[name.to_sym] if String === name && object.key?(name.to_sym)
-    when Array
-        return object[name] if Integer === name
-        return object[name.to_i] if String === name && name.match?(/\A[0-9]{1,9}\z/)
-    when Module
-        return __const("#{object}::#{name}") if String === name && name.match?(/\A[A-Z]\w*\z/) && object.const_defined?(name)
+v3 = 0
+v8 = (v3 % "zz" rescue __php_op(:%, v3, "zz"))
+if __js_true(v8)
+end
+v1 = 0
+while __js_true((v3 <=> 20))
+    v1 = (v1 + v3 rescue __js_op(:+, v1, v3))
+    v43 = 2
+    v43 = (v43 + 1 rescue __num(v43) + 1)
+    v27 = fact_13(6)
+    if __php_true(v27)
+        next
+        v17 = 1
     end
-    ivar = :"@#{__clean(name)}"
-    return object.instance_variable_get(ivar) if object.instance_variable_defined?(ivar)
-    found = __reach(object, name.to_s)
-    return found if found.nil?
-    found.arity.between?(-1, 0) ? __apply(found, [], {}, nil) : found
-end
-def __thrown(value)
-    Exception === value || (Class === value && value <= Exception) ? value : SeqThrown.new(value)
-end
-def __caught(error)
-    SeqThrown === error ? error.value : error
-end
-def hot_31(v32 = nil, v33 = nil, *)
-    v34 = (v32 + v33 rescue __js_op(:+, v32, v33))
-    return v34
-end
-begin
-    v3 = StandardError.new(method(:hot_31))
-    raise(__thrown(v3))
-rescue StandardError, SystemStackError => v6
-    v6 = __caught(v6)
-    def run_55(*)
-        v57 = []
-        return v57
+    v34 = ->(v36 = nil, *) do
+        v39 = (nil >> 5 rescue __js_op(:>>, nil, 5))
+        if __js_true(v39)
+            v41 = (v34.respond_to?(:call) ? v34.call(v36) : nil)
+        end
+        v33 = 0
+        v33 = (v33 + v36 rescue __js_op(:+, v33, v36))
+        v31 = __foreign("strlen", "builtin")
+        puts(v31)
+        v32 = nil
+        return v32
     end
-    puts(method(:hot_31))
-rescue TypeError, ArgumentError => v6
-    v6 = __caught(v6)
-    while true
-        v52 = Math
-        v53 = __prop(v52, "PI")
-        puts(v53)
-        v54 = nil
-        v19 = v54.shift()
-        v48 = __regex("a/b+\\/", "i")
-        v22 = v48
-        break unless v22
-        puts(v19)
-    end
-    if v22
-        v57 = []
-        v52 = Math
-        v22 = (v57 < v52)
-    end
-    raise(__thrown(v6))
-ensure
-    puts(nil)
 end
+puts(v1)

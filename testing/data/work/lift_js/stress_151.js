@@ -34,82 +34,72 @@ function __clone(value) {
     }
     return value;
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
+function __write_back(target, key, value) {
+    if (target instanceof Map) {
+        target.set(key, value);
+    } else if (Array.isArray(target) || typeof target === "object" && target !== null
+            && typeof target[Symbol.iterator] !== "function") {
+        target[key] = value;
     }
-    return value;
 }
-var v55 = null;
-var v3 = ({"k": 1});
-var v4 = v3;
-var v7 = ((v4 ??= [])["k"] = 2);
-var v9 = (v3?.[null]);
-var v10 = v9;
-console.log(v10);
-var v13 = (v3?.["k"]);
-var v14 = (v13 != null);
-console.log(v14);
-var v78 = (v3 != null);
-var v79 = (v4 != null);
-var v80 = (v78 && v79);
-var v81 = (0 != null);
-var v17 = (v80 && v81);
-console.log(v17);
-var v34 = [];
-var v19 = (!v34);
-console.log(v19);
-console.log("__FILE__");
-var v23 = ({});
-console.log(v23);
-var v27 = null;
-console.log(null);
-var v31 = null;
-console.log(null);
-var v35 = 0;
-while ((v35 < 9)) {
-    var v39 = (++v35);
-    try {
-        var v42 = (v35 % 3);
-        switch (v42) {
-            case 0:
-                continue;
-            default:
-                var v48 = __push((v34 ??= []), v35);
-        }
-    }
-    catch (__e40) {
-        var v50 = __e40;
-        break;
-        var v54 = 0;
-        while (((v55 = 0) < 3)) {
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
             try {
-                var v60 = (++v54);
-                var v62 = (v35 < 3);
-                if (v62) {
-                    var v65 = (new Error("again"));
-                    throw v65;
-                }
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
             }
-            catch (__e59) {
-            if ((typeof Error === "function" && __e59 instanceof Error)) {
-                var v68 = __e59;
-                continue;
-            }
-            else {
-                throw __e59;
-            }
-            }
-            var v71 = (v54 == 4);
-            if (v71) {
-                continue;
-            }
-            var v74 = (v55++);
         }
-        console.log(v54);
+    } else {
+        console.log(...values);
     }
-    var v52 = (v35++);
 }
-console.log(v34);
+function* __entries(value) {
+    if (value === null || value === undefined) {
+        return;
+    }
+    if (value instanceof Map) {
+        yield* value.entries();
+    } else if (typeof value[Symbol.iterator] === "function") {
+        var index = 0;
+        for (var item of value) {
+            yield [index++, item];
+        }
+    } else {
+        yield* Object.entries(value);
+    }
+}
+var v1 = null;
+function await_() {
+    var v20 = null;
+    for (var __entry21 of __entries(v20)) {
+        var v22 = __entry21[1];
+        try {
+        v22 += 1;
+        } finally {
+            __write_back(v20, __entry21[0], v22);
+        }
+    }
+    v1 = 5;
+    return 1;
+}
+v1 = 0;
+var v3 = () => {
+    return 3;
+    var v19 = null;
+    if (v19) {
+        return;
+        for (var __entry18 of __entries("world")) {
+            v19 = __entry18[0];
+            var v20 = __entry18[1];
+            var v22 = null;
+            v22 += 1;
+            __write(v19, v22);
+        }
+    }
+    var v6 = (2)();
+    var v17 = ({"a": v6, "b": v19});
+};
+var v8 = await_();
+console.log(v1);

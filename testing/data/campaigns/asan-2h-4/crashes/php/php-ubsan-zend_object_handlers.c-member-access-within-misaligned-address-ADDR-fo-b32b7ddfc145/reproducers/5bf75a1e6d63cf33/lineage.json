@@ -1,0 +1,119 @@
+{
+  "test": 920,
+  "campaign": "asan-2h-4",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "cbcca27aa8236c37"
+    },
+    {
+      "language": "php",
+      "id": "b91db34fce979fc6"
+    },
+    {
+      "language": "php",
+      "id": "5989174273741262"
+    },
+    {
+      "language": "php",
+      "id": "505c0da214c16a44"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "5:920",
+  "target": {
+    "id": "cbcca27aa8236c37",
+    "language": "php",
+    "source": "php/ext/spl"
+  },
+  "donors": [
+    {
+      "id": "b91db34fce979fc6",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "5989174273741262",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "505c0da214c16a44",
+      "language": "php",
+      "source": "php/ext/standard"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 29,
+          "kind": "Print",
+          "operand": 0,
+          "value": 5,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 20,
+          "kind": "If",
+          "index": 2,
+          "construct": 73,
+          "rewired": 3,
+          "construct_kind": "ForEach",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "php"
+      },
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 23,
+          "kind": "Catch",
+          "body_of": 8,
+          "rewired": 0,
+          "body_of_kind": "Closure",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 120,
+          "kind": "ForEach",
+          "operand": 0,
+          "value": 12,
+          "value_kind": "Closure",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 36,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 36,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 36,
+  "in_seed": true
+}

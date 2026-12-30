@@ -1,0 +1,89 @@
+{
+  "test": 10154,
+  "campaign": "asan-2h-2",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "1453f772cbc86664"
+    },
+    {
+      "language": "php",
+      "id": "77c655dfd84fb0d9"
+    },
+    {
+      "language": "js",
+      "id": "18d3d5a26f030bc6"
+    },
+    {
+      "language": "ruby",
+      "id": "5c952d25655f9161"
+    },
+    {
+      "language": "python",
+      "id": "d6717280be195362"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "3:10154",
+  "target": {
+    "id": "1453f772cbc86664",
+    "language": "php",
+    "source": "php/ext/spl"
+  },
+  "donors": [
+    {
+      "id": "77c655dfd84fb0d9",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "18d3d5a26f030bc6",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "5c952d25655f9161",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "d6717280be195362",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 19,
+          "kind": "ForEach",
+          "index": 2,
+          "statement": 14,
+          "rewired": 0,
+          "statement_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 43,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 43,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 43,
+  "in_seed": true
+}

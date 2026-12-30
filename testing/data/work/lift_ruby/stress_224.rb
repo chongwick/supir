@@ -1,19 +1,9 @@
-class SeqThrown < StandardError
-    attr_reader :value
-    def initialize(value)
-        @value = value
-        super("thrown value")
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
     end
-end
-SEQ_FUNCTIONS = %w[Array Float Integer String caller format printf rand sprintf srand].freeze
-SEQ_TOLERATED = [
-    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
-    ZeroDivisionError
-].freeze
-def __assert(actual, *expected)
-    expected.empty? ? !!actual : !!(actual == expected[0])
-rescue StandardError, SystemStackError
-    false
 end
 def __num(value)
     case value
@@ -33,17 +23,6 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __js_op(op, left, right)
-    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
-    return "#{left}#{right}" if op == :+ && !plain
-    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
-    left = __num(left)
-    right = __num(right)
-    left = left.to_f if op == :/ || op == :% || op == :**
-    __math(op, left, right)
-rescue StandardError
-    0
-end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
     __math(op, __num(left), __num(right))
@@ -59,69 +38,58 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __append(object, value)
-    if Hash === object
-        object[(object.keys.grep(Integer).max || -1) + 1] = value
-    elsif object.respond_to?(:<<)
-        object << value
+def __values(object)
+    case object
+    when nil then []
+    when Hash then object.values
+    when Array then object.dup
+    when String then object.chars
+    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
     end
-    value
-rescue *SEQ_TOLERATED
-    value
 end
-def __foreign(name, *args, **named, &block)
-    if SEQ_FUNCTIONS.include?(name)
-        begin
-            __send__(name, *args, **named)
-        rescue *SEQ_TOLERATED
-            nil
+def __pairs(object)
+    case object
+    when Hash then object.to_a
+    when nil, Array, String then __values(object).each_with_index.map { |item, index| [index, item] }
+    else
+        return object.instance_variables.map { |name| [name.to_s.delete_prefix("@"), object.instance_variable_get(name)] } unless object.respond_to?(:each)
+        Enumerator.new do |sink|
+            index = -1
+            object.each { |item| sink.yield(index += 1, item) }
         end
-    elsif !name.start_with?("__") && (Object.private_method_defined?(name, false) || Object.method_defined?(name, false))
-        __send__(name, *args, **named, &block)
     end
 end
-def __caught(error)
-    SeqThrown === error ? error.value : error
+def hot_21(v22 = nil, v23 = nil, *)
+    return Float::NAN
 end
-def fact_21(v23 = 1, *)
-    v25 = nil
-    v39 = __foreign("strlen", "builtin")
-    puts(v39)
-    v40 = nil
-    v25 = (v40 * 2 rescue __php_op(:*, v40, 2))
-    return v25
-end
-v1 = []
-v2 = 0
-v44 = nil
-v42 = nil
-v41 = (v42 + v44 rescue __js_op(:+, v42, v44))
-v6 = v2
-v2 = (v2 + 1 rescue __num(v2) + 1)
-v47 = (v41 < v6 rescue __js_op(:<, v41, v6))
-if v47
-    begin
-        v23 = nil
-        v35 = fact_21(6)
-        v37 = __assert(v35, 720)
-        v24 = (v23 <= v37 rescue __php_op(:<=, v23, v37))
-        if v24
-            v25 = 1
-            sw_10 = 0
-            while true
-                if sw_10 <= 0
-                    v15 = __append((v1 ||= []), v2)
-                end
-                break
-            end
+v22 = nil
+v7 = [3]
+v8 = { "a" => 1, v22 => v7 }
+for v10, v11 in __pairs(v8)
+    def run_45(*)
+        v47 = 7
+        return v47
+    end
+    puts(nil, nil)
+    for v13, _ in __pairs(v11)
+        v13 = (v13 + 1 rescue __php_op(:+, v13, 1))
+        v33 = hot_21(Float::NAN, v8)
+        puts(v33)
+        v34 = nil
+        v15 = (v34 ^ 2 rescue __php_op(:^, v34, 2))
+        if __php_true(v15)
+            brk_9 = true
+            break
+            nxt_9 = true
+            break
         end
-    rescue StandardError, SystemStackError => v56
-        v56 = __caught(v56)
     end
-    while (5 < 9)
+    if brk_9
+        brk_9 = false
         break
-        v25 = (v25 + 1 rescue __num(v25) + 1)
     end
-    v49 = (v42.respond_to?(:call) ? v42.call(v44) : nil)
+    if nxt_9
+        nxt_9 = false
+        next
+    end
 end
-puts(v49)

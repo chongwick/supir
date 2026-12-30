@@ -1,8 +1,3 @@
-SEQ_FUNCTIONS = %w[Array Float Integer String caller format printf rand sprintf srand].freeze
-SEQ_TOLERATED = [
-    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
-    ZeroDivisionError
-].freeze
 def __num(value)
     case value
     when Integer, Float then value
@@ -13,75 +8,25 @@ def __num(value)
     else 0
     end
 end
-def __math(op, left, right)
-    if %i[& | ^ << >>].include?(op)
-        left = __to_i(left)
-        right = __to_i(right)
-        right &= 31 if op == :<< || op == :>>
+v64 = nil
+v4 = [10, v64, 30]
+v9 = [1, [], 2, 3]
+v10 = 0
+v20 = v4[1]
+puts(v20)
+v90 = self
+v23 = [v90, 40]
+puts(v23)
+v26 = [4]
+puts(v26)
+puts(v9, v10)
+while true
+    break
+    v13 = (v10 < 5 rescue __python_op(:<, v10, 5))
+    break unless v13
+    v15 = (v10 == 2)
+    if v15
+        break
     end
-    left.public_send(op, right)
+    v10 = (v10 + 1 rescue __num(v10) + 1)
 end
-def __js_op(op, left, right)
-    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
-    return "#{left}#{right}" if op == :+ && !plain
-    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
-    left = __num(left)
-    right = __num(right)
-    left = left.to_f if op == :/ || op == :% || op == :**
-    __math(op, left, right)
-rescue StandardError
-    0
-end
-def __to_i(value)
-    case value
-    when true then 1
-    when Float then value.finite? ? value.to_i : 0
-    else value.respond_to?(:to_i) ? value.to_i : 0
-    end
-end
-def __foreign(name, *args, **named, &block)
-    if SEQ_FUNCTIONS.include?(name)
-        begin
-            __send__(name, *args, **named)
-        rescue *SEQ_TOLERATED
-            nil
-        end
-    elsif !name.start_with?("__") && (Object.private_method_defined?(name, false) || Object.method_defined?(name, false))
-        __send__(name, *args, **named, &block)
-    end
-end
-v1 = 0
-v46 = proc do |v47|
-    v42 = nil
-    v12 = nil
-    if v12
-        next 0
-        v33 = nil
-        v61 = proc do |v62|
-            redo
-            v63 = (v62 * v42)
-            next v63
-        end
-        v30 = (v61 + v33)
-        v36 = (v30 < 5 rescue __js_op(:<, v30, 5))
-        if v36
-            v31 = nil
-            v38 = (v31.respond_to?(:call) ? v31.call(v33) : nil)
-        end
-    end
-    v59 = 2
-    v42 = (v59 + v47)
-end
-Object.define_method(:f_2) do |*|
-    v3 = ->(*) do
-        v28 = __foreign("strlen", "builtin")
-        puts(v28)
-        v29 = nil
-        return v29
-    end
-    v1 = 5
-    v6 = v3.call()
-    return v6
-end
-v8 = f_2()
-puts(v1)

@@ -37,65 +37,59 @@ function __clone(value) {
 function __missing() {
     return null;
 }
-var v13 = null;
-function* _2b__11(v13 = 5) {
-    var v32 = null;
-    var v44 = null;
-    var v43 = null;
-    var v15 = null;
-    v32 = (v34) => {
-        var v45 = () => {
-            var v46 = v43;
-            v46 += 5;
-            v44 = v46;
-            return v46;
-        };
-        var v31 = "";
-        v31 += v45;
-        var v37 = (v31 < 5);
-        if (v37) {
-            var v39 = v32(v34);
-        }
-        return v31;
-    };
-    var v42 = v32(2);
-    var v14 = (v13 <= v42);
-    if (v14) {
-        v15 = 1;
+function __parent(value) {
+    if (value === null) {
+        return value;
     }
-    return v15;
-    v43 = 1;
-    v44 = 2;
-    var v45 = () => {
-        var v46 = v43;
-        v46 += 5;
-        v44 = v46;
-        return v46;
-    };
-    var v51 = (typeof v45 === "function" ? v45 : __missing)();
-    console.log(v51, v43, v44);
+    try {
+        Reflect.construct(Object, [], value);
+        if (value.prototype === null || typeof value.prototype === "object") {
+            return value;
+        }
+    } catch (error) {
+        return class {};
+    }
+    return class {};
 }
-var v43 = 1;
-var v20 = (v43 - 1);
-var v21 = _2b__11(v20);
-var v15 = (v13 * v21);
-var v45 = () => {
-    var v46 = v43;
-    v46 += 5;
-    var v44 = v46;
-    return v46;
+var Base_1 = class Base_1 {
+    bump() {
+        var v14 = this;
+        var v16 = (v14.n += 2);
+        var v17 = (v14?.n);
+        return v17;
+    }
+    static hello() {
+        return "hi";
+    }
 };
-var v1 = 1;
-var v2 = 2;
-var v3 = () => {
-    var v4 = v1;
-    var v25 = _2b__11(6);
-    v4 = (v25 + v20);
-    v2 = v4;
-    return v4;
-    var v27 = __assert(v25, 720);
-    var v29 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-    console.log(v29);
+var Counter_7 = class Counter_7 extends __parent(Base_1) {
+    n = 0;
+    static STEP = 8;
+    static log = null;
+    constructor(v10 = 1) {
+        super(...arguments);
+        var v11 = this;
+        var v12 = (v11.n = v10);
+    }
 };
-var v9 = (typeof v3 === "function" ? v3 : __missing)();
-console.log(v9, v1, v2);
+var v20 = (new Counter_7(3));
+var v21 = (typeof v20?.bump === "function" ? v20.bump() : null);
+console.log(v21);
+var v23 = (Counter_7?.STEP);
+console.log(v23);
+var v26 = (v20?.["n"]);
+console.log(v26);
+var v28 = (typeof Base_1?.hello === "function" ? Base_1.hello() : null);
+console.log(v28);
+var v30 = __instanceof(v20, Base_1);
+console.log(v30);
+var v66 = 1;
+var v67 = 2;
+var v68 = () => {
+    var v69 = v66;
+    v69 += 5;
+    v67 = v69;
+    return v69;
+};
+var v74 = (typeof v68 === "function" ? v68 : __missing)();
+console.log(v74, v66, v67);

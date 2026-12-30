@@ -12,6 +12,11 @@ SEQ_TOLERATED = [
     ZeroDivisionError
 ].freeze
 SEQ_METHOD = Kernel.instance_method(:method)
+def __clone(value)
+    value.dup
+rescue StandardError
+    value
+end
 def __num(value)
     case value
     when Integer, Float then value
@@ -100,55 +105,10 @@ def __prop(object, name)
     return found if found.nil?
     found.arity.between?(-1, 0) ? __apply(found, [], {}, nil) : found
 end
-def __prop_set(object, name, value)
-    if Hash === object || (Array === object && Integer === name)
-        object[name] = value
-    elsif object.respond_to?("#{name}=")
-        object.public_send("#{name}=", value)
-    elsif !object.frozen?
-        object.instance_variable_set(:"@#{__clean(name)}", value)
-    end
-    value
-end
-def __store(object, key, value)
-    case object
-    when nil, true, false, Numeric, Symbol, String then value
-    when Array then Integer === key ? value : __prop_set(object, key, value)
-    else __prop_set(object, key, value)
-    end
-rescue *SEQ_TOLERATED
-    value
-end
 def __at(object, key)
     object[key]
 rescue StandardError
     __prop(object, key)
-end
-def __put(object, key, value)
-    object[key] = value
-rescue StandardError
-    __store(object, key, value)
-end
-def __update(object, key)
-    __put(object, key, yield(__at(object, key)))
-end
-def __path(object, *keys)
-    keys.each do |key|
-        inner = __at(object, key)
-        inner = __put(object, key, {}) if inner.nil?
-        object = inner
-    end
-    object
-end
-def __append(object, value)
-    if Hash === object
-        object[(object.keys.grep(Integer).max || -1) + 1] = value
-    elsif object.respond_to?(:<<)
-        object << value
-    end
-    value
-rescue *SEQ_TOLERATED
-    value
 end
 def __unset(object, keys, name = nil)
     last = name.nil? ? keys.pop : nil
@@ -165,27 +125,44 @@ def __unset(object, keys, name = nil)
     end
     nil
 end
-v4 = [3, 1, 2]
-v9 = { "a" => 1, 9223372036854775807 => 2 }
-def run_55(*)
-    v57 = "no"
-    return v57
+class Point
 end
-v12 = (((v4 ||= {})[0] = 9) rescue __store(v4, 0, 9))
-v14 = __append((v4 ||= []), 4)
-Object.define_method(:hot_31) do |v32 = nil, v33 = nil, *|
-    puts(v4)
-    v104 = nil
-    return v104
+v78 = proc do |v79|
+    v81 = (v79.to_s + 2.to_s)
+    if v81
+        def twice()
+            v89 = yield(1)
+            v105 = ("a"..."f")
+            puts(v105)
+            v106 = nil
+            return v106
+        end
+        break
+        break
+        break
+        v2 = nil
+        next v2
+    end
+    v20 = proc do |v21|
+        return
+        v23 = (v21 == 2)
+        if v23
+            next nil
+        end
+        v16 = 0
+        v16 = (v16 + v21)
+    end
+    v74 = 0
+    v74 = (v74 + v79 rescue __php_op(:+, v74, v79))
 end
-v55 = method(:run_55)
-v17 = __update((v55 ||= {}), "a") { |old| (old + 5 rescue __php_op(:+, old, 5)) }
-v21 = __put(__path((v9 ||= {}), "c"), "d", 7)
-v24 = [*v4, 0]
-v26 = __unset(v9, ["b"])
-v28 = v24[1]
-puts(v28)
-v129 = (12 << 5)
-puts(v129)
-v130 = nil
-v30 = (v130 = nil)
+def area(v4 = 2, w:)
+    v2 = w
+    v5 = (v2 * v4)
+    return v5
+end
+v9 = area(9223372036854775807, w: 3)
+puts(v9)
+v12 = Point
+v13 = v12.new()
+v14 = __clone(v13)
+v15 = __unset(v14, [], "x")

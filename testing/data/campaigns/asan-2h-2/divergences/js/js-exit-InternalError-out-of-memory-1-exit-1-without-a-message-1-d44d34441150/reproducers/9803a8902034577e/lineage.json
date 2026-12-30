@@ -1,0 +1,115 @@
+{
+  "test": 13057,
+  "campaign": "asan-2h-2",
+  "generation": 3,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "06f323bc2b67ecd7"
+    },
+    {
+      "language": "js",
+      "id": "0b171a68ecbdb7f0"
+    },
+    {
+      "language": "js",
+      "id": "0d7799127aa06146"
+    },
+    {
+      "language": "js",
+      "id": "01d7dbfc0de4b676"
+    },
+    {
+      "language": "js",
+      "id": "2413a05ea7117587"
+    },
+    {
+      "language": "js",
+      "id": "b61be267e791b192"
+    },
+    {
+      "language": "js",
+      "id": "2a9aa70623432e42"
+    },
+    {
+      "language": "js",
+      "id": "0d6cb706654203dd"
+    },
+    {
+      "language": "js",
+      "id": "f761da4bd3b7bb92"
+    },
+    {
+      "language": "js",
+      "id": "f389768ceb510ac9"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "3:13057",
+  "target": {
+    "id": "queue:5349",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "0d6cb706654203dd",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "f761da4bd3b7bb92",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "f389768ceb510ac9",
+      "language": "js",
+      "source": "js/webkit"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 18,
+          "kind": "MethodCall",
+          "operand": 0,
+          "value": 106,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 1,
+          "kind": "Literal",
+          "from": "int",
+          "to": "int",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 15,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 15,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 15,
+  "in_seed": false
+}

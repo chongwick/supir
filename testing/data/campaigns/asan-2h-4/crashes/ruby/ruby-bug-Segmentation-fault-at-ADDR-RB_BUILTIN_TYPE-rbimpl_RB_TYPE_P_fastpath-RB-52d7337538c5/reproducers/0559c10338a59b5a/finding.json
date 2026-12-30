@@ -1,0 +1,20 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:RB_BUILTIN_TYPE|rbimpl_RB_TYPE_P_fastpath|RB_TYPE_P",
+  "summary": "[BUG] Segmentation fault at 0x0000000000000020 in RB_BUILTIN_TYPE",
+  "bare": false,
+  "backtrace": [
+    "RB_BUILTIN_TYPE",
+    "rbimpl_RB_TYPE_P_fastpath",
+    "RB_TYPE_P"
+  ],
+  "reproduced": "3 of 3",
+  "survived_big_stack": true,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.1223418750014389,
+  "size": 679
+}

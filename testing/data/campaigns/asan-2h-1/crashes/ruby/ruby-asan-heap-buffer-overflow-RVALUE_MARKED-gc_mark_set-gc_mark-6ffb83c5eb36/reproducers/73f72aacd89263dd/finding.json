@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "ruby:asan:heap-buffer-overflow:RVALUE_MARKED|gc_mark_set|gc_mark",
+  "summary": "AddressSanitizer: heap-buffer-overflow in RVALUE_MARKED",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "1 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.17184054200015453,
+  "size": 375
+}

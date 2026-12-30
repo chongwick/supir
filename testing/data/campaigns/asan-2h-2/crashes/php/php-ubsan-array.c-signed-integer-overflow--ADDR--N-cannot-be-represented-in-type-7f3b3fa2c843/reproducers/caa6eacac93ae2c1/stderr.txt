@@ -1,0 +1,13 @@
+/tmp/build/ext/standard/array.c:6067:28: runtime error: signed integer overflow: -9223372036854775808 * -1 cannot be represented in type 'long int'
+    #0 0xaaaac61b1384 in zif_array_product /tmp/build/ext/standard/array.c:6067
+    #1 0xaaaac678bac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #2 0xaaaac69cd870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #3 0xaaaac69eaa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #4 0xaaaac668a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #5 0xaaaac643a6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #6 0xaaaac6d1180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #7 0xaaaac6d13ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #8 0xffff95e97740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #9 0xffff95e97814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #10 0xaaaac5822bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+

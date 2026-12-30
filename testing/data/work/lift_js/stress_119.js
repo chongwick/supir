@@ -34,41 +34,23 @@ function __clone(value) {
     }
     return value;
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
-    }
-    return value;
+try {
+    var v3 = (new Error("boom"));
+    throw v3;
+    console.log("done");
 }
-var v5 = null;
-var v1 = [];
-var v2 = 0;
-while ((v5 = (v2 < 9))) {
-    var v34 = (++v2);
-    try {
+catch (__e1) {
+if ((typeof TypeError === "function" && __e1 instanceof TypeError) || (typeof RangeError === "function" && __e1 instanceof RangeError)) {
+    var v6 = __e1;
+    var v110 = 0;
+    var v115 = (v110 == 2);
+    if (v115) {
     }
-    catch (__e7) {
-        var v36 = __e7;
-    }
-    var v33 = NaN;
-    var v19 = (v33++);
+    throw v6;
+    var v7 = (typeof v6?.getMessage === "function" ? v6.getMessage() : null);
+    console.log(v7);
 }
-var v15 = __push((v1 ??= []), v2);
-console.log(v15);
-var v21 = "b";
-switch (0) {
-    default:
+else {
+    throw __e1;
 }
-switch (v19) {
-    case "a":
-        console.log("a");
-        break;
-    case "b":
-        console.log([]);
-        break;
-    default:
-        console.log(NaN);
-        v34 = null;
 }

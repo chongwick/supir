@@ -1,0 +1,22 @@
+/tmp/seqfuzz-work/source-1_p5h58o/program.rb:1: warning: Ractor is experimental, and the behavior may change in future versions of Ruby! Also there are many implementation issues.
+/tmp/seqfuzz-work/source-1_p5h58o/program.rb:4: [BUG] rb_gc_mark(): unknown data type 0x13(0x0000aaaaf9663720) non object
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+
+-- Control frame information -----------------------------------------------
+c:0003 p:---- s:0013 e:000012 CFUNC  :compact
+c:0002 p:0011 s:0009 e:000008 BLOCK  /tmp/seqfuzz-work/source-1_p5h58o/program.rb:4 [FINISH]
+c:0001 p:---- s:0003 e:000002 DUMMY  [FINISH]
+
+-- Ruby level backtrace information ----------------------------------------
+/tmp/seqfuzz-work/source-1_p5h58o/program.rb:4:in 'block in <main>'
+/tmp/seqfuzz-work/source-1_p5h58o/program.rb:4:in 'compact'
+
+-- Threading information ---------------------------------------------------
+Total ractor count: 2
+Ruby thread count for this ractor: 1
+
+-- C level backtrace information -------------------------------------------
+/tmp/seqfuzz-work/source-1_p5h58o/program.rb:4: [BUG] Illegal instruction at 0x0000ffff9869e388
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+
+Crashed while printing bug report

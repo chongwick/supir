@@ -34,72 +34,31 @@ function __clone(value) {
     }
     return value;
 }
-function __native(name) {
-    return function (...values) {
-        var names = values.map((_, index) => "a" + index).join(", ");
-        try {
-            return new Function(names, "return %" + name + "(" + names + ");")(...values);
-        } catch (error) {
-            return undefined;
-        }
-    };
-}
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
+function fact_1(v3 = 5) {
+    var v6 = null;
+    var v5 = (v6 <= 1);
+    if (v5) {
+        v6 = 1;
     }
-    return value;
+    return v6;
 }
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
+var v25 = null;
+var v30 = (1)(v25);
+var v16 = fact_1(v30);
+var v3 = null;
+var v11 = (v3 - 1);
+var v12 = fact_1(v11);
+var v6 = (v3 * v12);
+var v22 = 0;
+console.log(v22);
+var v35 = null;
+var v18 = __assert(v35, v35);
+var v23 = (v25) => {
+    v22 += 5;
+    var v28 = (v22 < v3);
+    if (v28) {
+        v30 = (1)(v25);
     }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
-}
-var __native_OptimizeFunctionOnNextCall = __native("OptimizeFunctionOnNextCall");
-var __native_PrepareFunctionForOptimization = __native("PrepareFunctionForOptimization");
-var v30 = null;
-function hot(v2, v3) {
-    var v4 = (v2 + v3);
-    return v4;
-}
-var v6 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(hot) : undefined);
-var v10 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(hot) : undefined);
-var v9 = hot(1, v10);
-async function run() {
-    var v27 = (await 7);
-    return v27;
-    var v34 = [1, v30, 2];
-    var v39 = ({"a": 1, [v9]: 2});
-    var v42 = ((v34 ??= [])[0] = 9);
-    var v44 = __push((v34 ??= []), 4);
-    var v47 = ((v39 ??= [])["a"] += 5);
-    var v51 = (((v39 ??= [])[2147483647] ??= {})["d"] = 7);
-    var v54 = [...__values(v34), 0];
-    var v56 = (delete v39?.["b"]);
-    var v3 = null;
-    var v58 = (v54?.[v3]);
-    console.log(v58);
-    var v60 = (v34 = undefined);
-}
-var v13 = hot(1, 1.5);
-console.log(v13);
-var v16 = (typeof 1);
-console.log(v16);
-var v18 = /a\/b+\//gi;
-var v20 = (typeof v18?.test === "function" ? v18.test("a/bb/") : null);
-console.log(v20);
-var v22 = Math;
-var v23 = v22.PI;
-console.log(v23);
-var v29 = run();
-x = 010;
-v30 = undefined;
+    return v25;
+};
+console.log(v6);

@@ -1,0 +1,117 @@
+{
+  "test": 6112,
+  "campaign": "asan-2h-1",
+  "generation": 2,
+  "origin_mix": "js+php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "91ae8d0d61cc1bcf"
+    },
+    {
+      "language": "php",
+      "id": "4b157879246ff30a"
+    },
+    {
+      "language": "js",
+      "id": "f33acd6875841851"
+    },
+    {
+      "language": "ruby",
+      "id": "0500477ad85bfc79"
+    },
+    {
+      "language": "python",
+      "id": "fdf451c59a512962"
+    },
+    {
+      "language": "php",
+      "id": "4afcd8cdc3073875"
+    },
+    {
+      "language": "js",
+      "id": "64a64eeb5be33d48"
+    },
+    {
+      "language": "ruby",
+      "id": "e41311132209fd9a"
+    },
+    {
+      "language": "python",
+      "id": "4a33a651b665f807"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "2:6112",
+  "target": {
+    "id": "queue:903",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "4afcd8cdc3073875",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "64a64eeb5be33d48",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "e41311132209fd9a",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "4a33a651b665f807",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 24,
+          "kind": "Literal",
+          "from": "int",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 3,
+          "construct": 15,
+          "rewired": 0,
+          "construct_kind": "Class",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 13,
+      "js": 27,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 13,
+    "js": 27,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 40,
+  "in_seed": null
+}

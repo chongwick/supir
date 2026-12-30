@@ -34,67 +34,40 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
-}
-function late(v62, ...v63) {
-    function inner() {
-        var v57 = 10;
-        var v65 = (v62 + v57);
-        return v65;
+function __constructible(value) {
+    try {
+        Reflect.construct(Object, [], value);
+        return value;
+    } catch (error) {
+        return Object;
     }
-    var v67 = inner();
-    return v67;
 }
-function fact_1(v3 = 5) {
-    var v5 = (v3 <= 1);
-    if (v5) {
-        var v6 = 1;
-        var v22 = 0;
-        var v26 = (v27) => {
-            var v29 = (v27 == 2);
-            if (v29) {
-                return 0;
+var v36 = null;
+var v1 = 0;
+var v2 = 0;
+console.log(v1);
+var Point_33 = class Point_33 {
+};
+while ((v36 = __clone((new (__constructible(Point_33))())))) {
+    var v32 = (++v2);
+    try {
+        if (3) {
+            function area_23({w: v24, h: v26 = null} = {}) {
+                var v27 = (v24 == 4);
+                return v27;
             }
-            v22 += v27;
-        };
-        var v34 = (typeof null?.each === "function" ? null.each(v26) : null);
-        function twice_35() {
-            var v37 = null;
-            return null;
+            continue;
+            var v31 = area_23({ w: v2, h: 4 });
+            var v9 = (v1 < v31);
+            if (v9) {
+                var v12 = (new Error(3));
+                throw v12;
+            }
         }
-        var v41 = (v42) => {
-            var v62 = null;
-            var v43 = (v42 * v62);
-            return v43;
-        };
-        var v45 = twice_35(v41);
-        console.log(v45);
-        var v46 = null;
-        console.log("ok?");
-        var v49 = /^a.*z$/ms;
-        console.log(v49);
-        console.log(null);
-        var v55 = null;
-        var v57 = null;
-        var v59 = late(1);
-        console.log(v59);
-        v57 = 10;
-        var v71 = [1, 2];
-        var v72 = v71.map(late);
-        console.log(v72);
-        var v75 = late(...v71);
-        console.log(v75);
+        var v7 = (++v1);
+        continue;
     }
-    else {
-        var v11 = (v3 - 1);
-        var v12 = fact_1(v11);
-        v6 = (v46 * v12);
+    catch (__e6) {
+        var v39 = __e6;
     }
-    v6 = null;
-    return v6;
 }
-var v16 = fact_1(6);
-var v18 = __assert(v16, 720);
-var v20 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-console.log(v20);

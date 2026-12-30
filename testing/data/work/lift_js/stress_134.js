@@ -34,86 +34,128 @@ function __clone(value) {
     }
     return value;
 }
-function __parent(value) {
-    if (value === null) {
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
+        }
+    } else {
+        console.log(...values);
+    }
+}
+function __cmp(left, right) {
+    return left < right ? -1 : left > right ? 1 : 0;
+}
+function __array(value) {
+    if (value === null || value === undefined) {
+        return [];
+    }
+    if (Array.isArray(value)) {
         return value;
     }
-    try {
-        Reflect.construct(Object, [], value);
-        if (value.prototype === null || typeof value.prototype === "object") {
-            return value;
-        }
-    } catch (error) {
-        return class {};
+    if (typeof value !== "object") {
+        return [value];
     }
-    return class {};
-}
-function __super_method(value, name) {
-    try {
-        var method = Object.getPrototypeOf(Object.getPrototypeOf(value))[name];
-        if (typeof method === "function" && name !== "__constructor") {
-            return method.bind(value);
-        }
-    } catch (error) {
-        return function () {};
+    if (typeof value[Symbol.iterator] !== "function") {
+        return Object.values(value);
     }
-    return function () {};
+    var items = [];
+    for (var item of value) {
+        if (items.push(item) >= 65536) {
+            break;
+        }
+    }
+    return items;
 }
 var v1 = 0;
-var v3 = "";
-for (var v20, v6; ; v20 = null, v6 = (v20++)) {
-    var v26 = null;
-    var p = v26;
-var v31 = undefined;
-try {
-    v31 = eval("super.x();");
+var v2 = 0;
+var v7 = v1;
+console.log(v1, v7);
+var v10 = [];
+var v11 = 5;
+var v12 = (v10 + v11);
+console.log(v12);
+var v14 = (v10 - v11);
+console.log(v14);
+while ((v2 < 10)) {
+    v1 += v2;
+    var v8 = (v2++);
 }
-catch (error) {
-if (!(error instanceof SyntaxError)) {
-    throw error;
-}
-}
-    var v37 = __super_method(this, "a")(v31);
-    if (!v37) {
-        break;
-    }
-    var v8 = (v3 === 2);
-    if (v8) {
-        continue;
-    }
-    v1 += v3;
-}
-console.log(v1);
-var v12 = null;
-var Base = class Base {
-};
-var arguments_ = class arguments_ extends __parent(Base) {
-    ["constructor"] = 1;
-    get a() {
-        var v26 = 2147483647;
-        var v27 = undefined;
-        var v28 = undefined;
-        var v29 = super.a(v26);
-        var v18 = null;
-        var p = v18;
-var v23 = undefined;
-try {
-    v23 = eval("super(p)");
-}
-catch (error) {
-if (!(error instanceof SyntaxError)) {
-    throw error;
-}
-}
-        var p = v23;
-super.x = p; var q = new.target;
-    }
-};
-var work = async function* work(v49) {
-    var v51 = (yield v37);
-    var p = v12;
-yield p; await p; return p;
-};
-var Base = function Base() {};
-var work = 1; var Sink = class Sink {};
-var v58 = (new arguments_());
+var v16 = (v10 * v11);
+console.log(v16);
+var v18 = (v10 !== v11);
+console.log(v18);
+var v44 = (v10 && v11);
+var v28 = (v44 != v11);
+console.log(v28);
+var v22 = (v10 ** v11);
+console.log(v22);
+var v24 = (String(v10) + String(v11));
+console.log(v24);
+var v32 = (v10 !== v11);
+var v36 = (v10 <= v32);
+var v62 = (v36 ?? v11);
+console.log(v62);
+console.log(v28);
+var v30 = (v10 === v11);
+console.log(v30);
+console.log(v32);
+var v56 = (v10 << v11);
+var v34 = (v56 < v11);
+console.log(v34);
+console.log(v36);
+var v38 = (v10 > v11);
+console.log(v38);
+var v40 = (v10 >= v11);
+console.log(v40);
+var v42 = __cmp(v10, v11);
+console.log(v42);
+console.log(v44);
+var v46 = (v10 || v11);
+console.log(v46);
+console.log(v16);
+var v50 = (v10 & v11);
+console.log(v50);
+var v52 = (v10 | v11);
+console.log(v52);
+var v54 = (v10 ^ v11);
+console.log(v54);
+console.log(v56);
+var v58 = (v10 >> v11);
+console.log(v58);
+var v60 = (v10 >>> "yes");
+console.log(v60);
+console.log(v62);
+var v64 = (!v10);
+console.log(v64);
+var v66 = (~v10);
+console.log(v66);
+var v68 = (-v10);
+console.log(v68);
+console.log(v32);
+var v72 = (++v10);
+__write(v72);
+var v74 = (--v10);
+console.log(v74);
+var v76 = (v10++);
+console.log(v76);
+var v84 = Math.trunc(Number(v10));
+console.log(v84);
+var v85 = null;
+console.log(v85);
+var v26 = (v10 ? "yes" : "A".repeat(65536));
+console.log(v26);
+var v86 = Number(v10);
+console.log(v86);
+var v88 = String(v10);
+console.log(v88);
+var v90 = Boolean(v10);
+console.log(v90);
+var v92 = __array(v10);
+console.log(v92);
+var v94 = Object(v10);
+console.log(v94);

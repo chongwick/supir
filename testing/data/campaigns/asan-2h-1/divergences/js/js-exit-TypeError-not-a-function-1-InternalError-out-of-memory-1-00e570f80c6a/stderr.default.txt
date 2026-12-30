@@ -1,0 +1,2 @@
+TypeError: not a function
+    at <eval> (/tmp/seqfuzz-work/source-brnf5s4p/program.js:74:16)

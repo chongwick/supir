@@ -1,0 +1,2666 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Func",
+      "nid": 1,
+      "origin": "php",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "async": false,
+        "by_ref": false,
+        "generator": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 2,
+      "origin": "php",
+      "var": 2,
+      "operands": [],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": "string"
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 14,
+      "origin": "php",
+      "var": 14,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "empty"
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 15,
+      "origin": "php",
+      "var": 15,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 16,
+      "origin": "php",
+      "var": 16,
+      "operands": [
+        0,
+        1
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 17,
+      "origin": "php",
+      "var": 17,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "one"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 18,
+      "origin": "php",
+      "var": 18,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 19,
+      "origin": "php",
+      "var": 19,
+      "operands": [
+        2
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 20,
+      "origin": "php",
+      "var": 20,
+      "operands": [
+        3,
+        4
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 21,
+      "origin": "php",
+      "var": 21,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "two"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 22,
+      "origin": "php",
+      "var": 22,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 23,
+      "origin": "php",
+      "var": 23,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 24,
+      "origin": "php",
+      "var": 24,
+      "operands": [
+        5,
+        6
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 25,
+      "origin": "php",
+      "var": 25,
+      "operands": [
+        7,
+        8
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 26,
+      "origin": "php",
+      "var": 26,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "three"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 27,
+      "origin": "php",
+      "var": 27,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 28,
+      "origin": "php",
+      "var": 28,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 29,
+      "origin": "php",
+      "var": 29,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 3
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 30,
+      "origin": "php",
+      "var": 30,
+      "operands": [
+        9,
+        10,
+        11
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 31,
+      "origin": "php",
+      "var": 31,
+      "operands": [
+        12,
+        13
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 32,
+      "origin": "php",
+      "var": 32,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "four"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 33,
+      "origin": "php",
+      "var": 33,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 34,
+      "origin": "php",
+      "var": 34,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 35,
+      "origin": "php",
+      "var": 35,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 3
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 36,
+      "origin": "php",
+      "var": 36,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 4
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 37,
+      "origin": "php",
+      "var": 37,
+      "operands": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 38,
+      "origin": "php",
+      "var": 38,
+      "operands": [
+        18,
+        19
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 39,
+      "origin": "php",
+      "var": 39,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "ten"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 40,
+      "origin": "php",
+      "var": 40,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 41,
+      "origin": "php",
+      "var": 41,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 10
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 42,
+      "origin": "php",
+      "var": 42,
+      "operands": [
+        20,
+        21
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "slice",
+        "safe": false,
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 43,
+      "origin": "php",
+      "var": 43,
+      "operands": [
+        22,
+        23
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 44,
+      "origin": "php",
+      "var": 44,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "null"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 45,
+      "origin": "php",
+      "var": 45,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 46,
+      "origin": "php",
+      "var": 46,
+      "operands": [
+        24,
+        25
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 47,
+      "origin": "php",
+      "var": 47,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "int"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 48,
+      "origin": "php",
+      "var": 48,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 123
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 49,
+      "origin": "php",
+      "var": 49,
+      "operands": [
+        26,
+        27
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 50,
+      "origin": "php",
+      "var": 50,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "float"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 51,
+      "origin": "php",
+      "var": 51,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "float",
+        "value": 1.23
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 52,
+      "origin": "php",
+      "var": 52,
+      "operands": [
+        28,
+        29
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 53,
+      "origin": "php",
+      "var": 53,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "string"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 54,
+      "origin": "php",
+      "var": 54,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "string"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 55,
+      "origin": "php",
+      "var": 55,
+      "operands": [
+        30,
+        31
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 56,
+      "origin": "php",
+      "var": 56,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "object"
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 57,
+      "origin": "php",
+      "var": 57,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 58,
+      "origin": "php",
+      "var": 58,
+      "operands": [
+        32,
+        33
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 59,
+      "origin": "php",
+      "var": 59,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "true"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 60,
+      "origin": "php",
+      "var": 60,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "TRUE"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 61,
+      "origin": "php",
+      "var": 61,
+      "operands": [
+        34,
+        35
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 62,
+      "origin": "php",
+      "var": 62,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "false"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 63,
+      "origin": "php",
+      "var": 63,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "FALSE"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 64,
+      "origin": "php",
+      "var": 64,
+      "operands": [
+        36,
+        37
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 65,
+      "origin": "php",
+      "var": 65,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "string key"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 66,
+      "origin": "php",
+      "var": 66,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "a"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 67,
+      "origin": "php",
+      "var": 67,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 68,
+      "origin": "php",
+      "var": 68,
+      "operands": [
+        38,
+        39
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 69,
+      "origin": "php",
+      "var": 69,
+      "operands": [
+        40,
+        41
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 70,
+      "origin": "php",
+      "var": 70,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "mixed keys"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 71,
+      "origin": "php",
+      "var": 71,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 72,
+      "origin": "php",
+      "var": 72,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 73,
+      "origin": "php",
+      "var": 73,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "a"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 74,
+      "origin": "php",
+      "var": 74,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 75,
+      "origin": "php",
+      "var": 75,
+      "operands": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 76,
+      "origin": "php",
+      "var": 76,
+      "operands": [
+        46,
+        47
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 77,
+      "origin": "php",
+      "var": 77,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "ordered keys"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 78,
+      "origin": "php",
+      "var": 78,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 79,
+      "origin": "php",
+      "var": 79,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 80,
+      "origin": "php",
+      "var": 80,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 81,
+      "origin": "php",
+      "var": 81,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 82,
+      "origin": "php",
+      "var": 82,
+      "operands": [
+        48,
+        49,
+        50,
+        51
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 83,
+      "origin": "php",
+      "var": 83,
+      "operands": [
+        52,
+        53
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 84,
+      "origin": "php",
+      "var": 84,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "shuffled keys"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 85,
+      "origin": "php",
+      "var": 85,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 86,
+      "origin": "php",
+      "var": 86,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 87,
+      "origin": "php",
+      "var": 87,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 88,
+      "origin": "php",
+      "var": 88,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 89,
+      "origin": "php",
+      "var": 89,
+      "operands": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 90,
+      "origin": "php",
+      "var": 90,
+      "operands": [
+        58,
+        59
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 91,
+      "origin": "php",
+      "var": 91,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "skipped keys"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 92,
+      "origin": "php",
+      "var": 92,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 93,
+      "origin": "php",
+      "var": 93,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 94,
+      "origin": "php",
+      "var": 94,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 95,
+      "origin": "php",
+      "var": 95,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 96,
+      "origin": "php",
+      "var": 96,
+      "operands": [
+        60,
+        61,
+        62,
+        63
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 97,
+      "origin": "php",
+      "var": 97,
+      "operands": [
+        64,
+        65
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 98,
+      "origin": "php",
+      "var": 98,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 99,
+      "origin": "php",
+      "var": 99,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 100,
+      "origin": "php",
+      "var": 100,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 3
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 101,
+      "origin": "php",
+      "var": 101,
+      "operands": [
+        66,
+        67,
+        68
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 102,
+      "origin": "php",
+      "var": 102,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Unset",
+      "nid": 103,
+      "origin": "php",
+      "var": 103,
+      "operands": [
+        69,
+        70
+      ],
+      "structural": [],
+      "attrs": {
+        "name": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 104,
+      "origin": "php",
+      "var": 104,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "unset first"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 105,
+      "origin": "php",
+      "var": 105,
+      "operands": [
+        71,
+        72
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 106,
+      "origin": "php",
+      "var": 106,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 107,
+      "origin": "php",
+      "var": 107,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 108,
+      "origin": "php",
+      "var": 108,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 3
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 109,
+      "origin": "php",
+      "var": 101,
+      "operands": [
+        73,
+        74,
+        75
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 110,
+      "origin": "php",
+      "var": 110,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Unset",
+      "nid": 111,
+      "origin": "php",
+      "var": 111,
+      "operands": [
+        76,
+        77
+      ],
+      "structural": [],
+      "attrs": {
+        "name": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 114,
+      "origin": "php",
+      "var": 114,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 115,
+      "origin": "php",
+      "var": 115,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 116,
+      "origin": "php",
+      "var": 116,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 3
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 117,
+      "origin": "php",
+      "var": 101,
+      "operands": [
+        78,
+        79,
+        80
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Unset",
+      "nid": 119,
+      "origin": "php",
+      "var": 119,
+      "operands": [
+        81,
+        82
+      ],
+      "structural": [],
+      "attrs": {
+        "name": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 120,
+      "origin": "php",
+      "var": 120,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "unset end"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 121,
+      "origin": "php",
+      "var": 121,
+      "operands": [
+        83,
+        84
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 122,
+      "origin": "php",
+      "var": 122,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 123,
+      "origin": "php",
+      "var": 123,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "a"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 124,
+      "origin": "php",
+      "var": 124,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "a"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 125,
+      "origin": "php",
+      "var": 125,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 126,
+      "origin": "php",
+      "var": 126,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 127,
+      "origin": "php",
+      "var": 127,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 128,
+      "origin": "php",
+      "var": 101,
+      "operands": [
+        85,
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 129,
+      "origin": "php",
+      "var": 129,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "a"
+      }
+    },
+    {
+      "kind": "Unset",
+      "nid": 130,
+      "origin": "php",
+      "var": 130,
+      "operands": [
+        91,
+        92
+      ],
+      "structural": [],
+      "attrs": {
+        "name": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 131,
+      "origin": "php",
+      "var": 131,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "unset string key"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 132,
+      "origin": "php",
+      "var": 132,
+      "operands": [
+        93,
+        94
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 133,
+      "origin": "php",
+      "var": 133,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 134,
+      "origin": "php",
+      "var": 134,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 135,
+      "origin": "php",
+      "var": 135,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 136,
+      "origin": "php",
+      "var": 136,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 137,
+      "origin": "php",
+      "var": 101,
+      "operands": [
+        95,
+        96,
+        97,
+        98
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 138,
+      "origin": "php",
+      "var": 138,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Unset",
+      "nid": 139,
+      "origin": "php",
+      "var": 139,
+      "operands": [
+        99,
+        100
+      ],
+      "structural": [],
+      "attrs": {
+        "name": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 140,
+      "origin": "php",
+      "var": 140,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "unset into order"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 141,
+      "origin": "php",
+      "var": 141,
+      "operands": [
+        101,
+        102
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 142,
+      "origin": "php",
+      "var": 142,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "a"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 143,
+      "origin": "php",
+      "var": 143,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 144,
+      "origin": "php",
+      "var": 101,
+      "operands": [
+        103,
+        104
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 145,
+      "origin": "php",
+      "var": 145,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "a"
+      }
+    },
+    {
+      "kind": "Unset",
+      "nid": 146,
+      "origin": "php",
+      "var": 146,
+      "operands": [
+        105,
+        106
+      ],
+      "structural": [],
+      "attrs": {
+        "name": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 147,
+      "origin": "php",
+      "var": 147,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "unset to empty"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 148,
+      "origin": "php",
+      "var": 148,
+      "operands": [
+        107,
+        108
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 150,
+      "origin": "php",
+      "var": 150,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 151,
+      "origin": "php",
+      "var": 151,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "EMPTY_STR"
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 152,
+      "origin": "php",
+      "var": 101,
+      "operands": [
+        109,
+        110,
+        111
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 153,
+      "origin": "php",
+      "var": 153,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 4
+      }
+    },
+    {
+      "kind": "IndexStore",
+      "nid": 154,
+      "origin": "php",
+      "var": 154,
+      "operands": [
+        112,
+        113
+      ],
+      "structural": [],
+      "attrs": {
+        "append": true,
+        "op": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 155,
+      "origin": "php",
+      "var": 155,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "append implicit"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 156,
+      "origin": "php",
+      "var": 156,
+      "operands": [
+        114,
+        115
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 157,
+      "origin": "php",
+      "var": 157,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 158,
+      "origin": "php",
+      "var": 158,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 159,
+      "origin": "php",
+      "var": 159,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 3
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 160,
+      "origin": "php",
+      "var": 101,
+      "operands": [
+        116,
+        117,
+        118
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 161,
+      "origin": "php",
+      "var": 161,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 3
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 162,
+      "origin": "php",
+      "var": 162,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 4
+      }
+    },
+    {
+      "kind": "IndexStore",
+      "nid": 163,
+      "origin": "php",
+      "var": 163,
+      "operands": [
+        119,
+        120,
+        121
+      ],
+      "structural": [],
+      "attrs": {
+        "append": false,
+        "op": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 164,
+      "origin": "php",
+      "var": 164,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "append explicit"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 165,
+      "origin": "php",
+      "var": 165,
+      "operands": [
+        122,
+        123
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 166,
+      "origin": "php",
+      "var": 166,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 167,
+      "origin": "php",
+      "var": 167,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 168,
+      "origin": "php",
+      "var": 168,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 3
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 169,
+      "origin": "php",
+      "var": 101,
+      "operands": [
+        124,
+        125,
+        126
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 170,
+      "origin": "php",
+      "var": 170,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 4
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 171,
+      "origin": "php",
+      "var": 171,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 5
+      }
+    },
+    {
+      "kind": "IndexStore",
+      "nid": 172,
+      "origin": "php",
+      "var": 172,
+      "operands": [
+        127,
+        128,
+        129
+      ],
+      "structural": [],
+      "attrs": {
+        "append": false,
+        "op": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 173,
+      "origin": "php",
+      "var": 173,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "append with gap"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 174,
+      "origin": "php",
+      "var": 174,
+      "operands": [
+        130,
+        131
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Func",
+      "nid": 181,
+      "origin": "python",
+      "var": 181,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "async": true,
+        "by_ref": false,
+        "generator": false,
+        "name": "foo"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 182,
+      "origin": "python",
+      "var": 182,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "foo"
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 183,
+      "origin": "python",
+      "var": 183,
+      "operands": [
+        132
+      ],
+      "structural": [],
+      "attrs": {
+        "op": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 185,
+      "origin": "python",
+      "var": 185,
+      "operands": [],
+      "structural": [
+        181
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "foo"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 197,
+      "origin": "php",
+      "var": 197,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "%s: %s\n"
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 198,
+      "origin": "php",
+      "var": 198,
+      "operands": [
+        133
+      ],
+      "structural": [],
+      "attrs": {
+        "op": null
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 199,
+      "origin": "php",
+      "var": 199,
+      "operands": [
+        134
+      ],
+      "structural": [],
+      "attrs": {
+        "cls": "JSON",
+        "name": "stringify",
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 200,
+      "origin": "php",
+      "var": 200,
+      "operands": [
+        135,
+        136,
+        137
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 479,
+      "origin": "php",
+      "var": 479,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "unset end"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 480,
+      "origin": "php",
+      "var": 480,
+      "operands": [
+        138,
+        139
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "test_is_list"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 581,
+      "origin": "python",
+      "var": 581,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "TypeError"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 643,
+      "origin": "php",
+      "var": 643,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "length"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 644,
+      "origin": "php",
+      "var": 644,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 100000
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 645,
+      "origin": "php",
+      "var": 645,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 646,
+      "origin": "php",
+      "var": 646,
+      "operands": [
+        140,
+        141
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "add"
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 647,
+      "origin": "php",
+      "var": 647,
+      "operands": [
+        142,
+        143
+      ],
+      "structural": [],
+      "attrs": {
+        "cls": "Math",
+        "name": "min",
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "MapLit",
+      "nid": 648,
+      "origin": "php",
+      "var": 648,
+      "operands": [
+        144,
+        145
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 649,
+      "origin": "php",
+      "var": 649,
+      "operands": [
+        146
+      ],
+      "structural": [],
+      "attrs": {
+        "cls": "Array",
+        "name": "from",
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 650,
+      "origin": "php",
+      "var": 650,
+      "operands": [
+        147
+      ],
+      "structural": [],
+      "attrs": {
+        "name": "keys",
+        "safe": false,
+        "block": false,
+        "arg_names": []
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 651,
+      "origin": "php",
+      "var": 651,
+      "operands": [
+        148
+      ],
+      "structural": [],
+      "attrs": {
+        "cls": "Array",
+        "name": "from",
+        "block": false,
+        "arg_names": []
+      }
+    }
+  ],
+  "slots": [
+    14,
+    15,
+    18,
+    17,
+    19,
+    22,
+    23,
+    21,
+    24,
+    27,
+    28,
+    29,
+    26,
+    30,
+    33,
+    34,
+    35,
+    36,
+    32,
+    37,
+    651,
+    40,
+    39,
+    42,
+    44,
+    45,
+    47,
+    48,
+    50,
+    51,
+    53,
+    54,
+    56,
+    57,
+    59,
+    60,
+    62,
+    63,
+    66,
+    67,
+    65,
+    68,
+    71,
+    72,
+    73,
+    74,
+    70,
+    75,
+    78,
+    79,
+    80,
+    81,
+    77,
+    82,
+    85,
+    86,
+    87,
+    88,
+    84,
+    89,
+    92,
+    93,
+    94,
+    95,
+    91,
+    96,
+    98,
+    99,
+    100,
+    101,
+    102,
+    104,
+    101,
+    106,
+    107,
+    108,
+    109,
+    110,
+    114,
+    115,
+    116,
+    117,
+    581,
+    120,
+    117,
+    126,
+    122,
+    123,
+    124,
+    127,
+    125,
+    128,
+    129,
+    131,
+    128,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    140,
+    137,
+    142,
+    143,
+    144,
+    145,
+    147,
+    144,
+    185,
+    150,
+    151,
+    152,
+    153,
+    155,
+    152,
+    157,
+    158,
+    159,
+    160,
+    162,
+    161,
+    164,
+    160,
+    166,
+    167,
+    168,
+    169,
+    171,
+    170,
+    173,
+    169,
+    182,
+    3,
+    198,
+    197,
+    2,
+    199,
+    479,
+    3,
+    41,
+    645,
+    644,
+    646,
+    643,
+    647,
+    648,
+    649,
+    650
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 1,
+        "items": [
+          2,
+          3,
+          200,
+          480
+        ],
+        "isolated": true,
+        "role": "body"
+      },
+      16,
+      20,
+      25,
+      31,
+      38,
+      43,
+      46,
+      49,
+      52,
+      55,
+      58,
+      61,
+      64,
+      69,
+      76,
+      83,
+      90,
+      97,
+      101,
+      103,
+      105,
+      109,
+      111,
+      117,
+      119,
+      121,
+      128,
+      130,
+      132,
+      137,
+      139,
+      141,
+      144,
+      146,
+      148,
+      152,
+      154,
+      156,
+      160,
+      163,
+      165,
+      169,
+      172,
+      174
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": [
+    {
+      "head": 181,
+      "items": [
+        183
+      ],
+      "isolated": false,
+      "role": "body"
+    }
+  ]
+}

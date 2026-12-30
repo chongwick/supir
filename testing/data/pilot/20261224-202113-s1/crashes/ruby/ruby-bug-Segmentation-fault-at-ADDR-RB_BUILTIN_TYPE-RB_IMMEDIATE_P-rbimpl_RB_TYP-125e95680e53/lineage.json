@@ -1,0 +1,19 @@
+{
+  "id": "1:seed:2010",
+  "arm": "seed:ruby",
+  "rng_seed": "1:seed:2010",
+  "target": {
+    "id": "c1b5c8a3f0f0b4b8",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [],
+  "mutation": null,
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 24,
+    "python": 0
+  },
+  "nodes": 24
+}

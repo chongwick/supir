@@ -34,54 +34,24 @@ function __clone(value) {
     }
     return value;
 }
-var v11 = null;
-var v1 = 0;
-var v2 = 0;
-while ((v2 < (v11 = "again"))) {
-    try {
-        var v7 = (++v1);
-        var v31 = (0 < (-2147483648));
-        if (v31) {
-            var v24 = (-0);
-            var v43 = (v24++);
-            console.log(v43);
-            var v22 = null;
-            if (v22) {
-                continue;
-                var v9 = (v1 < 3);
-                if (v9) {
-                    var v12 = (new Error(v11));
-                    throw v12;
-                }
-            }
-            var v34 = (new Error("again"));
-            throw v34;
-            var v40 = (0 == 4);
-            if (v40) {
-                continue;
-            }
-            try {
-                var v23 = 0;
-                var v29 = (++v23);
-                continue;
-            }
-            catch (__e28) {
-                var v46 = __e28;
-            }
-        }
-    }
-    catch (__e6) {
-    if ((typeof Error === "function" && __e6 instanceof Error)) {
-        var v15 = __e6;
-        continue;
-    }
-    else {
-        throw __e6;
-    }
-    }
-    var v21 = (v2++);
+var v14 = async () => {
+    var v12 = 0;
+    return v12;
+};
+var v12 = 4;
+var v5 = [1, v14, 3, v12];
+var v6 = null;
+async function prototype() {
+    v12 = Number.EPSILON;
+    v14 = async () => {
+        return v12;
+    };
+    var v17 = v14();
+    return v17;
 }
-v24 = (-0);
-v43 = (v24++);
-console.log(v43);
-v22 = null;
+var v7 = null;
+var v8 = null;
+var v9 = ([v6, v7, ...v8] = v5);
+var v3 = 3;
+var v10 = ([v7, v3] = v5);
+console.log(v6, v7, v8);

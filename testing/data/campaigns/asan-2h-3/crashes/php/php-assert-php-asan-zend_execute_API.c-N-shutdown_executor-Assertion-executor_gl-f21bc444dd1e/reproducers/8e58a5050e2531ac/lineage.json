@@ -1,0 +1,113 @@
+{
+  "test": 10327,
+  "campaign": "asan-2h-3",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "5d76f7a43ef33432"
+    },
+    {
+      "language": "php",
+      "id": "da9b68ffaafce555"
+    },
+    {
+      "language": "js",
+      "id": "3eefdd3623b804dc"
+    },
+    {
+      "language": "ruby",
+      "id": "0dfa2e4b6df4aa2b"
+    },
+    {
+      "language": "python",
+      "id": "969e98f1c79dd2a4"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "4:10327",
+  "target": {
+    "id": "5d76f7a43ef33432",
+    "language": "php",
+    "source": "php/ext/pcre"
+  },
+  "donors": [
+    {
+      "id": "da9b68ffaafce555",
+      "language": "php",
+      "source": "php/ext/opcache"
+    },
+    {
+      "id": "3eefdd3623b804dc",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "0dfa2e4b6df4aa2b",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "969e98f1c79dd2a4",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 62,
+          "kind": "Catch",
+          "body_of": 2,
+          "rewired": 1,
+          "body_of_kind": "Method",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 10,
+          "kind": "If",
+          "value": 8,
+          "rewired": 0,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 50,
+          "kind": "Literal",
+          "from": "str",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 79,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 79,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 79,
+  "in_seed": true
+}

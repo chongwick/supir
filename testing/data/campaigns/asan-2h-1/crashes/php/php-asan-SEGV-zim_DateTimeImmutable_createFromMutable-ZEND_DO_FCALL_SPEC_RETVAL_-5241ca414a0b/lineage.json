@@ -1,0 +1,106 @@
+{
+  "test": 3559,
+  "campaign": "asan-2h-1",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "b527a561152193ef"
+    },
+    {
+      "language": "php",
+      "id": "e3f6c2ee038e528a"
+    },
+    {
+      "language": "php",
+      "id": "663877901c8a1765"
+    },
+    {
+      "language": "php",
+      "id": "5d66182957bd36d8"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "2:3559",
+  "target": {
+    "id": "b527a561152193ef",
+    "language": "php",
+    "source": "php/ext/reflection"
+  },
+  "donors": [
+    {
+      "id": "e3f6c2ee038e528a",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "663877901c8a1765",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "5d66182957bd36d8",
+      "language": "php",
+      "source": "php/ext/date"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 3,
+          "construct": 69,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "php"
+      },
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 8,
+          "kind": "Method",
+          "index": 1,
+          "statement": 19,
+          "rewired": 0,
+          "statement_kind": "Print",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 91,
+          "kind": "Catch",
+          "statement": 97,
+          "statement_kind": "Print",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 29,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 29,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 29,
+  "in_seed": false
+}

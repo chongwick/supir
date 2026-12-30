@@ -1,0 +1,1440 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Closure",
+      "nid": 1,
+      "origin": "php",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arrow": false,
+        "async": false,
+        "by_ref": false,
+        "generator": false
+      }
+    },
+    {
+      "kind": "Closure",
+      "nid": 2,
+      "origin": "php",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arrow": false,
+        "async": false,
+        "by_ref": false,
+        "generator": false
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [],
+      "structural": [
+        2
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 4,
+      "origin": "php",
+      "var": 4,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "bar"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 5,
+      "origin": "php",
+      "var": 5,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 6,
+      "origin": "php",
+      "var": 6,
+      "operands": [
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "strtoupper"
+      }
+    },
+    {
+      "kind": "Return",
+      "nid": 7,
+      "origin": "php",
+      "var": 7,
+      "operands": [
+        2
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 8,
+      "origin": "php",
+      "var": 8,
+      "operands": [
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "ob_start"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 9,
+      "origin": "php",
+      "var": 9,
+      "operands": [
+        4
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "register_shutdown_function"
+      }
+    },
+    {
+      "kind": "Closure",
+      "nid": 10,
+      "origin": "php",
+      "var": 10,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arrow": false,
+        "async": false,
+        "by_ref": false,
+        "generator": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 11,
+      "origin": "php",
+      "var": 11,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "ob_start"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 12,
+      "origin": "php",
+      "var": 12,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 13,
+      "origin": "php",
+      "var": 13,
+      "operands": [
+        5,
+        6
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "ob_start"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 14,
+      "origin": "php",
+      "var": 14,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "foo"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 15,
+      "origin": "php",
+      "var": 15,
+      "operands": [
+        7
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "Func",
+      "nid": 16,
+      "origin": "php",
+      "var": 16,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "async": false,
+        "by_ref": false,
+        "generator": false,
+        "name": "bitwise_small_split"
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 51,
+      "origin": "php",
+      "var": 51,
+      "operands": [],
+      "structural": [
+        16
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 52,
+      "origin": "php",
+      "var": 52,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 8
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 53,
+      "origin": "php",
+      "var": 53,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 54,
+      "origin": "php",
+      "var": 54,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 55,
+      "origin": "php",
+      "var": 55,
+      "operands": [
+        8,
+        9
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "shl"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 56,
+      "origin": "php",
+      "var": 56,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 57,
+      "origin": "php",
+      "var": 57,
+      "operands": [
+        10,
+        11
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "sub"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 58,
+      "origin": "php",
+      "var": 58,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 59,
+      "origin": "php",
+      "var": 59,
+      "operands": [
+        12
+      ],
+      "structural": [],
+      "attrs": {
+        "op": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 60,
+      "origin": "php",
+      "var": 60,
+      "operands": [
+        13
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "count"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 61,
+      "origin": "php",
+      "var": 61,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "IndexStore",
+      "nid": 62,
+      "origin": "php",
+      "var": 62,
+      "operands": [
+        14,
+        15
+      ],
+      "structural": [],
+      "attrs": {
+        "append": true,
+        "op": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 63,
+      "origin": "php",
+      "var": 63,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 31
+      }
+    },
+    {
+      "kind": "While",
+      "nid": 64,
+      "origin": "php",
+      "var": 64,
+      "operands": [
+        16
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 65,
+      "origin": "php",
+      "var": 65,
+      "operands": [
+        17,
+        18
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "ne"
+      }
+    },
+    {
+      "kind": "Index",
+      "nid": 66,
+      "origin": "php",
+      "var": 66,
+      "operands": [
+        19,
+        20
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 67,
+      "origin": "php",
+      "var": 67,
+      "operands": [
+        21,
+        22
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "bit_and"
+      }
+    },
+    {
+      "kind": "IndexStore",
+      "nid": 68,
+      "origin": "php",
+      "var": 68,
+      "operands": [
+        23,
+        24,
+        25
+      ],
+      "structural": [],
+      "attrs": {
+        "append": false,
+        "op": "shr"
+      }
+    },
+    {
+      "kind": "UnaryOp",
+      "nid": 69,
+      "origin": "php",
+      "var": 69,
+      "operands": [
+        26
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "not"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 70,
+      "origin": "php",
+      "var": 70,
+      "operands": [
+        27
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Assign",
+      "nid": 71,
+      "origin": "php",
+      "var": 63,
+      "operands": [
+        28,
+        29
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "sub"
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 72,
+      "origin": "php",
+      "var": 72,
+      "operands": [
+        30,
+        31
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "le"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 73,
+      "origin": "php",
+      "var": 73,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 74,
+      "origin": "php",
+      "var": 74,
+      "operands": [
+        32,
+        33
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "sub"
+      }
+    },
+    {
+      "kind": "Ternary",
+      "nid": 75,
+      "origin": "php",
+      "var": 58,
+      "operands": [
+        34,
+        35,
+        36
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "UnaryOp",
+      "nid": 76,
+      "origin": "php",
+      "var": 76,
+      "operands": [
+        37
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "not"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 77,
+      "origin": "php",
+      "var": 77,
+      "operands": [
+        38
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 78,
+      "origin": "php",
+      "var": 78,
+      "operands": [
+        39
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "post_inc"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 79,
+      "origin": "php",
+      "var": 63,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 31
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 80,
+      "origin": "php",
+      "var": 58,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Else",
+      "nid": 81,
+      "origin": "php",
+      "var": 81,
+      "operands": [],
+      "structural": [
+        70
+      ],
+      "attrs": {}
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 82,
+      "origin": "php",
+      "var": 82,
+      "operands": [
+        40
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "pre_inc"
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 83,
+      "origin": "php",
+      "var": 83,
+      "operands": [
+        41,
+        42
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "ne"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 84,
+      "origin": "php",
+      "var": 84,
+      "operands": [
+        43
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 85,
+      "origin": "php",
+      "var": 85,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 86,
+      "origin": "php",
+      "var": 86,
+      "operands": [
+        44,
+        45
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "shl"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 87,
+      "origin": "php",
+      "var": 87,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 88,
+      "origin": "php",
+      "var": 88,
+      "operands": [
+        46,
+        47
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "sub"
+      }
+    },
+    {
+      "kind": "Index",
+      "nid": 89,
+      "origin": "php",
+      "var": 89,
+      "operands": [
+        48,
+        49
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 90,
+      "origin": "php",
+      "var": 90,
+      "operands": [
+        50,
+        51
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "bit_and"
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 91,
+      "origin": "php",
+      "var": 91,
+      "operands": [
+        52,
+        53
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "shl"
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 92,
+      "origin": "php",
+      "var": 67,
+      "operands": [
+        54,
+        55
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "bit_or"
+      }
+    },
+    {
+      "kind": "IndexStore",
+      "nid": 93,
+      "origin": "php",
+      "var": 93,
+      "operands": [
+        56,
+        57,
+        58
+      ],
+      "structural": [],
+      "attrs": {
+        "append": false,
+        "op": "shr"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 94,
+      "origin": "php",
+      "var": 94,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 31
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 95,
+      "origin": "php",
+      "var": 63,
+      "operands": [
+        59,
+        60
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "sub"
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 96,
+      "origin": "php",
+      "var": 96,
+      "operands": [
+        61,
+        62
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "le"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 97,
+      "origin": "php",
+      "var": 97,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 98,
+      "origin": "php",
+      "var": 98,
+      "operands": [
+        63,
+        64
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "sub"
+      }
+    },
+    {
+      "kind": "Ternary",
+      "nid": 99,
+      "origin": "php",
+      "var": 58,
+      "operands": [
+        65,
+        66,
+        67
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "IndexStore",
+      "nid": 100,
+      "origin": "php",
+      "var": 100,
+      "operands": [
+        68,
+        69
+      ],
+      "structural": [],
+      "attrs": {
+        "append": true,
+        "op": null
+      }
+    },
+    {
+      "kind": "While",
+      "nid": 101,
+      "origin": "php",
+      "var": 101,
+      "operands": [
+        70
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 102,
+      "origin": "php",
+      "var": 102,
+      "operands": [
+        71
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "count"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 103,
+      "origin": "php",
+      "var": 103,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 104,
+      "origin": "php",
+      "var": 104,
+      "operands": [
+        72,
+        73
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "sub"
+      }
+    },
+    {
+      "kind": "Index",
+      "nid": 105,
+      "origin": "php",
+      "var": 105,
+      "operands": [
+        74,
+        75
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 106,
+      "origin": "php",
+      "var": 106,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 107,
+      "origin": "php",
+      "var": 107,
+      "operands": [
+        76,
+        77
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "eq"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 108,
+      "origin": "php",
+      "var": 108,
+      "operands": [
+        78
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "count"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 109,
+      "origin": "php",
+      "var": 109,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 110,
+      "origin": "php",
+      "var": 110,
+      "operands": [
+        79,
+        80
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "sub"
+      }
+    },
+    {
+      "kind": "Unset",
+      "nid": 111,
+      "origin": "php",
+      "var": 111,
+      "operands": [
+        81,
+        82
+      ],
+      "structural": [],
+      "attrs": {
+        "name": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 112,
+      "origin": "php",
+      "var": 112,
+      "operands": [
+        83
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "array_reverse"
+      }
+    },
+    {
+      "kind": "Return",
+      "nid": 113,
+      "origin": "php",
+      "var": 113,
+      "operands": [
+        84
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 114,
+      "origin": "php",
+      "var": 114,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 115,
+      "origin": "php",
+      "var": 115,
+      "operands": [
+        85
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "pre_inc"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 116,
+      "origin": "php",
+      "var": 116,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1000
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 117,
+      "origin": "php",
+      "var": 117,
+      "operands": [
+        86,
+        87
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "gt"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 118,
+      "origin": "php",
+      "var": 118,
+      "operands": [
+        88
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Break",
+      "nid": 119,
+      "origin": "php",
+      "var": 119,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "level": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 120,
+      "origin": "php",
+      "var": 120,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 121,
+      "origin": "php",
+      "var": 121,
+      "operands": [
+        89
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "pre_inc"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 122,
+      "origin": "php",
+      "var": 122,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1000
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 123,
+      "origin": "php",
+      "var": 123,
+      "operands": [
+        90,
+        91
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "gt"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 124,
+      "origin": "php",
+      "var": 124,
+      "operands": [
+        92
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Break",
+      "nid": 125,
+      "origin": "php",
+      "var": 125,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "level": 1
+      }
+    }
+  ],
+  "slots": [
+    4,
+    3,
+    6,
+    2,
+    1,
+    10,
+    12,
+    14,
+    54,
+    52,
+    55,
+    56,
+    58,
+    51,
+    51,
+    61,
+    65,
+    59,
+    60,
+    51,
+    59,
+    66,
+    57,
+    51,
+    52,
+    59,
+    9,
+    69,
+    9,
+    63,
+    9,
+    71,
+    9,
+    71,
+    72,
+    73,
+    74,
+    71,
+    76,
+    59,
+    59,
+    82,
+    9,
+    83,
+    85,
+    80,
+    86,
+    87,
+    9,
+    59,
+    89,
+    88,
+    90,
+    79,
+    91,
+    67,
+    9,
+    80,
+    59,
+    94,
+    80,
+    9,
+    95,
+    9,
+    95,
+    96,
+    97,
+    98,
+    53,
+    92,
+    107,
+    53,
+    102,
+    103,
+    53,
+    104,
+    105,
+    106,
+    53,
+    108,
+    109,
+    53,
+    110,
+    53,
+    112,
+    114,
+    114,
+    116,
+    117,
+    120,
+    120,
+    122,
+    123
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 1,
+        "items": [
+          {
+            "head": 2,
+            "items": [
+              3,
+              5,
+              7
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          8
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      9,
+      {
+        "head": 10,
+        "items": [
+          59,
+          63,
+          67,
+          {
+            "head": 70,
+            "items": [
+              75,
+              {
+                "head": 77,
+                "items": [
+                  78,
+                  79,
+                  80
+                ],
+                "isolated": false,
+                "role": "body"
+              }
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          {
+            "head": 81,
+            "items": [
+              {
+                "head": 84,
+                "items": [
+                  88,
+                  92,
+                  93,
+                  95,
+                  99
+                ],
+                "isolated": false,
+                "role": "body"
+              }
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          11
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      13,
+      15
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": [
+    {
+      "head": 16,
+      "items": [
+        51,
+        52,
+        53,
+        57,
+        58,
+        60,
+        62,
+        114,
+        {
+          "head": 64,
+          "items": [
+            {
+              "head": 64,
+              "items": [],
+              "isolated": false,
+              "role": "cond"
+            },
+            115,
+            {
+              "head": 118,
+              "items": [
+                119
+              ],
+              "isolated": false,
+              "role": "body"
+            },
+            68,
+            100
+          ],
+          "isolated": false,
+          "role": "body"
+        },
+        120,
+        {
+          "head": 101,
+          "items": [
+            {
+              "head": 101,
+              "items": [],
+              "isolated": false,
+              "role": "cond"
+            },
+            121,
+            {
+              "head": 124,
+              "items": [
+                125
+              ],
+              "isolated": false,
+              "role": "body"
+            },
+            111
+          ],
+          "isolated": false,
+          "role": "body"
+        },
+        113
+      ],
+      "isolated": true,
+      "role": "body"
+    }
+  ]
+}

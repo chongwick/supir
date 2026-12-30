@@ -34,69 +34,83 @@ function __clone(value) {
     }
     return value;
 }
-var v26 = null;
+var v3 = ({"k": 1});
+var v4 = v3;
+var v7 = ((v4 ??= [])["k"] = 2);
+console.log("__FILE__");
+var v22 = null;
+console.log(v22);
 var v24 = null;
-var v1 = (-Infinity);
-var v37 = 0;
-var v42 = (v37 == 2);
-if (v42) {
+var v10 = v24;
+console.log(v10);
+var v13 = (v3?.[2]);
+var v14 = (v13 != null);
+console.log(v14);
+var v43 = 0;
+var v58 = (v43 > 3);
+if (v58) {
 }
-var v2 = 0;
-while ((v2 < 3)) {
-    continue;
-    var v66 = 5;
-    do {
-        v66 -= 1;
-    } while ((v66 > (-2147483648)));
-    console.log(v66);
-    var v72 = null;
-    try {
-        var v7 = (++v1);
-        var v9 = (v1 < 3);
-        if (v9) {
-            var v12 = (new Error("again"));
-            throw v12;
-        }
-        var v23 = 0;
-        var v32 = 0;
-        while ((v32 < 6)) {
-            var v36 = (v32++);
-            while ((v66 < 4)) {
-                var v47 = (v42 > 3);
-                if (v47) {
-                    break;
-                }
-                while (((v24 = 0) < (v26 = 10))) {
-                    var v56 = [1, 2, 3, 4];
-                    var v57 = (v58) => {
-                        var v60 = (v58 == 3);
-                        if (v60) {
-                            return v26;
-                        }
-                        var v53 = 0;
-                        v53 += v58;
-                    };
-                    var v65 = (typeof v56?.each === "function" ? v56.each(v57) : null);
-                    var v22 = (v23 + v65);
-                    var v29 = v22;
-                    var v30 = (v24++);
-                }
-                var v50 = (v37++);
-            }
-            var v51 = (v32++);
-        }
-        console.log(v32, v37);
-        v24 = 0;
-        console.log(v22, v29);
+while (true) {
+    var v48 = 0;
+    var v79 = (v3 != null);
+    var v23 = ({});
+    var v80 = (v23 != null);
+    var v81 = (v79 && v80);
+    var v82 = (0 != null);
+    var v17 = (v81 && v82);
+    console.log(v17);
+    var v18 = null;
+    var v51 = (v48 < v18);
+    if (!v51) {
+        break;
     }
-    catch (__e6) {
-        var v78 = __e6;
+    var v61 = (v48++);
+}
+v79 = (v3 != null);
+v23 = ({});
+v80 = (v23 != null);
+v81 = (v79 && v80);
+v82 = (0 != null);
+v17 = (v81 && v82);
+console.log(v17);
+v18 = null;
+var v19 = (!v3);
+console.log(v19);
+var v27 = null;
+var v35 = 0;
+var v38 = (v35 < 10);
+console.log(v38);
+while (true) {
+    console.log(v43, v48);
+    var v63 = null;
+    if (!v63) {
+        break;
     }
-    var v18 = (v1 == v72);
-    if (v18) {
+    var v47 = (v43++);
+    v48 = 0;
+    var v62 = (v43++);
+}
+var v31 = null;
+console.log(null);
+var v34 = 0;
+console.log(v43, v48);
+v63 = null;
+while (v38) {
+    var v68 = (v69) => {
+        var v64 = 0;
+        v64 += v69;
+    };
+    var v76 = (typeof null?.each === "function" ? null.each(v68) : null);
+    v34 += v76;
+    var v40 = v34;
+    var v41 = (v35++);
+    if (v63) {
         continue;
     }
-    var v21 = (v2++);
+    var v69 = null;
+    var v71 = (v69 > 2);
+    if (v71) {
+        continue;
+    }
 }
-console.log(v1);
-v22 = null;
+console.log(v34, v40);

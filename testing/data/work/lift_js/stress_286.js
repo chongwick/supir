@@ -34,57 +34,14 @@ function __clone(value) {
     }
     return value;
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
-    }
-    return value;
-}
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
-}
-var v49 = null;
-var v9 = ({[2147483647]: 1, "b": 2});
-var v21 = (((v9 ??= [])[""] ??= {})["d"] = 7);
-var v4 = [3, v21, (-0)];
-var v33 = false;
-var v31 = 0;
-v31 += v33;
-var v12 = ((v4 ??= [])[1] = v31);
-var v14 = __push((v4 ??= []), 4);
-var v3 = (-0);
-var v17 = ((v3 ??= [])["a"] -= 5);
-for (; (v33 < 20); (++v33)) {
-    var v37 = 2;
-    var v38 = (v33 % v37);
-    if (v38) {
-        continue;
-        console.log("none");
-        var v56 = null;
-    }
-    v31 += v33;
-}
-var v26 = (delete v9?.["b"]);
-switch (v26) {
-    case (v49 = "b"):
-        console.log(v56);
-        break;
-}
-console.log("a");
-var v24 = [...__values(v4), 0];
-var v28 = (v24?.[1]);
-console.log(v28);
-var v30 = (v4 = undefined);
-v31 = 0;
-console.log(v31);
+var v1 = "world";
+do {
+    var v5 = 5;
+    v5 = (String(v5) + String(1));
+} while (v5);
+var v3 = `hello ${v1} x${v5}`;
+console.log(v3);
+var v4 = null;
+v5 = 5;
+console.log(v5);
+v3 = null;

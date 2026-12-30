@@ -1,0 +1,79 @@
+{
+  "test": 3637,
+  "campaign": "asan-2h-1",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "95c1d8628be641d5"
+    },
+    {
+      "language": "ruby",
+      "id": "9b893617922f8592"
+    },
+    {
+      "language": "ruby",
+      "id": "48f356fca4d41d00"
+    },
+    {
+      "language": "ruby",
+      "id": "177e6795a725a898"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "2:3637",
+  "target": {
+    "id": "95c1d8628be641d5",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "9b893617922f8592",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "48f356fca4d41d00",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "177e6795a725a898",
+      "language": "ruby",
+      "source": "ruby/benchmark"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 21,
+          "kind": "UnaryOp",
+          "operand": 0,
+          "value": 5,
+          "value_kind": "MethodCall",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 25,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 25,
+    "python": 0
+  },
+  "nodes": 25,
+  "in_seed": true
+}

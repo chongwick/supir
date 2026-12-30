@@ -34,55 +34,59 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
+function __native(name) {
+    return function (...values) {
+        var names = values.map((_, index) => "a" + index).join(", ");
+        try {
+            return new Function(names, "return %" + name + "(" + names + ");")(...values);
+        } catch (error) {
+            return undefined;
+        }
+    };
+}
+var __native_OptimizeFunctionOnNextCall = __native("OptimizeFunctionOnNextCall");
+var __native_PrepareFunctionForOptimization = __native("PrepareFunctionForOptimization");
+function hot(v2, v3) {
+    var v40 = null;
+    var v4 = (1 + "A".repeat(65536));
+    return v4;
+    var v31 = 0;
+    while ((v31 < (v40 = 2))) {
+        var v46 = (9223372036854775807 > 3);
+        if (v46) {
+            break;
+        }
+        var v36 = 0;
+        var v41 = (v36 == v40);
+        if (v41) {
+            continue;
+        }
+        var v35 = (v31++);
+        while (true) {
+            var v75 = [];
+            var v49 = (v75++);
+            if (!v49) {
+                break;
             }
         }
-    } else {
-        console.log(...values);
+        var v50 = (v31++);
     }
+    console.log(v31, v36);
 }
-var v1 = 0;
-var v23 = 4;
-var v33 = [1, true, 3, v23];
-var v18 = null;
-var v15 = NaN;
-v15 += v18;
-var v34 = Number.EPSILON;
-var v38 = ([v15, v34] = v33);
-var v7 = (v38 < 5);
-if (v7) {
-    var v2 = null;
-    var v16 = Number.MAX_VALUE;
-    var v9 = v2(v16);
+async function run() {
+    var v27 = (await 7);
+    return v27;
 }
-v2 = null;
-var v12 = v2(2);
-console.log(v12);
-console.log(v1);
-var v14 = null;
-v15 = NaN;
-v16 = Number.MAX_VALUE;
-var v35 = null;
-var v37 = ([v14, v35, ...v12] = 2);
-if (v37) {
-    v23 = v16(v18);
-    var v36 = null;
-    __write(v34, v7, v1);
-}
-v16 = (v18) => {
-    v2 = (v4) => {
-        v1 += v4;
-        return v1;
-    };
-    v15 += v18;
-    return v15;
-};
-var v26 = v16(2);
-console.log(v26);
-console.log(v15);
+var v6 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(hot) : undefined);
+var v9 = hot(v6, 2);
+var v10 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(hot) : undefined);
+var v13 = hot(1, 1.5);
+console.log(v13);
+var v16 = (typeof 1);
+console.log(v16);
+var v22 = Math;
+console.log(v22);
+var v23 = v22.PI;
+console.log(v23);
+var v29 = run();
+var P = class P { #x = 1; };

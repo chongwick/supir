@@ -1,10 +1,3 @@
-def __js_true(value)
-    case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
-    else true
-    end
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -22,17 +15,6 @@ def __math(op, left, right)
         right &= 31 if op == :<< || op == :>>
     end
     left.public_send(op, right)
-end
-def __js_op(op, left, right)
-    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
-    return "#{left}#{right}" if op == :+ && !plain
-    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
-    left = __num(left)
-    right = __num(right)
-    left = left.to_f if op == :/ || op == :% || op == :**
-    __math(op, left, right)
-rescue StandardError
-    0
 end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
@@ -52,62 +34,38 @@ end
 v2 = 0
 while true
     next
-    v9 = 0
-    v15 = v9
-    v9 += 1
-    puts(v15)
-    v7 = nil
-    v35 = v7
-    v7 = (v7 + 1 rescue __num(v7) + 1)
-    v36 = v35
-    v35 = (v35 + 1 rescue __num(v35) + 1)
-    v4 = (v36 < 6 rescue __php_op(:<, v36, 6))
+    v28 = nil
+    v8 = Float::MAX
+    v29 = (v28 <= v8)
+    v4 = (v29 < 6 rescue __php_op(:<, v29, 6))
     break unless v4
-    while true
-    v43 = nil
-    v45 = (v43 == 2)
-    if v45
-        while __js_true((-5))
-            v17 = 0
-            v17 = (v17 - 1 rescue __num(v17) - 1)
-            v21 = v17
-            v22 = 0
-            while (v22 < 4 rescue __js_op(:<, v22, 4))
-                puts(v17, v22)
-                v37 = nil
-                v27 = (v22 > v37 rescue __js_op(:>, v22, v37))
-                if v27
-                    nxt_18 = true
-                    break
-                else
-                    v32 = (10 > 3)
-                    if v32
-                        brk_18 = true
-                        break
-                    end
-                end
+    puts(v2)
+    v27 = proc do |v28|
+        v12 = proc do |v13|
+            if "zz"
+                next 1
             end
-            if brk_18
-                brk_18 = false
-                break
-            end
-            if nxt_18
-                nxt_18 = false
-                next
-            end
+            v8 = (v8 + "k")
         end
-        break
-        v53 = (v21 == 0)
-        if v53
-            v51 = 2
-            v56 = "only here"
+        next v29
+    end
+    v2 = (v2 + "__FILE__" rescue __php_op(:+, v2, "__FILE__"))
+end
+def twice()
+    v23 = yield(1)
+    v27 = proc do |v28|
+        v12 = proc do |v13|
+            if "zz"
+                next 1
+            end
+            v8 = Float::MAX
+            v8 = (v8 + "k")
         end
-        return
-        break
+        v8 = Float::MAX
+        v29 = (v28 <= v8)
+        next v29
     end
-    break
-    end
-    v38 = false
-    v12 = (v9 < v38 rescue __js_op(:<, v9, v38))
-    v2 = (v12 + 2 rescue __php_op(:+, v12, 2))
+    puts(v27)
+    v32 = nil
+    return v32
 end

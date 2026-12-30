@@ -34,12 +34,16 @@ function __clone(value) {
     }
     return value;
 }
-var v42 = null;
-var v2 = null;
-var v1 = 0;
-while (((v42 = (v2 = 0).test("a/bb/")) < 3)) {
+var v1 = null;
+var v2 = 0;
+while ((v2 < 3)) {
+    var v23 = 3;
     try {
-        var v7 = (v1--);
+        var v7 = (++v1);
+        if (4) {
+            var v12 = (new Error("again"));
+            throw v12;
+        }
     }
     catch (__e6) {
     if ((typeof Error === "function" && __e6 instanceof Error)) {
@@ -50,19 +54,11 @@ while (((v42 = (v2 = 0).test("a/bb/")) < 3)) {
         throw __e6;
     }
     }
-    var v18 = (v1 / 4);
+    var v18 = (v1 == 4);
     if (v18) {
         continue;
     }
-    if (v2) {
-        function hot(v24, v25) {
-            var v35 = hot(v42, 1.5);
-            console.log(v35);
-            var v36 = null;
-            return v36;
-        }
-        throw v42;
-    }
-    var v21 = (v2++);
+    var v31 = (v23 < v23);
+    var v21 = (v31++);
 }
 console.log(v1);

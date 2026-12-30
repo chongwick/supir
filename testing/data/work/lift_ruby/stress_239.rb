@@ -1,13 +1,7 @@
-def __js_true(value)
-    case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
-    else true
-    end
-end
-def __js_or(left, right)
-    __js_true(left) ? left : right
-end
+SEQ_TOLERATED = [
+    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
+    ZeroDivisionError
+].freeze
 def __num(value)
     case value
     when Integer, Float then value
@@ -26,17 +20,6 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __js_op(op, left, right)
-    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
-    return "#{left}#{right}" if op == :+ && !plain
-    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
-    left = __num(left)
-    right = __num(right)
-    left = left.to_f if op == :/ || op == :% || op == :**
-    __math(op, left, right)
-rescue StandardError
-    0
-end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
     __math(op, __num(left), __num(right))
@@ -52,31 +35,41 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v4 = nil
-v1 = 0
-v2 = 0
-while __js_true(6)
-    v17 = 0
-    v5 = (v2 < v17 rescue __js_op(:<, v2, v17))
-    v21 = (v5 >> 10 rescue __js_op(:>>, v5, 10))
-    v24 = v21
-    v21 = (v21 + 1 rescue __num(v21) + 1)
-    v1 = (v24 + v2 rescue __js_op(:+, v24, v2))
-    v7 = 10
-    v11 = 0
-    v11 = (v11 + 2 rescue __php_op(:+, v11, 2))
-    v11 += 1
+def __append(object, value)
+    if Hash === object
+        object[(object.keys.grep(Integer).max || -1) + 1] = value
+    elsif object.respond_to?(:<<)
+        object << value
+    end
+    value
+rescue *SEQ_TOLERATED
+    value
 end
-puts(v1, 0)
-while __js_true((v4 = 10))
-    return
-    next
-    return
-    v17 = __js_or(v17, 0)
-    v23 = v1
-    v5 = (v2 < v17 rescue __js_op(:<, v2, v17))
-    v21 = (v5 >> 10 rescue __js_op(:>>, v5, 10))
-    v24 = v21
-    v21 = (v21 + 1 rescue __num(v21) + 1)
-    return
+v41 = nil
+v29 = (v41 < 9 rescue __php_op(:<, v41, 9))
+v20 = Float::EPSILON
+v25 = []
+v25 = (v25 + 1 rescue __num(v25) + 1)
+v30 = v25
+puts(0, true, nil, false, nil, Float::NAN, v29, "text\n\"q\" $x \#{y}", v20, v30, (-7), nil, "text\n\"q\" $x \#{y}")
+puts(1208925819614629174706176)
+v17 = Float::INFINITY
+v18 = (-9223372036854775808)
+v19 = Float::MAX
+v21 = (-Float::INFINITY)
+v22 = ""
+v23 = nil
+sw_34 = 0
+while true
+    if sw_34 <= 0
+        begin
+        rescue StandardError => v41
+            break
+        end
+        v9 = "caf\u{e9} \u{2603}"
+        v39 = __append((v9 ||= []), [])
+        return
+    end
+    break
 end
+v24 = []

@@ -1,0 +1,89 @@
+{
+  "test": 2824,
+  "campaign": "asan-2h-1",
+  "generation": 1,
+  "origin_mix": "js+php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "91ae8d0d61cc1bcf"
+    },
+    {
+      "language": "php",
+      "id": "4b157879246ff30a"
+    },
+    {
+      "language": "js",
+      "id": "f33acd6875841851"
+    },
+    {
+      "language": "ruby",
+      "id": "0500477ad85bfc79"
+    },
+    {
+      "language": "python",
+      "id": "fdf451c59a512962"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "2:2824",
+  "target": {
+    "id": "91ae8d0d61cc1bcf",
+    "language": "php",
+    "source": "php/Zend"
+  },
+  "donors": [
+    {
+      "id": "4b157879246ff30a",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "f33acd6875841851",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "0500477ad85bfc79",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "fdf451c59a512962",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 2,
+          "construct": 2,
+          "rewired": 0,
+          "construct_kind": "Class",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 13,
+      "js": 14,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 13,
+    "js": 14,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 27,
+  "in_seed": true
+}

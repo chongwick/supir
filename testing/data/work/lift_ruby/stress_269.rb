@@ -1,6 +1,3 @@
-def __copy(value)
-    Array === value || Hash === value ? value.dup : value
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -34,42 +31,49 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v17 = (-9223372036854775808)
-puts(v17, (-7), 9223372036854775807, 1.5, (-0.0), Float::INFINITY, Float::NAN, false, "caf\u{e9} \u{2603}", "\x00\xFF".b, true, 5, nil)
-v14 = nil
-v42 = v14
-v28 = __copy(v42)
-puts(v28)
-while true
-    v50 = [1, 2, 3]
-    v51 = v50.shift()
-    v54 = v51
-    if v54
-        v54 = (v51 < 3)
+def __values(object)
+    case object
+    when nil then []
+    when Hash then object.values
+    when Array then object.dup
+    when String then object.chars
+    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
     end
-    break unless v54
-    puts(v51)
 end
-v18 = (-9223372036854775808)
-v19 = Float::MAX
-v20 = Float::EPSILON
-v21 = (-Float::INFINITY)
-v22 = ""
-if v42
-    v38 = [1, 2, 3]
-    v39 = v38.shift()
-    v42 = (v39 <=> 3)
-    while true
-        v27 = ->() do
-            v28 = __copy(v42)
-            v28 = (v28 + 5 rescue __php_op(:+, v28, 5))
-            v26 = __copy(v28)
-            return v28
+def gen_25(*)
+    v27 = nil
+    v29 = nil
+    v32 = nil
+end
+def gen_1(*)
+    v3 = nil
+    v33 = gen_25()
+    for v35 in __values(v33)
+        puts(v35)
+    end
+    v5 = nil
+    v8 = nil
+end
+v9 = gen_1()
+for v11 in __values(v9)
+    v17 = nil
+    v43 = [v17]
+    for v49 in __values(v43)
+        v51 = (v49 == 2)
+        if v51
+            nxt_10 = true
+            break
         end
-        v42 = v14
-        break unless v42
-        puts(v39)
+        v49 = (v49 + 1 rescue __php_op(:+, v49, 1))
+    end
+    if nxt_10
+        nxt_10 = false
+        next
+    end
+    puts(v11)
+    def gen_13(*)
+        v15 = nil
+        v17 = nil
+        v20 = nil
     end
 end
-v23 = ("A" * 65536)
-v24 = []

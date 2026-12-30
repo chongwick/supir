@@ -12,9 +12,6 @@ SEQ_TOLERATED = [
     ZeroDivisionError
 ].freeze
 SEQ_METHOD = Kernel.instance_method(:method)
-def __copy(value)
-    Array === value || Hash === value ? value.dup : value
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -113,42 +110,63 @@ def __prop_set(object, name, value)
     end
     value
 end
-class Base_26
-    def initialize(*)
+def __store(object, key, value)
+    case object
+    when nil, true, false, Numeric, Symbol, String then value
+    when Array then Integer === key ? value : __prop_set(object, key, value)
+    else __prop_set(object, key, value)
     end
-    def self.hello()
-        return (-0.0)
-    end
+rescue *SEQ_TOLERATED
+    value
 end
-class Counter_32 < Base_26
-    attr_accessor :n
-    STEP = 8
-    @@log = nil
-    def __fields_32
-        @n = nil
-    end
-    def initialize(v35 = 1, *)
-        __fields_32()
-        v53 = Base_26.hello()
-        v37 = __prop_set(v53, "n", v35)
-    end
+def __at(object, key)
+    object[key]
+rescue StandardError
+    __prop(object, key)
 end
-v51 = __prop(4, Float::MAX)
-v13 = 1
-v42 = __prop(v13, "n")
-v15 = (v13 > v42 rescue __php_op(:>, v13, v42))
-v4 = [v51, v15, 3]
-v5 = nil
-v13 = ("A" * 65536)
-while true
-    v5 = v4.shift()
-    break
-    v48 = Counter_32::STEP
-    puts(v48)
-    v49 = nil
-    v8 = v49
-    v68 = __copy(v13)
-    break unless v68
-    return
-    puts(v5)
+def __put(object, key, value)
+    object[key] = value
+rescue StandardError
+    __store(object, key, value)
 end
+def __update(object, key)
+    __put(object, key, yield(__at(object, key)))
+end
+def __append(object, value)
+    if Hash === object
+        object[(object.keys.grep(Integer).max || -1) + 1] = value
+    elsif object.respond_to?(:<<)
+        object << value
+    end
+    value
+rescue *SEQ_TOLERATED
+    value
+end
+def __unset(object, keys, name = nil)
+    last = name.nil? ? keys.pop : nil
+    keys.each { |key| object = __at(object, key) }
+    if Hash === object
+        object.delete(name.nil? ? last : name)
+    elsif object.frozen?
+        nil
+    elsif !name.nil?
+        ivar = :"@#{__clean(name)}"
+        object.remove_instance_variable(ivar) if object.instance_variable_defined?(ivar)
+    elsif Array === object && Integer === last && last.abs < object.size
+        object[last] = nil
+    end
+    nil
+end
+v4 = [3, 2, 2]
+v9 = { "none" => "a", v4 => 0 }
+puts("b")
+puts("b")
+v12 = (((v4 ||= {})[0] = 9) rescue __store(v4, 0, 9))
+v14 = __append((v4 ||= []), 4)
+v17 = __update((v9 ||= {}), v4) { |old| (old + 1 rescue __php_op(:+, old, 1)) }
+v21 = (v9["c"]["c"] = 7)
+v24 = [*v4, 0]
+v26 = __unset(v9, ["b"])
+v28 = ("b"[1] rescue __prop("b", 1))
+puts(v28)
+v30 = (v4 = nil)

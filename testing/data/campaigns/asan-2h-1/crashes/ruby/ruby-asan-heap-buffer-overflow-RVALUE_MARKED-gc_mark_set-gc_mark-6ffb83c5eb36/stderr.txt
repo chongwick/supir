@@ -1,0 +1,238 @@
+/tmp/seqfuzz-work/source-kkbedw3y/program.rb:1: warning: Ractor is experimental, and the behavior may change in future versions of Ruby! Also there are many implementation issues.
+=================================================================
+==23572==ERROR: AddressSanitizer: heap-buffer-overflow on address 0xffff8beb0000 at pc 0xaaaabb5a7628 bp 0xffffd586f080 sp 0xffffd586f098
+READ of size 8 at 0xffff8beb0000 thread T0
+    #0 0xaaaabb5a7624 in RVALUE_MARKED gc/default/default.c:1163
+    #1 0xaaaabb5a7624 in gc_mark_set gc/default/default.c:4394
+    #2 0xaaaabb5a7624 in gc_mark gc/default/default.c:4453
+    #3 0xaaaabb5a7624 in rb_gc_impl_mark gc/default/default.c:4518
+    #4 0xaaaabb5a99b0 in gc_mark_internal /tmp/build/gc.c:2243
+    #5 0xaaaabb5a99b0 in rb_gc_mark_children /tmp/build/gc.c:2762
+    #6 0xaaaabb5ab86c in gc_mark_children gc/default/default.c:4652
+    #7 0xaaaabb5abbe0 in gc_mark_stacked_objects gc/default/default.c:4673
+    #8 0xaaaabb5abbe0 in gc_mark_stacked_objects_all gc/default/default.c:4711
+    #9 0xaaaabb5abdac in gc_marks_rest gc/default/default.c:5728
+    #10 0xaaaabb5b3e60 in gc_marks gc/default/default.c:5842
+    #11 0xaaaabb5b3e60 in gc_start gc/default/default.c:6491
+    #12 0xaaaabb5b7bc8 in heap_prepare gc/default/default.c:2109
+    #13 0xaaaabb5b7bc8 in heap_next_free_page gc/default/default.c:2320
+    #14 0xaaaabb5b7bc8 in newobj_cache_miss gc/default/default.c:2428
+    #15 0xaaaabb5b800c in newobj_alloc gc/default/default.c:2452
+    #16 0xaaaabb5b8508 in rb_gc_impl_new_obj gc/default/default.c:2538
+    #17 0xaaaabb5b8b34 in newobj_of /tmp/build/gc.c:1010
+    #18 0xaaaabb5b8b34 in rb_wb_protected_newobj_of /tmp/build/gc.c:1048
+    #19 0xaaaabb5d215c in rb_imemo_new /tmp/build/imemo.c:47
+    #20 0xaaaabb61b524 in iseq_imemo_alloc /tmp/build/iseq.h:161
+    #21 0xaaaabb61b524 in iseq_alloc /tmp/build/iseq.c:516
+    #22 0xaaaabb61cef8 in pm_iseq_new_with_opt /tmp/build/iseq.c:1073
+    #23 0xaaaabb991ef4 in pm_new_child_iseq /tmp/build/prism_compile.c:1264
+    #24 0xaaaabb99d870 in pm_compile_node /tmp/build/prism_compile.c:9090
+    #25 0xaaaabb9a67e4 in pm_compile_node /tmp/build/prism_compile.c:10356
+    #26 0xaaaabb9c87d4 in pm_compile_scope_node /tmp/build/prism_compile.c:7027
+    #27 0xaaaabb9a5eec in pm_compile_node /tmp/build/prism_compile.c:10229
+    #28 0xaaaabb9cd578 in pm_iseq_compile_node /tmp/build/prism_compile.c:10540
+    #29 0xaaaabb629e28 in pm_iseq_new_with_opt_try /tmp/build/iseq.c:1048
+    #30 0xaaaabb575ae4 in rb_protect /tmp/build/eval.c:1065
+    #31 0xaaaabb61d210 in pm_iseq_new_with_opt /tmp/build/iseq.c:1101
+    #32 0xaaaabb991ef4 in pm_new_child_iseq /tmp/build/prism_compile.c:1264
+    #33 0xaaaabb99b140 in pm_compile_node /tmp/build/prism_compile.c:8866
+    #34 0xaaaabb9a67e4 in pm_compile_node /tmp/build/prism_compile.c:10356
+    #35 0xaaaabb9c87d4 in pm_compile_scope_node /tmp/build/prism_compile.c:7027
+    #36 0xaaaabb9a5eec in pm_compile_node /tmp/build/prism_compile.c:10229
+    #37 0xaaaabb9cd578 in pm_iseq_compile_node /tmp/build/prism_compile.c:10540
+    #38 0xaaaabb629e28 in pm_iseq_new_with_opt_try /tmp/build/iseq.c:1048
+    #39 0xaaaabb575ae4 in rb_protect /tmp/build/eval.c:1065
+    #40 0xaaaabb61d210 in pm_iseq_new_with_opt /tmp/build/iseq.c:1101
+    #41 0xaaaabb991ef4 in pm_new_child_iseq /tmp/build/prism_compile.c:1264
+    #42 0xaaaabb9a3c58 in pm_compile_node /tmp/build/prism_compile.c:9902
+    #43 0xaaaabb9a684c in pm_compile_node /tmp/build/prism_compile.c:10358
+    #44 0xaaaabb9c87d4 in pm_compile_scope_node /tmp/build/prism_compile.c:7027
+    #45 0xaaaabb9a5eec in pm_compile_node /tmp/build/prism_compile.c:10229
+    #46 0xaaaabb9cd464 in pm_iseq_compile_node /tmp/build/prism_compile.c:10530
+    #47 0xaaaabb629e28 in pm_iseq_new_with_opt_try /tmp/build/iseq.c:1048
+    #48 0xaaaabb575ae4 in rb_protect /tmp/build/eval.c:1065
+    #49 0xaaaabb61d210 in pm_iseq_new_with_opt /tmp/build/iseq.c:1101
+    #50 0xaaaabb61d670 in pm_iseq_new_top /tmp/build/iseq.c:920
+    #51 0xaaaabb62e3b8 in load_iseq_eval /tmp/build/load.c:764
+    #52 0xaaaabb62fb20 in require_internal /tmp/build/load.c:1304
+    #53 0xaaaabb6301a8 in rb_require_string_internal /tmp/build/load.c:1410
+    #54 0xaaaabb6302d0 in rb_f_require_relative /tmp/build/load.c:1057
+    #55 0xaaaabb8291cc in ractor_safe_call_cfunc_1 /tmp/build/vm_insnhelper.c:3626
+    #56 0xaaaabb849598 in vm_call_cfunc_with_frame_ /tmp/build/vm_insnhelper.c:3803
+    #57 0xaaaabb849c00 in vm_call_cfunc_with_frame /tmp/build/vm_insnhelper.c:3849
+    #58 0xaaaabb86e164 in vm_sendish /tmp/build/vm_insnhelper.c:5970
+    #59 0xaaaabb86e164 in vm_exec_core /tmp/build/insns.def:901
+    #60 0xaaaabb879214 in rb_vm_exec /tmp/build/vm.c:2620
+    #61 0xaaaabb89932c in rb_iseq_eval /tmp/build/vm.c:2876
+    #62 0xaaaabb62e09c in load_iseq_eval /tmp/build/load.c:797
+    #63 0xaaaabb62fb20 in require_internal /tmp/build/load.c:1304
+    #64 0xaaaabb6301a8 in rb_require_string_internal /tmp/build/load.c:1410
+    #65 0xaaaabb6327c0 in rb_require_string /tmp/build/load.c:1396
+    #66 0xaaaabb632870 in rb_f_require /tmp/build/load.c:1037
+    #67 0xaaaabb8291cc in ractor_safe_call_cfunc_1 /tmp/build/vm_insnhelper.c:3626
+    #68 0xaaaabb849598 in vm_call_cfunc_with_frame_ /tmp/build/vm_insnhelper.c:3803
+    #69 0xaaaabb849c00 in vm_call_cfunc_with_frame /tmp/build/vm_insnhelper.c:3849
+    #70 0xaaaabb84e298 in vm_call_cfunc_other /tmp/build/vm_insnhelper.c:3875
+    #71 0xaaaabb84e950 in vm_call_cfunc /tmp/build/vm_insnhelper.c:3957
+    #72 0xaaaabb87b5a4 in vm_call_method_each_type /tmp/build/vm_insnhelper.c:4781
+    #73 0xaaaabb87e108 in vm_call_alias /tmp/build/vm_insnhelper.c:4190
+    #74 0xaaaabb87c60c in vm_call_method_each_type /tmp/build/vm_insnhelper.c:4839
+    #75 0xaaaabb87fbec in vm_call_method /tmp/build/vm_insnhelper.c:4918
+    #76 0xaaaabb87fbec in vm_call_general /tmp/build/vm_insnhelper.c:4951
+    #77 0xaaaabb86e164 in vm_sendish /tmp/build/vm_insnhelper.c:5970
+    #78 0xaaaabb86e164 in vm_exec_core /tmp/build/insns.def:901
+    #79 0xaaaabb8790cc in vm_exec_loop /tmp/build/vm.c:2647
+    #80 0xaaaabb8790cc in rb_vm_exec /tmp/build/vm.c:2626
+    #81 0xaaaabb884bc4 in vm_call0_body /tmp/build/vm_eval.c:225
+    #82 0xaaaabb8877b4 in vm_call0_cc /tmp/build/vm_eval.c:101
+    #83 0xaaaabb8877b4 in rb_vm_call0 /tmp/build/vm_eval.c:61
+    #84 0xaaaabb88c088 in rb_vm_call_kw /tmp/build/vm_eval.c:326
+    #85 0xaaaabb88c088 in rb_check_funcall_default_kw /tmp/build/vm_eval.c:693
+    #86 0xaaaabb88c34c in rb_check_funcall_kw /tmp/build/vm_eval.c:663
+    #87 0xaaaabba2affc in rb_get_detailed_message /tmp/build/error.c:1606
+    #88 0xaaaabb577940 in rb_ec_error_print_detailed0 /tmp/build/eval_error.c:395
+    #89 0xaaaabb579fc8 in rb_ec_error_print_detailed /tmp/build/eval_error.c:411
+    #90 0xaaaabb579fc8 in rb_ec_cleanup /tmp/build/eval.c:236
+    #91 0xaaaabb57a40c in ruby_run_node /tmp/build/eval.c:330
+    #92 0xaaaabb56e3c8 in rb_main main.c:43
+    #93 0xaaaabb56e3c8 in main main.c:68
+    #94 0xffff8f037740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #95 0xffff8f037814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #96 0xaaaabb56e1ec in _start (/opt/seqfuzz/ruby/bin/ruby+0x14e1ec)
+
+0xffff8beb0000 is located 0 bytes to the right of 48-byte region [0xffff8beaffd0,0xffff8beb0000)
+freed by thread T0 here:
+    #0 0xffff8f44a5a0 in __interceptor_free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0xaaaabbaa6b24 in pm_node_destroy prism/templates/src/node.c.erb:143
+    #2 0x2baaaabbaa78bc  (<unknown module>)
+    #3 0x48aaaabbaa8720  (<unknown module>)
+    #4 0x6faaaabbaa847c  (<unknown module>)
+    #5 0x10aaaabbaa78bc  (<unknown module>)
+    #6 0x67aaaabbaa8720  (<unknown module>)
+    #7 0x5eaaaabbaa847c  (<unknown module>)
+    #8 0x4faaaabbaa78bc  (<unknown module>)
+    #9 0x57aaaabbaa8720  (<unknown module>)
+    #10 0x1daaaabbaa847c  (<unknown module>)
+    #11 0x2baaaabbaa7508  (<unknown module>)
+    #12 0x2daaaabbaa8720  (<unknown module>)
+    #13 0x59aaaabbaa847c  (<unknown module>)
+    #14 0x34aaaabbaa71c4  (<unknown module>)
+    #15 0x56aaaabbaa8720  (<unknown module>)
+    #16 0x3aaaaabbaa847c  (<unknown module>)
+    #17 0x67aaaabbaa7f14  (<unknown module>)
+    #18 0x16aaaabbaa8720  (<unknown module>)
+    #19 0x32aaaabbaa847c  (<unknown module>)
+    #20 0x6daaaabbaa823c  (<unknown module>)
+    #21 0x21aaaabb9cd5f4  (<unknown module>)
+    #22 0x3faaaabb62e3c4  (<unknown module>)
+    #23 0x1eaaaabb62fb20  (<unknown module>)
+    #24 0x1daaaabb6301a8  (<unknown module>)
+    #25 0x27aaaabb6302d0  (<unknown module>)
+    #26 0x22aaaabb8291cc  (<unknown module>)
+    #27 0x26aaaabb849598  (<unknown module>)
+    #28 0x3eaaaabb849c00  (<unknown module>)
+    #29 0x37aaaabb86e164  (<unknown module>)
+
+previously allocated by thread T0 here:
+    #0 0xffff8f44b190 in __interceptor_calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0xaaaabbace5fc in pm_node_alloc prism/prism.c:1923
+    #2 0xaaaabbace5fc in pm_statements_node_create prism/prism.c:6976
+    #3 0x6baaaabbb182e8  (<unknown module>)
+    #4 0x7daaaabbb02030  (<unknown module>)
+    #5 0x66aaaabbb0e8f4  (<unknown module>)
+    #6 0x76aaaabbb17404  (<unknown module>)
+    #7 0x37aaaabbb18328  (<unknown module>)
+    #8 0x5daaaabbb02030  (<unknown module>)
+    #9 0x1faaaabbb0e8f4  (<unknown module>)
+    #10 0x38aaaabbb17404  (<unknown module>)
+    #11 0x33aaaabbb18328  (<unknown module>)
+    #12 0x19aaaabbb02030  (<unknown module>)
+    #13 0x48aaaabbb0e8f4  (<unknown module>)
+    #14 0x13aaaabbb17404  (<unknown module>)
+    #15 0x62aaaabbb18328  (<unknown module>)
+    #16 0x14aaaabbb0d218  (<unknown module>)
+    #17 0x3aaaabbb17404  (<unknown module>)
+    #18 0x6aaaaabbb18328  (<unknown module>)
+    #19 0x26aaaabbb0b014  (<unknown module>)
+    #20 0xcaaaabbb17404  (<unknown module>)
+    #21 0x52aaaabbb18328  (<unknown module>)
+    #22 0x35aaaabbb0f620  (<unknown module>)
+    #23 0x1eaaaabbb17404  (<unknown module>)
+    #24 0x4eaaaabbb18328  (<unknown module>)
+    #25 0x2aaaaabbb202dc  (<unknown module>)
+    #26 0x44aaaabbb3eaf4  (<unknown module>)
+    #27 0x5aaaabb9cdf4c  (<unknown module>)
+    #28 0x5aaaaabb9ce358  (<unknown module>)
+    #29 0x7daaaabb62e358  (<unknown module>)
+    #30 0x1eaaaabb62fb20  (<unknown module>)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow gc/default/default.c:1163 in RVALUE_MARKED
+Shadow bytes around the buggy address:
+  0x200ff17d5fb0: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+  0x200ff17d5fc0: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+  0x200ff17d5fd0: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+  0x200ff17d5fe0: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+  0x200ff17d5ff0: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+=>0x200ff17d6000:[fa]fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+  0x200ff17d6010: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+  0x200ff17d6020: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+  0x200ff17d6030: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+  0x200ff17d6040: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+  0x200ff17d6050: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==23572==ABORTING
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/prism/node.rb: [BUG] ASAN error
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+
+-- Control frame information -----------------------------------------------
+c:0013 p:---- s:0076 e:000075 DUMMY  [FINISH]
+c:0012 p:---- s:0073 e:000072 CFUNC  :require_relative
+c:0011 p:0025 s:0068 e:000067 TOP    /opt/seqfuzz/ruby/lib/ruby/3.4.0/prism.rb:73 [FINISH]
+c:0010 p:---- s:0065 e:000064 CFUNC  :require
+c:0009 p:0023 s:0060 e:000059 METHOD <internal:/opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/core_ext/kernel_require.rb>:136
+c:0008 p:0012 s:0054 e:000053 METHOD <internal:ractor>:912
+c:0007 p:0005 s:0049 e:000048 METHOD /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:87
+c:0006 p:0031 s:0042 e:000041 RESCUE /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:65
+c:0005 p:0160 s:0038 e:000037 METHOD /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:58
+c:0004 p:0005 s:0027 e:000026 METHOD /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/core_ext.rb:6
+c:0003 p:0028 s:0022 e:000021 METHOD /opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/core_ext.rb:14
+c:0002 p:0020 s:0013 e:000012 METHOD /opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/core_ext/name_error.rb:11 [FINISH]
+c:0001 p:0000 s:0003 E:0015c0 DUMMY  [FINISH]
+
+-- Ruby level backtrace information ----------------------------------------
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/did_you_mean/core_ext/name_error.rb:11:in 'detailed_message'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/core_ext.rb:14:in 'detailed_message'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/core_ext.rb:6:in 'generate_snippet'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:58:in 'spot'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:65:in 'rescue in spot'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/error_highlight/base.rb:87:in 'prism_find'
+<internal:ractor>:912:in 'require'
+<internal:/opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/core_ext/kernel_require.rb>:136:in 'require'
+<internal:/opt/seqfuzz/ruby/lib/ruby/3.4.0/rubygems/core_ext/kernel_require.rb>:136:in 'require'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/prism.rb:73:in '<top (required)>'
+/opt/seqfuzz/ruby/lib/ruby/3.4.0/prism.rb:73:in 'require_relative'
+
+-- Threading information ---------------------------------------------------
+Total ractor count: 1
+Ruby thread count for this ractor: 1
+
+-- Other runtime information -----------------------------------------------
+

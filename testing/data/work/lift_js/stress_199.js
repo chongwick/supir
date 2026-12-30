@@ -34,23 +34,74 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
+        }
+    } else {
+        console.log(...values);
+    }
 }
-function fact_1(v3 = 5) {
-    var v6 = null;
-    return v6;
+function __values(value) {
+    if (value === null || value === undefined) {
+        return [];
+    }
+    if (value instanceof Map) {
+        return value.values();
+    }
+    if (typeof value[Symbol.iterator] === "function") {
+        return value;
+    }
+    return typeof value === "object" ? Object.values(value) : [value];
 }
-var v16 = fact_1(6);
-var v20 = (typeof strlen === "function" ? strlen : __missing)(Infinity);
-console.log(v20);
-var v21 = null;
-var v32 = __assert(v16, v21);
-var v6 = null;
-var v5 = (v6 <= "A".repeat(65536));
-if (v5) {
-    v6 = 1;
+function* gen() {
+    var v7 = () => {
+        return "again";
+        var v18 = gen();
+        for (var v20 of __values(v18)) {
+            console.log(v20);
+        }
+    };
+    var v12 = (yield 1);
+    var v14 = (yield ["key", v12]);
+    var v17 = (yield* v7);
 }
-else {
-    v6 = ((-0) * v21);
+var v1 = 0;
+function f() {
+    var v23 = null;
+    v1 = 5;
+    var v7 = () => {
+        return "again";
+        var v18 = gen();
+        for (var v20 of __values(v18)) {
+            console.log(v20);
+        }
+    };
+    var v10 = v7();
+    return v10;
+    while (((v23 = 0) < f)) {
+        try {
+            var v22 = "";
+            var v28 = (++v22);
+            var v12 = 1;
+            if (v12) {
+                continue;
+            }
+            if (v10) {
+                var v33 = (new Error("again"));
+                throw v33;
+            }
+        }
+        catch (__e27) {
+            var v45 = __e27;
+        }
+        var v42 = (v23++);
+    }
 }
+var v8 = f();
+__write(v1);

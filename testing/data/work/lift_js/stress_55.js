@@ -34,50 +34,61 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
-}
-var v33 = null;
-var v5 = [1, 2, 3, 4];
-var v6 = null;
-v33 = (v35) => {
-    var v14 = null;
-    var v43 = (typeof v33 === "function" ? v33 : __missing)(2);
-    var v15 = (v14 <= v43);
-    var v21 = (v15 - 1);
-    var v32 = 0;
-    v32 += v21;
-    return 2;
-};
-var v7 = null;
-var v8 = null;
-var v10 = ([v7, v6] = v5);
-var v38 = (v10 < 5);
-var v9 = ([v6, v38, ...v8] = v5);
-if (v38) {
-    var v35 = null;
-    var v40 = v33(v35);
-    function fact_12(v14 = 5) {
-        var v16 = null;
-        var v33 = (v35) => {
-            var v15 = null;
-            var v21 = (v15 - 1);
-            var v32 = 0;
-            v32 += v21;
-            return 2;
-        };
-        var v43 = (typeof v33 === "function" ? v33 : __missing)(2);
-        var v15 = (v14 <= v43);
-        if (v15) {
-            v16 = 1;
-        }
-        return v16;
+function __write_back(target, key, value) {
+    if (target instanceof Map) {
+        target.set(key, value);
+    } else if (Array.isArray(target) || typeof target === "object" && target !== null
+            && typeof target[Symbol.iterator] !== "function") {
+        target[key] = value;
     }
-    var v14 = null;
-    var v43 = (typeof v33 === "function" ? v33 : __missing)(2);
-    var v15 = (v14 <= v43);
-    var v21 = (v15 - 1);
-    var v22 = fact_12(v21);
-    var v16 = (v14 * v22);
 }
-console.log(6, v7, v8);
+function* __entries(value) {
+    if (value === null || value === undefined) {
+        return;
+    }
+    if (value instanceof Map) {
+        yield* value.entries();
+    } else if (typeof value[Symbol.iterator] === "function") {
+        var index = 0;
+        for (var item of value) {
+            yield [index++, item];
+        }
+    } else {
+        yield* Object.entries(value);
+    }
+}
+function __super_method(value, name) {
+    try {
+        var method = Object.getPrototypeOf(Object.getPrototypeOf(value))[name];
+        if (typeof method === "function" && name !== "__constructor") {
+            return method.bind(value);
+        }
+    } catch (error) {
+        return function () {};
+    }
+    return function () {};
+}
+var v48 = null;
+var v4 = [1, 2];
+var v7 = [3];
+var v8 = ({[v48]: v4, 1: v7});
+__L9: for (var __entry9 of __entries(1)) {
+    var v10 = __entry9[0];
+    var v11 = __entry9[1];
+    for (var __entry12 of __entries(v11)) {
+        var v13 = __entry12[1];
+        try {
+        var v15 = (v13 == 2);
+        if (v15) {
+            continue __L9;
+        }
+        var v38 = null;
+        var v41 = __super_method(this, "a")(v38);
+        v13 = (v41 + 1);
+        } finally {
+            __write_back(v11, __entry12[0], v13);
+        }
+    }
+    console.log(1, v13);
+    var v20 = null;
+}

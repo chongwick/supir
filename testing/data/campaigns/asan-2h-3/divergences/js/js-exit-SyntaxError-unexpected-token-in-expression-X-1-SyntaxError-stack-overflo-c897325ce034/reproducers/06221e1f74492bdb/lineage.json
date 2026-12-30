@@ -1,0 +1,128 @@
+{
+  "test": 13639,
+  "campaign": "asan-2h-3",
+  "generation": 2,
+  "origin_mix": "js+python+ruby",
+  "ancestors": [
+    {
+      "language": "python",
+      "id": "b4b6595b788d7f6b"
+    },
+    {
+      "language": "php",
+      "id": "9d05f1230a5206c7"
+    },
+    {
+      "language": "js",
+      "id": "a6e3e410aa9f23ac"
+    },
+    {
+      "language": "ruby",
+      "id": "b20a6b536b1529ea"
+    },
+    {
+      "language": "python",
+      "id": "198222e72db081a0"
+    },
+    {
+      "language": "php",
+      "id": "f8734d830a39a1c7"
+    },
+    {
+      "language": "js",
+      "id": "7056ea1a57d9ed02"
+    },
+    {
+      "language": "ruby",
+      "id": "58b8e10c61891fac"
+    },
+    {
+      "language": "python",
+      "id": "5448cd954f7a3459"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "4:13639",
+  "target": {
+    "id": "queue:1838",
+    "language": "python",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "f8734d830a39a1c7",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "7056ea1a57d9ed02",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "58b8e10c61891fac",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "5448cd954f7a3459",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 24,
+          "kind": "BinaryOp",
+          "from": "mod",
+          "to": "sub",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 62,
+          "kind": "Literal",
+          "from": "str",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 28,
+          "kind": "BinaryOp",
+          "operand": 1,
+          "value": 13,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 9,
+      "ruby": 1,
+      "python": 52
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 9,
+    "ruby": 1,
+    "python": 52
+  },
+  "nodes": 62,
+  "in_seed": false
+}

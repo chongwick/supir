@@ -12,46 +12,9 @@ SEQ_TOLERATED = [
     ZeroDivisionError
 ].freeze
 SEQ_METHOD = Kernel.instance_method(:method)
-def __clone(value)
-    value.dup
-rescue StandardError
-    value
-end
-def __num(value)
-    case value
-    when Integer, Float then value
-    when true then 1
-    when String
-        value = value[0, 64]
-        value.include?(".") ? value.to_f : value.to_i
-    else 0
-    end
-end
-def __math(op, left, right)
-    if %i[& | ^ << >>].include?(op)
-        left = __to_i(left)
-        right = __to_i(right)
-        right &= 31 if op == :<< || op == :>>
-    end
-    left.public_send(op, right)
-end
-def __js_op(op, left, right)
-    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
-    return "#{left}#{right}" if op == :+ && !plain
-    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
-    left = __num(left)
-    right = __num(right)
-    left = left.to_f if op == :/ || op == :% || op == :**
-    __math(op, left, right)
-rescue StandardError
-    0
-end
-def __to_i(value)
-    case value
-    when true then 1
-    when Float then value.finite? ? value.to_i : 0
-    else value.respond_to?(:to_i) ? value.to_i : 0
-    end
+def __instanceof(value, cls)
+    cls = __const(cls) if String === cls
+    Module === cls && cls === value
 end
 def __const(name)
     path = name.to_s.delete_prefix("\\").gsub("\\", "::")
@@ -108,63 +71,43 @@ def __prop(object, name)
     return found if found.nil?
     found.arity.between?(-1, 0) ? __apply(found, [], {}, nil) : found
 end
-def __at(object, key)
-    object[key]
-rescue StandardError
-    __prop(object, key)
-end
-def __unset(object, keys, name = nil)
-    last = name.nil? ? keys.pop : nil
-    keys.each { |key| object = __at(object, key) }
-    if Hash === object
-        object.delete(name.nil? ? last : name)
-    elsif object.frozen?
-        nil
-    elsif !name.nil?
-        ivar = :"@#{__clean(name)}"
-        object.remove_instance_variable(ivar) if object.instance_variable_defined?(ivar)
-    elsif Array === object && Integer === last && last.abs < object.size
-        object[last] = nil
+def __prop_set(object, name, value)
+    if Hash === object || (Array === object && Integer === name)
+        object[name] = value
+    elsif object.respond_to?("#{name}=")
+        object.public_send("#{name}=", value)
+    elsif !object.frozen?
+        object.instance_variable_set(:"@#{__clean(name)}", value)
     end
-    nil
+    value
 end
-def __invoke(value, ...)
-    value.respond_to?(:call) ? value.call(...) : nil
-end
-def __foreign_new(cls, *args, **named, &block)
-    cls = __const(cls) if String === cls
-    if Class === cls && cls.respond_to?(:new)
-        return cls.new(*args, **named, &block) if __own?(cls.instance_method(:initialize).source_location)
-        return args if cls == Array && args.size > 1
-        args = args.first(1) if cls <= Exception
-        if block.nil? && [Proc, Fiber, Enumerator].include?(cls) && (Proc === args.last || Method === args.last)
-            block = args.pop.to_proc
-        end
-        begin
-            return cls.new(*args, **named, &block)
-        rescue *SEQ_TOLERATED
-            return Object.new
-        end
+class Base_1
+    def initialize(*)
     end
-    __invoke(cls, *args, **named, &block)
-    Object.new
+    def self.hello(*)
+        return 1
+    end
 end
-def area(w:, h: nil)
-    v2 = w
-    v4 = h
-    begin
-        v13 = __foreign_new(method(:area))
-        v23 = (v13 - 1 rescue __js_op(:-, v13, 1))
-    end while (4 > 0)
-    v7 = 3
-    v15 = __unset(v7, [], "x")
-    return v15
+class Counter_7 < Base_1
+    attr_accessor :n
+    STEP = 5
+    @@log = nil
+    def __fields_7
+        @n = 0
+    end
+    def initialize(*)
+        __fields_7()
+        super
+    end
 end
-puts(method(:area))
-v12 = 1
-v13 = __foreign_new(method(:area))
-v14 = __clone(v13)
-v7 = 3
-v15 = __unset(v7, [], "x")
-class Point
-end
+v20 = Counter_7.new(3)
+v10 = nil
+v12 = __prop_set(3, "n", v10)
+puts(v12)
+puts(0)
+v26 = __prop(v20, v10)
+puts(v26)
+v28 = Base_1.hello()
+puts(v28)
+v30 = __instanceof(1, Base_1)
+puts(v30)

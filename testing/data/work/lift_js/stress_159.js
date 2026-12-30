@@ -34,52 +34,24 @@ function __clone(value) {
     }
     return value;
 }
-while (true) {
-    var v26 = [1, 2, 3];
-    var v27 = (typeof v26?.Object === "function" ? v26.Object() : null);
-    console.log(v27);
-    var v34 = null;
-    var v5 = (v34 < 3);
-    if (!v5) {
-        break;
-    }
-    try {
-        var v7 = (++v34);
-    }
-    catch (__e6) {
-    if ((typeof Error === "function" && __e6 instanceof Error)) {
-        var v15 = __e6;
-        var v18 = (v34 == null);
-        if (v18) {
-            continue;
-        }
-        continue;
+var v1 = 0;
+var v2 = 0;
+function fact_10(v12 = 5) {
+    var v15 = Number.MAX_VALUE;
+    var v14 = (v12 <= 1);
+    if (v14) {
+        v15 = 1;
     }
     else {
-        throw __e6;
+        var v20 = (v12 - 1);
+        var v21 = fact_10(v20);
+        v15 = (v12 * v21);
     }
-    }
-    var v2 = 0;
-    var v21 = (v2++);
-    v27 = null;
-    while (true) {
-        v27 = (typeof v26?.Object === "function" ? v26.Object() : null);
-        var v30 = v27;
-        if ("again") {
-            var v9 = (v34 < 3);
-            v30 = (3 >> v9);
-        }
-        if (!v30) {
-            break;
-        }
-        console.log(v27);
-        v34 = null;
-    }
+    return v15;
 }
-v34 = 0;
-if ("again") {
-    var v12 = (new Error(3));
-    throw v12;
+while ((v2 < 10)) {
+    v1 += v2;
+    var v7 = v1;
+    var v8 = (v2++);
 }
-v2 = 0;
-console.log(v34);
+console.log(v1, v7);

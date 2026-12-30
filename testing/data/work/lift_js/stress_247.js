@@ -34,48 +34,63 @@ function __clone(value) {
     }
     return value;
 }
-var v37 = null;
-var v2 = null;
+function __native(name) {
+    return function (...values) {
+        var names = values.map((_, index) => "a" + index).join(", ");
+        try {
+            return new Function(names, "return %" + name + "(" + names + ");")(...values);
+        } catch (error) {
+            return undefined;
+        }
+    };
+}
+function __missing() {
+    return null;
+}
+var __native_OptimizeFunctionOnNextCall = __native("OptimizeFunctionOnNextCall");
+var __native_PrepareFunctionForOptimization = __native("PrepareFunctionForOptimization");
 var v1 = 0;
-var v10 = 0;
-var v45 = 0;
-for (; (v45 < 6); v45 += 2) {
-    var v56 = null;
-    if (v56) {
-        break;
-    }
-    if (v45) {
+function hot(v24, v25) {
+    var v26 = (v24 + v25);
+    return v26;
+}
+console.log(v1);
+var v13 = 1;
+var v14 = 2;
+var v3 = 0;
+for (; (v3 < 20); (v16++)) {
+    var v8 = (v3 % 2);
+    if (v8) {
         continue;
     }
-    while (((v2 = 0) < 10)) {
-        var v34 = [];
-        var v35 = (v36) => {
-            var v31 = 0;
-            v31 += v36;
-        };
-        var v43 = (typeof v34?.each === "function" ? v34.each(v35) : null);
-        v1 += v43;
-        var v7 = v1;
-        var v8 = (v2++);
+    async function run() {
+        var v16 = v13;
+        v16 += 5;
+        return v16;
     }
-    console.log(v45);
+    var v16 = v13;
+    v16 += 5;
+    console.log(v16);
+    var v36 = null;
+    v1 += v36;
+    var v28 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(hot) : undefined);
+    var v15 = () => {
+        v16 = v13;
+        v16 += 5;
+        v14 = v16;
+        return v16;
+    };
+    var v21 = (typeof v15 === "function" ? v15 : __missing)();
+    var v31 = hot("A".repeat(65536), v21);
+    var v32 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(hot) : undefined);
+    var v38 = (typeof 1);
+    console.log(v38);
+    var v42 = v14.test("a/bb/");
+    console.log(v42);
+    console.log(v1);
+    var v51 = run();
+    var P = class P { #x = 1; };
 }
-var v15 = 0;
-console.log(v10, v15);
-while ((v37 = 2)) {
-    var v14 = (v10++);
-    while ((v15 < v7)) {
-        v35 = (v36) => {
-            var v31 = 0;
-            v31 += v36;
-        };
-        var v28 = (v15++);
-    }
-    var v20 = (v15 == 2);
-    if (v20) {
-        continue;
-    }
-    var v29 = (v10++);
-}
-v2 = 0;
-console.log(v1, v7);
+v21 = (typeof v15 === "function" ? v15 : __missing)();
+v8 = (v3 % 2);
+console.log(v21, v8, v14);

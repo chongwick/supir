@@ -42,35 +42,63 @@ function __push(target, value) {
     }
     return value;
 }
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
+var v2 = null;
+var v10 = Infinity;
+var v25 = (v10 > 3);
+if (v25) {
 }
-var v32 = null;
-var v4 = [3, 1, 2];
-var v9 = ({"a": 1, "b": 2});
-var v12 = ((v4 ??= [])[0] = 9);
-var v7 = "b";
-var v14 = __push((v7 ??= []), 4);
-while (((v32 = 0) < 10)) {
-    var v31 = 0;
-    v31 += v32;
-    var v37 = "a";
-    var v19 = "c";
-    var v38 = (v19++);
+var v44 = [];
+var v45 = 0;
+while ((v45 < __push((v44 ??= []), v45))) {
+    var v49 = (++v45);
+    try {
+        var v15 = 0;
+        var v20 = (v15 == 2);
+        if (v20) {
+            continue;
+        }
+        var v52 = (v45 !== 3);
+        switch (v52) {
+            case v15:
+                continue;
+            default:
+                var v58 = __push((v44 ??= []), v45);
+                while (((v2 = 0) < 10)) {
+                    var v34 = [1, 2, 3, 4];
+                    var v35 = (v36) => {
+                        var v18 = 0;
+                        var v31 = (v18 + v36);
+                        if (v31) {
+                            return null;
+                        }
+                    };
+                    var v43 = (typeof v34?.each === "function" ? v34.each(v35) : null);
+                    var v1 = 0;
+                    v1 += v43;
+                    var v7 = v1;
+                    var v8 = (v2++);
+                }
+        }
+    }
+    catch (__e50) {
+        var v60 = __e50;
+        break;
+    }
+    var v62 = (v45++);
 }
-var v17 = ((v9 ??= [])["a"] += 5);
-var v21 = (((v9 ??= [])["c"] ??= {})["a"] = 7);
-var v24 = [...__values(v4), 0];
-var v26 = (delete v9?.["b"]);
-var v28 = (v24?.[1]);
-console.log(v28);
-var v30 = (v4 = undefined);
+console.log(v44);
+v1 = 0;
+while ((v10 < 6)) {
+    var v36 = null;
+    var v18 = 0;
+    var v31 = (v18 + v36);
+    var v14 = (v31++);
+    v15 = 0;
+    while (v18) {
+        var v28 = (v15++);
+    }
+    var v29 = (v10++);
+}
+console.log(v10, v15);
+v2 = 0;
+console.log(2, v7);

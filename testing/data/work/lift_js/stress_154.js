@@ -34,41 +34,44 @@ function __clone(value) {
     }
     return value;
 }
-function __constructible(value) {
-    try {
-        Reflect.construct(Object, [], value);
+function __values(value) {
+    if (value === null || value === undefined) {
+        return [];
+    }
+    if (value instanceof Map) {
+        return value.values();
+    }
+    if (typeof value[Symbol.iterator] === "function") {
         return value;
-    } catch (error) {
-        return Object;
     }
+    return typeof value === "object" ? Object.values(value) : [value];
 }
-var v1 = 0;
-var Point_20 = class Point_20 {
-};
-function area_10({w: v11, h: v13 = 2} = {}) {
-    while (true) {
-        var v1 = 0;
-        v1 += v11;
-        var v7 = v1;
-        console.log(v1, v7);
-        var v9 = null;
-        var v5 = (v9 < 10);
-        if (!v5) {
-            break;
-        }
-        v1 += v11;
-        var v2 = 0;
-        var v8 = (v2++);
-        console.log(4);
-        var v19 = null;
-        var v21 = Point_20;
-        var v22 = (new (__constructible(v21))());
-        var v23 = __clone(v22);
-        var v24 = (delete v23?.x);
-    }
-    return 3;
+function late(v7, ...v8) {
+    var v12 = inner();
+    return v12;
 }
-var v2 = 0;
-var v7 = v1;
-console.log(v1, v7);
-var v9 = null;
+function inner() {
+    var v7 = null;
+    var v24 = 1;
+    var v10 = (v7 + v24);
+    return v10;
+}
+var v2 = 2147483647;
+console.log(v2);
+v2 = 10;
+async function $x_22() {
+    var v24 = 1;
+    var v26 = v24;
+    var v28 = [2];
+    var v29 = v28;
+}
+var v30 = $x_22();
+for (var v32 of __values(v30)) {
+    console.log(v32);
+}
+var v12 = inner();
+var v16 = [v12, Number.EPSILON];
+var v17 = v16.map(late);
+console.log(v17);
+var v20 = late(...v16);
+console.log(v20);

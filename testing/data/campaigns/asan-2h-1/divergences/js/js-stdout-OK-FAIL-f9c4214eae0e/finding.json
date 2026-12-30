@@ -1,0 +1,18 @@
+{
+  "kind": "divergence",
+  "signature": "js:stdout:OK <> FAIL",
+  "summary": "stdout: 'OK' against 'FAIL'",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "0 of 4",
+  "survived_big_stack": null,
+  "language": "js",
+  "mode": "lowmem",
+  "status": "ok",
+  "exit_code": 0,
+  "signal": null,
+  "duration": 0.009064582999997128,
+  "size": 3128,
+  "count": 1,
+  "distinct": 1
+}

@@ -1,0 +1,677 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Literal",
+      "nid": 1,
+      "origin": "php",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 2,
+      "origin": "php",
+      "var": 2,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "date_default_timezone_set"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "2006-12-12 10:00:00.5"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 4,
+      "origin": "php",
+      "var": 4,
+      "operands": [
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "date_parse"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 5,
+      "origin": "php",
+      "var": 5,
+      "operands": [
+        2
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 6,
+      "origin": "php",
+      "var": 6,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "2006-12-12"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 7,
+      "origin": "php",
+      "var": 7,
+      "operands": [
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "date_parse"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 8,
+      "origin": "php",
+      "var": 8,
+      "operands": [
+        4
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 9,
+      "origin": "php",
+      "var": 9,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "2006-12--12"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 10,
+      "origin": "php",
+      "var": 10,
+      "operands": [
+        5
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "date_parse"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 11,
+      "origin": "php",
+      "var": 11,
+      "operands": [
+        6
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 12,
+      "origin": "php",
+      "var": 12,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "2006-02-30"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 13,
+      "origin": "php",
+      "var": 13,
+      "operands": [
+        7
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "date_parse"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 14,
+      "origin": "php",
+      "var": 14,
+      "operands": [
+        8
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 15,
+      "origin": "php",
+      "var": 15,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "2006-03-04"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 16,
+      "origin": "php",
+      "var": 16,
+      "operands": [
+        9
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "date_parse"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 17,
+      "origin": "php",
+      "var": 17,
+      "operands": [
+        10
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 18,
+      "origin": "php",
+      "var": 18,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "2006-03"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 19,
+      "origin": "php",
+      "var": 19,
+      "operands": [
+        11
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "date_parse"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 20,
+      "origin": "php",
+      "var": 20,
+      "operands": [
+        12
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 21,
+      "origin": "php",
+      "var": 21,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "03-03"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 22,
+      "origin": "php",
+      "var": 22,
+      "operands": [
+        13
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "date_parse"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 23,
+      "origin": "php",
+      "var": 23,
+      "operands": [
+        14
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 24,
+      "origin": "php",
+      "var": 24,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "0-0"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 25,
+      "origin": "php",
+      "var": 25,
+      "operands": [
+        15
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "date_parse"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 26,
+      "origin": "php",
+      "var": 26,
+      "operands": [
+        16
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 27,
+      "origin": "php",
+      "var": 27,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": ""
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 28,
+      "origin": "php",
+      "var": 28,
+      "operands": [
+        17
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "date_parse"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 29,
+      "origin": "php",
+      "var": 29,
+      "operands": [
+        18
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 30,
+      "origin": "php",
+      "var": 30,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "Done\n"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 31,
+      "origin": "php",
+      "var": 31,
+      "operands": [
+        19
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 32,
+      "origin": "php",
+      "var": 32,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "SplTempFileObject",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 33,
+      "origin": "php",
+      "var": 33,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 34,
+      "origin": "php",
+      "var": 34,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": -1
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 35,
+      "origin": "php",
+      "var": 35,
+      "operands": [
+        20,
+        21
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "ftruncate",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 36,
+      "origin": "php",
+      "var": 36,
+      "operands": [],
+      "structural": [
+        33
+      ],
+      "attrs": {
+        "types": [
+          "ValueError"
+        ]
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 37,
+      "origin": "php",
+      "var": 37,
+      "operands": [],
+      "structural": [
+        36
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 38,
+      "origin": "php",
+      "var": 38,
+      "operands": [
+        22
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "get_class"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 39,
+      "origin": "php",
+      "var": 39,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": ": "
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 40,
+      "origin": "php",
+      "var": 40,
+      "operands": [
+        23
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getMessage",
+        "safe": false
+      }
+    },
+    {
+      "kind": "VarRef",
+      "nid": 41,
+      "origin": "php",
+      "var": 41,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "name": "PHP_EOL",
+        "scope": "constant"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 42,
+      "origin": "php",
+      "var": 42,
+      "operands": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    }
+  ],
+  "slots": [
+    1,
+    3,
+    4,
+    6,
+    7,
+    9,
+    10,
+    12,
+    13,
+    15,
+    16,
+    18,
+    19,
+    21,
+    22,
+    24,
+    25,
+    27,
+    28,
+    30,
+    32,
+    34,
+    37,
+    37,
+    38,
+    39,
+    40,
+    41
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      2,
+      5,
+      8,
+      11,
+      14,
+      17,
+      32,
+      {
+        "head": 33,
+        "items": [
+          35
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 36,
+        "items": [
+          37,
+          42
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      20,
+      23,
+      26,
+      29,
+      31
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

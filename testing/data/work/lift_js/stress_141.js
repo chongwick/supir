@@ -37,46 +37,19 @@ function __clone(value) {
 function __missing() {
     return null;
 }
+var v14 = () => {
+    var v12 = 1;
+    var v15 = v12;
+    v15 += 5;
+    var v13 = v15;
+    return v15;
+};
+var v20 = (typeof v14 === "function" ? v14 : __missing)();
+var v5 = [1, v20, 3, 4];
 var v6 = null;
-function fact_1(v3 = 5) {
-    var v6 = null;
-    var v11 = (v3 - 1);
-    var v12 = fact_1(v11);
-    v6 = (v3 * v12);
-    var v34 = 1;
-    var v37 = v34;
-    return v37;
-}
-var v32 = 6;
-var v16 = fact_1(v32);
-var v18 = __assert(v16, 720);
-var v20 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-console.log(v20);
-var v23 = (v25) => {
-    var v22 = 0;
-    v22 += v25;
-    return v22;
-};
-var v34 = 1;
-var v35 = 2;
-var v36 = () => {
-    var v37 = v34;
-    v37 = (v6 + (-0));
-    v35 = v37;
-    return v37;
-};
-console.log("builtin", "builtin", v35);
-var v3 = null;
-var v33 = v23(v32);
-var v5 = (v3 <= v33);
-if (v5) {
-    var v25 = null;
-    var v22 = 0;
-    v22 += v25;
-    var v28 = (v22 < 5);
-    if (v28) {
-        var v37 = (v6 + (-0));
-        var v30 = v37(v25);
-    }
-    v6 = 1;
-}
+var v7 = null;
+var v8 = null;
+var v9 = ([v6, v7, ...v7] = v5);
+var v12 = 1;
+var v10 = ([v7, v6] = v12);
+console.log(v6, v7, 4);

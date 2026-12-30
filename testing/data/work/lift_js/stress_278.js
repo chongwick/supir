@@ -34,65 +34,21 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
-}
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
-        }
-    } else {
-        console.log(...values);
-    }
-}
-var v25 = null;
-var v37 = null;
 var v1 = 1;
-var v3 = (v1 >>> 0);
-if (v3) {
-    v1 = 2;
-    var v6 = "only here";
+var v8 = 0;
+for (; ; v8 *= 2) {
+    var v36 = ({});
+    console.log(v36);
+    var v37 = null;
+    console.log(v37);
+    var v31 = null;
+    var v10 = (v31 < 6);
+    if (!v10) {
+        break;
+    }
+    console.log(v8);
 }
-v1 = 4;
-var v14 = 1;
-var v15 = 2;
-var v26 = () => {
-    var v17 = v14;
-    v6 = (v17 + 5);
-    v15 = v37;
-    return v6;
-};
-var v22 = (typeof v26 === "function" ? v26 : __missing)();
-console.log(v22, v14, v15);
-function inner() {
-    var v30 = null;
-    var v33 = (v30 + v25);
-    return v33;
-}
-v1 = 3;
-v25 = null;
-var v30 = null;
-console.log(v30);
-v37 = null;
-v25 = 10;
-function late(v30, ...v31) {
-    var v35 = inner();
-    return v35;
-    v26 = () => {
-        var v17 = v14;
-        v6 = (v17 + 5);
-        v15 = v37;
-        return v6;
-    };
-}
-var v40 = v26.map(late);
-console.log(v40);
-var v39 = [v37, 2];
-var v43 = late(...v39);
-console.log(v43);
-__write(v1, v6);
+var v2 = v1;
+v1 += v1;
+v1 = "now a string";
+console.log(v1, v2);

@@ -34,70 +34,41 @@ function __clone(value) {
     }
     return value;
 }
-function __write_back(target, key, value) {
-    if (target instanceof Map) {
-        target.set(key, value);
-    } else if (Array.isArray(target) || typeof target === "object" && target !== null
-            && typeof target[Symbol.iterator] !== "function") {
-        target[key] = value;
-    }
+function __missing() {
+    return null;
 }
-function* __entries(value) {
-    if (value === null || value === undefined) {
-        return;
-    }
-    if (value instanceof Map) {
-        yield* value.entries();
-    } else if (typeof value[Symbol.iterator] === "function") {
-        var index = 0;
-        for (var item of value) {
-            yield [index++, item];
-        }
-    } else {
-        yield* Object.entries(value);
-    }
+function fact_28(v30 = 720) {
+    var v33 = null;
+    var v38 = (v30 - 1);
+    return v38;
 }
-var v3 = ({"k": 1});
-var v4 = v3;
-var v7 = ((v4 ??= [])["k"] = 2);
-var v9 = (v3?.[null]);
-var v10 = v9;
-console.log(v10);
-var v43 = null;
-console.log(v43);
-var v56 = (v3 != null);
-var v57 = (v4 != null);
-var v58 = (v56 && v57);
-var v16 = "a";
-var v59 = (v16 != null);
-var v17 = (v58 && v59);
-console.log(v17);
-var v19 = (!v3);
-console.log(v19);
-console.log("__FILE__");
-var v23 = ({});
+var v8 = 1;
+var v2 = v8;
+var v1 = (v8 % []);
+v1 = "now a string";
+console.log(v1, v2);
+v8 = null;
+var v47 = (typeof strlen === "function" ? strlen : __missing)(Infinity);
+console.log(v47);
+v8 = 10;
+function late(v13, ...v14) {
+    var v30 = null;
+    var v32 = (v30 <= 1);
+    if (v32) {
+        var v39 = fact_28(1);
+        var v33 = (v30 * v39);
+        v33 = 1;
+    }
+    function inner() {
+        return v8;
+    }
+    return v14;
+}
+var v43 = fact_28(6);
+var v45 = __assert(v43, 720);
+var v23 = v45.map(late);
 console.log(v23);
-var v27 = null;
-console.log(null);
-var v31 = null;
-console.log(null);
-var v37 = [1, 2];
-var v40 = [3];
-var v41 = ({[v16]: v37, "b": v40});
-__L42: for (var __entry42 of __entries(v41)) {
-    v43 = __entry42[0];
-    var v44 = __entry42[1];
-    console.log(v43, 1);
-    for (var __entry45 of __entries(v44)) {
-        var v46 = __entry45[1];
-        try {
-        var v48 = (v46 == 2);
-        if (v48) {
-            continue __L42;
-        }
-        v46 += 1;
-        } finally {
-            __write_back(v44, __entry45[0], v46);
-        }
-    }
-}
+var v30 = null;
+var v26 = late(v30);
+console.log(v26);
+console.log(v47);

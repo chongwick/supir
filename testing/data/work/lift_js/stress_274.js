@@ -34,36 +34,21 @@ function __clone(value) {
     }
     return value;
 }
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
+var v7 = null;
+var v1 = 5;
+function f() {
+    var v10 = () => {
+        var v15 = f();
+        return v15;
+    };
+    var v8 = 5;
+    var v13 = v7();
+    return v13;
 }
-var v1 = 1;
-var v2 = v1;
-var v9 = v1;
-var v11 = v9;
-v1 = (v11 >>> v1);
-v1 = 2147483647;
-for (var v17 of __values(1)) {
-    var v13 = [2];
-    console.log(v13);
-    var v18 = null;
-    function* gen_7() {
-        var v1 = 1;
-        var v9 = (yield v1);
-        var v13 = [2];
-        console.log(v13);
-        var v18 = null;
-        var v11 = (yield [v18, v9]);
-        var v14 = (yield* v9);
-    }
-}
-console.log(v11, 2);
+console.log(f);
+var v16 = null;
+console.log(v16);
+v7 = null;
+do {
+    v1 -= 1;
+} while ((v1 > 5));

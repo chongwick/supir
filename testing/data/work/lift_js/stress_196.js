@@ -34,19 +34,21 @@ function __clone(value) {
     }
     return value;
 }
-var v1 = (-2147483648);
-var v6 = 0;
-for (var __again5 = false; ; __again5 = true) {
-    if (__again5) {
-        console.log(v7);
-        var v4 = null;
-        v6 = (v4 + v7);
-    }
-    if (!(String(v6) + String(v1))) {
-        break;
-    }
-    var v7 = Infinity;
-    console.log(v7);
+console.log("a");
+var v30 = null;
+console.log(0, (-7), Number.MAX_VALUE, 1.5, (-0), 1.5, NaN, "text\n\"q\" $x #{y}", "caf\xe9 \u2603", "b", v30, false, "a");
+console.log("caf\xe9 \u2603");
+var v17 = 2147483647;
+var v18 = (-2147483648);
+var v19 = Number.MAX_VALUE;
+var v20 = Number.EPSILON;
+console.log("b");
+var v21 = (-Infinity);
+var v22 = "";
+var v23 = "A".repeat(65536);
+var v24 = [];
+var v25 = "b";
+switch (v25) {
+    case "a":
+        console.log(null);
 }
-console.log(v7);
-v4 = null;

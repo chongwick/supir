@@ -1,0 +1,136 @@
+{
+  "test": 5395,
+  "campaign": "asan-2h-3",
+  "generation": 4,
+  "origin_mix": "js+php+python+ruby",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "8b213582e5c6fb34"
+    },
+    {
+      "language": "php",
+      "id": "973956bd45b15c1c"
+    },
+    {
+      "language": "js",
+      "id": "f157fa8cb07e109c"
+    },
+    {
+      "language": "ruby",
+      "id": "eb8cb6cd3374c7c8"
+    },
+    {
+      "language": "python",
+      "id": "bc47283337d8b61b"
+    },
+    {
+      "language": "php",
+      "id": "b3ee93ba517f4864"
+    },
+    {
+      "language": "js",
+      "id": "4a4c15bc845233d1"
+    },
+    {
+      "language": "ruby",
+      "id": "785bff983e89a350"
+    },
+    {
+      "language": "python",
+      "id": "359126623b35e15b"
+    },
+    {
+      "language": "php",
+      "id": "17e4786a9cb28a84"
+    },
+    {
+      "language": "js",
+      "id": "9fbc76dbc1851be9"
+    },
+    {
+      "language": "ruby",
+      "id": "bf1ac8fc69e34eb4"
+    },
+    {
+      "language": "python",
+      "id": "539def19be08f83e"
+    },
+    {
+      "language": "php",
+      "id": "5b4a1b52bddb43f2"
+    },
+    {
+      "language": "js",
+      "id": "27abdb42bc22e1dc"
+    },
+    {
+      "language": "ruby",
+      "id": "8e8246b0f8d29837"
+    },
+    {
+      "language": "python",
+      "id": "03f7cd2795d822ec"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "4:5395",
+  "target": {
+    "id": "queue:1805",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "5b4a1b52bddb43f2",
+      "language": "php",
+      "source": "php/ext/date"
+    },
+    {
+      "id": "27abdb42bc22e1dc",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "8e8246b0f8d29837",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "03f7cd2795d822ec",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 1,
+          "kind": "Func",
+          "body_of": 24,
+          "rewired": 2,
+          "body_of_kind": "ForEach",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 4,
+      "js": 29,
+      "ruby": 14,
+      "python": 8
+    }
+  },
+  "origins": {
+    "php": 4,
+    "js": 29,
+    "ruby": 14,
+    "python": 8
+  },
+  "nodes": 55,
+  "in_seed": null
+}

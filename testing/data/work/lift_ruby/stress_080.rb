@@ -5,8 +5,12 @@ def __js_true(value)
     else true
     end
 end
-def __ushr(left, right)
-    (__to_i(left) & 0xffffffff) >> (__to_i(right) & 31)
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
+    end
 end
 def __num(value)
     case value
@@ -37,6 +41,14 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
+def __php_op(op, left, right)
+    return right.merge(left) if op == :+ && Hash === left && Hash === right
+    __math(op, __num(left), __num(right))
+rescue ZeroDivisionError
+    raise
+rescue StandardError
+    0
+end
 def __to_i(value)
     case value
     when true then 1
@@ -44,19 +56,30 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v1 = 0
+def fact_8(v10 = 5, *)
+    v12 = nil
+    if __php_true(method(:f_41))
+        v12 = 1
+    end
+    v40 = 5
+    return v40
+end
+def f_41(*)
+    v40 = 5
+    return method(:f_41)
+end
+v1 = 5
 puts(v1)
-v3 = 9223372036854775807
-while (v3 >= 20 rescue __js_op(:>=, v3, 20))
-    while true
-    v23 = (0 == 2)
-    v8 = __ushr(v23, 2)
-    if __js_true(v8)
-        break
-    end
-    v16 = (0 < 6)
-    v1 = (v1 + v16 rescue __js_op(:+, v1, v16))
-    break
-    end
-    (v16 = (v16 + 1 rescue __num(v16) + 1))
+v42 = ->(*) do
+    return
+    v10 = nil
+    v40 = 5
+    v17 = ("builtin" - v40 rescue __js_op(:-, "builtin", v40))
+    v18 = fact_8(v17)
+    v12 = (v10 * v18 rescue __php_op(:*, v10, v18))
+    return v12
+    begin
+        v1 = (v1 - v40 rescue __js_op(:-, v1, v40))
+    end while __js_true(0)
+    v12 = (v10 * v18 rescue __php_op(:*, v10, v18))
 end

@@ -1,0 +1,26 @@
+{
+ "run": "20261224-201905-s1",
+ "seed": 1,
+ "timeout": 5.0,
+ "modes": [
+  "default"
+ ],
+ "arms": [
+  "native:php",
+  "native:ruby",
+  "native:python"
+ ],
+ "jobs": 8,
+ "corpus": {
+  "php": 9208,
+  "js": 25884,
+  "ruby": 10806,
+  "python": 707
+ },
+ "weights": {
+  "ruby/spec": 0.2,
+  "js/webkit": 0.4
+ },
+ "lost": [],
+ "seconds": 65.8
+}

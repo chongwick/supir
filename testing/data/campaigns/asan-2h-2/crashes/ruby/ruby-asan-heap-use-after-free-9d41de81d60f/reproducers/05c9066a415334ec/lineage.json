@@ -1,0 +1,106 @@
+{
+  "test": 15063,
+  "campaign": "asan-2h-2",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "b352e225ceeb8193"
+    },
+    {
+      "language": "ruby",
+      "id": "35f5b1c505f2ae32"
+    },
+    {
+      "language": "ruby",
+      "id": "1064e554d844e6db"
+    },
+    {
+      "language": "ruby",
+      "id": "c95836439f5ea725"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "3:15063",
+  "target": {
+    "id": "b352e225ceeb8193",
+    "language": "ruby",
+    "source": "ruby/bootstraptest"
+  },
+  "donors": [
+    {
+      "id": "35f5b1c505f2ae32",
+      "language": "ruby",
+      "source": "ruby/benchmark"
+    },
+    {
+      "id": "1064e554d844e6db",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "c95836439f5ea725",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "statement": 21,
+          "statement_kind": "StaticCall",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 4,
+          "kind": "Block",
+          "index": 1,
+          "construct": 3,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 16,
+          "kind": "Block",
+          "index": 2,
+          "construct": 26,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 40,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 40,
+    "python": 0
+  },
+  "nodes": 40,
+  "in_seed": true
+}

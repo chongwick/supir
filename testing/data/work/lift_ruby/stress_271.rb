@@ -5,13 +5,6 @@ def __js_true(value)
     else true
     end
 end
-def __php_true(value)
-    case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
-    else true
-    end
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -41,19 +34,6 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
-def __js_try(op, left, right)
-    left.public_send(op, right)
-rescue StandardError
-    __js_op(op, left, right)
-end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
-rescue StandardError
-    0
-end
 def __to_i(value)
     case value
     when true then 1
@@ -61,37 +41,37 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v2 = nil
-def fact_15(v17 = 5, *)
-    v19 = nil
-    v36 = nil
-    v46 = v36.call(2)
-    v18 = (v36 <= v46 rescue __php_op(:<=, v36, v46))
-    return v18
-end
 v1 = 0
-v2 = ->(v4 = nil, *) do
-    v38 = nil
-    v35 = 0
-    v35 = (v35 ** v38 rescue __js_op(:**, v35, v38))
-    v41 = (v35 >> v1 rescue __js_op(:>>, v35, v1))
-    if __js_true(v41)
-        v43 = (v1.respond_to?(:call) ? v1.call(v35) : nil)
-        if __php_true(2)
-            v17 = nil
-            v24 = (v17 + 1)
-            v25 = fact_15(v24)
-            v19 = (v2 * v25 rescue __php_op(:*, v2, v25))
-            v19 = 1
+while __js_true(4)
+    v5 = v1
+    v1 = (v1 + 1 rescue __num(v1) + 1)
+    next
+    v6 = 0
+    while true
+        v35 = 4
+        v9 = (v5 < v1 rescue __js_op(:<, v5, v1))
+        break unless v9
+        if __js_true(Float::NAN)
+            v16 = (v1 > 3 rescue __js_op(:>, v1, 3))
+            if v16
+                brk_2 = true
+                break
+            end
+            nxt_2 = true
+            break
+        else
         end
+        v11 = (v6 == 2)
+        v11 = (v11 + 1 rescue __num(v11) + 1)
     end
-    v1 = __js_try(:+, method(:fact_15), v4)
-    if __js_true(6)
-        v9 = (v2.respond_to?(:call) ? v2.call(v4) : nil)
+    if brk_2
+        brk_2 = false
+        break
     end
-    return v1
+    if nxt_2
+        nxt_2 = false
+        next
+    end
+    v1 = (v1 + 1 rescue __num(v1) + 1)
 end
-v2 = nil
-v12 = v2.call(1)
-puts(v12)
-puts(v1)
+puts(v1, v6)

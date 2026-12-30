@@ -1,0 +1,22 @@
+def __assert(actual, *expected)
+    expected.empty? ? !!actual : !!(actual == expected[0])
+rescue StandardError, SystemStackError
+    false
+end
+v2 = IO::Buffer.new(64)
+v5 = v2.slice(0, 8)
+v7 = v5.resize(0)
+v8 = v5.null?()
+v9 = (!v8)
+v10 = __assert(v9)
+v11 = v5.empty?()
+v12 = __assert(v11)
+v13 = v5.valid?()
+v14 = __assert(v13)
+v16 = v2.size()
+v17 = __assert(v16, 64)
+v19 = v5.resize(1)
+v21 = v5.size()
+v22 = __assert(v21, 1)
+v23 = v5.valid?()
+v24 = __assert(v23)

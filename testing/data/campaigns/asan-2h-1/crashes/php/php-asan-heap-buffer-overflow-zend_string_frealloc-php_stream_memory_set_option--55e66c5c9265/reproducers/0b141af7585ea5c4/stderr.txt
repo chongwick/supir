@@ -1,0 +1,81 @@
+=================================================================
+==35785==ERROR: AddressSanitizer: heap-buffer-overflow on address 0xffff8c62b468 at pc 0xffff8ef08f6c bp 0xffffe6ef4260 sp 0xffffe6ef42b8
+WRITE of size 1 at 0xffff8c62b468 thread T0
+    #0 0xffff8ef08f68 in __interceptor_memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827
+    #1 0xaaaad09280f8 in zend_string_frealloc /tmp/build/Zend/zend_string.h:277
+    #2 0xaaaad092b674 in php_stream_memory_set_option /tmp/build/main/streams/memory.c:250
+    #3 0xaaaad091ccf8 in _php_stream_set_option /tmp/build/main/streams/streams.c:1434
+    #4 0xaaaad092d8c4 in php_stream_temp_set_option /tmp/build/main/streams/memory.c:539
+    #5 0xaaaad091ccf8 in _php_stream_set_option /tmp/build/main/streams/streams.c:1434
+    #6 0xaaaad091d110 in _php_stream_truncate_set_size /tmp/build/main/streams/streams.c:1474
+    #7 0xaaaad052bfc8 in zim_SplFileObject_ftruncate /tmp/build/ext/spl/spl_directory.c:2717
+    #8 0xaaaad0c02d88 in ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1951
+    #9 0xaaaad0e3dc3c in execute_ex /tmp/build/Zend/zend_vm_execute.h:56175
+    #10 0xaaaad0e5aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #11 0xaaaad0afa8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #12 0xaaaad08aa6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #13 0xaaaad118180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #14 0xaaaad1183ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #15 0xffff8e547740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #16 0xffff8e547814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #17 0xaaaacfc92bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+0xffff8c62b468 is located 0 bytes to the right of 24-byte region [0xffff8c62b450,0xffff8c62b468)
+allocated by thread T0 here:
+    #0 0xffff8ef6b734 in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaaaad0a005ac in __zend_malloc /tmp/build/Zend/zend_alloc.c:3538
+    #2 0xaaaad09f8d70 in _malloc_custom /tmp/build/Zend/zend_alloc.c:2627
+    #3 0xaaaad09f916c in _emalloc /tmp/build/Zend/zend_alloc.c:2746
+    #4 0xaaaad09faae4 in _femalloc /tmp/build/Zend/zend_alloc.c:2904
+    #5 0xaaaad09276e8 in zend_string_falloc /tmp/build/Zend/zend_string.h:154
+    #6 0xaaaad0927fc4 in zend_string_frealloc /tmp/build/Zend/zend_string.h:273
+    #7 0xaaaad092b674 in php_stream_memory_set_option /tmp/build/main/streams/memory.c:250
+    #8 0xaaaad091ccf8 in _php_stream_set_option /tmp/build/main/streams/streams.c:1434
+    #9 0xaaaad092d8c4 in php_stream_temp_set_option /tmp/build/main/streams/memory.c:539
+    #10 0xaaaad091ccf8 in _php_stream_set_option /tmp/build/main/streams/streams.c:1434
+    #11 0xaaaad091d110 in _php_stream_truncate_set_size /tmp/build/main/streams/streams.c:1474
+    #12 0xaaaad052bfc8 in zim_SplFileObject_ftruncate /tmp/build/ext/spl/spl_directory.c:2717
+    #13 0xaaaad0c02d88 in ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1951
+    #14 0xaaaad0e3dc3c in execute_ex /tmp/build/Zend/zend_vm_execute.h:56175
+    #15 0xaaaad0e5aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #16 0xaaaad0afa8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #17 0xaaaad08aa6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #18 0xaaaad118180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #19 0xaaaad1183ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #20 0xffff8e547740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #21 0xffff8e547814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #22 0xaaaacfc92bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827 in __interceptor_memcpy
+Shadow bytes around the buggy address:
+  0x200ff18c5630: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff18c5640: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff18c5650: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff18c5660: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x200ff18c5670: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x200ff18c5680: fa fa fa fa fa fa fa fa fa fa 00 00 00[fa]fa fa
+  0x200ff18c5690: 00 00 00 00 fa fa 00 00 00 fa fa fa 00 00 00 00
+  0x200ff18c56a0: fa fa 00 00 00 00 fa fa 00 00 00 00 fa fa 00 00
+  0x200ff18c56b0: 00 00 fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa
+  0x200ff18c56c0: fd fd fd fa fa fa 00 00 00 00 fa fa 00 00 00 00
+  0x200ff18c56d0: fa fa 00 00 00 00 fa fa 00 00 00 00 fa fa 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==35785==ABORTING

@@ -1,0 +1,1922 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Class",
+      "nid": 1,
+      "origin": "php",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "abstract": false,
+        "final": false,
+        "interfaces": [],
+        "name": "A",
+        "parent": null,
+        "props": []
+      }
+    },
+    {
+      "kind": "Class",
+      "nid": 2,
+      "origin": "php",
+      "var": 2,
+      "operands": [],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "abstract": false,
+        "final": false,
+        "interfaces": [],
+        "name": "B",
+        "parent": "A",
+        "props": []
+      }
+    },
+    {
+      "kind": "Class",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "abstract": false,
+        "final": false,
+        "interfaces": [],
+        "name": "C",
+        "parent": null,
+        "props": []
+      }
+    },
+    {
+      "kind": "Method",
+      "nid": 4,
+      "origin": "php",
+      "var": 4,
+      "operands": [],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "abstract": false,
+        "async": false,
+        "generator": false,
+        "name": "who",
+        "role": "method",
+        "static": true,
+        "visibility": "public"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 5,
+      "origin": "php",
+      "var": 5,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "get_called_class"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 6,
+      "origin": "php",
+      "var": 6,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    },
+    {
+      "kind": "Method",
+      "nid": 7,
+      "origin": "php",
+      "var": 7,
+      "operands": [],
+      "structural": [
+        2
+      ],
+      "attrs": {
+        "abstract": false,
+        "async": false,
+        "generator": false,
+        "name": "who",
+        "role": "method",
+        "static": true,
+        "visibility": "public"
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 8,
+      "origin": "php",
+      "var": 8,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "__super",
+        "name": "who"
+      }
+    },
+    {
+      "kind": "Method",
+      "nid": 9,
+      "origin": "php",
+      "var": 9,
+      "operands": [],
+      "structural": [
+        3
+      ],
+      "attrs": {
+        "abstract": false,
+        "async": false,
+        "generator": false,
+        "name": "test",
+        "role": "method",
+        "static": true,
+        "visibility": "public"
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 10,
+      "origin": "php",
+      "var": 10,
+      "operands": [],
+      "structural": [
+        2
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "B",
+        "name": "who"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 11,
+      "origin": "php",
+      "var": 11,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "A"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 12,
+      "origin": "php",
+      "var": 12,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "null"
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 13,
+      "origin": "php",
+      "var": 13,
+      "operands": [
+        1,
+        2
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 14,
+      "origin": "php",
+      "var": 14,
+      "operands": [
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "call_user_func"
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 19,
+      "origin": "php",
+      "var": 19,
+      "operands": [],
+      "structural": [
+        2
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "B",
+        "name": "who"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 20,
+      "origin": "php",
+      "var": 20,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[["
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 21,
+      "origin": "php",
+      "var": 21,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "who"
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 22,
+      "origin": "php",
+      "var": 22,
+      "operands": [
+        4,
+        5
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 23,
+      "origin": "php",
+      "var": 23,
+      "operands": [
+        6
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "call_user_func"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 25,
+      "origin": "php",
+      "var": 25,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "parent::who"
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 26,
+      "origin": "php",
+      "var": 26,
+      "operands": [
+        7,
+        8
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 27,
+      "origin": "php",
+      "var": 27,
+      "operands": [
+        9
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "call_user_func"
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 28,
+      "origin": "php",
+      "var": 28,
+      "operands": [],
+      "structural": [
+        3
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "C",
+        "name": "test"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 33,
+      "origin": "php",
+      "var": 33,
+      "operands": [
+        10
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 34,
+      "origin": "php",
+      "var": 32,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "UnitEnum",
+        "name": "cases"
+      }
+    },
+    {
+      "kind": "Else",
+      "nid": 35,
+      "origin": "php",
+      "var": 35,
+      "operands": [],
+      "structural": [
+        33
+      ],
+      "attrs": {}
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 69,
+      "origin": "php",
+      "var": 69,
+      "operands": [],
+      "structural": [
+        3
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "C",
+        "name": "test"
+      }
+    },
+    {
+      "kind": "Class",
+      "nid": 96,
+      "origin": "php",
+      "var": 96,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "abstract": false,
+        "final": false,
+        "interfaces": [],
+        "name": "Anonymous1",
+        "parent": null,
+        "props": []
+      }
+    },
+    {
+      "kind": "Method",
+      "nid": 97,
+      "origin": "php",
+      "var": 97,
+      "operands": [],
+      "structural": [
+        96
+      ],
+      "attrs": {
+        "abstract": false,
+        "async": false,
+        "generator": false,
+        "name": "__toString",
+        "role": "method",
+        "static": false,
+        "visibility": "public"
+      }
+    },
+    {
+      "kind": "Return",
+      "nid": 99,
+      "origin": "php",
+      "var": 99,
+      "operands": [
+        11
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Class",
+      "nid": 100,
+      "origin": "php",
+      "var": 100,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "abstract": false,
+        "final": false,
+        "interfaces": [],
+        "name": "A",
+        "parent": null,
+        "props": []
+      }
+    },
+    {
+      "kind": "Class",
+      "nid": 101,
+      "origin": "php",
+      "var": 101,
+      "operands": [],
+      "structural": [
+        100
+      ],
+      "attrs": {
+        "abstract": false,
+        "final": false,
+        "interfaces": [],
+        "name": "B",
+        "parent": "A",
+        "props": [
+          {
+            "default": null,
+            "member": "instance",
+            "name": "test",
+            "visibility": "private"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Method",
+      "nid": 102,
+      "origin": "php",
+      "var": 102,
+      "operands": [],
+      "structural": [
+        100
+      ],
+      "attrs": {
+        "abstract": false,
+        "async": false,
+        "generator": false,
+        "name": "__get",
+        "role": "method",
+        "static": false,
+        "visibility": "public"
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 103,
+      "origin": "php",
+      "var": 103,
+      "operands": [],
+      "structural": [
+        102
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": null
+      }
+    },
+    {
+      "kind": "VarRef",
+      "nid": 104,
+      "origin": "php",
+      "var": 104,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "name": "self",
+        "scope": "self"
+      }
+    },
+    {
+      "kind": "PropGet",
+      "nid": 105,
+      "origin": "php",
+      "var": 105,
+      "operands": [
+        12
+      ],
+      "structural": [],
+      "attrs": {
+        "member": "instance",
+        "name": "test",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Return",
+      "nid": 106,
+      "origin": "php",
+      "var": 106,
+      "operands": [
+        13
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 107,
+      "origin": "php",
+      "var": 107,
+      "operands": [],
+      "structural": [
+        101
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "B",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "PropGet",
+      "nid": 108,
+      "origin": "php",
+      "var": 108,
+      "operands": [
+        14
+      ],
+      "structural": [],
+      "attrs": {
+        "member": "instance",
+        "name": "test",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 109,
+      "origin": "php",
+      "var": 109,
+      "operands": [
+        15
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 191,
+      "origin": "php",
+      "var": 191,
+      "operands": [
+        16
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "serialize"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 220,
+      "origin": "php",
+      "var": 220,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "o"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 221,
+      "origin": "php",
+      "var": 221,
+      "operands": [
+        17
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "Class",
+      "nid": 222,
+      "origin": "php",
+      "var": 222,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "abstract": false,
+        "final": false,
+        "interfaces": [],
+        "name": "myPriorityQueue",
+        "parent": "SplPriorityQueue",
+        "props": []
+      }
+    },
+    {
+      "kind": "Method",
+      "nid": 223,
+      "origin": "php",
+      "var": 223,
+      "operands": [],
+      "structural": [
+        222
+      ],
+      "attrs": {
+        "abstract": false,
+        "async": false,
+        "generator": false,
+        "name": "compare",
+        "role": "method",
+        "static": false,
+        "visibility": "public"
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 224,
+      "origin": "php",
+      "var": 224,
+      "operands": [],
+      "structural": [
+        223
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": null
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 225,
+      "origin": "php",
+      "var": 225,
+      "operands": [],
+      "structural": [
+        223
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 226,
+      "origin": "php",
+      "var": 226,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 227,
+      "origin": "php",
+      "var": 227,
+      "operands": [
+        18,
+        19
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "eq"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 228,
+      "origin": "php",
+      "var": 228,
+      "operands": [
+        20
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 229,
+      "origin": "php",
+      "var": 229,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "ignore me"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 230,
+      "origin": "php",
+      "var": 230,
+      "operands": [
+        21
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "Exception",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Throw",
+      "nid": 231,
+      "origin": "php",
+      "var": 231,
+      "operands": [
+        22
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Else",
+      "nid": 232,
+      "origin": "php",
+      "var": 232,
+      "operands": [],
+      "structural": [
+        228
+      ],
+      "attrs": {}
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 233,
+      "origin": "php",
+      "var": 233,
+      "operands": [
+        23,
+        24
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "__super",
+        "name": "compare"
+      }
+    },
+    {
+      "kind": "Return",
+      "nid": 234,
+      "origin": "php",
+      "var": 234,
+      "operands": [
+        25
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 235,
+      "origin": "php",
+      "var": 235,
+      "operands": [],
+      "structural": [
+        222
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "myPriorityQueue",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 446,
+      "origin": "php",
+      "var": 446,
+      "operands": [
+        26
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "is_array"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 447,
+      "origin": "php",
+      "var": 447,
+      "operands": [
+        27
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 448,
+      "origin": "php",
+      "var": 448,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": ""
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 449,
+      "origin": "php",
+      "var": 445,
+      "operands": [
+        28,
+        29
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "join"
+      }
+    },
+    {
+      "kind": "Class",
+      "nid": 459,
+      "origin": "php",
+      "var": 459,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "abstract": false,
+        "final": false,
+        "interfaces": [],
+        "name": "myPriorityQueue",
+        "parent": "SplPriorityQueue",
+        "props": []
+      }
+    },
+    {
+      "kind": "Method",
+      "nid": 460,
+      "origin": "php",
+      "var": 460,
+      "operands": [],
+      "structural": [
+        459
+      ],
+      "attrs": {
+        "abstract": false,
+        "async": false,
+        "generator": false,
+        "name": "compare",
+        "role": "method",
+        "static": false,
+        "visibility": "public"
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 461,
+      "origin": "php",
+      "var": 461,
+      "operands": [],
+      "structural": [
+        460
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": null
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 462,
+      "origin": "php",
+      "var": 462,
+      "operands": [],
+      "structural": [
+        460
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 463,
+      "origin": "php",
+      "var": 463,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 464,
+      "origin": "php",
+      "var": 464,
+      "operands": [
+        30,
+        31
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "eq"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 465,
+      "origin": "php",
+      "var": 465,
+      "operands": [
+        32
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 466,
+      "origin": "php",
+      "var": 466,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "length"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 467,
+      "origin": "php",
+      "var": 467,
+      "operands": [
+        33
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "Exception",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Throw",
+      "nid": 468,
+      "origin": "php",
+      "var": 468,
+      "operands": [
+        34
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Else",
+      "nid": 469,
+      "origin": "php",
+      "var": 469,
+      "operands": [],
+      "structural": [
+        465
+      ],
+      "attrs": {}
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 470,
+      "origin": "php",
+      "var": 470,
+      "operands": [
+        35,
+        36
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "__super",
+        "name": "compare"
+      }
+    },
+    {
+      "kind": "Return",
+      "nid": 471,
+      "origin": "php",
+      "var": 471,
+      "operands": [
+        37
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 472,
+      "origin": "php",
+      "var": 472,
+      "operands": [],
+      "structural": [
+        459
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "myPriorityQueue",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 482,
+      "origin": "php",
+      "var": 482,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 483,
+      "origin": "php",
+      "var": 483,
+      "operands": [
+        38
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "top",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 484,
+      "origin": "php",
+      "var": 484,
+      "operands": [],
+      "structural": [
+        482
+      ],
+      "attrs": {
+        "types": [
+          "RuntimeException"
+        ]
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 485,
+      "origin": "php",
+      "var": 481,
+      "operands": [],
+      "structural": [
+        484
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 486,
+      "origin": "php",
+      "var": 486,
+      "operands": [
+        39
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "get_class"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 487,
+      "origin": "php",
+      "var": 487,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": ": "
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 488,
+      "origin": "php",
+      "var": 488,
+      "operands": [
+        40
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getMessage",
+        "safe": false
+      }
+    },
+    {
+      "kind": "VarRef",
+      "nid": 489,
+      "origin": "php",
+      "var": 489,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "name": "PHP_EOL",
+        "scope": "constant"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 490,
+      "origin": "php",
+      "var": 490,
+      "operands": [
+        41,
+        42,
+        43,
+        44
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 540,
+      "origin": "php",
+      "var": 540,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "HUGE_STR"
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 541,
+      "origin": "php",
+      "var": 541,
+      "operands": [
+        45,
+        46
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "eq"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 542,
+      "origin": "php",
+      "var": 542,
+      "operands": [
+        47
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 543,
+      "origin": "php",
+      "var": 543,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "ignore me"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 544,
+      "origin": "php",
+      "var": 544,
+      "operands": [
+        48
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "Exception",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Throw",
+      "nid": 545,
+      "origin": "php",
+      "var": 545,
+      "operands": [
+        49
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Else",
+      "nid": 546,
+      "origin": "php",
+      "var": 546,
+      "operands": [],
+      "structural": [
+        542
+      ],
+      "attrs": {}
+    },
+    {
+      "kind": "Return",
+      "nid": 548,
+      "origin": "php",
+      "var": 548,
+      "operands": [
+        50
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Call",
+      "nid": 572,
+      "origin": "php",
+      "var": 572,
+      "operands": [
+        51
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "enum_exists"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 573,
+      "origin": "php",
+      "var": 573,
+      "operands": [
+        52
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 574,
+      "origin": "php",
+      "var": 644,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "UnitEnum",
+        "name": "cases"
+      }
+    },
+    {
+      "kind": "Else",
+      "nid": 575,
+      "origin": "php",
+      "var": 575,
+      "operands": [],
+      "structural": [
+        573
+      ],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 590,
+      "origin": "php",
+      "var": 590,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "1"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 592,
+      "origin": "php",
+      "var": 592,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "ok\n"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 593,
+      "origin": "php",
+      "var": 593,
+      "operands": [
+        53
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 652,
+      "origin": "php",
+      "var": 652,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "EMPTY_ARRAY"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 727,
+      "origin": "php",
+      "var": 727,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 728,
+      "origin": "php",
+      "var": 728,
+      "operands": [
+        54,
+        55
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "bit_or"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 729,
+      "origin": "php",
+      "var": 729,
+      "operands": [
+        56
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 730,
+      "origin": "php",
+      "var": 730,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "ignore me"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 731,
+      "origin": "php",
+      "var": 731,
+      "operands": [
+        57
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "Exception",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Throw",
+      "nid": 732,
+      "origin": "php",
+      "var": 732,
+      "operands": [
+        58
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Else",
+      "nid": 733,
+      "origin": "php",
+      "var": 733,
+      "operands": [],
+      "structural": [
+        729
+      ],
+      "attrs": {}
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 734,
+      "origin": "php",
+      "var": 734,
+      "operands": [
+        59,
+        60
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "__super",
+        "name": "compare"
+      }
+    },
+    {
+      "kind": "Return",
+      "nid": 735,
+      "origin": "php",
+      "var": 735,
+      "operands": [
+        61
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Class",
+      "nid": 737,
+      "origin": "php",
+      "var": 737,
+      "operands": [
+        62,
+        63
+      ],
+      "structural": [],
+      "attrs": {
+        "abstract": false,
+        "final": false,
+        "interfaces": [],
+        "name": "DateTimeExt2",
+        "parent": "DateTime",
+        "props": [
+          {
+            "default": 0,
+            "member": "instance",
+            "name": "foo",
+            "visibility": "public"
+          },
+          {
+            "default": 1,
+            "member": "instance",
+            "name": "bar",
+            "visibility": "private"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 743,
+      "origin": "php",
+      "var": 743,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "Hello"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 744,
+      "origin": "php",
+      "var": 744,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 99
+      }
+    }
+  ],
+  "slots": [
+    5,
+    11,
+    12,
+    13,
+    20,
+    21,
+    22,
+    109,
+    25,
+    26,
+    449,
+    191,
+    104,
+    105,
+    107,
+    108,
+    235,
+    220,
+    225,
+    226,
+    227,
+    229,
+    230,
+    224,
+    225,
+    233,
+    19,
+    446,
+    448,
+    19,
+    462,
+    463,
+    464,
+    466,
+    467,
+    461,
+    462,
+    470,
+    472,
+    485,
+    485,
+    486,
+    487,
+    488,
+    489,
+    10,
+    540,
+    541,
+    543,
+    544,
+    652,
+    590,
+    572,
+    592,
+    225,
+    727,
+    728,
+    730,
+    731,
+    224,
+    225,
+    734,
+    743,
+    744
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 1,
+        "items": [
+          {
+            "head": 4,
+            "items": [
+              6,
+              69
+            ],
+            "isolated": true,
+            "role": "body"
+          }
+        ],
+        "isolated": true,
+        "role": "body"
+      },
+      {
+        "head": 2,
+        "items": [
+          {
+            "head": 7,
+            "items": [
+              8,
+              472,
+              {
+                "head": 482,
+                "items": [
+                  483
+                ],
+                "isolated": false,
+                "role": "body"
+              },
+              {
+                "head": 484,
+                "items": [
+                  485,
+                  490
+                ],
+                "isolated": false,
+                "role": "body"
+              }
+            ],
+            "isolated": true,
+            "role": "body"
+          }
+        ],
+        "isolated": true,
+        "role": "body"
+      },
+      {
+        "head": 3,
+        "items": [
+          {
+            "head": 9,
+            "items": [
+              10,
+              {
+                "head": 542,
+                "items": [
+                  545
+                ],
+                "isolated": false,
+                "role": "body"
+              },
+              {
+                "head": 546,
+                "items": [
+                  548
+                ],
+                "isolated": false,
+                "role": "body"
+              },
+              14
+            ],
+            "isolated": true,
+            "role": "body"
+          }
+        ],
+        "isolated": true,
+        "role": "body"
+      },
+      19,
+      {
+        "head": 447,
+        "items": [
+          449
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      23,
+      {
+        "head": 33,
+        "items": [
+          34
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 35,
+        "items": [
+          221
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 96,
+        "items": [
+          {
+            "head": 97,
+            "items": [
+              99
+            ],
+            "isolated": true,
+            "role": "body"
+          }
+        ],
+        "isolated": true,
+        "role": "body"
+      },
+      27,
+      28
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": [
+    {
+      "head": 100,
+      "items": [
+        {
+          "head": 102,
+          "items": [
+            103,
+            106
+          ],
+          "isolated": true,
+          "role": "body"
+        }
+      ],
+      "isolated": true,
+      "role": "body"
+    },
+    {
+      "head": 101,
+      "items": [],
+      "isolated": true,
+      "role": "body"
+    },
+    {
+      "head": 222,
+      "items": [
+        {
+          "head": 223,
+          "items": [
+            224,
+            225,
+            {
+              "head": 228,
+              "items": [
+                231
+              ],
+              "isolated": false,
+              "role": "body"
+            },
+            {
+              "head": 232,
+              "items": [
+                234
+              ],
+              "isolated": false,
+              "role": "body"
+            },
+            {
+              "head": 729,
+              "items": [
+                732
+              ],
+              "isolated": false,
+              "role": "body"
+            },
+            {
+              "head": 733,
+              "items": [
+                735,
+                {
+                  "head": 737,
+                  "items": [],
+                  "isolated": true,
+                  "role": "body"
+                }
+              ],
+              "isolated": false,
+              "role": "body"
+            },
+            {
+              "head": 573,
+              "items": [
+                574
+              ],
+              "isolated": false,
+              "role": "body"
+            },
+            {
+              "head": 575,
+              "items": [
+                593
+              ],
+              "isolated": false,
+              "role": "body"
+            }
+          ],
+          "isolated": true,
+          "role": "body"
+        }
+      ],
+      "isolated": true,
+      "role": "body"
+    },
+    {
+      "head": 459,
+      "items": [
+        {
+          "head": 460,
+          "items": [
+            461,
+            462,
+            {
+              "head": 465,
+              "items": [
+                468
+              ],
+              "isolated": false,
+              "role": "body"
+            },
+            {
+              "head": 469,
+              "items": [
+                471
+              ],
+              "isolated": false,
+              "role": "body"
+            }
+          ],
+          "isolated": true,
+          "role": "body"
+        }
+      ],
+      "isolated": true,
+      "role": "body"
+    }
+  ]
+}

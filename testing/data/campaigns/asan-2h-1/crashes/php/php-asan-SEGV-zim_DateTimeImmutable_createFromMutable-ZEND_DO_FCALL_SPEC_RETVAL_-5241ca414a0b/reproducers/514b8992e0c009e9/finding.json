@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:asan:SEGV:zim_DateTimeImmutable_createFromMutable|ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER|execute_ex",
+  "summary": "AddressSanitizer: SEGV in zim_DateTimeImmutable_createFromMutable",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.07310841699995763,
+  "size": 5116
+}

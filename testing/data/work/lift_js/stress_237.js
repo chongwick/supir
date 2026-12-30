@@ -34,51 +34,22 @@ function __clone(value) {
     }
     return value;
 }
-var v24 = null;
-var v23 = null;
-function late(v29, ...v30) {
-    var v46 = 0;
-    for (var v49; (v46 < 20); v23 = late, v49 = (v23++)) {
-        var v51 = (v46 % 2);
-        if (v51) {
-            continue;
-        }
-        var v44 = 0;
-        v44 += v46;
-    }
-    function inner() {
-        var v32 = (v29 + v24);
-        return v32;
-    }
-    var v34 = inner();
-    return v34;
+var v2 = null;
+function inner() {
+    var v10 = (inner + v2);
+    return v10;
 }
-try {
-    var v1 = 0;
-    var v7 = (++v1);
-    var v9 = (v1 < 3);
-    if (v9) {
-        throw 2;
-        v24 = "A".repeat(65536);
-        var v26 = late(1);
-        console.log(v26);
-        v24 = 10;
-        var v38 = [1, 2];
-        var v39 = v38.map(late);
-        console.log(v39);
-        var v42 = late(...v38);
-        console.log(v42);
-    }
-    if (1) {
-    }
+v2 = null;
+function late(v7, ...v8) {
+    var v12 = inner();
+    return v12;
 }
-catch (__e6) {
-    var v57 = __e6;
-}
-v1 = 0;
-var v2 = 0;
-while ((v2 < 3)) {
-    continue;
-    var v21 = (v2++);
-}
-console.log(v1);
+var v4 = late(v2);
+console.log(v4);
+var v8 = null;
+v2 = 10;
+var v16 = [1, 2];
+var v17 = v16.map(late);
+console.log(v17);
+var v20 = late(...v16);
+console.log(v20);

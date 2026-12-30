@@ -1,10 +1,14 @@
-def __php_true(value)
-    case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
-    else true
+class SeqThrown < StandardError
+    attr_reader :value
+    def initialize(value)
+        @value = value
+        super("thrown value")
     end
 end
+SEQ_TOLERATED = [
+    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
+    ZeroDivisionError
+].freeze
 def __num(value)
     case value
     when Integer, Float then value
@@ -34,11 +38,6 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
-def __php_try(op, left, right)
-    left.public_send(op, right)
-rescue StandardError
-    __php_op(op, left, right)
-end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
     __math(op, __num(left), __num(right))
@@ -54,24 +53,75 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v35 = nil
-v1 = 1
-v3 = (v1 * 0 rescue __php_op(:*, v1, 0))
-def area(w:, h: "")
-    v29 = w
-    v31 = h
-    v32 = (v29 * v31 rescue __js_op(:*, v29, v31))
-    return v32
+def __append(object, value)
+    if Hash === object
+        object[(object.keys.grep(Integer).max || -1) + 1] = value
+    elsif object.respond_to?(:<<)
+        object << value
+    end
+    value
+rescue *SEQ_TOLERATED
+    value
 end
-if __php_true(v3)
-    v19 = nil
-    v20 = v19.getMessage()
-    puts(v20)
-    v1 = 2
-    v6 = ""
-    puts("")
-    v1 = 4
-elsif __php_try(:<, v1, area(w: 3, h: (v35 = 4)))
-    v1 = Float::MAX
+def __caught(error)
+    SeqThrown === error ? error.value : error
 end
-puts(v1, v35)
+v33 = nil
+v1 = 0
+v2 = 0
+while true
+    v45 = nil
+    v5 = (v45 < 3)
+    break unless v5
+    begin
+        v1 += 1
+        v7 = v1
+        v47 = (v45 <= 1 rescue __js_op(:<=, v45, 1))
+        if v47
+            begin
+                v31 = (0 % v5 rescue __php_op(:%, 0, v5))
+                sw_32 = case v31
+                when (v33 = 0) then 0
+                else 1
+                end
+                while true
+                    if sw_32 <= 0
+                        nxt_3 = true
+                        break
+                    end
+                    if sw_32 <= 1
+                        v23 = []
+                        v37 = __append((v23 ||= []), (-9223372036854775808))
+                    end
+                    break
+                end
+                if nxt_3
+                    nxt_3 = false
+                    next
+                end
+            rescue StandardError, SystemStackError => v71
+                v71 = __caught(v71)
+            end
+            v48 = 1
+        end
+        break
+        v66 = "hello #{"world"} x#{Float::NAN}"
+        puts(v66)
+        v67 = nil
+        v23 = []
+        v9 = (v67 < v23)
+        if v9
+            v12 = StandardError.new("again")
+            raise(v12)
+        end
+    rescue StandardError => v69
+    end
+    v53 = (v7 - 1 rescue __php_op(:-, v7, 1))
+    if v53
+        redo
+    end
+    puts(1)
+    v63 = nil
+    v63 += 1
+end
+puts(3)

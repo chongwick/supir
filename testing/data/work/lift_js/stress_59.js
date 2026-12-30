@@ -34,53 +34,40 @@ function __clone(value) {
     }
     return value;
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
-    }
-    return value;
-}
-var v28 = null;
-try {
-    var v11 = 0;
-    var v40 = (v11++);
-    console.log(v40);
-    var v20 = null;
-    switch (v20) {
-        case v11:
-            var v21 = 0;
-            __L22: while ((v21 < "")) {
-                var v25 = (v21++);
-                var v26 = (-0);
-                while ((v26 < (v28 = 4))) {
-                    var v31 = (v26 == null);
-                    if (v31) {
-                        var v1 = (v21 / 3);
-                        if (v1) {
-                            break __L22;
-                        }
-                        continue __L22;
-                    }
-                    var v39 = (v26++);
-                }
-                v40 = (v11++);
+var v9 = null;
+var v29 = null;
+var v5 = null;
+var v37 = 0;
+for (; (v5 = 1); (v37++)) {
+    var v42 = (v37 % 2);
+    if (v42) {
+        continue;
+        var v30 = 0;
+        var v15 = (v30 == 2);
+        if (v15) {
+            break;
+            while ((v30 < (v9 = [v5, 2, (v29 = 1), 3]))) {
+                var v18 = (v30++);
+                v29 = 1;
+                v30 = v29;
+                v29 += 4;
+                v29 = "now a string";
+                console.log(v29, v15);
             }
-            console.log(v21, v26);
-        default:
-            var v2 = 0;
-            v40 = __push((v1 ??= []), v2);
+        }
     }
+    var v35 = 0;
+    v35 += v37;
 }
-catch (__e7) {
-    var v17 = __e7;
-}
-v1 = [];
-v2 = 0;
-while ((v2 < 9)) {
-    var v6 = (++v1);
-    var v19 = (v2++);
-}
-console.log(v40);
-v20 = null;
+var v4 = [10, 20, 30];
+v9 = [v5, 2, v29, 3];
+v30 = 0;
+var v20 = (v4?.[1]);
+console.log(v20);
+var v23 = [v4, 40];
+console.log(v23);
+var v26 = [4];
+console.log(v26);
+console.log(v9, v30);
+v35 = 0;
+console.log(v35);

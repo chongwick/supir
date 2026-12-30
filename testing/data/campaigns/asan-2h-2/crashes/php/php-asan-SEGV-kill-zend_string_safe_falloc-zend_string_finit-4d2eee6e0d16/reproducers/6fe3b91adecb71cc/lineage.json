@@ -1,0 +1,93 @@
+{
+  "test": 13144,
+  "campaign": "asan-2h-2",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "b99685c237cf4a3e"
+    },
+    {
+      "language": "php",
+      "id": "c39b530449450db2"
+    },
+    {
+      "language": "php",
+      "id": "7b2dcfb70d4b6eee"
+    },
+    {
+      "language": "php",
+      "id": "216b5f2318688e36"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "3:13144",
+  "target": {
+    "id": "b99685c237cf4a3e",
+    "language": "php",
+    "source": "php/ext/standard"
+  },
+  "donors": [
+    {
+      "id": "c39b530449450db2",
+      "language": "php",
+      "source": "php/ext/reflection"
+    },
+    {
+      "id": "7b2dcfb70d4b6eee",
+      "language": "php",
+      "source": "php/ext/pcre"
+    },
+    {
+      "id": "216b5f2318688e36",
+      "language": "php",
+      "source": "php/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 22,
+          "kind": "ArrayLit",
+          "operand": 13,
+          "value": 5,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 23,
+          "kind": "ForEach",
+          "index": 2,
+          "construct": 23,
+          "rewired": 0,
+          "construct_kind": "ForEach",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 36,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 36,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 36,
+  "in_seed": true
+}

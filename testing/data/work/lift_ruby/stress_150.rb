@@ -1,3 +1,14 @@
+class SeqThrown < StandardError
+    attr_reader :value
+    def initialize(value)
+        @value = value
+        super("thrown value")
+    end
+end
+SEQ_TOLERATED = [
+    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
+    ZeroDivisionError
+].freeze
 def __num(value)
     case value
     when Integer, Float then value
@@ -16,17 +27,6 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __js_op(op, left, right)
-    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
-    return "#{left}#{right}" if op == :+ && !plain
-    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
-    left = __num(left)
-    right = __num(right)
-    left = left.to_f if op == :/ || op == :% || op == :**
-    __math(op, left, right)
-rescue StandardError
-    0
-end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
     __math(op, __num(left), __num(right))
@@ -42,28 +42,49 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __invoke(value, ...)
-    value.respond_to?(:call) ? value.call(...) : nil
-end
-v14 = nil
-class Point
-end
-def area(v18 = 2, w:)
-    v16 = w
-    v2 = nil
-    v19 = (v2 * v18)
-    return v19
-end
-v1 = 0
-v2 = nil
-puts(2)
-v2 = ->(v4 = nil, *) do
-    v1 = (v1 + v4 rescue __php_op(:+, v1, v4))
-    v7 = (v1 < 5 rescue __js_op(:<, v1, 5))
-    if v7
-        v9 = __invoke(0, v14)
+def __append(object, value)
+    if Hash === object
+        object[(object.keys.grep(Integer).max || -1) + 1] = value
+    elsif object.respond_to?(:<<)
+        object << value
     end
-    return method(:area)
+    value
+rescue *SEQ_TOLERATED
+    value
 end
-puts(v1)
-v14 = nil
+def __caught(error)
+    SeqThrown === error ? error.value : error
+end
+v44 = nil
+Object.define_method(:f_43) do |*|
+    v42 = 5
+    v47 = v44.call()
+    return v47
+end
+v1 = []
+v2 = 0
+v44 = ->(*) do
+    return
+    v42 = 0
+    return v42
+end
+v15 = __append((v1 ||= []), v2)
+while true
+    def inner_29(*)
+        return 10
+    end
+    v5 = (v2 < 9 rescue __php_op(:<, v2, 9))
+    break unless v5
+    v2 = (v2 + 1 rescue __num(v2) + 1)
+    v2 = (v2 + 1 rescue __num(v2) + 1)
+    begin
+        v9 = (v2 != 3)
+        sw_10 = 0
+        while true
+            break
+        end
+    rescue StandardError, SystemStackError => v52
+        v52 = __caught(v52)
+    end
+end
+puts(method(:f_43))

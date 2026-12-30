@@ -1,0 +1,13 @@
+/tmp/build/ext/standard/array.c:4411:15: runtime error: negation of -9223372036854775808 cannot be represented in type 'long int'; cast to an unsigned type to negate this value to itself
+    #0 0xaaaac0b4741c in zif_array_pad /tmp/build/ext/standard/array.c:4411
+    #1 0xaaaac113bac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #2 0xaaaac137d870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #3 0xaaaac139aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #4 0xaaaac103a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #5 0xaaaac0dea6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #6 0xaaaac16c180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #7 0xaaaac16c3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #8 0xffff9b8f7740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #9 0xffff9b8f7814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #10 0xaaaac01d2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+

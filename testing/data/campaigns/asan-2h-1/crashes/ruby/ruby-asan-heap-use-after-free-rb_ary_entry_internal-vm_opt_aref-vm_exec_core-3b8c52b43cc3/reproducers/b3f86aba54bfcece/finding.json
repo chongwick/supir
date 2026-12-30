@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "ruby:asan:heap-use-after-free:rb_ary_entry_internal|vm_opt_aref|vm_exec_core",
+  "summary": "AddressSanitizer: heap-use-after-free in rb_ary_entry_internal",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.12175187499997264,
+  "size": 529
+}

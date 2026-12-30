@@ -34,65 +34,104 @@ function __clone(value) {
     }
     return value;
 }
-function __write_back(target, key, value) {
-    if (target instanceof Map) {
-        target.set(key, value);
-    } else if (Array.isArray(target) || typeof target === "object" && target !== null
-            && typeof target[Symbol.iterator] !== "function") {
-        target[key] = value;
-    }
+function __take(values, kind) {
+    var last = values[values.length - 1];
+    return typeof last === kind && last !== null ? values.pop() : undefined;
 }
-function* __entries(value) {
-    if (value === null || value === undefined) {
-        return;
+function __parent(value) {
+    if (value === null) {
+        return value;
     }
-    if (value instanceof Map) {
-        yield* value.entries();
-    } else if (typeof value[Symbol.iterator] === "function") {
-        var index = 0;
-        for (var item of value) {
-            yield [index++, item];
+    try {
+        Reflect.construct(Object, [], value);
+        if (value.prototype === null || typeof value.prototype === "object") {
+            return value;
         }
-    } else {
-        yield* Object.entries(value);
+    } catch (error) {
+        return class {};
     }
+    return class {};
 }
-try {
-    throw "c";
-}
-catch (__e1) {
-if ((typeof Error === "function" && __e1 instanceof Error)) {
-    var v6 = __e1;
-    var v7 = (typeof v6?.getMessage === "function" ? v6.getMessage() : null);
-    console.log(v7);
-    var v48 = [1, 2];
-    var v51 = [3];
-    var v52 = ({5: v48, 1: v51});
-    for (var __entry53 of __entries(v52)) {
-        var v54 = __entry53[0];
-        var v55 = __entry53[1];
-        var v57 = null;
-        v57 += 1;
-        console.log(v54, v57);
-    }
-    throw v6;
-}
-else {
-    throw __e1;
-}
-}
-finally {
-    for (var __entry56 of __entries(v55)) {
-        v57 = __entry56[1];
-        try {
-        var v59 = (v57 == NaN);
-        if (v59) {
-            continue;
+function __super_method(value, name) {
+    try {
+        var method = Object.getPrototypeOf(Object.getPrototypeOf(value))[name];
+        if (typeof method === "function" && name !== "__constructor") {
+            return method.bind(value);
         }
-        v57 += 1;
-        } finally {
-            __write_back(v55, __entry56[0], v57);
-        }
+    } catch (error) {
+        return function () {};
     }
-    console.log("done");
+    return function () {};
 }
+var v64 = null;
+var v29 = null;
+var v24 = null;
+var v1 = 0;
+var v10 = 0;
+var v15 = 0;
+console.log(v10, v15);
+var v2 = 0;
+while ((v2 < __super_method(this, "__constructor")((v24 = 3)))) {
+    v1 += 1;
+    var v7 = v1;
+    var v8 = (v2++);
+}
+console.log(v1, v7);
+var v9 = null;
+var Base = class Base {
+};
+var Sink = class Sink extends __parent(Base) {
+    ["constructor"] = 1;
+    constructor(v49 = 1, ...v50) {
+        var {k: v51} = __take(v50, "object") ?? {};
+        var v52 = super(v24);
+        var p = v49;
+super.x = p; var q = new.target;
+        var work = async function* work(v80) {
+            var v25 = (v10 > v24);
+            if (v25) {
+            }
+            if (v29) {
+            }
+            var v81 = (await v10);
+            var v82 = (yield v81);
+            var p = v80;
+yield p; await p; return p;
+        };
+    }
+    get a() {
+        var v57 = 1;
+        var v58 = undefined;
+        var v59 = undefined;
+        var v60 = super.a(v57);
+        var p = v57;
+super.x = p; var q = new.target;
+    }
+    set a(v65 = 1) {
+        var v66 = undefined;
+        var v67 = undefined;
+        var v68 = super.a(v9);
+        var p = v65;
+super.x = p; var q = new.target;
+    }
+};
+while ((v10 < 6)) {
+    var v14 = (v10--);
+    while ((v64 = 1)) {
+        var v28 = (v15++);
+    }
+    var v80 = null;
+    v29 = (v80++);
+}
+var v20 = (v15 == 2);
+if (v20) {
+}
+var v81 = v10;
+var v82 = v81;
+switch (v82) {
+    case 1:
+        break;
+}
+var Base = function Base() {};
+var work = 1; var Sink = class Sink {};
+var v89 = (new Sink());

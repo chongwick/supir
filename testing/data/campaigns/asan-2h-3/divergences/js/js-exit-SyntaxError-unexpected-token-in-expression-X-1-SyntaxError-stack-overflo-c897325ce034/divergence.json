@@ -1,0 +1,19 @@
+{
+  "kind": "exit",
+  "signature": "js:exit:SyntaxError: unexpected token in expression: X 1 <> SyntaxError: stack overflow 1",
+  "summary": "exit: SyntaxError: unexpected token in expression: X 1 against SyntaxError: stack overflow 1",
+  "reproduced": "4 of 4",
+  "language": "js",
+  "reference": "default",
+  "mode": "smallstack",
+  "deviating_modes": [
+    "smallstack"
+  ],
+  "root_seed": "b4b6595b788d7f6b",
+  "in_seed": false,
+  "status": {
+    "default": "SyntaxError: unexpected token in expression: X",
+    "lowmem": "SyntaxError: unexpected token in expression: X",
+    "smallstack": "SyntaxError: stack overflow"
+  }
+}

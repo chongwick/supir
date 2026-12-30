@@ -34,45 +34,46 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
-}
-function fact_1(v3 = 5) {
-    var v6 = null;
-    var v34 = true;
-    return v34;
-    var v36 = null;
-    var v23 = (v25) => {
-        var v22 = 0;
-        v22 += v25;
-        return v22;
-    };
-    var v33 = v23(2);
-    var v5 = (v36 <= v33);
-    if (v5) {
-        v6 = 1;
-    }
-    v6 = 2;
-    v36 = () => {
-        var v37 = v6;
-        var v11 = (v3 - NaN);
-        var v12 = fact_1(v11);
-        v6 = (v5 * v12);
-        var v25 = null;
-        var v22 = 0;
-        v22 += v25;
-        var v28 = (v22 < v3);
-        if (v28) {
-            var v30 = v23(v25);
+var v15 = null;
+var v1 = 0;
+var v3 = 0;
+var v8 = (v3 % 2);
+if (v8) {
+    var v13 = Infinity;
+    __L14: while ((v13 < (v15 = 6))) {
+        var v17 = (--v13);
+        var v18 = 0;
+        while ((v18 < 4)) {
+            var v23 = (v18 == 2);
+            if (v23) {
+                continue __L14;
+                var v5 = "b";
+                switch (v5) {
+                    case "a":
+                        console.log("a");
+                    case "b":
+                        console.log("b");
+                        break;
+                    default:
+                        console.log("none");
+                }
+            }
+            else {
+                var v28 = (v13 - 3);
+                if (v28) {
+                    break __L14;
+                }
+            }
+            var v31 = (v18++);
         }
-        v37 += Number.EPSILON;
-        var v35 = v37;
-        return v37;
-    };
-    var v42 = (typeof v36 === "function" ? v36 : __missing)();
-    console.log(v42, v34, v6);
+        var v32 = (v13++);
+    }
+    console.log(v1);
+    var v12 = null;
+    console.log(v12, "none");
 }
-var v36 = fact_1(6);
-var v18 = __assert(v36, 720);
-var v20 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-console.log(v20);
+for (; v5; (v3++)) {
+    v1 += v3;
+}
+console.log(v1);
+v12 = null;

@@ -34,19 +34,49 @@ function __clone(value) {
     }
     return value;
 }
-var v1 = "b";
-switch (v1) {
-    case "a":
-        var v29 = 0;
-        var v32 = (v29 < 4);
-        console.log(v32);
-    default:
-        console.log(true);
-        break;
-        var v50 = null;
-        var v52 = (v50 == 2);
-        if (v52) {
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
         }
-        var v48 = [1, 2, 3, 4];
-        console.log(v48);
+    } else {
+        console.log(...values);
+    }
+}
+if ("b") {
+    var v32 = [1, 2, 3];
+    var v33 = (typeof v32?.shift === "function" ? v32.shift() : null);
+    var v36 = (v33 < 3);
+}
+console.log("none");
+var v1 = "A".repeat(65536);
+__write("a");
+var v6 = null;
+switch (v6) {
+    case "a":
+        console.log("none");
+        console.log("a");
+        v32 = [1, 2, 3];
+        v33 = null;
+        while (true) {
+            v33 = (typeof v32?.shift === "function" ? v32.shift() : null);
+            v36 = v32;
+            if (!v36) {
+                break;
+            }
+            console.log(v33);
+        }
+    case "b":
+        var v15 = (-2147483648);
+        console.log("a");
+        break;
+}
+switch (v36) {
+    case "b":
+        console.log("b");
+        break;
 }

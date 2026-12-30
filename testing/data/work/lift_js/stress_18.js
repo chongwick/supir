@@ -34,86 +34,48 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
+var v53 = null;
+var v1 = 0;
+while ((v1 < 6)) {
+    var v5 = (v1++);
+    var v6 = 0;
+    var v20 = (v1++);
+}
+while (((v53 = null) < 4)) {
+    var v11 = (v6 != 2);
+    if (v11) {
+        continue;
+    }
+    else {
+        var v16 = (v1 > 3);
+        if (v16) {
+            break;
         }
-    } else {
-        console.log(...values);
+        var v44 = ({});
+        console.log(v44);
+        var v45 = null;
+        var v24 = ({[v45]: 1});
+        var v25 = v24;
+        var v28 = ((v25 ??= [])["k"] = 2);
+        var v30 = (v24?.["zz"]);
+        var v31 = v30;
+        console.log(v31);
+        var v34 = (v24?.["k"]);
+        var v35 = (v34 != null);
+        console.log(v35);
+        var v63 = (v24 != null);
+        var v64 = (v25 != null);
+        var v65 = (v63 && v64);
+        var v66 = (0 != null);
+        var v38 = (v65 && v66);
+        console.log(v38);
+        console.log(v34);
+        console.log("__FILE__");
+        var v48 = null;
+        console.log(null);
+        var v52 = null;
+        console.log(v53);
     }
+    var v19 = (v6++);
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
-    }
-    return value;
-}
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
-}
-var v3 = ({"k": 1});
-var v4 = v3;
-function twice_47() {
-    var v49 = null;
-    var v71 = [3, 1, 2];
-    var v97 = (v71 = undefined);
-    return v97;
-}
-var v7 = ((v4 ??= [])["k"] = 2);
-var v9 = (v3?.["zz"]);
-var v10 = v9;
-console.log(v10);
-var v13 = (v3?.["k"]);
-var v14 = (v13 != null);
-console.log(v14);
-var v100 = (v3 != null);
-var v101 = (v4 != null);
-var v102 = (v100 && v101);
-var v103 = (0 != null);
-var v17 = (v102 && v103);
-console.log(v17);
-var v19 = (!v3);
-console.log(v19);
-var v39 = null;
-var v41 = (v39 == 2);
-if (v41) {
-    var v53 = (v54) => {
-        var v34 = 0;
-        var v55 = (v54 * v34);
-        return v55;
-    };
-}
-console.log("__FILE__");
-var v23 = ({});
-console.log(v23);
-var v27 = null;
-console.log(null);
-var v31 = null;
-console.log(null);
-var v71 = [3, 1, 2];
-var v76 = ({"a": 1, "b": 0});
-var v84 = ((v76 ??= [])["a"] += 5);
-var v79 = ((v71 ??= [])[v84] = 9);
-var v81 = __push((v71 ??= []), 4);
-var v88 = (((v76 ??= [])["c"] ??= {})["d"] = 7);
-var v91 = [...__values(v71), 0];
-var v93 = (delete v76?.["b"]);
-var v95 = (v91?.[1]);
-__write(v95);
-var v97 = (v71 = undefined);
+console.log(v1, v6);

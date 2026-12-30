@@ -34,35 +34,53 @@ function __clone(value) {
     }
     return value;
 }
-var v15 = null;
-var v12 = (4 + 0);
-console.log(v12, 3);
-var v20 = null;
-var v21 = 0;
-var v36 = (v21 > 3);
-var v5 = [v20, v36, 3, 4];
-var v26 = 0;
-var v31 = (v26 == 2);
-if (v31) {
+function __missing() {
+    return null;
 }
-var v6 = null;
-var v7 = null;
-var v8 = null;
-if (v36) {
-}
-var v9 = ([v6, v7, ...v8] = v21);
-while ((v5 < 6)) {
-    var v25 = (v21++);
-    var v40 = (v21++);
-}
-var v10 = ([v7, v6] = v5);
-while ((((v15 = 10) < true) < v15)) {
-    while (v40) {
-        var v39 = (v12++);
+function fact_1(v3 = 5) {
+    var v39 = null;
+    var v41 = (v39 == 2);
+    if (v41) {
     }
-    var v18 = v39;
-    var v13 = 0;
-    var v19 = (v13++);
+    var v6 = null;
+    return v39;
 }
-console.log(v20, v7, v8);
-console.log(v21, v26);
+function twice() {
+    var v49 = null;
+    return null;
+}
+var v53 = (v54) => {
+    var v6 = null;
+    return v6;
+};
+var v57 = twice(v53);
+var v3 = null;
+var v11 = (v3 - (-0));
+var v12 = fact_1(v11);
+var v39 = (v57 * v12);
+var v16 = fact_1(v39);
+var v18 = __assert(false, 720);
+var v38 = (v39) => {
+    var v34 = 0;
+    v34 += v39;
+    var v23 = (v25) => {
+        var v22 = 0;
+        v22 += v25;
+        return v22;
+    };
+    var v33 = (typeof v23 === "function" ? v23 : __missing)("A".repeat(65536));
+    var v5 = (v3 <= v33);
+    if (v5) {
+        var v6 = 1;
+        var v25 = null;
+        var v22 = 0;
+        v22 += v25;
+        var v28 = (v22 < "");
+        if (v28) {
+            var v30 = v23(v25);
+        }
+        v39 = (v57 * v12);
+    }
+};
+var v20 = (typeof strlen === "function" ? strlen : __missing)(false);
+console.log(v20);

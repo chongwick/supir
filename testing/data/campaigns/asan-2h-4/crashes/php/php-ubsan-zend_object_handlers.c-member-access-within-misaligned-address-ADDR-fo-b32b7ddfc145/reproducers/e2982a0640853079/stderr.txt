@@ -1,0 +1,19 @@
+/tmp/build/Zend/zend_object_handlers.c:1953:20: runtime error: member access within misaligned address 0x000300000003 for type 'const struct zend_object_handlers', which requires 8 byte alignment
+0x000300000003: note: pointer points here
+<memory cannot be printed>
+    #0 0xaaaabc1caca8 in zend_get_properties_for /tmp/build/Zend/zend_object_handlers.c:1953
+    #1 0xaaaabba68f58 in php_var_dump /tmp/build/ext/standard/var.c:166
+    #2 0xaaaabba67bcc in php_object_property_dump /tmp/build/ext/standard/var.c:87
+    #3 0xaaaabba69690 in php_var_dump /tmp/build/ext/standard/var.c:187
+    #4 0xaaaabba69ed0 in zif_var_dump /tmp/build/ext/standard/var.c:231
+    #5 0xaaaabbe9bac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #6 0xaaaabc0dd870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #7 0xaaaabc0faa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #8 0xaaaabbd9a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #9 0xaaaabbb4a6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #10 0xaaaabc42180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #11 0xaaaabc423ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #12 0xffff809b7740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #13 0xffff809b7814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #14 0xaaaabaf32bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+

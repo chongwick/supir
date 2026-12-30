@@ -34,11 +34,37 @@ function __clone(value) {
     }
     return value;
 }
-console.log("a");
-console.log("none");
-var v1 = "b";
-switch (v1) {
-    case 2147483647:
-        console.log("b");
-        break;
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
+        }
+    } else {
+        console.log(...values);
+    }
 }
+var v26 = null;
+var v23 = null;
+var v22 = null;
+var v4 = [10, 20, null];
+var v10 = 0;
+var v15 = (v10 == 2);
+if (v15) {
+}
+var v9 = [1, 2, 10, 3];
+console.log("none");
+console.log("a");
+while (((v26 = [(v23 = [v4, (v22 = NaN)])]) < v15)) {
+    var v18 = (v10++);
+}
+__write(v23);
+var v24 = null;
+var v20 = (v24?.[1]);
+console.log(v20);
+console.log(v26);
+v22 = null;
+console.log(v9, v26);

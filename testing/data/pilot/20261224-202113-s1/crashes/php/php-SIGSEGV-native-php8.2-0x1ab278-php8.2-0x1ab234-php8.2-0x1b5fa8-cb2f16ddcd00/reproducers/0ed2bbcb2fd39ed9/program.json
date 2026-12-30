@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Class",
+      "nid": 1,
+      "origin": "php",
+      "var": 1,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "abstract": false,
+        "final": false,
+        "interfaces": [],
+        "name": "C",
+        "parent": null,
+        "props": [
+          {
+            "default": 0,
+            "member": "instance",
+            "name": "a",
+            "visibility": "public"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "VarRef",
+      "nid": 2,
+      "origin": "php",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "name": "FOO",
+        "scope": "constant"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "C"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 4,
+      "origin": "php",
+      "var": 4,
+      "operands": [
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "ReflectionClass",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 5,
+      "origin": "php",
+      "var": 5,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "FOO"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 6,
+      "origin": "php",
+      "var": 6,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "stdClass",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 7,
+      "origin": "php",
+      "var": 7,
+      "operands": [
+        2,
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "define"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 8,
+      "origin": "php",
+      "var": 8,
+      "operands": [],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "C",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 9,
+      "origin": "php",
+      "var": 9,
+      "operands": [
+        4
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    }
+  ],
+  "slots": [
+    2,
+    3,
+    5,
+    6,
+    4
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 1,
+        "items": [],
+        "isolated": true,
+        "role": "body"
+      },
+      4,
+      7,
+      8,
+      9
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

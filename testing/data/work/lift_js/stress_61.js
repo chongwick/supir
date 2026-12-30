@@ -34,16 +34,48 @@ function __clone(value) {
     }
     return value;
 }
-var v3 = null;
-var v2 = (-0);
-for (var v34, v23; (v2 < (v3 = 6)); v34 = 7, v23 = (typeof v3), v2 = (v23 ** v34)) {
-    async function run_32() {
-        function hot(v9, v10) {
-            var v11 = (v9 + v10);
-            return v11;
-        }
-        var v34 = (await 7);
-        return v34;
-    }
-    console.log(run_32);
+var v2 = null;
+var v14 = null;
+function area_15({w: v16, h: v18 = 2} = {}) {
+    var v1 = 0;
+    var v19 = (v1 * v18);
+    return v19;
 }
+var v1 = 0;
+function late(v36, ...v37) {
+    function inner() {
+        var v31 = 10;
+        var v39 = (late + v31);
+        return v39;
+    }
+    v2 = (v4) => {
+        v1 += v4;
+        console.log(v14);
+        var v34 = null;
+        return v34;
+        var v31 = null;
+        v31 = 10;
+        var v45 = [null, 2];
+        var v46 = v45.map(late);
+        console.log(v46);
+        var v49 = null;
+        console.log(v49);
+        var v50 = null;
+    };
+    var v23 = area_15({ w: v36, h: false });
+    console.log(v23);
+    var v24 = null;
+    return v24;
+}
+var v45 = [null, 2];
+var v49 = late(...v45);
+console.log(v49);
+var v50 = null;
+if (v50) {
+    var v9 = v2(false);
+}
+v2 = null;
+var v12 = v2(2);
+console.log(v12);
+console.log(v1);
+v14 = null;

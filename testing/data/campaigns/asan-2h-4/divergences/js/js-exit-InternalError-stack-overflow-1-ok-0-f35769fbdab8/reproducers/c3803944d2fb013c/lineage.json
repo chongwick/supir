@@ -1,0 +1,101 @@
+{
+  "test": 9514,
+  "campaign": "asan-2h-4",
+  "generation": 1,
+  "origin_mix": "php+ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "fefd2193f62e2d2f"
+    },
+    {
+      "language": "php",
+      "id": "e0fea396a4f6735f"
+    },
+    {
+      "language": "js",
+      "id": "9963a5f5fe70457e"
+    },
+    {
+      "language": "ruby",
+      "id": "0dfe538c7a8fe3bc"
+    },
+    {
+      "language": "python",
+      "id": "caee36d380add926"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "5:9514",
+  "target": {
+    "id": "fefd2193f62e2d2f",
+    "language": "ruby",
+    "source": "ruby/benchmark"
+  },
+  "donors": [
+    {
+      "id": "e0fea396a4f6735f",
+      "language": "php",
+      "source": "php/ext/opcache"
+    },
+    {
+      "id": "9963a5f5fe70457e",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "0dfe538c7a8fe3bc",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "caee36d380add926",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 65,
+          "kind": "Method",
+          "index": 2,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Func",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 142,
+          "kind": "BinaryOp",
+          "from": "mul",
+          "to": "shr",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 5,
+      "js": 0,
+      "ruby": 227,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 5,
+    "js": 0,
+    "ruby": 227,
+    "python": 0
+  },
+  "nodes": 232,
+  "in_seed": true
+}

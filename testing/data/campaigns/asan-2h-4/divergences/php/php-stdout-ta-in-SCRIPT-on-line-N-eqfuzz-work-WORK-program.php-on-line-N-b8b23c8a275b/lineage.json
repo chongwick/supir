@@ -1,0 +1,187 @@
+{
+  "test": 15300,
+  "campaign": "asan-2h-4",
+  "generation": 31,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "3b5b0b3bb7a353e5"
+    },
+    {
+      "language": "php",
+      "id": "37a302e2ced19cb0"
+    },
+    {
+      "language": "php",
+      "id": "9ca7f8fda8980e07"
+    },
+    {
+      "language": "php",
+      "id": "d09cde3a5a6d2972"
+    },
+    {
+      "language": "php",
+      "id": "d53678696caa63fc"
+    },
+    {
+      "language": "php",
+      "id": "ec6afb52868be7b5"
+    },
+    {
+      "language": "php",
+      "id": "f5f3c01dcc4ae4e9"
+    },
+    {
+      "language": "php",
+      "id": "89858ec8cbd5bbc8"
+    },
+    {
+      "language": "php",
+      "id": "d0083ea69399af34"
+    },
+    {
+      "language": "php",
+      "id": "a4c85b958660cd88"
+    },
+    {
+      "language": "php",
+      "id": "94888d464ca4dd40"
+    },
+    {
+      "language": "php",
+      "id": "38445af36eea3b4e"
+    },
+    {
+      "language": "php",
+      "id": "dd1a278b35c36203"
+    },
+    {
+      "language": "php",
+      "id": "7e85856c0f5f97ee"
+    },
+    {
+      "language": "php",
+      "id": "cf101ff315ffe05a"
+    },
+    {
+      "language": "php",
+      "id": "56ce3cf993cc2506"
+    },
+    {
+      "language": "php",
+      "id": "04740614916934b7"
+    },
+    {
+      "language": "php",
+      "id": "722aa6ec54f6312b"
+    },
+    {
+      "language": "php",
+      "id": "303ae49ee48a747e"
+    },
+    {
+      "language": "php",
+      "id": "b8a71a579d8a6aeb"
+    },
+    {
+      "language": "php",
+      "id": "3bc7a3ad682dd7a3"
+    },
+    {
+      "language": "php",
+      "id": "19fd673e654edab2"
+    },
+    {
+      "language": "php",
+      "id": "1b003980ca97b354"
+    },
+    {
+      "language": "php",
+      "id": "8a5f17c087b70e6f"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "5:15300",
+  "target": {
+    "id": "queue:6037",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "19fd673e654edab2",
+      "language": "php",
+      "source": "php/ext/opcache"
+    },
+    {
+      "id": "1b003980ca97b354",
+      "language": "php",
+      "source": "php/ext/opcache"
+    },
+    {
+      "id": "8a5f17c087b70e6f",
+      "language": "php",
+      "source": "php/ext/standard"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 944,
+          "kind": "If",
+          "value": 95,
+          "rewired": 0,
+          "value_kind": "UpdateOp",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      },
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 504,
+          "kind": "ForEach",
+          "index": 4,
+          "statement": 34,
+          "rewired": 0,
+          "statement_kind": "Return",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "swap_operands",
+        "target": {
+          "nid": 960,
+          "kind": "BinaryOp",
+          "operands": [
+            0,
+            1
+          ],
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 639,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 639,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 639,
+  "in_seed": true
+}

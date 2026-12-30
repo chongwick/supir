@@ -1,0 +1,178 @@
+{
+  "test": 5239,
+  "campaign": "asan-2h-3",
+  "generation": 7,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "aff1111d264310b2"
+    },
+    {
+      "language": "ruby",
+      "id": "7a5240559b2bfbbe"
+    },
+    {
+      "language": "ruby",
+      "id": "acfcefae4c4c1b45"
+    },
+    {
+      "language": "ruby",
+      "id": "d4270492f1ca47be"
+    },
+    {
+      "language": "ruby",
+      "id": "0e8199a52eb901b1"
+    },
+    {
+      "language": "ruby",
+      "id": "133de4baaad7ead9"
+    },
+    {
+      "language": "ruby",
+      "id": "9201d55dd9972d23"
+    },
+    {
+      "language": "ruby",
+      "id": "1b0cb65620df039c"
+    },
+    {
+      "language": "ruby",
+      "id": "ab3dfe92ffbd0511"
+    },
+    {
+      "language": "ruby",
+      "id": "bf265375dcb2f9a2"
+    },
+    {
+      "language": "ruby",
+      "id": "b33b639ba61c2c76"
+    },
+    {
+      "language": "ruby",
+      "id": "816bd7a51f42e2a5"
+    },
+    {
+      "language": "ruby",
+      "id": "cac62bf10763c225"
+    },
+    {
+      "language": "ruby",
+      "id": "8e00eff3575788a2"
+    },
+    {
+      "language": "ruby",
+      "id": "64b47ce5be9b7f19"
+    },
+    {
+      "language": "ruby",
+      "id": "fc2a0583f9a35f03"
+    },
+    {
+      "language": "ruby",
+      "id": "543e35a931581f40"
+    },
+    {
+      "language": "ruby",
+      "id": "25f5de3d554cedc7"
+    },
+    {
+      "language": "ruby",
+      "id": "604cc8934741d0c1"
+    },
+    {
+      "language": "ruby",
+      "id": "eda97bd454a41545"
+    },
+    {
+      "language": "ruby",
+      "id": "8f436b2d84db57f7"
+    },
+    {
+      "language": "ruby",
+      "id": "9e5c5b614b176c3e"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "4:5239",
+  "target": {
+    "id": "queue:1674",
+    "language": "ruby",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "eda97bd454a41545",
+      "language": "ruby",
+      "source": "ruby/bootstraptest"
+    },
+    {
+      "id": "8f436b2d84db57f7",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "9e5c5b614b176c3e",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 164,
+          "kind": "Continue",
+          "operand": 0,
+          "value": 3,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 8,
+          "kind": "Block",
+          "index": 1,
+          "construct": 32,
+          "rewired": 1,
+          "construct_kind": "If",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 32,
+          "kind": "If",
+          "value": 8,
+          "rewired": 0,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 125,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 125,
+    "python": 0
+  },
+  "nodes": 125,
+  "in_seed": null
+}

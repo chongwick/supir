@@ -1,0 +1,601 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Literal",
+      "nid": 1,
+      "origin": "php",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 2,
+      "origin": "php",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 2
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 3
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 4,
+      "origin": "php",
+      "var": 4,
+      "operands": [
+        0,
+        1,
+        2
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 5,
+      "origin": "php",
+      "var": 5,
+      "operands": [
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "ArrayObject",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 6,
+      "origin": "php",
+      "var": 6,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 4
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 7,
+      "origin": "php",
+      "var": 7,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 5
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 8,
+      "origin": "php",
+      "var": 8,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 6
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 9,
+      "origin": "php",
+      "var": 9,
+      "operands": [
+        4,
+        5,
+        6
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 10,
+      "origin": "php",
+      "var": 10,
+      "operands": [
+        7
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "ArrayObject",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 11,
+      "origin": "php",
+      "var": 11,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "Closure",
+      "nid": 12,
+      "origin": "php",
+      "var": 12,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arrow": false,
+        "async": false,
+        "by_ref": false,
+        "generator": false
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 13,
+      "origin": "php",
+      "var": 13,
+      "operands": [],
+      "structural": [
+        12
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": null
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 14,
+      "origin": "php",
+      "var": 14,
+      "operands": [],
+      "structural": [
+        12
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": null
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 15,
+      "origin": "php",
+      "var": 15,
+      "operands": [
+        8
+      ],
+      "structural": [],
+      "attrs": {
+        "op": null
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 16,
+      "origin": "php",
+      "var": 16,
+      "operands": [
+        9
+      ],
+      "structural": [],
+      "attrs": {
+        "op": null
+      }
+    },
+    {
+      "kind": "UpdateOp",
+      "nid": 17,
+      "origin": "php",
+      "var": 17,
+      "operands": [
+        10
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "post_inc"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 18,
+      "origin": "php",
+      "var": 18,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 19,
+      "origin": "php",
+      "var": 19,
+      "operands": [
+        11,
+        12
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "eq"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 20,
+      "origin": "php",
+      "var": 20,
+      "operands": [
+        13
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Try",
+      "nid": 21,
+      "origin": "php",
+      "var": 21,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 22,
+      "origin": "php",
+      "var": 22,
+      "operands": [
+        14,
+        15
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "__construct",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 23,
+      "origin": "php",
+      "var": 23,
+      "operands": [],
+      "structural": [
+        21
+      ],
+      "attrs": {
+        "types": [
+          "Error"
+        ]
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 24,
+      "origin": "php",
+      "var": 24,
+      "operands": [],
+      "structural": [
+        23
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 25,
+      "origin": "php",
+      "var": 25,
+      "operands": [
+        16
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "get_class"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 26,
+      "origin": "php",
+      "var": 26,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": ": "
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 27,
+      "origin": "php",
+      "var": 27,
+      "operands": [
+        17
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getMessage",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 28,
+      "origin": "php",
+      "var": 28,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "\n"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 29,
+      "origin": "php",
+      "var": 29,
+      "operands": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 30,
+      "origin": "php",
+      "var": 30,
+      "operands": [
+        22,
+        23
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "cmp"
+      }
+    },
+    {
+      "kind": "Return",
+      "nid": 31,
+      "origin": "php",
+      "var": 31,
+      "operands": [
+        24
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 32,
+      "origin": "php",
+      "var": 32,
+      "operands": [
+        25,
+        26
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "uasort",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 33,
+      "origin": "php",
+      "var": 33,
+      "operands": [
+        27
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "var_dump"
+      }
+    },
+    {
+      "kind": "Closure",
+      "nid": 34,
+      "origin": "php",
+      "var": 34,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arrow": false,
+        "async": false,
+        "by_ref": false,
+        "generator": false
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 35,
+      "origin": "php",
+      "var": 35,
+      "operands": [],
+      "structural": [
+        34
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "positional",
+        "type": null
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 36,
+      "origin": "php",
+      "var": 36,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "Exception",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Throw",
+      "nid": 37,
+      "origin": "php",
+      "var": 37,
+      "operands": [
+        28
+      ],
+      "structural": [],
+      "attrs": {}
+    }
+  ],
+  "slots": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    5,
+    10,
+    11,
+    17,
+    18,
+    19,
+    15,
+    16,
+    24,
+    24,
+    25,
+    26,
+    27,
+    28,
+    13,
+    14,
+    30,
+    5,
+    12,
+    5,
+    36
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      5,
+      10,
+      11,
+      {
+        "head": 12,
+        "items": [
+          13,
+          14,
+          15,
+          16,
+          {
+            "head": 20,
+            "items": [
+              {
+                "head": 34,
+                "items": [
+                  35,
+                  37
+                ],
+                "isolated": false,
+                "role": "body"
+              },
+              {
+                "head": 21,
+                "items": [
+                  22
+                ],
+                "isolated": false,
+                "role": "body"
+              },
+              {
+                "head": 23,
+                "items": [
+                  24,
+                  29
+                ],
+                "isolated": false,
+                "role": "body"
+              }
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          31
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      32,
+      33
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

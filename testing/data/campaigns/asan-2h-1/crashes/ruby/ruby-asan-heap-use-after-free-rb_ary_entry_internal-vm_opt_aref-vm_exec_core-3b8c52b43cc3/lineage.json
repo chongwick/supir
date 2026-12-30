@@ -1,0 +1,93 @@
+{
+  "test": 6412,
+  "campaign": "asan-2h-1",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "8cef38eee290ba5d"
+    },
+    {
+      "language": "ruby",
+      "id": "6e99c00b30846ec6"
+    },
+    {
+      "language": "ruby",
+      "id": "f7196f11de360508"
+    },
+    {
+      "language": "ruby",
+      "id": "c19749c0b3999342"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "2:6412",
+  "target": {
+    "id": "8cef38eee290ba5d",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "6e99c00b30846ec6",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "f7196f11de360508",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "c19749c0b3999342",
+      "language": "ruby",
+      "source": "ruby/spec"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 5,
+          "kind": "Continue",
+          "operand": 0,
+          "value": 47,
+          "value_kind": "ArrayLit",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 13,
+          "kind": "If",
+          "index": 0,
+          "construct": 35,
+          "rewired": 0,
+          "construct_kind": "Block",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 31,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 31,
+    "python": 0
+  },
+  "nodes": 31,
+  "in_seed": true
+}

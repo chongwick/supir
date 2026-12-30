@@ -1,0 +1,19 @@
+{
+  "kind": "stdout",
+  "signature": "js:stdout:OK <> FAIL",
+  "summary": "stdout: 'OK' against 'FAIL'",
+  "reproduced": "0 of 4",
+  "language": "js",
+  "reference": "default",
+  "mode": "lowmem",
+  "deviating_modes": [
+    "lowmem"
+  ],
+  "root_seed": "389c60d65dac035e",
+  "in_seed": false,
+  "status": {
+    "default": "ok",
+    "lowmem": "ok",
+    "smallstack": "ok"
+  }
+}

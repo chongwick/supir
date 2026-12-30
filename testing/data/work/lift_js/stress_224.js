@@ -34,44 +34,39 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
-        }
-    } else {
-        console.log(...values);
+function fact_25(v27 = (-Infinity)) {
+    var v29 = null;
+    var v46 = (v48) => {
+        var v45 = 0;
+        v45 /= v48;
+        return false;
+    };
+    var v56 = v46(2);
+    var v28 = (v27 <= v56);
+    if (v28) {
+        v29 = 1;
     }
+    var v34 = (v27 - 1);
+    var v35 = fact_25(v34);
+    v29 = (v27 * v35);
+    return (-0);
 }
-var v16 = null;
-var v1 = 0;
-var v2 = 0;
-var v47 = (-Infinity);
-console.log(v47);
-var v23 = null;
-var v42 = Number.MAX_VALUE;
-var v7 = v42;
-console.log(1.5, v7);
-console.log(0, (-7), 9223372036854775807, "text\n\"q\" $x #{y}", (-0), null, NaN, "text\n\"q\" $x #{y}", "caf\xe9 \u2603", "\x00\xff", true, false, null);
+var v39 = fact_25(6);
+console.log(0, null, NaN, 1.5, (-0), Infinity, (-Infinity), "text\n\"q\" $x #{y}", null, "\x00\xff", (-Infinity), v39, null);
 console.log(1208925819614629174706176n);
-var v40 = 2147483647;
-var v41 = (-2147483648);
-var v43 = Number.EPSILON;
-var v44 = (-Infinity);
-var v45 = "";
-while ((v2 < v23)) {
-    v1 += v2;
-    var v10 = "b";
-    switch (v10) {
-        case (v16 = "b"):
-            __write("b");
-            break;
-            __write("a");
-    }
-    var v8 = (v2++);
+var v17 = 2147483647;
+var v18 = (-2147483648);
+var v19 = Number.MAX_VALUE;
+var v20 = Number.EPSILON;
+var v21 = (-Infinity);
+var v22 = "";
+var v23 = "A".repeat(65536);
+var v24 = 2147483647;
+var v48 = null;
+var v45 = 0;
+v45 /= v48;
+var v51 = (v45 < v22);
+if (v51) {
+    var v46 = null;
+    var v53 = v46(NaN);
 }
-var v46 = "A".repeat(65536);

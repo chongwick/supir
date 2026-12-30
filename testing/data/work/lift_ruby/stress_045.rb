@@ -1,3 +1,27 @@
+SEQ_FUNCTIONS = %w[Array Float Integer String caller format printf rand sprintf srand].freeze
+SEQ_TOLERATED = [
+    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
+    ZeroDivisionError
+].freeze
+def __assert(actual, *expected)
+    expected.empty? ? !!actual : !!(actual == expected[0])
+rescue StandardError, SystemStackError
+    false
+end
+def __js_true(value)
+    case value
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
+    else true
+    end
+end
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
+    end
+end
 def __num(value)
     case value
     when Integer, Float then value
@@ -16,6 +40,17 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
+rescue StandardError
+    0
+end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
     __math(op, __num(left), __num(right))
@@ -31,68 +66,70 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __values(object)
-    case object
-    when nil then []
-    when Hash then object.values
-    when Array then object.dup
-    when String then object.chars
-    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
-    end
-end
-def __pairs(object)
-    case object
-    when Hash then object.to_a
-    when nil, Array, String then __values(object).each_with_index.map { |item, index| [index, item] }
-    else
-        return object.instance_variables.map { |name| [name.to_s.delete_prefix("@"), object.instance_variable_get(name)] } unless object.respond_to?(:each)
-        Enumerator.new do |sink|
-            index = -1
-            object.each { |item| sink.yield(index += 1, item) }
+def __foreign(name, *args, **named, &block)
+    if SEQ_FUNCTIONS.include?(name)
+        begin
+            __send__(name, *args, **named)
+        rescue *SEQ_TOLERATED
+            nil
         end
+    elsif !name.start_with?("__") && (Object.private_method_defined?(name, false) || Object.method_defined?(name, false))
+        __send__(name, *args, **named, &block)
     end
-end
-v52 = nil
-v4 = [v52, 2]
-v7 = [3]
-v8 = { "a" => v4, "b" => v7 }
-for v10, v11 in __pairs(v8)
-    if 5
-        return
-        v26 = 1
-    end
-    v45 = [1, 2]
-    v13 = nil
-    v13 = (v13 * v45 rescue __php_op(:*, v13, v45))
-    puts(v10, v13)
-    for v54 in __values(v26)
-        v48 = [3]
-        v49 = { "a" => v45, "b" => v48 }
-        for v51, v52 in __pairs(v49)
-            puts(v51, v54)
-        end
-        v54 = (v54 + 1 rescue __php_op(:+, v54, 1))
-        redo
-    end
-end
-v45 = [1, 2]
-def fact_21(v23 = 5, *)
-    v26 = nil
-    v32 = nil
-    v26 = (v23 % v32 rescue __php_op(:%, v23, v32))
-    return v26
 end
 v23 = nil
-v31 = (v23 - 1 rescue __php_op(:-, v23, 1))
-v32 = fact_21(v31)
-v15 = (v45 == v32)
-if v15
-    return
-    for v13 in v11
-        v13 = (v13 * v45 rescue __php_op(:*, v13, v45))
+v80 = nil
+v3 = nil
+def fact_1(v3 = 5, *)
+    v6 = nil
+    return v6
+end
+v61 = nil
+v49 = Float::EPSILON
+v22 = 0
+v51 = (v49 != v22)
+v63 = (v61 > v51 rescue __js_op(:>, v61, v51))
+v12 = fact_1(v63)
+v6 = (v3 * v12 rescue __php_op(:*, v3, v12))
+v34 = 4
+while true
+    if __php_true(v6)
+        v80 = ->(v82 = nil, *) do
+            v77 = __foreign("strlen", 720)
+            v79 = (v77 + v82 rescue __js_op(:+, v77, v82))
+            v5 = (v3 <= v82 rescue __php_op(:<=, v3, v82))
+            if v5
+                v87 = (v80.respond_to?(:call) ? v80.call(v82) : nil)
+            end
+            return 5
+        end
+        v90 = v80.call((-0.0))
+        v62 = ("builtin" <= v90 rescue __js_op(:<=, "builtin", v90))
+        if v62
+            v63 = 1
+        end
+        v6 = 1
     end
+    break unless __js_true(v6)
+    while true
+    v54 = (v49 % 2 rescue __js_op(:%, v49, 2))
+    if __js_true(v54)
+        break
+        v23 = ->(v25 = nil, *) do
+            v22 = (v22 >> v25 rescue __js_op(:>>, v22, v25))
+            if __js_true(v80)
+                v30 = (v23.respond_to?(:call) ? v23.call(v23) : nil)
+            end
+            return v22
+        end
+    end
+    v47 = 0
+    v47 = (v47 + v49 rescue __js_op(:+, v47, v49))
+    break
+    end
+    (v49 = (v49 + 1 rescue __num(v49) + 1))
 end
-v25 = (v23 <= 1 rescue __php_op(:<=, v23, 1))
-v56 = (v54 == v25)
-if v56
-end
+v16 = fact_1(6)
+v18 = __assert(v16, 720)
+v20 = __foreign("strlen", "builtin")
+puts(v20)

@@ -1,16 +1,9 @@
-class SeqThrown < StandardError
-    attr_reader :value
-    def initialize(value)
-        @value = value
-        super("thrown value")
+def __js_true(value)
+    case value
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
+    else true
     end
-end
-SEQ_TOLERATED = [
-    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
-    ZeroDivisionError
-].freeze
-def __copy(value)
-    Array === value || Hash === value ? value.dup : value
 end
 def __num(value)
     case value
@@ -56,58 +49,58 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __append(object, value)
-    if Hash === object
-        object[(object.keys.grep(Integer).max || -1) + 1] = value
-    elsif object.respond_to?(:<<)
-        object << value
-    end
-    value
-rescue *SEQ_TOLERATED
-    value
+v21 = nil
+v2 = nil
+v56 = 0
+while (v56 < nil rescue __js_op(:<, v56, nil))
+    break
+    v54 = 0
+    v54 = (v54 + v56 rescue __js_op(:+, v54, v56))
+    (v56 = (v56 + 1 rescue __num(v56) + 1))
 end
-def __caught(error)
-    SeqThrown === error ? error.value : error
-end
-v1 = 1
-v2 = 2
-v3 = ->(*) do
-    v4 = __copy(v1)
-    v18 = []
-    puts(v18)
-    v37 = nil
-    v4 = (v4 + v37)
-    while true
-        break
-        v22 = (0 < 9)
-        break unless v22
-        v19 = 0
-        v19 = (v19 + 1 rescue __num(v19) + 1)
-        begin
-            v32 = __append((v18 ||= []), v19)
-        rescue StandardError, SystemStackError => v34
-            v34 = __caught(v34)
-            break
+v24 = nil
+puts(v24)
+v2 = 10
+Object.define_method(:late_1) do |v7 = nil, *v8|
+    Object.define_method(:inner_9) do |*|
+        v61 = (v56 % v21 rescue __js_op(:%, v56, v21))
+        if __js_true(v61)
         end
-        return
-        v19 = (v19 + 1 rescue __num(v19) + 1)
+        v10 = (v7 + v2 rescue __js_op(:+, v7, v2))
+        return v10
     end
-    v2 = __copy(v4)
-    return v4
-end
-while true
-    while true
-    break
-    v11 = 5
-    v11 = (v11 - 1 rescue __js_op(:-, v11, 1))
-    break
+    def fact_22(v24 = nil, *)
+        v43 = nil
+        v26 = nil
+        v43 = ->(v45 = nil, *) do
+            v42 = 0
+            v42 = (v42 * v45 rescue __js_op(:*, v42, v45))
+            v16 = [9223372036854775807, 2]
+            v20 = late_1(*v16)
+            puts(v20)
+            v21 = nil
+            v48 = (v21 < 5 rescue __js_op(:<, v21, 5))
+            if v48
+                v50 = (v43.respond_to?(:call) ? v43.call(v45) : nil)
+                return
+            end
+            return v42
+        end
+        v53 = v43.call(2)
+        v25 = (v24 < v53 rescue __php_op(:<, v24, v53))
+        if v25
+            v26 = 1
+        else
+            v32 = fact_22(method(:inner_9))
+            v26 = (v24 * v32 rescue __php_op(:*, v24, v32))
+        end
+        return v26
     end
-    break unless (v11 > 0 rescue __js_op(:>, v11, 0))
+    v12 = inner_9()
+    return v12
 end
-v26 = (0 % 3 rescue __php_op(:%, 0, 3))
-sw_27 = 0
-while true
-    break
-end
-v9 = v3.call()
-puts(v9, v1, v26)
+v16 = [9223372036854775807, 2]
+puts(v16)
+v20 = late_1(*v16)
+puts(v20)
+v21 = nil

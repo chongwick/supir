@@ -34,24 +34,29 @@ function __clone(value) {
     }
     return value;
 }
-console.log(Infinity, null, 9223372036854775807, 1.5, (-0), Infinity, NaN, "text\n\"q\" $x #{y}", null, NaN, 0, "text\n\"q\" $x #{y}", null);
-var v38 = null;
-console.log(v38, (-7), 9223372036854775807, 1.5, NaN, Infinity, NaN, "text\n\"q\" $x #{y}", "text\n\"q\" $x #{y}", "\x00\xff", true, false, null);
-console.log((-0));
-var v17 = 2147483647;
-var v18 = (-2147483648);
-var v19 = Number.MAX_VALUE;
-var v20 = Number.EPSILON;
-var v21 = (-Infinity);
-var v22 = "";
-var v23 = true;
-var v24 = (-2147483648);
-console.log(1208925819614629174706176n);
-var v41 = 2147483647;
-var v42 = (-2147483648);
-var v43 = Number.MAX_VALUE;
-var v44 = Number.EPSILON;
-var v45 = (-Infinity);
-var v46 = "";
-var v47 = "A".repeat(65536);
-var v48 = [];
+while (true) {
+    var v4 = ["ok?", 2, 3];
+    var v5 = (typeof v4?.shift === "function" ? v4.shift() : null);
+    var v8 = v5;
+    if (v8) {
+        v8 = (v5 < 3);
+    }
+    if (!v8) {
+        break;
+    }
+    var v17 = (v18) => {
+        var v20 = (v18 == 2);
+        if (v20) {
+            return 0;
+        }
+        var v13 = 0;
+        v13 += v18;
+    };
+    console.log(v5);
+    async function* save_21__26() {
+        var v28 = null;
+        return null;
+    }
+}
+v4 = ["ok?", 2, 3];
+v5 = null;

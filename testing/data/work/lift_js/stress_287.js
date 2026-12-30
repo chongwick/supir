@@ -34,82 +34,77 @@ function __clone(value) {
     }
     return value;
 }
-function __constructible(value) {
-    try {
-        Reflect.construct(Object, [], value);
-        return value;
-    } catch (error) {
-        return Object;
-    }
+function __missing() {
+    return null;
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
+function fact_35(v37 = 5) {
+    var v39 = null;
+    if (v37) {
+        v39 = 1;
     }
-    return value;
+    return v39;
+    var v68 = null;
+    var v70 = late(1);
+    console.log(v70);
+    v68 = 10;
+    function late(v73, ...v74) {
+        var v6 = null;
+        var v8 = (v6 == 2);
+        if (v8) {
+        }
+        var v5 = (v6) => {
+            var v1 = Number.MAX_VALUE;
+            v1 += v6;
+        };
+        var v78 = inner();
+        return v78;
+    }
+    var v82 = [1, 2];
+    var v83 = v82.map(late);
+    console.log(v83);
+    var v86 = late(...v82);
+    console.log(v86);
 }
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
+function inner() {
+    var v82 = [1, 2];
+    if (v82) {
+        var v56 = [];
+        var v58 = null;
+        var v63 = v56(v58);
     }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
+    var v73 = null;
+    var v68 = 10;
+    var v76 = (v73 + v68);
+    return v76;
 }
-var Point_74 = class Point_74 {
+var v1 = Number.MAX_VALUE;
+var v4 = [1, 2, 3, 4];
+var v5 = (v6) => {
+    v1 += v6;
 };
-function area_64({w: v65, h: v67 = Number.MAX_VALUE} = {}) {
-    var v24 = [...__values(0), 0];
-    var v28 = (v24?.[1]);
-    console.log(v28);
-    var v29 = null;
-    var v33 = ({[v29]: 1});
-    var v43 = (v33?.["k"]);
-    var v44 = (v43 != null);
-    var v76 = (new (__constructible(v44))());
-    var v77 = __clone(v76);
-    var v68 = (v77 * v67);
-    return v68;
+var v13 = (typeof v4?.each === "function" ? v4.each(v5) : null);
+function twice_14() {
+    var v16 = null;
+    return null;
 }
-var v4 = [3, 1, 2];
-var v9 = ({"a": 2, "b": 2});
-var v12 = ((v4 ??= [])[0] = 9);
-var v3 = 2;
-var v14 = __push((v3 ??= []), 4);
-var v17 = ((v9 ??= [])["a"] += 5);
-var v21 = (((v9 ??= [])["c"] ??= {})[v12] = 7);
-var v24 = [...__values(0), 0];
-var v26 = (delete v9?.["b"]);
-var v28 = (v24?.[1]);
+var v20 = (v21) => {
+    var v22 = (v21 != v1);
+    return v22;
+    var v37 = null;
+    var v44 = (v37 - 1);
+    var v45 = fact_35(v44);
+    var v39 = (v37 * v45);
+    var v49 = fact_35(6);
+    var v51 = __assert(v49, 720);
+    var v53 = (typeof strlen === "function" ? strlen : __missing)("builtin");
+    console.log(v53);
+    var v54 = null;
+};
+var v55 = NaN;
+var v24 = twice_14(v55);
+console.log(v24);
+console.log("ok?");
+var v28 = /^a.*z$/ms;
 console.log(v28);
-var v29 = null;
-var v30 = (v4 = undefined);
-var v33 = ({[v29]: 1});
-var v34 = v33;
-var v37 = ((v34 ??= [])[false] = 2);
-var v39 = (v33?.["zz"]);
-var v40 = v39;
-console.log(v40);
-console.log("d");
-var v81 = (v33 != null);
-var v82 = (v26 != null);
-var v83 = (v81 && v82);
-var v84 = (0 != null);
-var v47 = (v83 && v84);
-console.log(v47);
-var v49 = (!v21);
-console.log(v49);
-console.log("__FILE__");
-var v53 = ({});
-console.log(v53);
-var v57 = null;
 console.log(null);
-var re = /[/'"]/g;
-v24 = undefined;
-console.log(null);
+var v34 = null;

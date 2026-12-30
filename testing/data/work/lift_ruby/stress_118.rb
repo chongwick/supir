@@ -1,34 +1,26 @@
-SEQ_DENIED = %w[
-    ARGF Binding Dir ENV Etc Fiddle File FileTest FileUtils Gem IO Kernel ObjectSpace Open3 PTY Pathname
-    Process RbConfig RubyVM Signal Socket Tempfile TracePoint
-].freeze
-SEQ_EVALUATORS = %w[class_eval class_exec eval instance_eval instance_exec module_eval module_exec].freeze
-SEQ_PUBLIC = %w[
-    class dup equal? freeze frozen? inspect instance_variable_defined? instance_variables is_a? itself methods
-    nil? object_id respond_to? tap to_s
-].freeze
-SEQ_TOLERATED = [
-    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
-    ZeroDivisionError
-].freeze
-SEQ_METHOD = Kernel.instance_method(:method)
-SEQ_ALIASES = {
-    "getMessage" => "message", "toString" => "to_s", "__toString" => "to_s", "forEach" => "each",
-    "indexOf" => "index", "lastIndexOf" => "rindex", "toUpperCase" => "upcase", "toLowerCase" => "downcase",
-    "charAt" => "slice", "charCodeAt" => "getbyte", "includes" => "include?", "has" => "include?",
-    "hasOwnProperty" => "key?", "some" => "any?", "every" => "all?", "findIndex" => "index",
-    "trim" => "strip", "test" => "match?", "exec" => "match", "startsWith" => "start_with?",
-    "endsWith" => "end_with?", "substring" => "slice", "replaceAll" => "gsub", "add" => "push",
-    "get" => "fetch", "set" => "store", "toFixed" => "round", "valueOf" => "itself", "flatMap" => "flat_map",
-    "__invoke" => "call", "ceil" => "ceil", "random" => "rand"
-}.freeze
-SEQ_BLOCK_METHODS = %w[each any? all? index rindex flat_map map filter find reduce sort select sort_by].freeze
+class SeqThrown < StandardError
+    attr_reader :value
+    def initialize(value)
+        @value = value
+        super("thrown value")
+    end
+end
 def __js_true(value)
     case value
     when nil, false, "" then false
     when Integer, Float then value != 0 && value == value
     else true
     end
+end
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
+    end
+end
+def __coalesce(left, right)
+    left.nil? ? right : left
 end
 def __num(value)
     case value
@@ -64,6 +56,14 @@ def __js_try(op, left, right)
 rescue StandardError
     __js_op(op, left, right)
 end
+def __php_op(op, left, right)
+    return right.merge(left) if op == :+ && Hash === left && Hash === right
+    __math(op, __num(left), __num(right))
+rescue ZeroDivisionError
+    raise
+rescue StandardError
+    0
+end
 def __to_i(value)
     case value
     when true then 1
@@ -71,146 +71,114 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __const(name)
-    path = name.to_s.delete_prefix("\\").gsub("\\", "::")
-    path.split("::").any? { |part| SEQ_DENIED.include?(part) } ? nil : Object.const_get(path)
-rescue NameError, LoadError
-    nil
+def __thrown(value)
+    Exception === value || (Class === value && value <= Exception) ? value : SeqThrown.new(value)
 end
-def __reach(object, name)
-    return nil if SEQ_EVALUATORS.include?(name) || !object.respond_to?(name)
-    found = SEQ_METHOD.bind_call(object, name)
-    return found if SEQ_PUBLIC.include?(name)
-    return nil if [Kernel, BasicObject, Object].include?(found.owner)
-    Kernel.method_defined?(name) && !__own?(found.source_location) ? nil : found
-rescue TypeError, NameError
-    nil
+v94 = nil
+v6 = nil
+v122 = nil
+v124 = (v122 + 2 rescue __php_op(:+, v122, 2))
+if v124
 end
-def __own?(place)
-    !place.nil? && (place[0] == __FILE__ || place[0].start_with?("(eval"))
-end
-def __apply(found, args, named, block)
-    if found.arity >= 0 && args.size != found.arity && named.empty?
-        args = args.first(found.arity) + [nil] * [found.arity - args.size, 0].max
-    end
-    if block || __own?(found.source_location) || found.name == :new || Proc === found.receiver || Method === found.receiver
-        return found.call(*args, **named, &block)
-    end
+while true
+    return
+    break unless 3
     begin
-        found.call(*args, **named)
-    rescue *SEQ_TOLERATED
-        return nil if args.empty? || !args.last.nil?
-        args = args.reverse.drop_while(&:nil?).reverse
+        v65 = 0
+        v65 += 1
+    rescue StandardError => v79
         retry
     end
-end
-def __clean(name)
-    clean = name.to_s.scrub("_").tr("^A-Za-z0-9_", "_")
-    clean.empty? || clean.match?(/\A[0-9]/) ? "_#{clean}" : clean
-end
-def __prop(object, name)
-    case object
-    when nil then return nil
-    when Hash
-        return object[name] if object.key?(name)
-        return object[name.to_sym] if String === name && object.key?(name.to_sym)
-    when Array
-        return object[name] if Integer === name
-        return object[name.to_i] if String === name && name.match?(/\A[0-9]{1,9}\z/)
-    when Module
-        return __const("#{object}::#{name}") if String === name && name.match?(/\A[A-Z]\w*\z/) && object.const_defined?(name)
-    end
-    ivar = :"@#{__clean(name)}"
-    return object.instance_variable_get(ivar) if object.instance_variable_defined?(ivar)
-    found = __reach(object, name.to_s)
-    return found if found.nil?
-    found.arity.between?(-1, 0) ? __apply(found, [], {}, nil) : found
-end
-def __invoke(value, ...)
-    value.respond_to?(:call) ? value.call(...) : nil
-end
-def __foreign_send(object, name, *args, **named, &block)
-    found = __reach(object, name)
-    if found.nil? && SEQ_ALIASES.key?(name)
-        name = SEQ_ALIASES[name]
-        found = __reach(object, name)
-    end
-    if block.nil? && (Proc === args.last || Method === args.last) && SEQ_BLOCK_METHODS.include?(name)
-        block = args.pop.to_proc
-    end
-    return __apply(found, args, named, block) if found
-    return __foreign_send(args[0], name, *args.drop(1)) if Math == object && Numeric === args[0]
-    __invoke(__prop(object, name), *args, **named, &block)
-end
-v4 = nil
-v15 = nil
-v10 = nil
-Object.define_method(:inner_52) do |*|
-    v35 = proc do |**v36|
-        v38 = (v36 & 2)
-        if v38
-            next 0
+    if 3
+        v52 = 0
+        puts(0, v52)
+        v116 = nil
+        if __js_true(v116)
+            next
         end
-        v31 = (v15 + v10)
+        redo
     end
-    v50 = nil
-    v45 = 10
-    v53 = (v50 + v45 rescue __js_op(:+, v50, v45))
-    return v53
+    v66 = 0
+    v66 -= 1
 end
 v1 = 0
-v10 = false
-def late_44(v50 = nil, *v51)
-    return
-    v47 = late_44(1)
-    puts(v47)
-    v48 = nil
-    if __js_true(v48)
-    end
-    return 2
-end
-v36 = nil
-v38 = (v36 & 2)
-v59 = [v38, 2]
-v63 = late_44(*v59)
-puts(v63)
-v64 = nil
-v18 = (v15 < 4 rescue __js_op(:<, v15, 4))
-puts(v64, v18)
-v30 = nil
-while __js_try(:<, method(:inner_52), (v4 = 10))
-    v45 = nil
-    v1 = (v1 + v45 rescue __js_op(:+, v1, v45))
-    while __js_true(v38)
-        v50 = nil
-        v53 = (v50 + v45 rescue __js_op(:+, v50, v45))
-        v53 = (v53 + 1 rescue __num(v53) + 1)
-        v15 = 0
-        while v18
-            v47 = late_44(1)
-            puts(v47)
-            v48 = nil
-            v48 += 1
+while __js_try(:<, (v6 = 0), v79)
+    v11 = (v6 == 2)
+    if v11
+        while __js_true(4)
+            v31 = 0
+            v31 = (v31 + 1 rescue __num(v31) + 1)
+            v36 = Float::NAN
+            v50 = v31
+            v31 = (v31 + 1 rescue __num(v31) + 1)
         end
-        v34 = (1..4)
-        v60 = __foreign_send(v34, "map", v30)
-        puts(v60)
-        v61 = nil
-        if __js_true(v61)
-            return
-            brk_3 = true
+        next
+    else
+        v16 = (v1 > 3 rescue __js_op(:>, v1, 3))
+        if v16
             break
-            redo
         end
-        v10 = (v10 - 1 rescue __num(v10) - 1)
+        while true
+            while true
+                return
+                v39 = __coalesce(4, 4)
+                break unless __php_true(v39)
+                v41 = (v36 == 2)
+                if v41
+                    nxt_89 = true
+                    break
+                else
+                    v56 = proc do |v57|
+                        if v94
+                            v99 = (0 < 6)
+                            next v99
+                        end
+                        v69 = (0 <=> 3)
+                        v52 = (v69 + "")
+                    end
+                    v129 = v56.each() do |v122|
+                        v117 = 0
+                        v117 = (v117 + v122)
+                    end
+                    v100 = v129
+                    v129 = (v129 + 1 rescue __num(v129) + 1)
+                    v46 = (0 > v100 rescue __js_op(:>, 0, v100))
+                    if v46
+                        brk_89 = true
+                        break
+                    end
+                end
+                v117 = 0
+                v117 = (v117 + 1 rescue __num(v117) + 1)
+            end
+            if brk_89
+                brk_89 = false
+                break
+            end
+            if nxt_89
+                nxt_89 = false
+                next
+            end
+            v91 = (0 < 10)
+            break unless v91
+            v87 = 0
+            v87 = (v87.nil? ? v6 : v87)
+            v104 = __js_try(:<=, (-Float::INFINITY), 4)
+            v93 = v104
+            v88 = 0
+            v94 = v88
+            v88 = (v88 + 1 rescue __num(v88) + 1)
+        end
     end
-    if brk_3
-        brk_3 = false
-        break
-    end
-    v7 = 4
-    v31 = 0
-    v31 = (v31 + 1 rescue __num(v31) + 1)
+    v6 = (v6 + 1 rescue __num(v6) + 1)
 end
-v2 = ""
-puts(v4, v7)
+while v50
+    v1 = (v1 - 1 rescue __num(v1) - 1)
+    v73 = (0 < 3)
+    if v73
+        v76 = StandardError.new((-Float::INFINITY))
+        raise(__thrown(v76))
+    end
+    v1 = (v1 + 1 rescue __num(v1) + 1)
+end
+puts(v1, v52)

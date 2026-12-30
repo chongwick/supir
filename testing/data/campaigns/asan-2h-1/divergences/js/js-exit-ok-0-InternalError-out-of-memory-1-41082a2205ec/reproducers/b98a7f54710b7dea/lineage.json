@@ -1,0 +1,105 @@
+{
+  "test": 5028,
+  "campaign": "asan-2h-1",
+  "generation": 2,
+  "origin_mix": "js+python+ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "d3f4c7954aeda0dd"
+    },
+    {
+      "language": "php",
+      "id": "2e04b0eb04b1b31e"
+    },
+    {
+      "language": "js",
+      "id": "2a7d10532dc8410b"
+    },
+    {
+      "language": "ruby",
+      "id": "f154f307eb7a1cba"
+    },
+    {
+      "language": "python",
+      "id": "e59d01000671ac81"
+    },
+    {
+      "language": "php",
+      "id": "ede09e9ce26bdd35"
+    },
+    {
+      "language": "js",
+      "id": "0e8814592f3142aa"
+    },
+    {
+      "language": "ruby",
+      "id": "4f95f315356cec99"
+    },
+    {
+      "language": "python",
+      "id": "4ffecd63deb7da9c"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "2:5028",
+  "target": {
+    "id": "queue:1167",
+    "language": "ruby",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "ede09e9ce26bdd35",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "0e8814592f3142aa",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "4f95f315356cec99",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "4ffecd63deb7da9c",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 4,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Func",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 8,
+      "ruby": 10,
+      "python": 1
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 8,
+    "ruby": 10,
+    "python": 1
+  },
+  "nodes": 19,
+  "in_seed": null
+}

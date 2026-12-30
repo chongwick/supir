@@ -34,85 +34,50 @@ function __clone(value) {
     }
     return value;
 }
-function __write_back(target, key, value) {
-    if (target instanceof Map) {
-        target.set(key, value);
-    } else if (Array.isArray(target) || typeof target === "object" && target !== null
-            && typeof target[Symbol.iterator] !== "function") {
-        target[key] = value;
-    }
-}
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
-    }
-    return value;
-}
-function* __entries(value) {
-    if (value === null || value === undefined) {
-        return;
-    }
-    if (value instanceof Map) {
-        yield* value.entries();
-    } else if (typeof value[Symbol.iterator] === "function") {
-        var index = 0;
-        for (var item of value) {
-            yield [index++, item];
-        }
-    } else {
-        yield* Object.entries(value);
-    }
-}
-var v1 = "world";
-while (true) {
-    var v26 = 0;
-    var v27 = (v26++);
-    if (!v27) {
-        break;
-    }
-    var v35 = 0;
-    var v30 = (++v35);
-    var v11 = [3];
-    var v14 = null;
-    var v8 = [v11, v14];
-    var v12 = ({3: v8, [[]]: v11});
-    __L13: for (var __entry13 of __entries(v12)) {
-        v14 = __entry13[0];
-        var v15 = __entry13[1];
-        for (var __entry16 of __entries(v15)) {
-            var v17 = __entry16[1];
-            try {
-            v17 += 1;
-            var v33 = ([] % 3);
-            var v19 = (v33 == "a");
-            if (v19) {
-                continue __L13;
-                continue __L13;
-                v14 = [];
-                console.log(v14);
-            }
-            } finally {
-                __write_back(v15, __entry16[0], v17);
-            }
-        }
-        console.log(v14, v17);
+function __parent(value) {
+    if (value === null) {
+        return value;
     }
     try {
-        v33 = ([] % 3);
-        switch (v33) {
+        Reflect.construct(Object, [], value);
+        if (value.prototype === null || typeof value.prototype === "object") {
+            return value;
         }
+    } catch (error) {
+        return class {};
     }
-    catch (__e31) {
-        var v41 = __e31;
-        break;
-    }
-    v27 = (v26++);
-    var v39 = __push((v14 ??= []), v26);
+    return class {};
 }
-var v3 = `hello ${v1} x${3}`;
-console.log(v3);
-v11 = [3];
-v8 = [v11, v14];
-v12 = ({3: v8, [[]]: v11});
+var v1 = "b";
+var Base_15 = class Base_15 {
+    static hello() {
+        console.log("b");
+        console.log("a");
+        return "hi";
+    }
+};
+var Counter_21 = class Counter_21 extends __parent(Base_15) {
+    n = 0;
+    static STEP = 8;
+    static log = null;
+    bump() {
+        var v28 = this;
+        var v30 = (v28.n += 2);
+        var v31 = (v28?.n);
+        return v31;
+    }
+};
+var v34 = (new Counter_21(3));
+var v35 = (typeof v34?.bump === "function" ? v34.bump() : null);
+console.log(v35);
+var v37 = (Counter_21?.STEP);
+console.log(v37);
+console.log("hi");
+var v42 = (typeof Base_15?.hello === "function" ? Base_15.hello() : null);
+console.log(v42);
+console.log(2147483647);
+var v14 = null;
+switch (v14) {
+}
+var v44 = __instanceof(v34, Base_15);
+console.log(v44);

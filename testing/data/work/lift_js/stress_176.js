@@ -34,33 +34,52 @@ function __clone(value) {
     }
     return value;
 }
-var v2 = null;
-async function* save_21_() {
-    var v7 = null;
-    var v10 = (v7 + v2);
-    return v10;
+function __missing() {
+    return null;
 }
-v2 = null;
-function late(v7, ...v8) {
-    var v41 = null;
-    return v2;
-    var v34 = 1;
-    v34 = 4;
-    var v36 = (v34 > 0);
-    if (v36) {
-        v34 = 2;
-        var v39 = "only here";
+function __parent(value) {
+    if (value === null) {
+        return value;
     }
-    else if ((v34 < (v41 = null))) {
+    try {
+        Reflect.construct(Object, [], value);
+        if (value.prototype === null || typeof value.prototype === "object") {
+            return value;
+        }
+    } catch (error) {
+        return class {};
     }
-    v34 = 3;
-    console.log(v34, 0);
+    return class {};
 }
-var v4 = late(1);
-console.log(v4);
-v2 = 10;
-var v16 = [1, (-2147483648)];
-var v17 = v16.map(late);
-console.log(v17);
-var v20 = late(save_21_);
+var Base = class Base {
+};
+var Counter = class Counter extends __parent(Base) {
+    n = 0;
+    static STEP = 8;
+    static log;
+    constructor(v43 = 1) {
+        super(...arguments);
+        var v44 = this;
+        var v45 = (v44.n = v43);
+    }
+};
+function fact_1(v3 = 5) {
+    var v6 = null;
+    var v10 = 1;
+    var v11 = (v3 - v10);
+    var v12 = fact_1(v11);
+    v6 = (720 * v12);
+    var v53 = (new Counter(3));
+    return v53;
+}
+var v16 = fact_1(6);
+var v23 = (v25) => {
+    var v53 = (new Counter(3));
+    var v63 = __instanceof(v53, 5);
+    var v22 = (3 + v63);
+    return v22;
+};
+var v20 = (typeof strlen === "function" ? strlen : __missing)("builtin");
 console.log(v20);
+var v21 = null;
+var v18 = __assert(v21, 720);

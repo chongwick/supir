@@ -34,30 +34,52 @@ function __clone(value) {
     }
     return value;
 }
-var v26 = null;
-var v7 = null;
-var v1 = 1;
-var v2 = v1;
-v1 += "A".repeat(65536);
-v1 = "now a string";
-console.log(v1, v2);
-var v32 = 0;
-var v23 = 0;
-for (; ((v7 = 0) < (v26 = (v23++))); ) {
-    var v28 = (v23 % Number.EPSILON);
-    if (v28) {
-        continue;
+function __constructible(value) {
+    try {
+        Reflect.construct(Object, [], value);
+        return value;
+    } catch (error) {
+        return Object;
     }
-    var v8 = (v10) => {
-        v7 += v10;
-        return v7;
+}
+var v26 = null;
+function* _2b__1({w: v2, h: v4 = 2} = {}) {
+    var v5 = (v2 * v4);
+    return v5;
+}
+function late(v31, ...v32) {
+    function inner() {
+        var v34 = (v31 + v26);
+        return v34;
+    }
+    var v36 = inner();
+    return v36;
+}
+var v9 = _2b__1({ w: 3, h: 4 });
+console.log(v9);
+var Point_11 = class Point_11 {
+};
+var v12 = Point_11;
+var v13 = (new (__constructible(v12))());
+var v14 = __clone(v13);
+var v15 = (delete v14?.x);
+var v16 = 0;
+function f() {
+    var v18 = () => {
+        return v16;
     };
-    var v21 = (v32 + v23);
+    v16 = 5;
+    var v21 = v18();
+    return v21;
 }
-console.log(v21);
-v32 = null;
-var v13 = (v7 < 5);
-if (v13) {
-    var v10 = null;
-    var v15 = v26(v10);
-}
+var v23 = f();
+console.log(v16);
+v26 = null;
+var v28 = late(1);
+console.log(v28);
+v26 = 10;
+var v41 = late.map(late);
+console.log(v41);
+var v40 = [1, 2];
+var v44 = late(...v40);
+console.log(v44);

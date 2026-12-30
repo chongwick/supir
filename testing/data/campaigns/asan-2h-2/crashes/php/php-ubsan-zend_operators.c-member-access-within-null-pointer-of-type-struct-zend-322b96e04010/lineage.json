@@ -1,0 +1,92 @@
+{
+  "test": 10124,
+  "campaign": "asan-2h-2",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "16ca7c290f1d5bd7"
+    },
+    {
+      "language": "php",
+      "id": "aa80a8670c556cdc"
+    },
+    {
+      "language": "php",
+      "id": "7b3dab5cedb37439"
+    },
+    {
+      "language": "php",
+      "id": "608e59e899a49dba"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "3:10124",
+  "target": {
+    "id": "16ca7c290f1d5bd7",
+    "language": "php",
+    "source": "php/Zend"
+  },
+  "donors": [
+    {
+      "id": "aa80a8670c556cdc",
+      "language": "php",
+      "source": "php/ext/opcache"
+    },
+    {
+      "id": "7b3dab5cedb37439",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "608e59e899a49dba",
+      "language": "php",
+      "source": "php/ext/standard"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 7,
+          "kind": "Literal",
+          "from": "str",
+          "to": "float",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 5,
+          "kind": "Closure",
+          "index": 1,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      }
+    ],
+    "origins": {
+      "php": 30,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 30,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 30,
+  "in_seed": true
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "divergence",
+  "signature": "php:stdout:ing(N) X <> ng(N) X",
+  "summary": "stdout: 'ing(1) \"B\"' against 'ng(1) \"B\"'",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 4",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "jit",
+  "status": "error",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 3.553380709999601,
+  "size": 7542
+}

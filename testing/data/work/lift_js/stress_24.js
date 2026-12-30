@@ -34,35 +34,74 @@ function __clone(value) {
     }
     return value;
 }
-function __values(value) {
+function __write_back(target, key, value) {
+    if (target instanceof Map) {
+        target.set(key, value);
+    } else if (Array.isArray(target) || typeof target === "object" && target !== null
+            && typeof target[Symbol.iterator] !== "function") {
+        target[key] = value;
+    }
+}
+function __push(target, value) {
+    if (Array.isArray(target)) {
+        target.push(value);
+    } else {
+        target[Object.keys(target).length] = value;
+    }
+    return value;
+}
+function* __entries(value) {
     if (value === null || value === undefined) {
-        return [];
+        return;
     }
     if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
-}
-async function* caf_e9__15() {
-    var v17 = (yield Number.MAX_VALUE);
-    var v19 = (yield ["key", v17]);
-    var v21 = [2];
-    var v22 = (yield v21);
-}
-var v1 = "b";
-console.log(null);
-console.log("a");
-var v6 = null;
-switch (v6) {
-    case "a":
-    case "b":
-        var v23 = caf_e9__15();
-        for (var v25 of __values(v23)) {
-            console.log(v25);
+        yield* value.entries();
+    } else if (typeof value[Symbol.iterator] === "function") {
+        var index = 0;
+        for (var item of value) {
+            yield [index++, item];
         }
-        console.log("b");
-        break;
+    } else {
+        yield* Object.entries(value);
+    }
 }
+var v1 = [];
+var v2 = 0;
+while ((v2 < 9)) {
+    var v6 = (++v2);
+    try {
+        var v8 = 3;
+        var v9 = (v2 % v8);
+        switch (v9) {
+            case 0:
+                continue;
+            default:
+                var v15 = __push((v1 ??= []), v2);
+        }
+        var v24 = [1, v2];
+        var v27 = [3];
+        var v28 = ({"a": v24, "b": v27});
+        __L29: for (var __entry29 of __entries(v28)) {
+            var v30 = __entry29[0];
+            var v31 = __entry29[1];
+            for (var __entry32 of __entries(v31)) {
+                var v33 = __entry32[1];
+                try {
+                if ("b") {
+                    continue __L29;
+                }
+                v33 += 1;
+                } finally {
+                    __write_back(v31, __entry32[0], v33);
+                }
+            }
+            console.log(v30, v33);
+        }
+    }
+    catch (__e7) {
+        var v17 = __e7;
+        break;
+    }
+    var v19 = (v2++);
+}
+console.log(v1);

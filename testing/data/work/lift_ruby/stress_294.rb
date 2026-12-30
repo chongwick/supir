@@ -1,3 +1,13 @@
+def __copy(value)
+    Array === value || Hash === value ? value.dup : value
+end
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
+    end
+end
 def __num(value)
     case value
     when Integer, Float then value
@@ -27,6 +37,14 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
+def __php_op(op, left, right)
+    return right.merge(left) if op == :+ && Hash === left && Hash === right
+    __math(op, __num(left), __num(right))
+rescue ZeroDivisionError
+    raise
+rescue StandardError
+    0
+end
 def __to_i(value)
     case value
     when true then 1
@@ -34,36 +52,17 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __values(object)
-    case object
-    when nil then []
-    when Hash then object.values
-    when Array then object.dup
-    when String then object.chars
-    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
-    end
+v1 = 1
+v2 = __copy(0)
+v7 = 3
+v1 = (v7 + v7 rescue __js_op(:+, v7, v7))
+v1 = "now a string"
+v9 = (5 + v7 rescue __php_op(:+, 5, v7))
+if __php_true(v9)
+    v7 = 2
+    v12 = "only here"
+elsif __php_true("only here")
 end
-def gen_1(*)
-    v3 = nil
-    v5 = nil
-    v8 = nil
-end
-v9 = gen_1()
-for v11 in __values(v9)
-    puts(v11)
-    while true
-        nxt_10 = true
-        break
-        v17 = (0 < 10)
-        break unless v17
-        v13 = 0
-        v13 = (v13 + 0 rescue __js_op(:+, v13, 0))
-        v19 = v13
-        v14 = 0
-        v14 = (v14 + 1 rescue __num(v14) + 1)
-    end
-    if nxt_10
-        nxt_10 = false
-        next
-    end
-end
+v7 = 3
+v7 = 4
+puts(v1, (-5))

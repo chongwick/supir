@@ -34,43 +34,66 @@ function __clone(value) {
     }
     return value;
 }
-var v1 = (-0);
-var v6 = 0;
-console.log(v1, v6);
-__L2: while ((v1 < 6)) {
-    var v5 = (v1++);
-    while ((v6 < 4)) {
-        if (v5) {
-            continue __L2;
+function __constructible(value) {
+    try {
+        Reflect.construct(Object, [], value);
+        return value;
+    } catch (error) {
+        return Object;
+    }
+}
+function __write_back(target, key, value) {
+    if (target instanceof Map) {
+        target.set(key, value);
+    } else if (Array.isArray(target) || typeof target === "object" && target !== null
+            && typeof target[Symbol.iterator] !== "function") {
+        target[key] = value;
+    }
+}
+function* __entries(value) {
+    if (value === null || value === undefined) {
+        return;
+    }
+    if (value instanceof Map) {
+        yield* value.entries();
+    } else if (typeof value[Symbol.iterator] === "function") {
+        var index = 0;
+        for (var item of value) {
+            yield [index++, item];
         }
-        else {
-            var v16 = (v1 === 3);
-            if (v16) {
-                break __L2;
-            }
-        }
-        var v19 = (v6++);
+    } else {
+        yield* Object.entries(value);
+    }
+}
+var Point_11 = class Point_11 {
+};
+function area_1({w: v2, h: v4 = 2} = {}) {
+    return v2;
+}
+var v19 = [1, 2];
+var v22 = [3];
+var v23 = ({["A".repeat(65536)]: v19, "b": v22});
+for (var __entry24 of __entries(v23)) {
+    var v25 = __entry24[0];
+    var v26 = __entry24[1];
+    var v30 = (Point_11 == 3);
+    if (v30) {
+        continue;
+    }
+    for (var __entry27 of __entries(v26)) {
+        var v28 = __entry27[1];
         try {
-            var v24 = (new Error("boom"));
-            throw v24;
-        }
-        catch (__e22) {
-        if ((typeof Error === "function" && __e22 instanceof Error)) {
-            var v27 = __e22;
-            var v28 = (typeof v27?.class === "function" ? v27.class() : null);
-            console.log(v28);
-        }
-        else if ((typeof TypeError === "function" && __e22 instanceof TypeError) || (typeof RangeError === "function" && __e22 instanceof RangeError)) {
-            v27 = __e22;
-            throw v27;
-        }
-        else {
-            throw __e22;
-        }
-        }
-        finally {
-            console.log("done");
+        v28 += 1;
+        } finally {
+            __write_back(v26, __entry27[0], v28);
         }
     }
-    var v20 = (v1++);
+    console.log("A".repeat(65536), v28);
 }
+var v9 = area_1({ w: 3, h: 4 });
+console.log(v9);
+var v10 = null;
+var v12 = Point_11;
+var v13 = (new (__constructible(v12))());
+var v14 = __clone(3);
+var v15 = (delete v14?.x);

@@ -34,75 +34,26 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
+var v27 = 0;
+var v25 = 0;
+v25 += v27;
+console.log(v25);
+var v36 = null;
+var v20 = Number.EPSILON;
+console.log(v36, (-7), 9223372036854775807, 1.5, (-0), Infinity, v20, 2, "caf\xe9 \u2603", "\x00\xff", true, false, null);
+var v14 = null;
+console.log(v14);
+var v16 = null;
+var v17 = 2147483647;
+var v18 = (-2147483648);
+for (; (v27 < ""); (v27++)) {
+    v25 += v27;
 }
-var v1 = 0;
-var v5 = (v6) => {
-    v1 += v6;
-};
-var v4 = [1, 2, 3, 4];
-var v34 = null;
-var v13 = (typeof v4?.each === "function" ? v4.each(v34) : null);
-async function* empty_3f__14() {
-    var v16 = null;
-    return null;
+var v19 = Number.MAX_VALUE;
+var v21 = (-Infinity);
+var v22 = "";
+var v23 = "A".repeat(65536);
+var v24 = [];
+v25 = 0;
+if (v16) {
 }
-var v20 = (v21) => {
-    var v6 = null;
-    var v8 = (v6 == 2);
-    if (v8) {
-        return 0;
-        function fact_35(v37 = "ok?") {
-            var v39 = null;
-            var v58 = null;
-            var v63 = v58(v58);
-            v39 = (v37 * v63);
-            return 4;
-        }
-        var v49 = fact_35(6);
-        var v70 = [1, 2, 3];
-        var v51 = __assert(v70, 720);
-        var v53 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-        console.log(v53);
-        var v71 = Number.EPSILON;
-        while (true) {
-            v71 = (typeof v70?.shift === "function" ? v70.shift() : null);
-            var v74 = v71;
-            if (v74) {
-                v74 = (v71 < 3);
-            }
-            if (!v74) {
-                break;
-            }
-            console.log(v71);
-            var v58 = null;
-            var v55 = "";
-            v55 += v58;
-            var v61 = (v55 < "f");
-            if (v61) {
-                var v63 = v58(v58);
-            }
-        }
-    }
-    v61 = (v55 < "f");
-    return v61;
-};
-var v24 = empty_3f__14(v20);
-console.log(v24);
-console.log("ok?");
-var v37 = null;
-var v56 = (v58) => {
-    var v55 = "";
-    v55 += v58;
-    var v71 = Number.EPSILON;
-    return v71;
-};
-var v66 = v56(2);
-var v38 = (v37 <= v66);
-if (v38) {
-    var v39 = 1;
-}
-var v28 = /^a.*z$/ms;
-console.log(v28);
-console.log(null);

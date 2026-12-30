@@ -34,33 +34,71 @@ function __clone(value) {
     }
     return value;
 }
-function __constructible(value) {
-    try {
-        Reflect.construct(Object, [], value);
-        return value;
-    } catch (error) {
-        return Object;
+function __push(target, value) {
+    if (Array.isArray(target)) {
+        target.push(value);
+    } else {
+        target[Object.keys(target).length] = value;
     }
+    return value;
 }
-function area_1({w: v2, h: v4 = []} = {}) {
-    var v5 = (v2 * v4);
-    return v5;
+var v20 = null;
+var v34 = null;
+function twice_14() {
+    var v39 = null;
+    var v16 = null;
+    var v6 = null;
+    var v8 = (v6 == 2);
+    if (v8) {
+        var v36 = 0;
+        var v43 = (v36 % 3);
+        switch (v43) {
+            default:
+                var v52 = [];
+                var v49 = __push((v52 ??= []), v36);
+                while ((v39 = (v36 ?? 9))) {
+                    var v40 = (++v36);
+                    var v53 = (v36++);
+                    var v55 = 0;
+                    var v56 = null;
+                    var v66 = v56(v39);
+                    console.log(v66);
+                    console.log(v55);
+                }
+        }
+        v52 = [];
+        console.log(v52);
+    }
+    return null;
 }
-var v9 = area_1({ w: 3, h: NaN });
-console.log(v9);
-var Point_11 = class Point_11 {
+var v1 = 0;
+var v5 = (v6) => {
+    var v56 = null;
+    v1 += v6;
+    try {
+        v56 = async function* (v58) {
+            var v55 = (v34 + v58);
+            var v24 = twice_14(v20);
+            if (v24) {
+                return;
+                var v63 = v56(v58);
+            }
+            return v55;
+        };
+    }
+    catch (__e41) {
+        var v70 = __e41;
+    }
 };
-console.log(0, (-7), 9223372036854775807, 1.5, (-0), Infinity, NaN, "text\n\"q\" $x #{y}", "caf\xe9 \u2603", Number.EPSILON, true, false, null);
-console.log(1208925819614629174706176n);
-var v32 = 2147483647;
-var v33 = (-2147483648);
-var v34 = "";
-var v35 = Number.EPSILON;
-var v36 = (-Infinity);
-var v37 = "";
-var v38 = "A".repeat(65536);
-var v39 = Number.EPSILON;
-var v12 = Point_11;
-var v13 = (new (__constructible(v12))());
-var v14 = __clone(v13);
-var v15 = (delete v14?.x);
+var v13 = (typeof null?.each === "function" ? null.each(v5) : null);
+v20 = (v21) => {
+    var v22 = (v21 * v1);
+    return v22;
+};
+var v24 = twice_14(v20);
+console.log(v24);
+console.log("ok?");
+var v28 = /^a.*z$/ms;
+console.log(v28);
+console.log(null);
+v34 = null;

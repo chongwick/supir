@@ -1,0 +1,3 @@
+InternalError: out of memory
+    at parseObjects (/tmp/seqfuzz-work/source-obajp57b/program.js:75:24)
+    at <eval> (/tmp/seqfuzz-work/source-obajp57b/program.js:168:24)

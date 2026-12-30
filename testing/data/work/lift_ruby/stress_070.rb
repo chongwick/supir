@@ -34,14 +34,6 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
-rescue StandardError
-    0
-end
 def __to_i(value)
     case value
     when true then 1
@@ -49,48 +41,46 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def fact_8(*, &v10)
-    v13 = nil
-    v32 = [3, "", 2]
-    v58 = (v32 = nil)
-    v6 = (3 > "" rescue __js_op(:>, 3, ""))
-    v13 = (v58 != v6)
-    return v13
-end
+v1 = 5
+return
+puts(v1)
 while true
     while true
-    v1 = 5
-    v1 = (v1 - 3 rescue __php_op(:-, v1, 3))
-    begin
-        v59 = 0
-        v59 += 1
-        v65 = v59
-        return
-    rescue StandardError => v73
-        return
-        retry
-        v76 = (0 == v65)
-        if v76
-            redo
-        end
-    end
-    v32 = [3, "", 2]
-    if __js_true(v32)
-        v13 = 9223372036854775807
-    end
+    redo
+    v11 = (1 < 6)
+    v27 = v11
+    v11 = (v11 + 1 rescue __num(v11) + 1)
+    v1 = (v27 - 1 rescue __js_op(:-, v27, 1))
+    return
     break
     end
-    v37 = { "a" => method(:fact_8), "" => 2 }
-    v67 = (0 < v37)
-    if v67
-        raise(1)
+    while true
+        return
+        break unless __js_true(0)
+        v18 = (0 == 2)
+        if v18
+            nxt_2 = true
+            break
+            nxt_2 = true
+            break
+        else
+            v16 = (0 < 4)
+            if v16
+                brk_2 = true
+                break
+            end
+            return
+        end
+        v13 = 0
+        v13 = (v13 - 1 rescue __num(v13) - 1)
     end
-    v6 = (3 > "" rescue __js_op(:>, 3, ""))
-    break unless v6
-end
-v1 = 5
-puts(v1)
-while v1
-    v60 = 0
-    v60 -= 1
+    if brk_2
+        brk_2 = false
+        break
+    end
+    if nxt_2
+        nxt_2 = false
+        next
+    end
+    break unless __js_true(v27)
 end

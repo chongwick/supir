@@ -34,40 +34,44 @@ function __clone(value) {
     }
     return value;
 }
-console.log(4);
-try {
-    var v3 = (new Exception("boom"));
-    throw v3;
-    var v20 = 0;
-    var v15 = 0;
-    var v30 = (v15 / 3);
-    var v25 = (v20 ^ v30);
-    if (v25) {
-        var v39 = null;
-        var v36 = (4 + v39);
-        var v42 = (v36 < 5);
-        if (v42) {
-            var v37 = null;
-            var v44 = v37(v39);
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
         }
+    } else {
+        console.log(...values);
     }
 }
-catch (__e1) {
-    var v51 = __e1;
-}
-v30 = (v15 / 3);
-throw v30;
-if (v15) {
-    while (((v3 = (new Exception("boom"))) < 6)) {
-        var v19 = (v15++);
-        v20 = 0;
-        while (v20) {
-            var v33 = (v20++);
+var v4 = null;
+var v17 = null;
+var v13 = null;
+var v15 = null;
+var v9 = (-Infinity);
+for (; ((v17 = ((v15 = 0) < (v13 = 0))) < (v4 = 20)); (v9--)) {
+    for (var __again14 = false; ; __again14 = true) {
+        if (__again14) {
+            __write(v13);
+            var v12 = null;
+            var v8 = (v12++);
         }
-        var v34 = (v15++);
+        if (!v17) {
+            break;
+        }
+        v13 += v15;
+    }
+    var v1 = 0;
+    v1 >>>= v9;
+    if (v4) {
+        continue;
     }
 }
-console.log("done");
-var v14 = null;
-v15 = 0;
-console.log(v15, v20);
+if (v8) {
+}
+v1 = 0;
+__write(v13);
+v12 = null;

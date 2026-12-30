@@ -34,50 +34,24 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
-        }
-    } else {
-        console.log(...values);
-    }
-}
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
-}
+var v1 = 0;
 var v2 = null;
-function* gen_11() {
-    var v13 = (yield 1);
-    var v15 = (yield ["key", v13]);
-    var v17 = [2];
-    var v18 = (yield* v17);
-}
-var v1 = 1;
-var v3 = () => {
-    var v4 = v1;
-    v4 += 5;
-    v2 = 2;
-    var v19 = gen_11();
-    for (var v21 of __values(v19)) {
-        console.log(v21);
+v2 = (v4) => {
+    var Point_25 = class Point_25 {
+    };
+    var v26 = Point_25;
+    v1 += v26;
+    var v7 = (v1 < 5);
+    if (v7) {
+        var v9 = v2(v4);
     }
-    return "key";
+    return v1;
 };
-v2 = 2;
-var v4 = v1;
-v4 += 5;
-__write(v4, v1, v2);
+var v12 = v2(2);
+console.log(v12);
+function* $x_15({w: v16, h: v18 = 2} = {}) {
+    var v23 = $x_15({ w: 3, h: 4 });
+    var v19 = (v16 * v23);
+    return v19;
+}
+console.log(v1);

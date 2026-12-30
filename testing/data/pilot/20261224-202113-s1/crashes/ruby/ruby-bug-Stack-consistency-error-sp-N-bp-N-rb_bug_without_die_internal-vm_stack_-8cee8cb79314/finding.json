@@ -1,0 +1,18 @@
+{
+  "kind": "internal_error",
+  "signature": "ruby:bug:Stack consistency error (sp: N, bp: N):rb_bug_without_die_internal|vm_stack_consistency_error|vm_cc_call",
+  "summary": "[BUG] Stack consistency error (sp: 20, bp: 18) in rb_bug_without_die_internal",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.22172249999994165,
+  "size": 483,
+  "count": 1,
+  "distinct": 1
+}

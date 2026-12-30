@@ -1,0 +1,136 @@
+{
+  "test": 8105,
+  "campaign": "asan-2h-1",
+  "generation": 4,
+  "origin_mix": "js+php+ruby",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "1327c2f007a1d61e"
+    },
+    {
+      "language": "php",
+      "id": "863bf50109ea5b3b"
+    },
+    {
+      "language": "js",
+      "id": "c2495b2d3b2427a6"
+    },
+    {
+      "language": "ruby",
+      "id": "11fb8cd8fa419678"
+    },
+    {
+      "language": "python",
+      "id": "b9672c0ee8a932b3"
+    },
+    {
+      "language": "php",
+      "id": "f53cc6cef8cc270f"
+    },
+    {
+      "language": "js",
+      "id": "a50e0cf3920bcf6b"
+    },
+    {
+      "language": "ruby",
+      "id": "12347bc56ccf92fb"
+    },
+    {
+      "language": "python",
+      "id": "b5fbd5a90d6db51d"
+    },
+    {
+      "language": "php",
+      "id": "8b5f47ec8f213547"
+    },
+    {
+      "language": "js",
+      "id": "0d4026c19a855499"
+    },
+    {
+      "language": "ruby",
+      "id": "3e2560eac454150b"
+    },
+    {
+      "language": "python",
+      "id": "eb434551d6fceeb3"
+    },
+    {
+      "language": "php",
+      "id": "6d5ff6122ed1bf26"
+    },
+    {
+      "language": "js",
+      "id": "d588104dce43ba52"
+    },
+    {
+      "language": "ruby",
+      "id": "678f335b9c6d5563"
+    },
+    {
+      "language": "python",
+      "id": "6a168c2a3c907601"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "2:8105",
+  "target": {
+    "id": "queue:1002",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "6d5ff6122ed1bf26",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "d588104dce43ba52",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "678f335b9c6d5563",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "6a168c2a3c907601",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 203,
+          "kind": "ArrayLit",
+          "operand": 2,
+          "value": 6,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 23,
+      "js": 8,
+      "ruby": 4,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 23,
+    "js": 8,
+    "ruby": 4,
+    "python": 0
+  },
+  "nodes": 35,
+  "in_seed": true
+}

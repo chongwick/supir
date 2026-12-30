@@ -1,0 +1,99 @@
+{
+  "test": 6029,
+  "campaign": "asan-2h-2",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "d409c089b96cce8d"
+    },
+    {
+      "language": "php",
+      "id": "7fbabe4f0b9b0b97"
+    },
+    {
+      "language": "js",
+      "id": "f2c1c439bf54047a"
+    },
+    {
+      "language": "ruby",
+      "id": "03000e42bd4c9fe1"
+    },
+    {
+      "language": "python",
+      "id": "41b0e9396c4456db"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "3:6029",
+  "target": {
+    "id": "d409c089b96cce8d",
+    "language": "php",
+    "source": "php/Zend"
+  },
+  "donors": [
+    {
+      "id": "7fbabe4f0b9b0b97",
+      "language": "php",
+      "source": "php/ext/spl"
+    },
+    {
+      "id": "f2c1c439bf54047a",
+      "language": "js",
+      "source": "js/v8"
+    },
+    {
+      "id": "03000e42bd4c9fe1",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "41b0e9396c4456db",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "statement": 10,
+          "statement_kind": "BinaryOp",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 21,
+          "kind": "UpdateOp",
+          "from": "post_inc",
+          "to": "pre_dec",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 35,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 35,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 35,
+  "in_seed": true
+}

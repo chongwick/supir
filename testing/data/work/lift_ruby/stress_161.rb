@@ -1,10 +1,3 @@
-def __js_true(value)
-    case value
-    when nil, false, "" then false
-    when Integer, Float then value != 0 && value == value
-    else true
-    end
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -41,33 +34,28 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
+def __invoke(value, ...)
+    value.respond_to?(:call) ? value.call(...) : nil
+end
+v13 = nil
+v1 = nil
 v9 = nil
-v1 = 5
-while true
-    while true
-    break
-    v1 = (v1 - 1 rescue __js_op(:-, v1, 1))
-    break
-    end
-    break unless (v1 > 0 rescue __js_op(:>, v1, 0))
+v2 = ->(v4 = nil, *) do
+    v1 = (2 + v9 rescue __js_op(:+, 2, v9))
+    return
+    return
+    return
+    return v13
 end
-v9 = ->(v11 = nil, *) do
-    v8 = 0
-    v8 = (v8 + v11 rescue __js_op(:+, v8, v11))
-    Object.define_method(:f_34) do |*|
-        v33 = nil
-        v35 = ->(*) do
-            return v33
-            v16 = (v9.respond_to?(:call) ? v9.call(v11) : nil)
-            if __js_true(v16)
-            end
-        end
-        v33 = 5
-        v38 = v35.call()
-        return v38
-    end
-    return v8
+v1 = 0
+v2 = nil
+puts(("A" * 65536))
+v21 = nil
+v12 = v2.call(v21)
+puts(v12)
+v13 = nil
+v7 = (0 < v12 rescue __js_op(:<, 0, v12))
+if v7
+    v9 = __invoke(5, 5)
 end
-puts(v1)
-return
-return
+puts(2)

@@ -34,27 +34,34 @@ function __clone(value) {
     }
     return value;
 }
-var v11 = null;
-var v9 = null;
-var v21 = null;
-var v18 = null;
-var v1 = 5;
-console.log(v1);
-while ((v21 = ((v18 = 0) < 10))) {
+var v34 = null;
+console.log(v34);
+var v31 = null;
+console.log(0, (-7), 9223372036854775807, 1, (-0), Infinity, v31, NaN, "caf\xe9 \u2603", "\x00\xff", true, false, null);
+var v14 = null;
+var v16 = 1208925819614629174706176n;
+console.log(v16);
+v16 = null;
+var v17 = 2147483647;
+var v18 = Infinity;
+var v19 = Number.MAX_VALUE;
+function fact_32(v34 = (-0)) {
+    var v30 = null;
     do {
-        while (((v9 = 0) < (v11 = 10))) {
-            var v8 = 0;
-            v8 += v9;
-            var v14 = v11;
-            var v15 = (v9++);
-        }
-        v1 -= 1;
-    } while ((v1 && v21));
-    var v17 = 0;
-    v17 += v15;
-    var v23 = v17;
-    var v24 = (v18++);
+        var v25 = (true - 1);
+    } while ((v30 = (v25 > v25)));
+    var v37 = null;
+    var v36 = (v34 <= v30);
+    if (v36) {
+        v37 = 1;
+    }
+    return v37;
 }
-v8 = 0;
-v9 = 0;
-console.log(v8, v14);
+var v42 = (v14 & v19);
+var v43 = fact_32(v42);
+var v37 = (v34 * v43);
+var v20 = [];
+var v21 = (-Infinity);
+var v22 = "";
+var v23 = "A".repeat(65536);
+var v24 = [];

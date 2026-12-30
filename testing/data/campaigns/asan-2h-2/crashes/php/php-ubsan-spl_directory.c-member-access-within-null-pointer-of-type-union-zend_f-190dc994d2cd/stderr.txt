@@ -1,0 +1,18 @@
+/tmp/build/ext/spl/spl_directory.c:1975:41: runtime error: member access within null pointer of type 'union zend_function'
+    #0 0xaaaaca0418a8 in spl_filesystem_file_read_line_ex /tmp/build/ext/spl/spl_directory.c:1975
+    #1 0xaaaaca041fdc in spl_filesystem_file_read_line /tmp/build/ext/spl/spl_directory.c:2011
+    #2 0xaaaaca0452d8 in zim_SplFileObject_next /tmp/build/ext/spl/spl_directory.c:2241
+    #3 0xaaaaca5b6ad4 in zend_call_function /tmp/build/Zend/zend_execute_API.c:982
+    #4 0xaaaac9f76d1c in reflection_method_invoke /tmp/build/ext/reflection/php_reflection.c:3453
+    #5 0xaaaac9f77184 in zim_ReflectionMethod_invoke /tmp/build/ext/reflection/php_reflection.c:3473
+    #6 0xaaaaca722d88 in ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1951
+    #7 0xaaaaca95dc3c in execute_ex /tmp/build/Zend/zend_vm_execute.h:56175
+    #8 0xaaaaca97aa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #9 0xaaaaca61a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #10 0xaaaaca3ca6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #11 0xaaaacaca180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #12 0xaaaacaca3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #13 0xffff80c17740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #14 0xffff80c17814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #15 0xaaaac97b2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+

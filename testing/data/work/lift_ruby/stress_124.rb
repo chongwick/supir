@@ -1,8 +1,8 @@
-class SeqThrown < StandardError
-    attr_reader :value
-    def initialize(value)
-        @value = value
-        super("thrown value")
+def __js_true(value)
+    case value
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
+    else true
     end
 end
 def __php_true(value)
@@ -56,45 +56,51 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __thrown(value)
-    Exception === value || (Class === value && value <= Exception) ? value : SeqThrown.new(value)
-end
-def __caught(error)
-    SeqThrown === error ? error.value : error
-end
-v43 = nil
-def fact(v17 = (-0.0))
-    v19 = nil
-    return v19
-end
-v36 = ->(v38 = nil, *) do
-    v35 = (-0.0)
-    v35 = (v35 + v38 rescue __js_op(:+, v35, v38))
-    v29 = fact(6)
-    if __php_true(v29)
-        v19 = 1
+def fact_23(v25 = 5, *)
+    v27 = nil
+    v63 = hot_55(1, [])
+    if __php_true(v63)
+        v27 = 1
     else
-        v46 = (v43.respond_to?(:call) ? v43.call(Float::EPSILON) : nil)
-        v19 = (v46 * "boom" rescue __php_op(:*, v46, "boom"))
+        v32 = (v25 - 1 rescue __php_op(:-, v25, 1))
+        v33 = fact_23(v32)
+        v27 = (1 << v33 rescue __php_op(:<<, 1, v33))
     end
-    return v38
+    return v27
 end
+def hot_55(v56 = nil, v57 = nil, *)
+    v37 = fact_23(6)
+    v58 = (v37 + v57 rescue __js_op(:+, v37, v57))
+    return v58
+end
+v1 = 0
+v2 = 0
 begin
-    raise(__thrown("builtin"))
-    raise(__thrown("done"))
-    return
-rescue StandardError, SystemStackError => v6
-    v6 = __caught(v6)
-    puts(6)
-ensure
-    v38 = nil
-    if __php_true(v38)
-        v17 = nil
-        puts("done")
-        v14 = nil
-        v24 = (v17 - v14 rescue __php_op(:-, v17, v14))
-        v43 = (v36.respond_to?(:call) ? v36.call(v24) : nil)
+    v1 -= 1
+    v9 = (v1 == 5)
+    if v9
+        v12 = StandardError.new("again")
+        raise(v12)
     end
-    puts("done")
-    v14 = nil
+    while ""
+        if 5
+            redo
+        end
+        v2 += 1
+    end
+    v44 = ->(v46 = nil, *) do
+        v67 = hot_55(Float::NAN, 1.5)
+        puts(v67)
+        v68 = nil
+        v43 = 0
+        v43 = (v43 + v68 rescue __js_op(:+, v43, v68))
+        return v43
+        return
+    end
+rescue StandardError => v111
 end
+if __js_true(720)
+    v46 = nil
+    v51 = (v44.respond_to?(:call) ? v44.call(v46) : nil)
+end
+puts(v1)

@@ -1,0 +1,1725 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Class",
+      "nid": 1,
+      "origin": "php",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "abstract": true,
+        "final": false,
+        "interfaces": [],
+        "name": "MyDatePeriod",
+        "parent": "DatePeriod",
+        "props": []
+      }
+    },
+    {
+      "kind": "Class",
+      "nid": 2,
+      "origin": "php",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "abstract": true,
+        "final": false,
+        "interfaces": [],
+        "name": "MyDateTime",
+        "parent": "DateTime",
+        "props": []
+      }
+    },
+    {
+      "kind": "Class",
+      "nid": 3,
+      "origin": "php",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "abstract": true,
+        "final": false,
+        "interfaces": [],
+        "name": "MyDateTimeImmutable",
+        "parent": "DateTimeImmutable",
+        "props": []
+      }
+    },
+    {
+      "kind": "Method",
+      "nid": 4,
+      "origin": "php",
+      "var": 4,
+      "operands": [],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "abstract": true,
+        "async": false,
+        "generator": false,
+        "name": "foo",
+        "role": "method",
+        "static": false,
+        "visibility": "public"
+      }
+    },
+    {
+      "kind": "Method",
+      "nid": 5,
+      "origin": "php",
+      "var": 5,
+      "operands": [],
+      "structural": [
+        2
+      ],
+      "attrs": {
+        "abstract": true,
+        "async": false,
+        "generator": false,
+        "name": "foo",
+        "role": "method",
+        "static": false,
+        "visibility": "public"
+      }
+    },
+    {
+      "kind": "Method",
+      "nid": 6,
+      "origin": "php",
+      "var": 6,
+      "operands": [],
+      "structural": [
+        3
+      ],
+      "attrs": {
+        "abstract": true,
+        "async": false,
+        "generator": false,
+        "name": "foo",
+        "role": "method",
+        "static": false,
+        "visibility": "public"
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 7,
+      "origin": "php",
+      "var": 7,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 8,
+      "origin": "php",
+      "var": 8,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "R5"
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 9,
+      "origin": "php",
+      "var": 9,
+      "operands": [
+        0
+      ],
+      "structural": [
+        1
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "MyDatePeriod",
+        "name": "createFromISO8601String"
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 10,
+      "origin": "php",
+      "var": 10,
+      "operands": [],
+      "structural": [
+        7
+      ],
+      "attrs": {
+        "types": [
+          "Error"
+        ]
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 11,
+      "origin": "php",
+      "var": 11,
+      "operands": [],
+      "structural": [
+        10
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 12,
+      "origin": "php",
+      "var": 12,
+      "operands": [
+        1
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "get_class"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 13,
+      "origin": "php",
+      "var": 13,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": ": "
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 14,
+      "origin": "php",
+      "var": 14,
+      "operands": [
+        2
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getMessage",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 15,
+      "origin": "php",
+      "var": 15,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "\n"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 16,
+      "origin": "php",
+      "var": 16,
+      "operands": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 17,
+      "origin": "php",
+      "var": 17,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 18,
+      "origin": "php",
+      "var": 18,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "Y-m-d"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 19,
+      "origin": "php",
+      "var": 19,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "2025-01-01"
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 20,
+      "origin": "php",
+      "var": 20,
+      "operands": [
+        7,
+        8
+      ],
+      "structural": [
+        2
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "MyDateTime",
+        "name": "createFromFormat"
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 21,
+      "origin": "php",
+      "var": 21,
+      "operands": [],
+      "structural": [
+        17
+      ],
+      "attrs": {
+        "types": [
+          "Error"
+        ]
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 22,
+      "origin": "php",
+      "var": 11,
+      "operands": [],
+      "structural": [
+        21
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 23,
+      "origin": "php",
+      "var": 23,
+      "operands": [
+        9
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "get_class"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 24,
+      "origin": "php",
+      "var": 24,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": ": "
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 25,
+      "origin": "php",
+      "var": 25,
+      "operands": [
+        10
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getMessage",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 26,
+      "origin": "php",
+      "var": 26,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "\n"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 27,
+      "origin": "php",
+      "var": 27,
+      "operands": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 28,
+      "origin": "php",
+      "var": 28,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 29,
+      "origin": "php",
+      "var": 29,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "DateTimeImmutable",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 30,
+      "origin": "php",
+      "var": 30,
+      "operands": [
+        15
+      ],
+      "structural": [
+        2
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "MyDateTime",
+        "name": "createFromImmutable"
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 31,
+      "origin": "php",
+      "var": 31,
+      "operands": [],
+      "structural": [
+        28
+      ],
+      "attrs": {
+        "types": [
+          "Error"
+        ]
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 32,
+      "origin": "php",
+      "var": 11,
+      "operands": [],
+      "structural": [
+        31
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 33,
+      "origin": "php",
+      "var": 33,
+      "operands": [
+        16
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "get_class"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 34,
+      "origin": "php",
+      "var": 34,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": ": "
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 35,
+      "origin": "php",
+      "var": 35,
+      "operands": [
+        17
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getMessage",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 36,
+      "origin": "php",
+      "var": 36,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "\n"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 37,
+      "origin": "php",
+      "var": 37,
+      "operands": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 38,
+      "origin": "php",
+      "var": 38,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 39,
+      "origin": "php",
+      "var": 39,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "DateTimeImmutable",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 40,
+      "origin": "php",
+      "var": 40,
+      "operands": [
+        22
+      ],
+      "structural": [
+        2
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "MyDateTime",
+        "name": "createFromInterface"
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 41,
+      "origin": "php",
+      "var": 41,
+      "operands": [],
+      "structural": [
+        38
+      ],
+      "attrs": {
+        "types": [
+          "Error"
+        ]
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 42,
+      "origin": "php",
+      "var": 11,
+      "operands": [],
+      "structural": [
+        41
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 43,
+      "origin": "php",
+      "var": 43,
+      "operands": [
+        23
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "get_class"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 44,
+      "origin": "php",
+      "var": 44,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": ": "
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 45,
+      "origin": "php",
+      "var": 45,
+      "operands": [
+        24
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getMessage",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 46,
+      "origin": "php",
+      "var": 46,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "\n"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 47,
+      "origin": "php",
+      "var": 47,
+      "operands": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 48,
+      "origin": "php",
+      "var": 48,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 49,
+      "origin": "php",
+      "var": 49,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 50,
+      "origin": "php",
+      "var": 50,
+      "operands": [
+        29
+      ],
+      "structural": [
+        2
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "MyDateTime",
+        "name": "createFromTimestamp"
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 51,
+      "origin": "php",
+      "var": 51,
+      "operands": [],
+      "structural": [
+        48
+      ],
+      "attrs": {
+        "types": [
+          "Error"
+        ]
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 52,
+      "origin": "php",
+      "var": 11,
+      "operands": [],
+      "structural": [
+        51
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 53,
+      "origin": "php",
+      "var": 53,
+      "operands": [
+        30
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "get_class"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 54,
+      "origin": "php",
+      "var": 54,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": ": "
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 55,
+      "origin": "php",
+      "var": 55,
+      "operands": [
+        31
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getMessage",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 56,
+      "origin": "php",
+      "var": 56,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "\n"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 57,
+      "origin": "php",
+      "var": 57,
+      "operands": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 58,
+      "origin": "php",
+      "var": 58,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 59,
+      "origin": "php",
+      "var": 59,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "Y-m-d"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 60,
+      "origin": "php",
+      "var": 60,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "2025-01-01"
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 61,
+      "origin": "php",
+      "var": 61,
+      "operands": [
+        36,
+        37
+      ],
+      "structural": [
+        3
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "MyDateTimeImmutable",
+        "name": "createFromFormat"
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 62,
+      "origin": "php",
+      "var": 62,
+      "operands": [],
+      "structural": [
+        58
+      ],
+      "attrs": {
+        "types": [
+          "Error"
+        ]
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 63,
+      "origin": "php",
+      "var": 11,
+      "operands": [],
+      "structural": [
+        62
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 64,
+      "origin": "php",
+      "var": 64,
+      "operands": [
+        38
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "get_class"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 65,
+      "origin": "php",
+      "var": 65,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "\u00e9"
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 66,
+      "origin": "php",
+      "var": 66,
+      "operands": [
+        39
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getMessage",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 67,
+      "origin": "php",
+      "var": 67,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "\n"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 68,
+      "origin": "php",
+      "var": 68,
+      "operands": [
+        40,
+        41,
+        42,
+        43
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 69,
+      "origin": "php",
+      "var": 69,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 70,
+      "origin": "php",
+      "var": 70,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "DateTime",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 71,
+      "origin": "php",
+      "var": 71,
+      "operands": [
+        44
+      ],
+      "structural": [
+        3
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "MyDateTimeImmutable",
+        "name": "createFromMutable"
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 72,
+      "origin": "php",
+      "var": 72,
+      "operands": [],
+      "structural": [
+        69
+      ],
+      "attrs": {
+        "types": [
+          "Error"
+        ]
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 73,
+      "origin": "php",
+      "var": 11,
+      "operands": [],
+      "structural": [
+        72
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 74,
+      "origin": "php",
+      "var": 74,
+      "operands": [
+        45
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "get_class"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 75,
+      "origin": "php",
+      "var": 75,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": ": "
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 76,
+      "origin": "php",
+      "var": 76,
+      "operands": [
+        46
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getMessage",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 78,
+      "origin": "php",
+      "var": 78,
+      "operands": [
+        47,
+        48,
+        49,
+        50
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 79,
+      "origin": "php",
+      "var": 79,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 80,
+      "origin": "php",
+      "var": 80,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "DateTime",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 81,
+      "origin": "php",
+      "var": 81,
+      "operands": [
+        51
+      ],
+      "structural": [
+        3
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "MyDateTimeImmutable",
+        "name": "createFromInterface"
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 82,
+      "origin": "php",
+      "var": 82,
+      "operands": [],
+      "structural": [
+        79
+      ],
+      "attrs": {
+        "types": [
+          "Error"
+        ]
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 83,
+      "origin": "php",
+      "var": 11,
+      "operands": [],
+      "structural": [
+        82
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 84,
+      "origin": "php",
+      "var": 84,
+      "operands": [
+        52
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "get_class"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 85,
+      "origin": "php",
+      "var": 85,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": ": "
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 86,
+      "origin": "php",
+      "var": 86,
+      "operands": [
+        53
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getMessage",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 87,
+      "origin": "php",
+      "var": 87,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "\n"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 88,
+      "origin": "php",
+      "var": 88,
+      "operands": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "Try",
+      "nid": 89,
+      "origin": "php",
+      "var": 89,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 90,
+      "origin": "php",
+      "var": 90,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 91,
+      "origin": "php",
+      "var": 91,
+      "operands": [
+        58
+      ],
+      "structural": [
+        3
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "MyDateTimeImmutable",
+        "name": "createFromTimestamp"
+      }
+    },
+    {
+      "kind": "Catch",
+      "nid": 92,
+      "origin": "php",
+      "var": 92,
+      "operands": [],
+      "structural": [
+        89
+      ],
+      "attrs": {
+        "types": [
+          "Error"
+        ]
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 93,
+      "origin": "php",
+      "var": 11,
+      "operands": [],
+      "structural": [
+        92
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "exception",
+        "type": null
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 94,
+      "origin": "php",
+      "var": 94,
+      "operands": [
+        59
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "get_class"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 95,
+      "origin": "php",
+      "var": 95,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": ": "
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 96,
+      "origin": "php",
+      "var": 96,
+      "operands": [
+        60
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "getMessage",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 97,
+      "origin": "php",
+      "var": 97,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NAN"
+      }
+    },
+    {
+      "kind": "Print",
+      "nid": 98,
+      "origin": "php",
+      "var": 98,
+      "operands": [
+        61,
+        62,
+        63,
+        64
+      ],
+      "structural": [],
+      "attrs": {
+        "newline": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 101,
+      "origin": "php",
+      "var": 101,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "America/New_York"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 102,
+      "origin": "php",
+      "var": 102,
+      "operands": [
+        65
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "DateTimeZone",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 104,
+      "origin": "php",
+      "var": 104,
+      "operands": [
+        66
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "serialize"
+      }
+    }
+  ],
+  "slots": [
+    8,
+    11,
+    11,
+    12,
+    13,
+    14,
+    15,
+    18,
+    19,
+    22,
+    22,
+    23,
+    24,
+    25,
+    26,
+    29,
+    32,
+    32,
+    33,
+    34,
+    35,
+    36,
+    39,
+    42,
+    42,
+    43,
+    44,
+    45,
+    46,
+    49,
+    52,
+    52,
+    53,
+    54,
+    55,
+    56,
+    59,
+    60,
+    63,
+    63,
+    64,
+    65,
+    66,
+    67,
+    70,
+    73,
+    73,
+    74,
+    75,
+    76,
+    104,
+    80,
+    83,
+    83,
+    84,
+    85,
+    86,
+    87,
+    90,
+    93,
+    93,
+    94,
+    95,
+    96,
+    97,
+    101,
+    102
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 2,
+        "items": [
+          {
+            "head": 5,
+            "items": [],
+            "isolated": true,
+            "role": "body"
+          }
+        ],
+        "isolated": true,
+        "role": "body"
+      },
+      {
+        "head": 3,
+        "items": [
+          {
+            "head": 6,
+            "items": [],
+            "isolated": true,
+            "role": "body"
+          }
+        ],
+        "isolated": true,
+        "role": "body"
+      },
+      {
+        "head": 7,
+        "items": [
+          9
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 10,
+        "items": [
+          11,
+          16
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 17,
+        "items": [
+          20
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 21,
+        "items": [
+          22,
+          27
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 28,
+        "items": [
+          30
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 31,
+        "items": [
+          32,
+          37
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 38,
+        "items": [
+          40
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 41,
+        "items": [
+          42,
+          47
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 48,
+        "items": [
+          50
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 51,
+        "items": [
+          52,
+          57
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 58,
+        "items": [
+          61
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 62,
+        "items": [
+          63,
+          68
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 69,
+        "items": [
+          71
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 72,
+        "items": [
+          73,
+          78
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 79,
+        "items": [
+          81
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 82,
+        "items": [
+          83,
+          88
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 89,
+        "items": [
+          91
+        ],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 92,
+        "items": [
+          93,
+          98
+        ],
+        "isolated": false,
+        "role": "body"
+      }
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": [
+    {
+      "head": 1,
+      "items": [
+        {
+          "head": 4,
+          "items": [],
+          "isolated": true,
+          "role": "body"
+        }
+      ],
+      "isolated": true,
+      "role": "body"
+    }
+  ]
+}

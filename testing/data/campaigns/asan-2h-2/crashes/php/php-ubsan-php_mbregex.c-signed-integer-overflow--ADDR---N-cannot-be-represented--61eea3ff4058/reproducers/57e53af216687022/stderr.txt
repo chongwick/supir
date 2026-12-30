@@ -1,0 +1,13 @@
+/tmp/build/ext/mbstring/php_mbregex.c:1232:5: runtime error: signed integer overflow: -9223372036854775808 - 1 cannot be represented in type 'long int'
+    #0 0xaaaaec508f78 in zif_mb_split /tmp/build/ext/mbstring/php_mbregex.c:1232
+    #1 0xaaaaecf4bac4 in ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1312
+    #2 0xaaaaed18d870 in execute_ex /tmp/build/Zend/zend_vm_execute.h:56139
+    #3 0xaaaaed1aaa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #4 0xaaaaece4a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #5 0xaaaaecbfa6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #6 0xaaaaed4d180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #7 0xaaaaed4d3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #8 0xffffb5857740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #9 0xffffb5857814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #10 0xaaaaebfe2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+

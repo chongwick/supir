@@ -34,51 +34,31 @@ function __clone(value) {
     }
     return value;
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
-    }
-    return value;
-}
-var v20 = null;
-var v1 = [];
-var v2 = Number.EPSILON;
-while ((v20 = (v2 ** 9))) {
-    var v17 = null;
-    var v6 = (++v17);
-    try {
-        switch (3) {
-            default:
-                console.log("done");
-                var v38 = null;
-                var v15 = __push((v1 ??= []), v38);
-                try {
-                    break;
-                    console.log(v20);
-                    var v27 = (new Error("A".repeat(65536)));
-                    throw v27;
-                }
-                catch (__e25) {
-                if ((typeof TypeError === "function" && __e25 instanceof TypeError) || (typeof RangeError === "function" && __e25 instanceof RangeError)) {
-                    var v30 = __e25;
-                    throw v30;
-                }
-                else {
-                    throw __e25;
-                }
-                }
-                continue;
+var v1 = 0;
+var v2 = 0;
+var v7 = v1;
+console.log(v1, v7);
+var v9 = null;
+function late(v16, ...v17) {
+    function inner() {
+        return v9;
+        while (late) {
+            v1 += v2;
+            v7 = v1;
+            var v8 = (v2++);
+            var v11 = null;
+            var v32 = null;
+            var v34 = null;
+            var v35 = (v32 * v34);
+            console.log(v35);
+            v11 = 10;
+            var v25 = [1, true];
+            var v26 = v25.map(late);
+            console.log(v26);
+            var v29 = late(...v25);
+            console.log(v29);
         }
-        console.log("done");
-        v38 = null;
     }
-    catch (__e7) {
-        var v40 = __e7;
-    }
-    var v19 = (v2++);
+    var v21 = inner();
+    return v21;
 }
-v27 = (new Error("A".repeat(65536)));
-console.log(v27);
-v20 = null;

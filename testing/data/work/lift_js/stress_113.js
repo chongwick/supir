@@ -34,47 +34,52 @@ function __clone(value) {
     }
     return value;
 }
-var v4 = [1, 2, 3];
-var v5 = (typeof v4?.shift === "function" ? v4.shift() : null);
-throw v5;
-v5 = null;
-while (true) {
-    v5 = (typeof v4?.shift === "function" ? v4.shift() : null);
-    var v8 = v5;
-    if (v8) {
-        continue;
-        v8 = (v5 < 3);
-        var v13 = 0;
-        var v14 = 0;
-        while ((v14 < Number.MAX_VALUE)) {
-            try {
-                var v19 = (++v13);
-                var v21 = (v13 < 3);
-                if (v21) {
-                    var v24 = (new Error("again"));
-                    throw v24;
-                    try {
-                        throw 3;
-                    }
-                    catch (__e35) {
-                        var v52 = __e35;
-                    }
-                }
-            }
-            catch (__e18) {
-                var v50 = __e18;
-            }
-            var v30 = (v13 == 4);
-            if (v30) {
-                continue;
-            }
-            var v23 = "again";
-            var v33 = (v23++);
+function __parent(value) {
+    if (value === null) {
+        return value;
+    }
+    try {
+        Reflect.construct(Object, [], value);
+        if (value.prototype === null || typeof value.prototype === "object") {
+            return value;
         }
-        console.log(v13);
+    } catch (error) {
+        return class {};
     }
-    if (!v8) {
-        break;
-    }
-    console.log(v5);
+    return class {};
 }
+var Base = class Base {
+};
+var Sink = class Sink extends __parent(Base) {
+    ["constructor"] = 1;
+    get a() {
+        var v14 = 1;
+        var v15 = undefined;
+        var v16 = undefined;
+        var v17 = super.a(v14);
+        var p = v14;
+super.x = p; var q = new.target;
+    }
+    set a(v22 = 1) {
+        var v23 = undefined;
+        var v24 = undefined;
+        var v25 = super.a(v22);
+        var p = v22;
+super.x = p; var q = new.target;
+var v9 = undefined;
+    }
+};
+var work = async function* work(v37) {
+    var v42 = null;
+    var v38 = (await v37);
+    var v39 = (yield v38);
+    var p = v37;
+yield p; await p; return p;
+    switch (v39) {
+        case (v42 = (-Infinity)):
+            break;
+    }
+};
+var Base = function Base() {};
+var work = 1; var Sink = class Sink {};
+var v46 = (new Sink());

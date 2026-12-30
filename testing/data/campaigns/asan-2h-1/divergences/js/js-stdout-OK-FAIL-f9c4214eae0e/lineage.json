@@ -1,0 +1,116 @@
+{
+  "test": 2023,
+  "campaign": "asan-2h-1",
+  "generation": 1,
+  "origin_mix": "php+python+ruby",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "389c60d65dac035e"
+    },
+    {
+      "language": "php",
+      "id": "7204c6654e470435"
+    },
+    {
+      "language": "js",
+      "id": "adf72c2b1878f6b9"
+    },
+    {
+      "language": "ruby",
+      "id": "27fafa2f4ee21e72"
+    },
+    {
+      "language": "python",
+      "id": "5e6c5c05ae34fa36"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "2:2023",
+  "target": {
+    "id": "389c60d65dac035e",
+    "language": "php",
+    "source": "php/ext/date"
+  },
+  "donors": [
+    {
+      "id": "7204c6654e470435",
+      "language": "php",
+      "source": "php/ext/mbstring"
+    },
+    {
+      "id": "adf72c2b1878f6b9",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "27fafa2f4ee21e72",
+      "language": "ruby",
+      "source": "ruby/bootstraptest"
+    },
+    {
+      "id": "5e6c5c05ae34fa36",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 18,
+          "kind": "ForEach",
+          "index": 1,
+          "construct": 10,
+          "rewired": 0,
+          "construct_kind": "Closure",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "wrap_in_loop",
+        "target": {
+          "nid": 18,
+          "kind": "ForEach",
+          "statement": 41,
+          "loop": 32,
+          "rewired": 2,
+          "loop_kind": "ForEach",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 17,
+          "kind": "ArrayLit",
+          "operand": 1,
+          "value": 18,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 3,
+        "donor_origin": "python"
+      }
+    ],
+    "origins": {
+      "php": 37,
+      "js": 0,
+      "ruby": 4,
+      "python": 8
+    }
+  },
+  "origins": {
+    "php": 37,
+    "js": 0,
+    "ruby": 4,
+    "python": 8
+  },
+  "nodes": 49,
+  "in_seed": false
+}

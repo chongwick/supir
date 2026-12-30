@@ -34,41 +34,64 @@ function __clone(value) {
     }
     return value;
 }
-var v27 = null;
-var v13 = null;
-var v1 = 1;
-var v29 = null;
-console.log(v29);
-var v38 = null;
-if (v38) {
-    if (null) {
-        v1 = 2;
-        var v6 = "only here";
-    }
+function __missing() {
+    return null;
 }
-v1 = 3;
-v1 = 4;
-var v18 = (v19) => {
-    var v14 = (v27 + v13);
-};
-v27 = 0;
-var v17 = [1, 2, 3, 4];
-var v26 = (typeof v17?.each === "function" ? v17.each(v18) : null);
-var v9 = (v1 < (-5));
-console.log(v9);
-console.log(null);
-var v21 = null;
-var v33 = (v34) => {
-    var v35 = (v1 * v1);
-    return v35;
-    function* _5b__5d__3d__27() {
-        var v29 = null;
-        var v1 = 1;
-        var v3 = (v1 > 1);
-        return v3;
+function fact(v3 = 5) {
+    var v52 = null;
+    var v38 = null;
+    while ((v38 = (0 < 10))) {
+        var v34 = 0;
+        v34 += 3;
+        var v40 = 720;
+        var v43 = 0;
+        var v45 = 6;
+        var v46 = (v43 < v45);
+        var v41 = (v46++);
     }
-};
-console.log(null);
-var v47 = null;
-console.log(v1, v6);
-v13 = null;
+    var v6 = null;
+    console.log(v34, v40);
+    var v42 = null;
+    var v5 = (v42 <= v38);
+    if (v5) {
+        var v25 = null;
+        var v22 = 0;
+        v22 += v25;
+        var v28 = (v22 < 5);
+        if (v28) {
+            var v23 = null;
+            var v30 = v23(v25);
+        }
+        while (v30) {
+            var v47 = (v43++);
+            var v58 = (v43 > 3);
+            if (v58) {
+                break;
+            }
+            var v48 = 0;
+            while ((v52 = 2)) {
+                var v61 = (v48++);
+            }
+            var v62 = (v6++);
+        }
+        var v53 = (v48 == 2);
+        if (v53) {
+        }
+        v6 = 1;
+    }
+    else {
+        var v11 = (v3 - 1);
+        var v12 = fact(v11);
+        v6 = (v3 * v12);
+        v34 = 0;
+        v43 = 0;
+        console.log(v12, v48);
+        var v35 = 0;
+    }
+    return v6;
+}
+var v16 = fact(6);
+var v18 = __assert(v16, 720);
+var v22 = 0;
+var v20 = (typeof strlen === "function" ? strlen : __missing)(v22);
+console.log(v20);

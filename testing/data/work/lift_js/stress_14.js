@@ -34,61 +34,43 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
+var v57 = null;
+var v3 = ({"k": 1});
+var v4 = v3;
+var v6 = (-2147483648);
+var v7 = ((v6 ??= [])[v6] = 2);
+var v9 = (v3?.["zz"]);
+var v10 = v9;
+console.log(v10);
+var v31 = null;
+var v13 = (v3?.[v31]);
+var v14 = (v13 != null);
+console.log(v14);
+var v64 = (1 != null);
+var v65 = (v4 != null);
+var v66 = (v64 && v65);
+var v67 = (0 != null);
+var v17 = (v66 && v67);
+console.log(v17);
+console.log(v4);
+console.log("__FILE__");
+var v23 = ({});
+console.log(v23);
+var v27 = null;
+console.log(null);
+console.log(6);
+var v36 = null;
+var v38 = (v36 <= 1);
+if (v38) {
+    var v39 = 1;
 }
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
+var v56 = 0;
+for (; (v56 < (v57 = 6)); v56 = (null + 2)) {
+    function fact_34(v36 = 5) {
+        var v39 = null;
+        return "dyn";
     }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
+    var v45 = fact_34(v13);
+    v39 = (v36 * v45);
+    console.log(v56);
 }
-var v5 = 1;
-var v2 = 2;
-var v3 = () => {
-    var v4 = v5;
-    v4 = (String(v4) + String(v5));
-    v2 = v4;
-    return v4;
-    var v41 = 1;
-    var v42 = (-0);
-    var v49 = (typeof v4 === "function" ? v4 : __missing)();
-    console.log(v49, v41, v42);
-};
-var v9 = (typeof v3 === "function" ? v3 : __missing)();
-console.log(v9, Number.MAX_VALUE, v2);
-var v43 = async function* () {
-    var v44 = 7;
-    var v45 = "";
-    v44 += v45;
-    var v42 = v44;
-    return v44;
-    v3 = () => {
-        var v4 = v5;
-        v4 = (String(v4) + String(v5));
-        v2 = v4;
-        return v4;
-        var v41 = 1;
-        v42 = (-0);
-        var v49 = (typeof v4 === "function" ? v4 : __missing)();
-        console.log(v49, v41, v42);
-    };
-};
-var v19 = ({"a": Infinity, [v43]: 2147483647});
-var v4 = v5;
-v4 = (String(v4) + String(v5));
-var v36 = (delete v19?.["b"]);
-var v31 = (((v19 ??= [])[v36] ??= {})[(-2147483648)] = v4);
-var v14 = [3, 1, v31];
-var v22 = ((v14 ??= [])[0] = 9);
-var v24 = (v14[v14.length] = 4);
-var v27 = ((v19 ??= [])["a"] += 5);
-var v34 = [...__values((-2147483648)), Number.MAX_VALUE];
-console.log(v2);
-var v40 = (v14 = undefined);

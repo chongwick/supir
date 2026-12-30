@@ -34,83 +34,87 @@ function __clone(value) {
     }
     return value;
 }
-function __take(values, kind) {
-    var last = values[values.length - 1];
-    return typeof last === kind && last !== null ? values.pop() : undefined;
+function __write_back(target, key, value) {
+    if (target instanceof Map) {
+        target.set(key, value);
+    } else if (Array.isArray(target) || typeof target === "object" && target !== null
+            && typeof target[Symbol.iterator] !== "function") {
+        target[key] = value;
+    }
 }
-function __parent(value) {
-    if (value === null) {
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
+        }
+    } else {
+        console.log(...values);
+    }
+}
+function __values(value) {
+    if (value === null || value === undefined) {
+        return [];
+    }
+    if (value instanceof Map) {
+        return value.values();
+    }
+    if (typeof value[Symbol.iterator] === "function") {
         return value;
     }
-    try {
-        Reflect.construct(Object, [], value);
-        if (value.prototype === null || typeof value.prototype === "object") {
-            return value;
-        }
-    } catch (error) {
-        return class {};
-    }
-    return class {};
+    return typeof value === "object" ? Object.values(value) : [value];
 }
-var Base = class Base {
-};
-var Sink = class Sink extends __parent(Base) {
-    ["constructor"] = 1;
-    constructor(v6 = (-0), ...v7) {
-        var {k: v8} = __take(v7, "object") ?? {};
-        var v9 = super(v6);
-        var p = v6;
-super.x = p; var q = new.target;
+function* __entries(value) {
+    if (value === null || value === undefined) {
+        return;
     }
-    get a() {
-        var v14 = 1;
-        var v15 = undefined;
-        var v16 = undefined;
-        var v17 = super.a(v14);
-        var v37 = null;
-        var p = v37;
-super.x = p; var q = new.target;
-        var v50 = [1, 2, 3];
-        var v51 = null;
-        while (true) {
-            v51 = (typeof v50?.shift === "function" ? v50.shift() : null);
-            var v54 = v51;
-            if (v54) {
-                v54 = (v51 < 3);
-            }
-            if (!v54) {
-                break;
-            }
-            console.log(v51);
+    if (value instanceof Map) {
+        yield* value.entries();
+    } else if (typeof value[Symbol.iterator] === "function") {
+        var index = 0;
+        for (var item of value) {
+            yield [index++, item];
+        }
+    } else {
+        yield* Object.entries(value);
+    }
+}
+function* gen_1() {
+    var v3 = (yield 1);
+    var v5 = (yield ["key", v3]);
+    var v102 = [1, 2];
+    var v105 = [3];
+    var v106 = ({"a": v102, "b": v105});
+    for (var __entry107 of __entries(v106)) {
+        var v108 = __entry107[0];
+        var v109 = __entry107[1];
+        var v23 = (12 - 5);
+        console.log(v23);
+        var v24 = null;
+        var v111 = null;
+        v111 += 1;
+        __write(v24, v111);
+        var v113 = (v111 == 2);
+        if (v113) {
+            continue;
         }
     }
-    async *__constructor(v22 = 1, ...v23) {
-        var {k: v24} = __take(v23, "object") ?? {};
-        var v30 = null;
-        var v25 = super.a(v30);
-        var v5 = (-0);
-        var p = v5;
-super.x = p; var q = new.target;
+    var v7 = [2];
+    var v8 = (yield* v7);
+}
+var v9 = gen_1();
+for (var v11 of __values(v9)) {
+    console.log(v11);
+}
+var v109 = null;
+for (var __entry110 of __entries(v109)) {
+    var v111 = __entry110[1];
+    try {
+    v111 += 1;
+    } finally {
+        __write_back(v109, __entry110[0], v111);
     }
-};
-console.log(0, (-7), 9223372036854775807, 1.5, (-0), Infinity, NaN, "text\n\"q\" $x #{y}", "caf\xe9 \u2603", "\x00\xff", true, false, null);
-console.log(1208925819614629174706176n);
-var v75 = 2147483647;
-var v76 = (-2147483648);
-var v77 = Number.MAX_VALUE;
-var v78 = (-0);
-var v79 = (-Infinity);
-var v80 = "";
-var v81 = "A".repeat(65536);
-var v82 = [];
-var work = async function* work(v37) {
-    var v38 = (await v37);
-    var v39 = (yield v38);
-    var p = v37;
-yield p; await p; return p;
-    switch (v39) {
-    }
-};
-var Base = function Base() {};
-var work = 1; var Sink = class Sink {};
-var v46 = (new Sink());
+}

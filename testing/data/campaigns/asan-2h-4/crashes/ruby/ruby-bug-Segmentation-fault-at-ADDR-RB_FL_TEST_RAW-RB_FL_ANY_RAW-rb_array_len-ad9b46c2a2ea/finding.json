@@ -1,0 +1,22 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:RB_FL_TEST_RAW|RB_FL_ANY_RAW|rb_array_len",
+  "summary": "[BUG] Segmentation fault at 0x000000000000dead in RB_FL_TEST_RAW",
+  "bare": false,
+  "backtrace": [
+    "RB_FL_TEST_RAW",
+    "RB_FL_ANY_RAW",
+    "rb_array_len"
+  ],
+  "reproduced": "3 of 3",
+  "survived_big_stack": true,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.1202298329990299,
+  "size": 1084,
+  "count": 1,
+  "distinct": 1
+}

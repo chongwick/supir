@@ -1,0 +1,151 @@
+{
+  "test": 12703,
+  "campaign": "asan-2h-1",
+  "generation": 4,
+  "origin_mix": "js+php+ruby",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "91ae8d0d61cc1bcf"
+    },
+    {
+      "language": "php",
+      "id": "4b157879246ff30a"
+    },
+    {
+      "language": "js",
+      "id": "f33acd6875841851"
+    },
+    {
+      "language": "ruby",
+      "id": "0500477ad85bfc79"
+    },
+    {
+      "language": "python",
+      "id": "fdf451c59a512962"
+    },
+    {
+      "language": "php",
+      "id": "313524b86c8058ef"
+    },
+    {
+      "language": "js",
+      "id": "b45441ef70ad3c09"
+    },
+    {
+      "language": "ruby",
+      "id": "b97970136266b99e"
+    },
+    {
+      "language": "python",
+      "id": "67f3d0c45657e597"
+    },
+    {
+      "language": "php",
+      "id": "1853864c28c09d22"
+    },
+    {
+      "language": "js",
+      "id": "120d19088f972d9b"
+    },
+    {
+      "language": "ruby",
+      "id": "7c56faa9c9ad6f33"
+    },
+    {
+      "language": "python",
+      "id": "33aac13a039a5b2a"
+    },
+    {
+      "language": "php",
+      "id": "f600dcb6e0801c8d"
+    },
+    {
+      "language": "js",
+      "id": "3a42d6995196112d"
+    },
+    {
+      "language": "ruby",
+      "id": "ef3a48013ecf3a6a"
+    },
+    {
+      "language": "python",
+      "id": "503093c88acabe92"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "2:12703",
+  "target": {
+    "id": "queue:1386",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "f600dcb6e0801c8d",
+      "language": "php",
+      "source": "php/ext/date"
+    },
+    {
+      "id": "3a42d6995196112d",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "ef3a48013ecf3a6a",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "503093c88acabe92",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 32,
+          "kind": "If",
+          "index": 1,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Func",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      },
+      {
+        "name": "duplicate_statement",
+        "target": {
+          "nid": 28,
+          "kind": "Func",
+          "index": 1,
+          "statement": 189,
+          "rewired": 0,
+          "statement_kind": "Func",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 13,
+      "js": 49,
+      "ruby": 2,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 13,
+    "js": 49,
+    "ruby": 2,
+    "python": 0
+  },
+  "nodes": 64,
+  "in_seed": true
+}

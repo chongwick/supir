@@ -1,0 +1,105 @@
+{
+  "test": 8490,
+  "campaign": "asan-2h-1",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "4d8c65e66d44b242"
+    },
+    {
+      "language": "ruby",
+      "id": "ccad48649a2a6b63"
+    },
+    {
+      "language": "ruby",
+      "id": "487a608ef1717689"
+    },
+    {
+      "language": "ruby",
+      "id": "91e71d1cd5f15c19"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "2:8490",
+  "target": {
+    "id": "4d8c65e66d44b242",
+    "language": "ruby",
+    "source": "ruby/bootstraptest"
+  },
+  "donors": [
+    {
+      "id": "ccad48649a2a6b63",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "487a608ef1717689",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "91e71d1cd5f15c19",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 2,
+          "kind": "While",
+          "index": 3,
+          "construct": 2,
+          "rewired": 0,
+          "construct_kind": "While",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 2,
+          "kind": "While",
+          "value": 9,
+          "rewired": 0,
+          "value_kind": "New",
+          "guards": 1
+        },
+        "donor_index": 0,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 92,
+          "kind": "BinaryOp",
+          "from": "gt",
+          "to": "xor",
+          "guards": 1
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 44,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 44,
+    "python": 0
+  },
+  "nodes": 44,
+  "in_seed": true
+}

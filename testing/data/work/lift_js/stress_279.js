@@ -34,21 +34,10 @@ function __clone(value) {
     }
     return value;
 }
+var v5 = [1, Infinity, 3, 4];
+var v6 = null;
 var v7 = null;
-var v1 = 5;
-function f() {
-    var v10 = () => {
-        var v15 = f();
-        return v15;
-    };
-    var v8 = 5;
-    var v13 = v7();
-    return v13;
-}
-console.log(f);
-var v16 = null;
-console.log(v16);
-v7 = null;
-do {
-    v1 -= 1;
-} while ((v1 > 5));
+var v8 = null;
+var v9 = ([v6, v7, ...v8] = v5);
+var v10 = ([v7, v6] = v5);
+console.log(v6, v7, v8);

@@ -1,0 +1,59 @@
+{
+  "options": {
+    "targets": [
+      "php",
+      "js",
+      "ruby"
+    ],
+    "arms": {
+      "pooled": 1.0,
+      "native": 1.0
+    },
+    "modes": {
+      "php": [
+        "interp",
+        "jit"
+      ],
+      "js": [
+        "default",
+        "lowmem",
+        "smallstack"
+      ],
+      "ruby": [
+        "interp"
+      ]
+    },
+    "jobs": 3,
+    "timeout": 5.0,
+    "duration": 6900.0,
+    "max_tests": null,
+    "seed": 4,
+    "queue_share": 0.5,
+    "own_share": 0.0,
+    "queue_size": 500,
+    "queue_nodes": 800,
+    "slow_ms": 1000.0,
+    "interval": 30.0,
+    "disk_limit_mb": 2048,
+    "min_free_mb": 1024,
+    "memory_limit_mb": 0.0,
+    "corpus": "testing/data/ir",
+    "pool_size": 400
+  },
+  "binaries": {
+    "php": {
+      "binary": "/opt/seqfuzz/bin/php-asan",
+      "flags": []
+    },
+    "js": {
+      "binary": "/opt/seqfuzz/bin/qjs-asan",
+      "flags": []
+    },
+    "ruby": {
+      "binary": "/opt/seqfuzz/bin/ruby-asan",
+      "flags": []
+    }
+  },
+  "started": 1798180748.5327806,
+  "token": "aeaa9e7a2a2d457794a6e099a18fc70c"
+}

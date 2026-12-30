@@ -1,0 +1,78 @@
+{
+  "test": 12224,
+  "campaign": "asan-2h-3",
+  "generation": 1,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "f8c62fc73f3dee4a"
+    },
+    {
+      "language": "php",
+      "id": "12d019143c1ce002"
+    },
+    {
+      "language": "php",
+      "id": "4424c002afb98d33"
+    },
+    {
+      "language": "php",
+      "id": "3ce644fdd11b42bc"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "4:12224",
+  "target": {
+    "id": "f8c62fc73f3dee4a",
+    "language": "php",
+    "source": "php/Zend"
+  },
+  "donors": [
+    {
+      "id": "12d019143c1ce002",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "4424c002afb98d33",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "3ce644fdd11b42bc",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 9,
+          "kind": "Literal",
+          "from": "int",
+          "to": "int",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 12,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 12,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 12,
+  "in_seed": true
+}

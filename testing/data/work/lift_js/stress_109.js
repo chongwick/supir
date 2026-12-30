@@ -34,38 +34,41 @@ function __clone(value) {
     }
     return value;
 }
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
-}
-function* gen_1() {
-    var v3 = (yield 1);
-    var v15 = () => {
-        var v13 = 0;
-        return v13;
+function __native(name) {
+    return function (...values) {
+        var names = values.map((_, index) => "a" + index).join(", ");
+        try {
+            return new Function(names, "return %" + name + "(" + names + ");")(...values);
+        } catch (error) {
+            return undefined;
+        }
     };
-    var v18 = v15();
-    var v5 = (yield ["key", v18]);
-    var v7 = [2];
-    var v8 = (yield* v7);
-    function f() {
-        var v13 = 5;
-        v15 = () => {
-            return v13;
-        };
-        return v18;
-    }
 }
-var v9 = gen_1();
-for (var v11 of __values(v9)) {
-    console.log(v11);
-    var v12 = null;
+var __native_OptimizeFunctionOnNextCall = __native("OptimizeFunctionOnNextCall");
+var __native_PrepareFunctionForOptimization = __native("PrepareFunctionForOptimization");
+var v14 = null;
+function hot(v2, v3) {
+    return v14;
 }
+var v6 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(hot) : undefined);
+var v9 = hot(1, 2);
+var v10 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(hot) : undefined);
+var v13 = hot(1, Infinity);
+console.log(v13);
+v14 = null;
+var v16 = (typeof 1);
+console.log(v16);
+var v18 = /a\/b+\//gi;
+var v20 = v18.test("a/bb/");
+console.log(v20);
+var v22 = Math;
+var v23 = v22.PI;
+console.log(v23);
+var v24 = null;
+async function run() {
+    var v27 = (await 7);
+    return v27;
+    console.log("none");
+}
+var v29 = run();
+var P = class P { #x = 1; };

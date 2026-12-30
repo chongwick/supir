@@ -34,39 +34,31 @@ function __clone(value) {
     }
     return value;
 }
-var v11 = null;
-var v6 = null;
-var v1 = 0;
-__L2: while ((v11 = ((v6 = 0) == ""))) {
-    var v41 = (v1++);
-    var v26 = (v41++);
-    var v5 = (v26++);
-    __L7: while ((v6 < 4)) {
-        var v22 = 0;
-        var v37 = (v22 > 3);
-        if (v37) {
-            break __L2;
-        }
-        if (v11) {
-            continue __L2;
-            while ((v22 < 6)) {
-                var v27 = 0;
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
             }
         }
-        else {
-            var v16 = (v1 > 3);
-            if (v16) {
-                break __L2;
-            }
-            while (v37) {
-                if (v1) {
-                    continue __L7;
-                }
-                var v40 = (--v27);
-            }
-        }
-        var v19 = (v6++);
+    } else {
+        console.log(...values);
     }
-    var v20 = (v1--);
 }
-console.log(v1, v6);
+var v1 = "world";
+for (var __again6 = false; ; __again6 = true) {
+    if (__again6) {
+        var v3 = `hello ${v1} x${0}`;
+        __write(v3);
+        var v4 = null;
+        if (!v4) {
+            break;
+        }
+    }
+    var v5 = (v1 - NaN);
+}
+v3 = `hello ${v1} x${0}`;
+__write(v3);
+v4 = null;

@@ -34,60 +34,52 @@ function __clone(value) {
     }
     return value;
 }
-function __write_back(target, key, value) {
-    if (target instanceof Map) {
-        target.set(key, value);
-    } else if (Array.isArray(target) || typeof target === "object" && target !== null
-            && typeof target[Symbol.iterator] !== "function") {
-        target[key] = value;
-    }
-}
-function* __entries(value) {
+function __values(value) {
     if (value === null || value === undefined) {
-        return;
+        return [];
     }
     if (value instanceof Map) {
-        yield* value.entries();
-    } else if (typeof value[Symbol.iterator] === "function") {
-        var index = 0;
-        for (var item of value) {
-            yield [index++, item];
+        return value.values();
+    }
+    if (typeof value[Symbol.iterator] === "function") {
+        return value;
+    }
+    return typeof value === "object" ? Object.values(value) : [value];
+}
+var v1 = null;
+var v14 = null;
+function f() {
+    v14 = 5;
+    v1 = (-0);
+    function* gen_23() {
+        var v25 = (yield 1);
+        var v27 = (yield ["A".repeat(65536), v25]);
+        var v29 = [2];
+        var v30 = (yield* v29);
+        var v31 = gen_23();
+        for (var v33 of __values(v31)) {
+            console.log(v33);
         }
-    } else {
-        yield* Object.entries(value);
     }
+    var v25 = 1;
+    var v19 = v25();
+    return v19;
 }
-var v42 = "";
-var v3 = 2;
-var v4 = [v3, v3];
-var v5 = "b";
-var v43 = "A".repeat(65536);
-var v8 = ({[v42]: v4, [v5]: v43});
-for (var __entry9 of __entries(v8)) {
-    var v10 = __entry9[0];
-    var v11 = __entry9[1];
-    var v13 = null;
-    v13 += 1;
-    console.log(v10, v13);
-    var v15 = (v13 == 2);
-    if (v15) {
-        continue;
-    }
+v1 = 1;
+if (v1) {
+    v1 = "A".repeat(65536);
+    var v6 = "only here";
 }
-var v30 = "\x00\xff";
-var v38 = (-2147483648);
-console.log(0, (-7), 9223372036854775807, 1.5, v5, Infinity, null, "text\n\"q\" $x #{y}", v3, v30, true, false, v38);
-console.log("A".repeat(65536));
-var v37 = 2147483647;
-for (var __entry12 of __entries(v11)) {
-    v13 = __entry12[1];
-    try {
-    v13 += 1;
-    } finally {
-        __write_back(v11, __entry12[0], v13);
-    }
+else {
+    v1 = true;
 }
-var v39 = Number.MAX_VALUE;
-var v40 = Number.EPSILON;
-var v41 = (-Infinity);
-var v44 = 2147483647;
+var v29 = [2];
+console.log(v29, v6);
+var v22 = null;
+v14 = 0;
+var v16 = async function* () {
+    return v14;
+};
+var v21 = f();
+console.log(v14);
+v22 = null;

@@ -34,16 +34,6 @@ function __clone(value) {
     }
     return value;
 }
-function __native(name) {
-    return function (...values) {
-        var names = values.map((_, index) => "a" + index).join(", ");
-        try {
-            return new Function(names, "return %" + name + "(" + names + ");")(...values);
-        } catch (error) {
-            return undefined;
-        }
-    };
-}
 function __write(...values) {
     if (typeof process === "object" && process.stdout && process.stdout.write) {
         for (var value of values) {
@@ -57,53 +47,50 @@ function __write(...values) {
         console.log(...values);
     }
 }
-function __cmp(left, right) {
-    return left < right ? -1 : left > right ? 1 : 0;
-}
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
+function __values(value) {
+    if (value === null || value === undefined) {
+        return [];
     }
-    return value;
+    if (value instanceof Map) {
+        return value.values();
+    }
+    if (typeof value[Symbol.iterator] === "function") {
+        return value;
+    }
+    return typeof value === "object" ? Object.values(value) : [value];
 }
-var __native_OptimizeFunctionOnNextCall = __native("OptimizeFunctionOnNextCall");
-var v6 = null;
-var v52 = null;
-function hot(v29, v30) {
-    var v31 = __cmp(v29, v30);
-    return v31;
+async function __proto__() {
+    var v7 = null;
+    var v8 = null;
+    var v10 = (v7 + v8);
+    return v10;
 }
-var v1 = 5;
-do {
-    v1 -= 1;
-    try {
-        async function run() {
-            while ((typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(hot) : undefined)) {
-                v52 = run;
-                var v13 = (++v52);
-                break;
-                var v9 = 0;
-                var v26 = (v9++);
-            }
-            var v6 = (v1 > 2147483647);
-            return v6;
+function* gen_53() {
+    var v55 = (yield 1);
+    var v57 = (yield ["key", v55]);
+    var v59 = [2];
+    var v60 = (yield* v59);
+}
+function late(v7, ...v8) {
+    var v61 = gen_53();
+    for (var v63 of __values(v61)) {
+        console.log(v63);
+    }
+    var Base_22 = class Base_22 {
+        static hello() {
+            return "hi";
         }
-    }
-    catch (__e14) {
-        var v59 = __e14;
-    }
-    var v16 = (0 % "a/bb/");
-    switch (v16) {
-        case "":
-            continue;
-        default:
-            var v49 = Math;
-            var v50 = v49.PI;
-            console.log(v50);
-            var v51 = null;
-            var v22 = __push((v51 ??= []), 0);
-    }
-} while ((v6 = (v1 > 2147483647)));
-__write(v1);
+    };
+    var v12 = __proto__();
+    return v12;
+}
+var v2 = null;
+var v4 = late(1);
+console.log(v4);
+v2 = 10;
+var v14 = (-2147483648);
+var v16 = [v14, 2];
+var v17 = v16.map(late);
+console.log(v17);
+var v20 = late(...v16);
+__write(v20);

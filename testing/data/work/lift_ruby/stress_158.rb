@@ -1,7 +1,7 @@
-def __php_true(value)
+def __js_true(value)
     case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
     else true
     end
 end
@@ -34,6 +34,16 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
+def __js_try(op, left, right)
+    left.public_send(op, right)
+rescue StandardError
+    __js_op(op, left, right)
+end
+def __php_try(op, left, right)
+    left.public_send(op, right)
+rescue StandardError
+    __php_op(op, left, right)
+end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
     __math(op, __num(left), __num(right))
@@ -49,34 +59,42 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v3 = nil
+v2 = nil
 v1 = nil
-Object.define_method(:f_2) do |*|
-    v1 = 5
-    v6 = v3.call()
-    return v6
-end
-v25 = (v1 > 3 rescue __js_op(:>, v1, 3))
-if v25
-end
-v3 = ->(*) do
+v2 = ->(v4 = nil, *) do
     while true
-        v18 = (0 < 4)
-        break unless v18
-        v31 = 12
-        v31 = (v31 + 1 rescue __num(v31) + 1)
-        v93 = v31
-        v79 = (12 >> v93 rescue __php_op(:>>, 12, v93))
-        v111 = (!!__php_true(v79))
-        if v111
-            return
+        v23 = 0
+        v29 = v23
+        v23 = (v23 + 1 rescue __num(v23) + 1)
+        v16 = __php_try(:+, Float::EPSILON, v1)
+        puts(v16)
+        v21 = nil
+        v33 = (v29 > v21 rescue __php_op(:>, v29, v21))
+        if v33
+            v31 = 2
+            v36 = "only here"
         end
-        v101 = "yes"
-        v101 = (v101 - 1 rescue __num(v101) - 1)
+        v22 = Float::NAN
+        v22 = (v22 + v4 rescue __js_op(:+, v22, v4))
+        break unless __js_true(v22)
+        v22 = (v22 + v4 rescue __js_op(:+, v22, v4))
+        v28 = v22
+        break
     end
+    puts(v2, 2)
+    v30 = nil
+    if __js_true(v30)
+        v9 = (v2.respond_to?(:call) ? v2.call(v28) : nil)
+    end
+    v31 = 3
+    return
+    v1 = __js_try(:+, Float::EPSILON, Float::EPSILON)
     return v1
 end
-return
 v1 = 0
-v8 = f_2()
+v2 = nil
+v4 = nil
+v12 = v2.call(v4)
+puts(v12)
 puts(v1)
+v14 = nil

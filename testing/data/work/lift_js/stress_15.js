@@ -34,16 +34,23 @@ function __clone(value) {
     }
     return value;
 }
-var v18 = (-2147483648);
-console.log(0, (-7), 9223372036854775807, 1.5, v18, Infinity, NaN, "text\n\"q\" $x #{y}", "caf\xe9 \u2603", (-7), true, false, null);
-console.log(1208925819614629174706176n);
-var v17 = 2147483647;
-var v19 = Number.MAX_VALUE;
-var v20 = Number.EPSILON;
-var v21 = (-Infinity);
-var v22 = "";
-var v23 = "A".repeat(65536);
-var v30 = [];
-var v25 = "world";
-var v27 = `hello ${v25} x${3}`;
-console.log(v27);
+var v5 = null;
+var v7 = null;
+var v1 = null;
+do {
+    var v10 = () => {
+        return v1;
+    };
+    var v3 = Infinity;
+    v1 = (v3 + v10);
+    async function _() {
+        var v8 = (-0);
+        v10 = () => {
+            return v1;
+        };
+        return v7;
+    }
+} while ((v1 > (v5 = 0)));
+v1 = 5;
+console.log(v5);
+v7 = null;

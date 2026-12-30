@@ -34,9 +34,6 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
-}
 function __push(target, value) {
     if (Array.isArray(target)) {
         target.push(value);
@@ -45,33 +42,49 @@ function __push(target, value) {
     }
     return value;
 }
-var v1 = 4;
-var v17 = [3, 1, 2];
-var v22 = ({"a": 1, "b": "a"});
-var v46 = () => {
-    var v47 = v22;
-    v47 += 5;
-    var v45 = 5;
-    return v47;
-};
-var v52 = (typeof v46 === "function" ? v46 : __missing)();
-var v45 = 2;
-console.log(v52, 1, v45);
-var v53 = null;
-var v25 = ((v17 ??= [])[v53] = 9);
-var v27 = __push((v17 ??= []), Number.MAX_VALUE);
-var v3 = (v1 > 0);
-if (v3) {
-    v1 = 2;
-    var v6 = (-Infinity);
+function __values(value) {
+    if (value === null || value === undefined) {
+        return [];
+    }
+    if (value instanceof Map) {
+        return value.values();
+    }
+    if (typeof value[Symbol.iterator] === "function") {
+        return value;
+    }
+    return typeof value === "object" ? Object.values(value) : [value];
 }
-var v30 = ((v22 ??= [])["a"] += 5);
-var v34 = (((v22 ??= [])["c"] ??= {})["d"] = 7);
-var v37 = [v46, 0];
-var v39 = (delete v22?.["b"]);
-var v41 = (v27?.[1]);
-console.log(v41);
-var v43 = (v17 = undefined);
-v1 = 3;
-v1 = [];
-console.log(v1, v6);
+var v4 = null;
+var v1 = [];
+var v2 = 0;
+while ((v2 < (v4 = ""))) {
+    var v6 = (++v2);
+    try {
+        break;
+        console.log(v4);
+        var v20 = null;
+        var v9 = (v2 % v20);
+        switch (v9) {
+            case v1:
+                var v15 = __push((v1 ??= []), v2);
+                function* gen_21() {
+                    var v23 = (yield (-0));
+                    var v4 = "";
+                    var v17 = null;
+                    var v25 = (yield [v17, v4]);
+                    var v27 = [2];
+                    var v28 = (yield* v27);
+                }
+                for (var v31 of __values(v4)) {
+                    console.log(v31);
+                }
+                continue;
+        }
+    }
+    catch (__e7) {
+        var v34 = __e7;
+    }
+    var v19 = (v2++);
+}
+console.log(v4);
+v20 = null;

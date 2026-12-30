@@ -1,0 +1,687 @@
+{
+  "version": 1,
+  "origin": "ruby",
+  "nodes": [
+    {
+      "kind": "Symbol",
+      "nid": 1,
+      "origin": "ruby",
+      "var": 1,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "name": "a"
+      }
+    },
+    {
+      "kind": "Symbol",
+      "nid": 2,
+      "origin": "ruby",
+      "var": 2,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "name": "b"
+      }
+    },
+    {
+      "kind": "Symbol",
+      "nid": 3,
+      "origin": "ruby",
+      "var": 3,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "name": "c"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 4,
+      "origin": "ruby",
+      "var": 4,
+      "operands": [
+        0,
+        1,
+        2
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "Struct",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 5,
+      "origin": "ruby",
+      "var": 5,
+      "operands": [
+        3
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": null,
+        "dynamic": true
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 6,
+      "origin": "ruby",
+      "var": 6,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 0
+      }
+    },
+    {
+      "kind": "While",
+      "nid": 7,
+      "origin": "ruby",
+      "var": 7,
+      "operands": [
+        4
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 8,
+      "origin": "ruby",
+      "var": 8,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 6000000
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 9,
+      "origin": "ruby",
+      "var": 9,
+      "operands": [
+        5,
+        6
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "lt"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 10,
+      "origin": "ruby",
+      "var": 10,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 1
+      }
+    },
+    {
+      "kind": "Assign",
+      "nid": 11,
+      "origin": "ruby",
+      "var": 6,
+      "operands": [
+        7,
+        8
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "add"
+      }
+    },
+    {
+      "kind": "PropSet",
+      "nid": 12,
+      "origin": "ruby",
+      "var": 12,
+      "operands": [
+        9,
+        10
+      ],
+      "structural": [],
+      "attrs": {
+        "member": "instance",
+        "name": "a",
+        "op": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 13,
+      "origin": "ruby",
+      "var": 13,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "FALSE"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 14,
+      "origin": "ruby",
+      "var": 14,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "TRUE"
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 15,
+      "origin": "ruby",
+      "var": 15,
+      "operands": [
+        11,
+        12
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "shl"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 16,
+      "origin": "ruby",
+      "var": 16,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "NULL"
+      }
+    },
+    {
+      "kind": "BinaryOp",
+      "nid": 17,
+      "origin": "ruby",
+      "var": 17,
+      "operands": [
+        13,
+        14
+      ],
+      "structural": [],
+      "attrs": {
+        "op": "or"
+      }
+    },
+    {
+      "kind": "If",
+      "nid": 18,
+      "origin": "ruby",
+      "var": 18,
+      "operands": [
+        15
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 19,
+      "origin": "ruby",
+      "var": 19,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "special",
+        "value": "TRUE"
+      }
+    },
+    {
+      "kind": "Class",
+      "nid": 20,
+      "origin": "ruby",
+      "var": 20,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "abstract": false,
+        "final": false,
+        "interfaces": [],
+        "name": "H",
+        "parent": "Hash",
+        "props": []
+      }
+    },
+    {
+      "kind": "Method",
+      "nid": 21,
+      "origin": "ruby",
+      "var": 21,
+      "operands": [],
+      "structural": [
+        20
+      ],
+      "attrs": {
+        "abstract": false,
+        "async": false,
+        "generator": false,
+        "name": "initialize_copy",
+        "role": "method",
+        "static": false,
+        "visibility": "public"
+      }
+    },
+    {
+      "kind": "Param",
+      "nid": 22,
+      "origin": "ruby",
+      "var": 22,
+      "operands": [],
+      "structural": [
+        21
+      ],
+      "attrs": {
+        "by_ref": false,
+        "name": null,
+        "role": "rest",
+        "type": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 23,
+      "origin": "ruby",
+      "var": 23,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "float",
+        "value": 0.001
+      }
+    },
+    {
+      "kind": "Call",
+      "nid": 24,
+      "origin": "ruby",
+      "var": 24,
+      "operands": [
+        16
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "dynamic": false,
+        "name": "sleep"
+      }
+    },
+    {
+      "kind": "Spread",
+      "nid": 25,
+      "origin": "ruby",
+      "var": 25,
+      "operands": [
+        17
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "StaticCall",
+      "nid": 26,
+      "origin": "ruby",
+      "var": 26,
+      "operands": [
+        18
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "__super",
+        "name": "initialize_copy"
+      }
+    },
+    {
+      "kind": "Return",
+      "nid": 27,
+      "origin": "ruby",
+      "var": 27,
+      "operands": [
+        19
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 28,
+      "origin": "ruby",
+      "var": 28,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 8
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 29,
+      "origin": "ruby",
+      "var": 29,
+      "operands": [
+        20
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "times",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Block",
+      "nid": 30,
+      "origin": "ruby",
+      "var": 30,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Block",
+      "nid": 31,
+      "origin": "ruby",
+      "var": 31,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Literal",
+      "nid": 32,
+      "origin": "ruby",
+      "var": 32,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "int",
+        "value": 50
+      }
+    },
+    {
+      "kind": "Block",
+      "nid": 33,
+      "origin": "ruby",
+      "var": 33,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 34,
+      "origin": "ruby",
+      "var": 34,
+      "operands": [],
+      "structural": [
+        20
+      ],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "H",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Block",
+      "nid": 35,
+      "origin": "ruby",
+      "var": 35,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 36,
+      "origin": "ruby",
+      "var": 36,
+      "operands": [
+        21,
+        22
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [
+          "storage",
+          null
+        ],
+        "block": true,
+        "cls": "Fiber",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 37,
+      "origin": "ruby",
+      "var": 37,
+      "operands": [
+        23
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "name": "resume",
+        "safe": false
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 38,
+      "origin": "ruby",
+      "var": 38,
+      "operands": [
+        24,
+        25
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": true,
+        "name": "times",
+        "safe": false
+      }
+    },
+    {
+      "kind": "Continue",
+      "nid": 39,
+      "origin": "ruby",
+      "var": 39,
+      "operands": [
+        26
+      ],
+      "structural": [],
+      "attrs": {
+        "level": 1
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 40,
+      "origin": "ruby",
+      "var": 40,
+      "operands": [
+        27
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": true,
+        "cls": "Ractor",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Continue",
+      "nid": 41,
+      "origin": "ruby",
+      "var": 41,
+      "operands": [
+        28
+      ],
+      "structural": [],
+      "attrs": {
+        "level": 1
+      }
+    },
+    {
+      "kind": "MethodCall",
+      "nid": 42,
+      "origin": "ruby",
+      "var": 42,
+      "operands": [
+        29,
+        30
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": true,
+        "name": "map",
+        "safe": false
+      }
+    }
+  ],
+  "slots": [
+    1,
+    2,
+    3,
+    42,
+    9,
+    6,
+    8,
+    10,
+    6,
+    5,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    23,
+    22,
+    25,
+    26,
+    28,
+    34,
+    35,
+    36,
+    32,
+    33,
+    38,
+    31,
+    40,
+    29,
+    30
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      4,
+      5,
+      6,
+      {
+        "head": 7,
+        "items": [
+          {
+            "head": 7,
+            "items": [],
+            "isolated": false,
+            "role": "cond"
+          },
+          11,
+          {
+            "head": 18,
+            "items": [
+              19
+            ],
+            "isolated": false,
+            "role": "body"
+          },
+          12
+        ],
+        "isolated": false,
+        "role": "body"
+      }
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": [
+    {
+      "head": 20,
+      "items": [
+        {
+          "head": 21,
+          "items": [
+            22,
+            24,
+            27
+          ],
+          "isolated": true,
+          "role": "body"
+        }
+      ],
+      "isolated": true,
+      "role": "body"
+    },
+    {
+      "head": 30,
+      "items": [
+        {
+          "head": 31,
+          "items": [
+            {
+              "head": 33,
+              "items": [
+                {
+                  "head": 35,
+                  "items": [],
+                  "isolated": false,
+                  "role": "body"
+                },
+                37
+              ],
+              "isolated": false,
+              "role": "body"
+            },
+            39
+          ],
+          "isolated": false,
+          "role": "body"
+        },
+        41
+      ],
+      "isolated": false,
+      "role": "body"
+    }
+  ]
+}

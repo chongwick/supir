@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "ruby:asan:use-after-poison:heap_page_allocate|heap_page_allocate_and_initialize|heap_prepare",
+  "summary": "AddressSanitizer: use-after-poison in heap_page_allocate",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 3.4035980849999987,
+  "size": 2327,
+  "count": 2,
+  "distinct": 2
+}

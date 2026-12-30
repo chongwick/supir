@@ -1,0 +1,170 @@
+{
+  "test": 7228,
+  "campaign": "asan-2h-1",
+  "generation": 12,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "bf83aaf697ea95cf"
+    },
+    {
+      "language": "php",
+      "id": "36db63c98697b434"
+    },
+    {
+      "language": "php",
+      "id": "1be07c44d792355b"
+    },
+    {
+      "language": "php",
+      "id": "1176b9a328750dc5"
+    },
+    {
+      "language": "php",
+      "id": "8b02a6c3b89e1b43"
+    },
+    {
+      "language": "php",
+      "id": "ec0623607d7f8be7"
+    },
+    {
+      "language": "php",
+      "id": "9182cc62ea270655"
+    },
+    {
+      "language": "php",
+      "id": "105d98518d7f10fa"
+    },
+    {
+      "language": "php",
+      "id": "d1a468e6a32e5391"
+    },
+    {
+      "language": "php",
+      "id": "e389358e6392e36a"
+    },
+    {
+      "language": "php",
+      "id": "444937cc54c0652e"
+    },
+    {
+      "language": "php",
+      "id": "ef91d849be822e9e"
+    },
+    {
+      "language": "php",
+      "id": "362e75e8701d1e26"
+    },
+    {
+      "language": "php",
+      "id": "5265bb9763a79b20"
+    },
+    {
+      "language": "php",
+      "id": "ae4caf8fdce88a8d"
+    },
+    {
+      "language": "php",
+      "id": "1469c101446311c7"
+    },
+    {
+      "language": "php",
+      "id": "069c68a4e2d138ac"
+    },
+    {
+      "language": "php",
+      "id": "b403e0aa26baacc9"
+    },
+    {
+      "language": "php",
+      "id": "5ae9ef3be41e4416"
+    },
+    {
+      "language": "php",
+      "id": "34d03ec0dfbbe1c4"
+    },
+    {
+      "language": "php",
+      "id": "52dd4ba41208e31d"
+    },
+    {
+      "language": "php",
+      "id": "2bdbb2cc84dd8351"
+    },
+    {
+      "language": "php",
+      "id": "a1d9e816c1ffc810"
+    },
+    {
+      "language": "php",
+      "id": "646d4dea3660093c"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "2:7228",
+  "target": {
+    "id": "queue:2001",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "2bdbb2cc84dd8351",
+      "language": "php",
+      "source": "php/ext/date"
+    },
+    {
+      "id": "a1d9e816c1ffc810",
+      "language": "php",
+      "source": "php/ext/date"
+    },
+    {
+      "id": "646d4dea3660093c",
+      "language": "php",
+      "source": "php/ext/opcache"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 540,
+          "kind": "Literal",
+          "from": "float",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 466,
+          "kind": "Literal",
+          "from": "str",
+          "to": "str",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 109,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 109,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 109,
+  "in_seed": true
+}

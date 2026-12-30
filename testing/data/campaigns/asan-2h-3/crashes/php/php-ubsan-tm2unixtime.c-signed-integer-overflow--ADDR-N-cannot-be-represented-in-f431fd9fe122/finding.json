@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:ubsan:tm2unixtime.c:signed integer overflow: -ADDR * N cannot be represented in type 'long long int':timelib_update_ts|php_mktime|zif_mktime",
+  "summary": "ubsan: tm2unixtime.c: signed integer overflow: -6405119470023940 * 43200 cannot be represented in type 'long long int' in timelib_update_ts",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.06878054200024053,
+  "size": 5207,
+  "count": 1,
+  "distinct": 1
+}

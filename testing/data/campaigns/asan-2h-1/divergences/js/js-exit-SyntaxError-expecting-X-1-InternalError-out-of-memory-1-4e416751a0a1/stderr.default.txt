@@ -1,0 +1,4 @@
+SyntaxError: expecting ']'
+    at <input>:3:12
+    at Function (native)
+    at <eval> (/tmp/seqfuzz-work/source-drdy1fnx/program.js:87:24)

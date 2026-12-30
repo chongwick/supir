@@ -1,8 +1,8 @@
-class SeqThrown < StandardError
-    attr_reader :value
-    def initialize(value)
-        @value = value
-        super("thrown value")
+def __js_true(value)
+    case value
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
+    else true
     end
 end
 def __php_true(value)
@@ -41,13 +41,10 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
+def __js_try(op, left, right)
+    left.public_send(op, right)
 rescue StandardError
-    0
+    __js_op(op, left, right)
 end
 def __to_i(value)
     case value
@@ -56,31 +53,41 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __thrown(value)
-    Exception === value || (Class === value && value <= Exception) ? value : SeqThrown.new(value)
+v21 = nil
+v5 = [1, 2, 3, 4]
+v6 = nil
+v7 = nil
+v8 = nil
+v6, v7, *v8 = *v5
+v36 = __js_try(:>, [], 3)
+if v36
+    while __js_try(:<, (v21 = []), 6)
+        v21 = (v21 + 1 rescue __num(v21) + 1)
+        v26 = 0
+        while true
+            v47 = nil
+            v49 = (v47 == 2)
+            if v49
+                Object.define_method(:inner) do
+                    v61 = nil
+                    v64 = (v61 + 10 rescue __js_op(:+, v61, 10))
+                    return v64
+                    v31 = (v26 || 2)
+                    if __js_true(v31)
+                    end
+                end
+                next
+            end
+            v29 = (v26 < 4)
+            break unless v29
+            v26 = (v26 + 1 rescue __num(v26) + 1)
+        end
+        v21 = (v21 + 1 rescue __num(v21) + 1)
+    end
 end
-def __caught(error)
-    SeqThrown === error ? error.value : error
-end
-begin
-    v25 = nil
-    v40 = (v25 > 0 rescue __js_op(:>, v25, 0))
-    raise(__thrown(v40))
-rescue StandardError, SystemStackError => v6
-    v6 = __caught(v6)
-    v27 = nil
-    v3 = Exception.new(false)
-    v29 = (v27 < v3 rescue __php_op(:<, v27, v3))
-    puts("b", v29)
-    v34 = nil
-    puts(v34)
-rescue TypeError, ArgumentError => v6
-    v6 = __caught(v6)
-    retry
-    raise(__thrown(v6))
-ensure
-    v40 = (v25 > 0 rescue __js_op(:>, v25, 0))
-    puts(v40)
-end
-if __php_true(3)
-end
+v118 = (!!__php_true(12) ^ !!__php_true(5))
+puts(v118)
+v119 = nil
+v7, v6 = *v119
+v112 = (__php_true(4) || __php_true(5))
+puts(v112, v7, v8)

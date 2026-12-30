@@ -1,14 +1,5 @@
-def __assert(actual, *expected)
-    expected.empty? ? !!actual : !!(actual == expected[0])
-rescue StandardError, SystemStackError
-    false
-end
-def __php_true(value)
-    case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
-    else true
-    end
+def __ushr(left, right)
+    (__to_i(left) & 0xffffffff) >> (__to_i(right) & 31)
 end
 def __num(value)
     case value
@@ -28,11 +19,14 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
 rescue StandardError
     0
 end
@@ -43,44 +37,56 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def fact_1(v3 = "builtin", *)
-    v6 = nil
-    return v6
+def __values(object)
+    case object
+    when nil then []
+    when Hash then object.values
+    when Array then object.dup
+    when String then object.chars
+    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
+    end
 end
-v16 = fact_1(6)
-v3 = nil
-class Base_22
+def __pairs(object)
+    case object
+    when Hash then object.to_a
+    when nil, Array, String then __values(object).each_with_index.map { |item, index| [index, item] }
+    else
+        return object.instance_variables.map { |name| [name.to_s.delete_prefix("@"), object.instance_variable_get(name)] } unless object.respond_to?(:each)
+        Enumerator.new do |sink|
+            index = -1
+            object.each { |item| sink.yield(index += 1, item) }
+        end
+    end
+end
+def __invoke(value, ...)
+    value.respond_to?(:call) ? value.call(...) : nil
+end
+v11 = nil
+for v13 in __values(v11)
+    v15 = (v13 == 2)
+    if v15
+        next
+    end
+    v13 = __ushr(v13, 1)
+end
+class Base_21
     def initialize(*)
     end
-    def self.hello(*)
-        v12 = fact_1(720)
-        return v12
-    end
 end
-class Counter_28 < Base_22
-    attr_accessor :n
-    STEP = nil
-    @@log = nil
-    def __fields_28
-        @n = 0
+v48 = Base_21.hello()
+v7 = [v48]
+v8 = { true => 8, "b" => v7 }
+for v10, v11 in __pairs(v8)
+    puts(v10, v13)
+    v53 = ->(v55 = nil, *) do
+        v52 = true
+        v52 = (v52 + v55 rescue __js_op(:+, v52, v55))
+        v58 = (v52 < 2 rescue __js_op(:<, v52, 2))
+        if v58
+            v60 = __invoke("hi", v55)
+        end
+        puts(v48)
+        v49 = nil
+        return v49
     end
-    def initialize(*)
-        __fields_28()
-        super
-    end
-end
-v41 = Counter_28.new(3)
-v18 = __assert(v3, v41)
-puts(720)
-puts("n")
-v45 = nil
-v5 = (v3 <= v45 rescue __php_op(:<=, v3, v45))
-puts(v5)
-v43 = nil
-if __php_true(v43)
-    v6 = (v3 * 5 rescue __php_op(:*, v3, 5))
-    return
-    return
-    v6 = true
-    return
 end

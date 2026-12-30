@@ -34,44 +34,28 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
+try {
+    var v3 = (new Error("boom"));
+    throw v3;
 }
-function twice_24() {
-    var v26 = null;
-    return null;
+catch (__e1) {
+if ((typeof Error === "function" && __e1 instanceof Error)) {
+    var v6 = __e1;
+    var v15 = "";
+    var v7 = (typeof v15?.getMessage === "function" ? v15.getMessage() : null);
+    console.log(v7);
 }
-var v1 = 1;
-var v2 = 2;
-var v3 = () => {
-    var v4 = v1;
-    v4 += 5;
-    v2 = v4;
-    return 1;
-};
-var v9 = (typeof v3 === "function" ? v3 : __missing)();
-console.log(v9, v1, v2);
-var v11 = 0;
-var v15 = (v16) => {
-    var v30 = (v31) => {
-        var v32 = (v31 * v11);
-        return v32;
-    };
-    var v18 = (v30 == 2);
-    if (v18) {
-        return 0;
-    }
-    var v40 = (v11 + v16);
-};
-var v23 = (typeof null?.each === "function" ? null.each(v15) : null);
-var v30 = (v31) => {
-    var v32 = (v31 * v11);
-    return v32;
-};
-var v34 = twice_24(v30);
-console.log(v34);
-console.log("ok?");
-var v38 = /^a.*z$/ms;
-console.log(v38);
-console.log(null);
-var v44 = null;
+else {
+    throw __e1;
+}
+}
+finally {
+    throw v6;
+    v15 = 1;
+    var v16 = v6;
+    v3 = (new Error("boom"));
+    v15 += v3;
+    v15 = "";
+    console.log(v15, v16);
+    console.log("done");
+}

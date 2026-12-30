@@ -1,0 +1,16 @@
+{
+  "kind": "internal_error",
+  "signature": "ruby:bug:rb_gc_mark(): unknown data type ADDR(ADDR) non object",
+  "summary": "[BUG] rb_gc_mark(): unknown data type 0x13(0x0000aaaaf9663720) non object",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "0 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGILL",
+  "duration": 0.22066933299993252,
+  "size": 418
+}

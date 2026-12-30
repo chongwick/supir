@@ -34,6 +34,19 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
+def __js_try(op, left, right)
+    left.public_send(op, right)
+rescue StandardError
+    __js_op(op, left, right)
+end
+def __php_op(op, left, right)
+    return right.merge(left) if op == :+ && Hash === left && Hash === right
+    __math(op, __num(left), __num(right))
+rescue ZeroDivisionError
+    raise
+rescue StandardError
+    0
+end
 def __to_i(value)
     case value
     when true then 1
@@ -41,58 +54,53 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v17 = nil
+v7 = nil
+v13 = nil
+v24 = nil
 v1 = 0
-v65 = nil
-v67 = (v65 == 2)
-if v67
-    while true
-        break
-        redo
-        v47 = (0 < 4)
-        break unless v47
-        v49 = (0 == (-5))
-        if v49
-            next
-        else
-            v54 = (0 > 1)
-            if v54
-                break
-            end
+v10 = 0
+while (v13 = __js_try(:<, v10, (v24 = 3)))
+    v10 = (v10 + 1 rescue __num(v10) + 1)
+    v15 = 0
+    while (v15 < 4 rescue __js_op(:<, v15, 4))
+        v44 = 4
+        v52 = (v44 + v1 rescue __php_op(:+, v44, v1))
+        v20 = (v15 <= v52 rescue __js_op(:<=, v15, v52))
+        if v20
+            nxt_11 = true
+            break
         end
-        v44 = 0
-        v57 = v44
-        v44 = (v44 + 1 rescue __num(v44) + 1)
-    end
-end
-Object.define_method(:f_2) do |*|
-    v17 = 3
-    v3 = ->(*) do
-        return v1
-    end
-    v1 = 5
-    return v57
-end
-v8 = f_2()
-v17 = 4
-begin
-    v54 = (0 > 1)
-    v10 = (v54 - v65)
-    while true
-        v34 = (0 == [])
-        break unless v34
-        return
-        v47 = (0 < 4)
-        v58 = v47
-        v47 = (v47 + 1 rescue __num(v47) + 1)
-        v63 = (Float::EPSILON..v58)
-        v72 = v63.each(&0)
-        v30 = 0
-        v30 = (v30 + v72 rescue __js_op(:+, v30, v72))
-        return
-        v36 = v30
+        v44 = 3
         v31 = 0
         v31 = (v31 + 1 rescue __num(v31) + 1)
     end
-end while __js_true(2)
-puts(v1)
+    if nxt_11
+        nxt_11 = false
+        next
+    end
+    v2 = 0
+    v2 = (v2 + 1 rescue __num(v2) + 1)
+    v8 = v2
+    v29 = v8
+    v8 = (v8 + 1 rescue __num(v8) + 1)
+end
+puts(v10, v15)
+v2 = 0
+while true
+    v25 = (v10.to_s + v24.to_s)
+    if __js_true(v25)
+        break
+    end
+    break unless __js_true(1)
+    v43 = 2.each() do |v36|
+        if v7
+            next 0
+        end
+        v31 = (v13 + 0)
+    end
+    v1 = (v1 + v43 rescue __js_op(:+, v1, v43))
+    v7 = v1
+    v2 = (v2 + 1 rescue __num(v2) + 1)
+    v8 = v2
+end
+puts(v1, v7)

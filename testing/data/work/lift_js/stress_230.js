@@ -34,84 +34,135 @@ function __clone(value) {
     }
     return value;
 }
-function __parent(value) {
-    if (value === null) {
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
+        }
+    } else {
+        console.log(...values);
+    }
+}
+function __cmp(left, right) {
+    return left < right ? -1 : left > right ? 1 : 0;
+}
+function __array(value) {
+    if (value === null || value === undefined) {
+        return [];
+    }
+    if (Array.isArray(value)) {
         return value;
     }
-    try {
-        Reflect.construct(Object, [], value);
-        if (value.prototype === null || typeof value.prototype === "object") {
-            return value;
-        }
-    } catch (error) {
-        return class {};
+    if (typeof value !== "object") {
+        return [value];
     }
-    return class {};
-}
-function __super_method(value, name) {
-    try {
-        var method = Object.getPrototypeOf(Object.getPrototypeOf(value))[name];
-        if (typeof method === "function" && name !== "__constructor") {
-            return method.bind(value);
-        }
-    } catch (error) {
-        return function () {};
+    if (typeof value[Symbol.iterator] !== "function") {
+        return Object.values(value);
     }
-    return function () {};
+    var items = [];
+    for (var item of value) {
+        if (items.push(item) >= 65536) {
+            break;
+        }
+    }
+    return items;
 }
-var v1 = "world";
-var v3 = `hello ${v1} x${3}`;
+var v1 = 12;
+var v2 = 5;
+var v3 = (v1 + v2);
 console.log(v3);
-var Base_51 = class Base_51 {
-    set a(v26 = null) {
-        var v27 = undefined;
-        var v28 = undefined;
-        var v34 = null;
-        var p = v34;
-var v39 = undefined;
-try {
-    v39 = eval("super(p)");
-}
-catch (error) {
-if (!(error instanceof SyntaxError)) {
-    throw error;
-}
-}
-        var v29 = (typeof super.a === "function" ? super.a(v39) : null);
-        var p = v26;
-super.x = p; var q = new.target;
-    }
-    static hello() {
-        var v20 = null;
-        return v20;
-    }
-};
-var Counter_57 = class Counter_57 extends __parent(Base_51) {
-    n = true;
-    static STEP = 1;
-    static log = null;
-};
-var v60 = null;
-var v70 = (new Counter_57(v60));
-var v34 = null;
-var v37 = __super_method(this, "constructor")(v34);
-var v71 = (typeof v37?.bump === "function" ? v37.bump() : null);
-console.log(v71);
-var v73 = (Counter_57?.STEP);
+var v5 = (v1 - v2);
+console.log(v5);
+var v43 = (v1 | v2);
+console.log(v43);
+var v9 = (v1 / v2);
+__write(v9);
+var v10 = null;
+var v11 = (v10 % v2);
+console.log(v11);
+var v13 = (v1 ** v2);
+console.log(v13);
+var v15 = (String(v1) + String(v2));
+console.log(v15);
+var v17 = (v1 == v2);
+console.log(v17);
+var v19 = (v1 != v2);
+console.log(v19);
+var v21 = (v1 === v2);
+console.log(v21);
+var v23 = (v1 !== (-Infinity));
+console.log(v23);
+console.log((-2147483648));
+var v27 = (v1 <= v2);
+console.log(v27);
+var v29 = (v1 > v2);
+console.log(v29);
+var v31 = (v1 >= v2);
+console.log(v31);
+console.log(0, (-7), 9223372036854775807, 1.5, (-0), 2147483647, "A".repeat(65536), "text\n\"q\" $x #{y}", "caf\xe9 \u2603", "\x00\xff", true, false, null);
+var v100 = null;
+var v33 = __cmp(v100, v2);
+console.log(v33);
+var v35 = (v1 && v2);
+console.log(v35);
+var v37 = (v1 || v2);
+console.log(v37);
+var v39 = (!v1 !== !v2);
+console.log(v39);
+var v41 = (v1 & v2);
+console.log(v41);
+console.log(v43);
+var v45 = (v1 ^ v2);
+console.log(v45);
+var v75 = Math.trunc(Number(v1));
+console.log(v75);
+var v76 = null;
+console.log(v76);
+var v49 = (v1 >> v2);
+console.log(v49);
+var v51 = (v1 >>> v2);
+console.log(v51);
+var v53 = (v1 ?? v2);
+console.log(v53);
+var v55 = (!v1);
+console.log(v55);
+var v57 = (~v1);
+console.log(v57);
+var v59 = (-v1);
+console.log(v59);
+var v61 = (+v1);
+console.log(v61);
+var v63 = (++v1);
+console.log(v63);
+var v65 = (--v1);
+console.log(v65);
+var v67 = (v1++);
+console.log(v67);
+var v69 = (v1--);
+console.log(v69);
+var v73 = (v1 ? "yes" : "no");
 console.log(v73);
-var v74 = null;
-console.log(v74);
-var v78 = (typeof Base_51?.hello === "function" ? Base_51.hello() : null);
-console.log(v78);
-var v64 = this;
-var p = v64;
-try {
-    eval("super.x = p; let q = new.target;");
-}
-catch (error) {
-if (!(error instanceof SyntaxError)) {
-    throw error;
-}
-}
-var v38 = undefined;
-console.log(v38);
+var v77 = Number(v1);
+console.log(v77);
+var v79 = String(v1);
+__write(v79);
+var v81 = Boolean(v1);
+console.log(v81);
+var v83 = __array(v1);
+console.log(v83);
+var v85 = Object(v1);
+console.log(v85);
+v37 = null;
+console.log(1208925819614629174706176n);
+var v103 = 2147483647;
+var v104 = (-2147483648);
+var v105 = Number.MAX_VALUE;
+var v106 = Number.EPSILON;
+var v107 = (-Infinity);
+var v108 = "";
+var v109 = "A".repeat(65536);
+var v110 = [];

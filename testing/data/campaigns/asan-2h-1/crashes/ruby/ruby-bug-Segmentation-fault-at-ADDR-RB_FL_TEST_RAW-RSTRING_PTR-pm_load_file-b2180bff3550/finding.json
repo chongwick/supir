@@ -1,0 +1,22 @@
+{
+  "kind": "crash",
+  "signature": "ruby:bug:Segmentation fault at ADDR:RB_FL_TEST_RAW|RSTRING_PTR|pm_load_file",
+  "summary": "[BUG] Segmentation fault at 0x0000000000000004 in RB_FL_TEST_RAW",
+  "bare": false,
+  "backtrace": [
+    "RB_FL_TEST_RAW",
+    "RSTRING_PTR",
+    "pm_load_file"
+  ],
+  "reproduced": "3 of 3",
+  "survived_big_stack": true,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "crash",
+  "exit_code": null,
+  "signal": "SIGSEGV",
+  "duration": 0.12117899999998372,
+  "size": 1031,
+  "count": 1,
+  "distinct": 1
+}

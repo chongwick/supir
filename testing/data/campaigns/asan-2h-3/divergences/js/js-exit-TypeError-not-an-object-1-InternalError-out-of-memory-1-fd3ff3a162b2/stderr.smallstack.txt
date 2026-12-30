@@ -1,0 +1,6 @@
+TypeError: not an object
+    at v44 (/tmp/seqfuzz-work/source-3jqpdk4h/program.js:115:42)
+    at forEach (native)
+    at method (/tmp/seqfuzz-work/source-3jqpdk4h/program.js:118:70)
+    at next (native)
+    at <eval> (/tmp/seqfuzz-work/source-3jqpdk4h/program.js:156:19)

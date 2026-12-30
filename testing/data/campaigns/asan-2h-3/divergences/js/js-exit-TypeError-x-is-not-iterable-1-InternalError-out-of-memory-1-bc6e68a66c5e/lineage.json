@@ -1,0 +1,201 @@
+{
+  "test": 9383,
+  "campaign": "asan-2h-3",
+  "generation": 8,
+  "origin_mix": "js+php+python+ruby",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "8b213582e5c6fb34"
+    },
+    {
+      "language": "js",
+      "id": "9fbc76dbc1851be9"
+    },
+    {
+      "language": "ruby",
+      "id": "bf1ac8fc69e34eb4"
+    },
+    {
+      "language": "python",
+      "id": "539def19be08f83e"
+    },
+    {
+      "language": "php",
+      "id": "5b4a1b52bddb43f2"
+    },
+    {
+      "language": "js",
+      "id": "27abdb42bc22e1dc"
+    },
+    {
+      "language": "ruby",
+      "id": "8e8246b0f8d29837"
+    },
+    {
+      "language": "python",
+      "id": "03f7cd2795d822ec"
+    },
+    {
+      "language": "php",
+      "id": "0dd235f34af6a2e9"
+    },
+    {
+      "language": "js",
+      "id": "aa0ffe3e2aa1e619"
+    },
+    {
+      "language": "ruby",
+      "id": "afbc0633bd95c568"
+    },
+    {
+      "language": "python",
+      "id": "9d4e8c2b2b4abc2a"
+    },
+    {
+      "language": "php",
+      "id": "0d2c1ce7b07d30a4"
+    },
+    {
+      "language": "js",
+      "id": "bc10fde79e0d6521"
+    },
+    {
+      "language": "ruby",
+      "id": "c2708b4c4b77a948"
+    },
+    {
+      "language": "python",
+      "id": "8a952697409a9552"
+    },
+    {
+      "language": "php",
+      "id": "423f3e8ebafc6e58"
+    },
+    {
+      "language": "js",
+      "id": "93c297ddb9f6cc75"
+    },
+    {
+      "language": "ruby",
+      "id": "c1b81bd678a6305a"
+    },
+    {
+      "language": "python",
+      "id": "aeced0ac7000b8ce"
+    },
+    {
+      "language": "php",
+      "id": "d0b31d83ed4f123c"
+    },
+    {
+      "language": "js",
+      "id": "9a466a2a264bf6b8"
+    },
+    {
+      "language": "ruby",
+      "id": "c63f4e4f915f7d57"
+    },
+    {
+      "language": "python",
+      "id": "5ca4eaec6ee26896"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "4:9383",
+  "target": {
+    "id": "queue:3253",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "d0b31d83ed4f123c",
+      "language": "php",
+      "source": "php/ext/standard"
+    },
+    {
+      "id": "9a466a2a264bf6b8",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "c63f4e4f915f7d57",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "5ca4eaec6ee26896",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 207,
+          "kind": "Literal",
+          "from": "float",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 34,
+          "kind": "Call",
+          "operand": 1,
+          "value": 3,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 3,
+        "donor_origin": "python"
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 465,
+          "kind": "Call",
+          "operand": 0,
+          "value": 2,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 0,
+        "donor_origin": "php"
+      },
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 46,
+          "kind": "BinaryOp",
+          "from": "shl",
+          "to": "strict_eq",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 18,
+      "js": 28,
+      "ruby": 27,
+      "python": 16
+    }
+  },
+  "origins": {
+    "php": 18,
+    "js": 28,
+    "ruby": 27,
+    "python": 16
+  },
+  "nodes": 89,
+  "in_seed": false
+}

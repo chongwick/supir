@@ -34,30 +34,36 @@ function __clone(value) {
     }
     return value;
 }
-var v3 = ({"k": []});
-var v9 = (v3?.["zz"]);
-var v4 = v9;
-var v7 = ((v4 ??= [])["k"] = 2);
-console.log(5);
-var v13 = (v3?.["k"]);
-var v14 = (v13 != null);
-console.log(v14);
-var v43 = (v3 != null);
-var v44 = (v4 != null);
-var v45 = (v43 && v44);
-var v46 = (0 != null);
-var v17 = (v45 && v46);
-console.log(v17);
-var v19 = (!v3);
-console.log(v19);
-console.log("__FILE__");
-var v23 = ({});
-console.log(v23);
-var v27 = null;
-console.log(null);
-var v31 = null;
-console.log(v3);
-var v35 = 0;
-for (; (v35 < 6); v35 += 2) {
-    console.log(v35);
+function __constructible(value) {
+    try {
+        Reflect.construct(Object, [], value);
+        return value;
+    } catch (error) {
+        return Object;
+    }
 }
+var Point_11 = class Point_11 {
+};
+function module_1({w: v2, h: v4 = false} = {}) {
+    var v16 = 3;
+    if (Point_11) {
+        v16 = 2;
+        var v21 = "only here";
+    }
+    else if (v4) {
+    }
+    v16 = 4;
+    var v3 = (-5);
+    var v5 = (Point_11 + v3);
+    return v5;
+}
+var v2 = null;
+var v12 = Point_11;
+var v13 = (new (__constructible(v12))());
+var v14 = __clone(v13);
+var v15 = (delete v14?.x);
+var v9 = module_1({ w: v2, h: v15 });
+console.log(v9);
+var v16 = 1;
+var v21 = "only here";
+console.log(module_1, v21);

@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:ubsan:spl_observer.c:member access within null pointer of type 'struct zend_class_iterator_funcs':spl_multiple_iterator_get_all|zim_MultipleIterator_key|ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER",
+  "summary": "ubsan: spl_observer.c: member access within null pointer of type 'struct zend_class_iterator_funcs' in spl_multiple_iterator_get_all",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.07052179200036335,
+  "size": 5638,
+  "count": 2,
+  "distinct": 2
+}

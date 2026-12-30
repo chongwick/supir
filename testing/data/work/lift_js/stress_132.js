@@ -34,42 +34,135 @@ function __clone(value) {
     }
     return value;
 }
-var v3 = null;
-var v20 = Number.EPSILON;
-console.log(v20, (-7), (-0), 1.5, (-0), Infinity, NaN, "text\n\"q\" $x #{y}", "caf\xe9 \u2603", "\x00\xff", false, NaN, "A".repeat(65536));
-console.log(Number.MAX_VALUE);
-var v17 = 2147483647;
-var v18 = (-2147483648);
-var v19 = Number.MAX_VALUE;
-var v21 = (-Infinity);
-var v22 = "";
-var v23 = "A".repeat(65536);
-var v24 = [];
-var v25 = 0;
-var v26 = 0;
-while (((v3 = (-0)) < 3)) {
-    try {
-        var v31 = (v25--);
-        var v33 = (v25 < 3);
-        if (v33) {
-            var v1 = "again";
-            var v36 = (new StandardError(v1));
-            throw v36;
+function __write(...values) {
+    if (typeof process === "object" && process.stdout && process.stdout.write) {
+        for (var value of values) {
+            try {
+                process.stdout.write(String(value));
+            } catch (error) {
+                console.log(value);
+            }
+        }
+    } else {
+        console.log(...values);
+    }
+}
+function __cmp(left, right) {
+    return left < right ? -1 : left > right ? 1 : 0;
+}
+function __array(value) {
+    if (value === null || value === undefined) {
+        return [];
+    }
+    if (Array.isArray(value)) {
+        return value;
+    }
+    if (typeof value !== "object") {
+        return [value];
+    }
+    if (typeof value[Symbol.iterator] !== "function") {
+        return Object.values(value);
+    }
+    var items = [];
+    for (var item of value) {
+        if (items.push(item) >= 65536) {
+            break;
         }
     }
-    catch (__e30) {
-    if ((typeof Error === "function" && __e30 instanceof Error)) {
-        var v39 = __e30;
-        continue;
-    }
-    else {
-        throw __e30;
-    }
-    }
-    var v42 = (v25 == 4);
-    if (v42) {
-        continue;
-    }
-    var v45 = (v26++);
+    return items;
 }
+var v4 = null;
+var v1 = 0;
+var v3 = 0;
+for (; (v3 < (v4 = 20)); (v3++)) {
+    var v8 = (v3 % 2);
+    if (v8) {
+        continue;
+    }
+    v1 += v3;
+}
+console.log(v1);
+var v13 = 12;
+v4 = 5;
+var v15 = (v13 + v4);
+console.log(v15);
+var v17 = (v13 - v4);
+console.log(v17);
+var v19 = (v13 * v4);
+console.log(v19);
+var v21 = (v13 / v4);
+console.log(v21);
+var v23 = (v13 % v4);
+__write(v23);
+var v25 = (v13 ** v4);
 console.log(v25);
+var v85 = (v13 ? "yes" : "no");
+var v27 = (String(v13) + String(v85));
+console.log(v27);
+var v29 = (v13 == v4);
+console.log(v29);
+var v31 = (v13 != v4);
+console.log(v31);
+var v39 = (v13 <= v4);
+var v33 = (v13 === v39);
+console.log(v33);
+var v35 = (v13 !== v4);
+console.log(v35);
+var v37 = (v13 < v4);
+console.log(v37);
+console.log(v39);
+var v41 = (v13 > v4);
+console.log(v41);
+var v43 = (v13 >= v4);
+console.log(v43);
+var v45 = __cmp(v13, v4);
+console.log(v45);
+var v47 = (v13 && v4);
+console.log(v47);
+var v49 = (v13 || v4);
+console.log(v49);
+var v51 = (!v13 !== !v4);
+console.log(v51);
+var v53 = (v13 & v4);
+console.log(v53);
+var v55 = (v13 | v4);
+console.log(v55);
+var v57 = (v13 ^ v4);
+console.log(v57);
+var v59 = (v13 << v4);
+console.log(v59);
+var v61 = (v13 >> v4);
+console.log(v61);
+var v63 = (v13 >>> v4);
+console.log(v63);
+var v65 = (v13 ?? v4);
+console.log(v65);
+var v67 = (!v13);
+console.log(v67);
+var v69 = (~v13);
+console.log(v69);
+var v71 = (-v13);
+console.log(v71);
+var v73 = (+5);
+console.log(v73);
+var v75 = (++v13);
+console.log(v75);
+var v77 = (--v13);
+console.log(v77);
+var v79 = (v13++);
+console.log(v79);
+var v81 = (v13--);
+console.log(v81);
+console.log(v85);
+var v87 = Math.trunc(Number(v13));
+console.log(v87);
+var v89 = Number(v13);
+console.log(v89);
+var v91 = String(v13);
+console.log(v91);
+var v93 = Boolean(v13);
+console.log(v93);
+var v95 = __array(v13);
+console.log(v95);
+var v97 = Object(v13);
+console.log(v97);

@@ -34,17 +34,31 @@ function __clone(value) {
     }
     return value;
 }
-var v1 = (-2147483648);
-console.log(v1);
-var v4 = null;
-console.log(v4);
-try {
-    var v10 = null;
-    var v11 = (typeof v10?.getMessage === "function" ? v10.getMessage() : null);
-    throw v11;
+var v4 = [1, "A".repeat(65536), 3];
+var v5 = null;
+while (true) {
+    v5 = (typeof v4?.arguments === "function" ? v4.arguments() : null);
+    var v8 = v5;
+    if (v8) {
+        var v43 = null;
+        v8 = (v5 < v43);
+        var v59 = 1;
+        var v61 = (v59 > 0);
+        if (v61) {
+            v59 = 2;
+            var v64 = "only here";
+        }
+        else if ((v59 < (-5))) {
+            v59 = 3;
+        }
+        else {
+            v59 = 4;
+        }
+        console.log(v59, v64);
+        var v71 = null;
+    }
+    if (!v8) {
+        break;
+    }
+    console.log(v5);
 }
-finally {
-    var v3 = `hello ${v1} x${3}`;
-    console.log(v3);
-}
-throw v10;

@@ -1,0 +1,87 @@
+{
+  "test": 10135,
+  "campaign": "asan-2h-2",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "f461b8cdf04fb7f3"
+    },
+    {
+      "language": "php",
+      "id": "3b66f47989044c1c"
+    },
+    {
+      "language": "js",
+      "id": "1606d30039d56692"
+    },
+    {
+      "language": "ruby",
+      "id": "5a0d1df4a4eef693"
+    },
+    {
+      "language": "python",
+      "id": "c34ccfb09f684f9b"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "3:10135",
+  "target": {
+    "id": "f461b8cdf04fb7f3",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "3b66f47989044c1c",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "1606d30039d56692",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "5a0d1df4a4eef693",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "c34ccfb09f684f9b",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 55,
+          "kind": "BinaryOp",
+          "from": "add",
+          "to": "eq",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 59,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 59,
+    "python": 0
+  },
+  "nodes": 59,
+  "in_seed": true
+}

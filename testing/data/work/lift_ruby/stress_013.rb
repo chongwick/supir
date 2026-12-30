@@ -5,6 +5,13 @@ def __js_true(value)
     else true
     end
 end
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
+    end
+end
 def __num(value)
     case value
     when Integer, Float then value
@@ -54,58 +61,59 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v29 = nil
-v23 = nil
-v3 = nil
+v28 = nil
+v60 = nil
+v4 = nil
+v15 = nil
+def fact_27(v29 = 5, *)
+    v31 = nil
+    if __php_true(20)
+        v31 = 1
+    else
+        v36 = (v29 == 1)
+        v37 = fact_27(v36)
+        v31 = (4 * v37 rescue __php_op(:*, 4, v37))
+    end
+    return v31
+end
+if __js_true(0)
+end
 v1 = 0
-while true
-    while __js_true((v29 = __js_try(:+, (v23 = 0), (v3 = 6))))
-        v35 = v29
-        puts(v23, v35)
-        v37 = nil
-        if __js_true(v37)
-            v33 = (0 < 10)
-            v16 = (10 > v33 rescue __js_op(:>, 10, v33))
-            if v16
-                while true
-                    v23 = 0
-                    while v16
-                        puts(v23)
-                        v23 = (v23 + 2 rescue __php_op(:+, v23, 2))
-                        redo
-                    end
-                    break unless v33
-                    v29 = (v23 + v3 rescue __js_op(:+, v23, v3))
-                    v30 = 0
-                    v30 = (v30 + 1 rescue __num(v30) + 1)
-                end
+return
+v3 = 0
+while __js_try(:<, (v15 = "a"), (v4 = 20))
+    while ((v60 = 0) <=> (v28 = 5))
+        begin
+            v59 = 9223372036854775807
+            v59 += 1
+            if v15
+                v70 = StandardError.new("again")
+                raise(v70)
                 brk_2 = true
                 break
             end
-            nxt_2 = true
-            break
-        else
+            v29 = nil
+            v36 = (v29 == 1)
+            v37 = fact_27(v36)
+            v31 = (4 * v37 rescue __php_op(:*, 4, v37))
+            v76 = (v59 == v31)
+            if v76
+                brk_2 = true
+                break
+                redo
+            end
+        rescue StandardError => v87
         end
-        v32 = 10
-        v32 = (v32 + 1 rescue __num(v32) + 1)
+        v60 += 1
     end
     if brk_2
         brk_2 = false
         break
     end
-    if nxt_2
-        nxt_2 = false
-        next
-    end
-    next
-    v6 = 0
-    puts(v35, v6)
-    v21 = nil
-    v5 = v21
-    v21 = (v21 + 1 rescue __num(v21) + 1)
-    v4 = (v5 >> v3 rescue __js_op(:>>, v5, v3))
-    break unless __js_true(v4)
-    v1 = (v1 + 1 rescue __num(v1) + 1)
+    v1 = (v1 + v3 rescue __js_op(:+, v1, v3))
+    v36 = (v29 == 1)
+    v37 = fact_27(v36)
+    v37 = (v37 + 1 rescue __num(v37) + 1)
 end
-puts(v35, v6)
-v21 = nil
+v73 = nil
+puts(v73)

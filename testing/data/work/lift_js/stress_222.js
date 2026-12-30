@@ -34,66 +34,41 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
-}
-function __constructible(value) {
-    try {
-        Reflect.construct(Object, [], value);
-        return value;
-    } catch (error) {
-        return Object;
+var v13 = (3 + 4);
+var v4 = [1, 3, v13];
+var v5 = null;
+while (true) {
+    v5 = (typeof v4?.["save!"] === "function" ? v4["save!"]() : null);
+    var v8 = v4;
+    if (!v8) {
+        break;
     }
-}
-function* arguments_34({w: v35, h: v37 = 2} = {}) {
-    return 5;
-}
-function fact_1(v3 = 5) {
-    var v6 = null;
-    var v23 = (v25) => {
-        var v22 = 0;
-        v22 += v25;
-        var v36 = 2;
-        return v36;
-    };
-    var v33 = v23(2);
-    var v5 = (v3 <= v33);
-    if (v5) {
-        v6 = 1;
-        var v25 = null;
-        var v22 = 0;
-        v22 += v25;
-        var v28 = (v22 < 5);
-        if (v28) {
-            var v36 = null;
-            var v30 = v36(v25);
+    if (v8) {
+        v8 = (v4 < 3);
+        while ((new Error("again"))) {
+            try {
+                var v19 = 0;
+                var v25 = (++v19);
+                if (v19) {
+                    throw v5;
+                }
+            }
+            catch (__e24) {
+            if ((typeof Error === "function" && __e24 instanceof Error)) {
+                var v33 = __e24;
+                continue;
+            }
+            else {
+                throw __e24;
+            }
+            }
+            var v20 = "";
+            var v39 = (v20++);
         }
     }
-    else {
-        var v42 = arguments_34({ w: 2, h: 4 });
-        var v11 = (v42 - v36);
-        var v12 = fact_1(v11);
-        v6 = (v3 * v12);
-        console.log(v22);
-        var Point_44 = class Point_44 {
-        };
-        var v45 = Point_44;
-        var v46 = (new (__constructible(v45))());
-        var v47 = __clone(v46);
-        v28 = (v22 < 5);
-        var v48 = (delete v28?.x);
+    var v36 = (v13 == null);
+    if (v36) {
+        continue;
     }
-    v28 = (v22 < 5);
-    return v28;
+    console.log(v5);
 }
-var v16 = fact_1(fact_1);
-var v36 = null;
-var v25 = null;
-var v30 = v36(v25);
-var v18 = __assert(v30, 720);
-var v22 = 0;
-v22 += v25;
-var v28 = (v22 < 5);
-var v48 = (delete v28?.x);
-var v20 = (typeof strlen === "function" ? strlen : __missing)(v48);
-console.log(v20);

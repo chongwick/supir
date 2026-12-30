@@ -34,48 +34,52 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
-            try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
-            }
-        }
+function __push(target, value) {
+    if (Array.isArray(target)) {
+        target.push(value);
     } else {
-        console.log(...values);
+        target[Object.keys(target).length] = value;
     }
+    return value;
 }
-var v2 = null;
-var v22 = "";
-var v36 = v22;
-console.log("now a string", v36);
-var v13 = null;
-var v24 = (v13 > 0);
-function late(v7, ...v8) {
-    var v10 = (v7 + v2);
-    return v10;
+var v1 = 1;
+var v2 = v1;
+v1 += 4;
+v1 = "now a string";
+console.log(v1, "k");
+var v6 = null;
+var v29 = ({"k": 1});
+var v30 = v29;
+var v35 = (v29?.[null]);
+var v36 = v35;
+console.log(v36);
+var v37 = null;
+var v33 = ((v37 ??= [])["k"] = "");
+console.log(v6);
+var v62 = (v29 != null);
+var v63 = (v30 != null);
+var v64 = (v62 && v63);
+var v65 = (0 != null);
+var v43 = (v64 && v65);
+console.log(v43);
+var v34 = null;
+var v8 = 0;
+var v21 = __push((v34 ??= []), v8);
+try {
 }
-var v4 = late(Number.MAX_VALUE);
-console.log(v4);
-var v5 = null;
-if (v24) {
-    v22 = 2;
-    var v27 = "only here";
+catch (__e13) {
+    var v67 = __e13;
 }
-else if (v5) {
-    v22 = 4;
-    function inner() {
-        var v7 = null;
-        var v10 = (v7 + v2);
-        return v10;
-        v22 = "";
-        console.log(v22, v27);
-    }
-    v22 = 3;
+var v15 = (v8 % 3);
+switch (v15) {
 }
-v2 = null;
-v2 = 10;
-console.log(false);
-__write(late);
+var v45 = (!v29);
+console.log(v45);
+console.log("__FILE__");
+var v49 = ({});
+console.log(v49);
+var v50 = null;
+var v53 = null;
+console.log(null);
+var v57 = null;
+console.log(null);

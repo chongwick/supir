@@ -1,0 +1,18 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:asan:heap-buffer-overflow:zend_string_frealloc|php_stream_memory_set_option|_php_stream_set_option",
+  "summary": "AddressSanitizer: heap-buffer-overflow in zend_string_frealloc",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.07024420800007647,
+  "size": 5398,
+  "count": 1,
+  "distinct": 1
+}

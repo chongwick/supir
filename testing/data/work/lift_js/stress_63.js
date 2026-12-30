@@ -34,25 +34,35 @@ function __clone(value) {
     }
     return value;
 }
-var v34 = null;
+var v21 = 0;
 function f() {
-    v34 = 5;
-    var v36 = () => {
-        return v34;
+    var v10 = null;
+    var v15 = "A".repeat(65536);
+    var v3 = () => {
+        return v21;
+        while ((v15 < 4)) {
+            var v20 = (v15 == 2);
+            if (v20) {
+                continue;
+            }
+            else {
+                var v25 = (v10 > 3);
+                if (v25) {
+                    break;
+                }
+            }
+            var v28 = (v15++);
+        }
     };
-    var v39 = v36();
-    return v39;
-}
-var v1 = 0;
-console.log(v1);
-v34 = 0;
-var v3 = 0;
-for (; (v3 < 20); (v3++)) {
-    var v8 = (v3 % 2);
-    if (v8) {
-        continue;
+    var v6 = v3();
+    return v6;
+    v10 = 0;
+    while ((v10 < 6)) {
+        var v14 = (v10++);
+        v15 = Number.MAX_VALUE;
+        var v29 = (v10++);
     }
-    v1 += v3;
+    console.log(v10, v15);
 }
-var v41 = f();
-console.log(v34);
+var v8 = f();
+console.log(v21);

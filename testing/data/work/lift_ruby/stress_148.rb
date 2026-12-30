@@ -1,10 +1,3 @@
-class SeqThrown < StandardError
-    attr_reader :value
-    def initialize(value)
-        @value = value
-        super("thrown value")
-    end
-end
 SEQ_DENIED = %w[
     ARGF Binding Dir ENV Etc Fiddle File FileTest FileUtils Gem IO Kernel ObjectSpace Open3 PTY Pathname
     Process RbConfig RubyVM Signal Socket Tempfile TracePoint
@@ -19,17 +12,60 @@ SEQ_TOLERATED = [
     ZeroDivisionError
 ].freeze
 SEQ_METHOD = Kernel.instance_method(:method)
-SEQ_ALIASES = {
-    "getMessage" => "message", "toString" => "to_s", "__toString" => "to_s", "forEach" => "each",
-    "indexOf" => "index", "lastIndexOf" => "rindex", "toUpperCase" => "upcase", "toLowerCase" => "downcase",
-    "charAt" => "slice", "charCodeAt" => "getbyte", "includes" => "include?", "has" => "include?",
-    "hasOwnProperty" => "key?", "some" => "any?", "every" => "all?", "findIndex" => "index",
-    "trim" => "strip", "test" => "match?", "exec" => "match", "startsWith" => "start_with?",
-    "endsWith" => "end_with?", "substring" => "slice", "replaceAll" => "gsub", "add" => "push",
-    "get" => "fetch", "set" => "store", "toFixed" => "round", "valueOf" => "itself", "flatMap" => "flat_map",
-    "__invoke" => "call", "ceil" => "ceil", "random" => "rand"
-}.freeze
-SEQ_BLOCK_METHODS = %w[each any? all? index rindex flat_map map filter find reduce sort select sort_by].freeze
+def __copy(value)
+    Array === value || Hash === value ? value.dup : value
+end
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
+    end
+end
+def __num(value)
+    case value
+    when Integer, Float then value
+    when true then 1
+    when String
+        value = value[0, 64]
+        value.include?(".") ? value.to_f : value.to_i
+    else 0
+    end
+end
+def __math(op, left, right)
+    if %i[& | ^ << >>].include?(op)
+        left = __to_i(left)
+        right = __to_i(right)
+        right &= 31 if op == :<< || op == :>>
+    end
+    left.public_send(op, right)
+end
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
+rescue StandardError
+    0
+end
+def __php_op(op, left, right)
+    return right.merge(left) if op == :+ && Hash === left && Hash === right
+    __math(op, __num(left), __num(right))
+rescue ZeroDivisionError
+    raise
+rescue StandardError
+    0
+end
+def __to_i(value)
+    case value
+    when true then 1
+    when Float then value.finite? ? value.to_i : 0
+    else value.respond_to?(:to_i) ? value.to_i : 0
+    end
+end
 def __const(name)
     path = name.to_s.delete_prefix("\\").gsub("\\", "::")
     path.split("::").any? { |part| SEQ_DENIED.include?(part) } ? nil : Object.const_get(path)
@@ -85,59 +121,65 @@ def __prop(object, name)
     return found if found.nil?
     found.arity.between?(-1, 0) ? __apply(found, [], {}, nil) : found
 end
-def __invoke(value, ...)
-    value.respond_to?(:call) ? value.call(...) : nil
-end
-def __foreign_send(object, name, *args, **named, &block)
-    found = __reach(object, name)
-    if found.nil? && SEQ_ALIASES.key?(name)
-        name = SEQ_ALIASES[name]
-        found = __reach(object, name)
+def __prop_set(object, name, value)
+    if Hash === object || (Array === object && Integer === name)
+        object[name] = value
+    elsif object.respond_to?("#{name}=")
+        object.public_send("#{name}=", value)
+    elsif !object.frozen?
+        object.instance_variable_set(:"@#{__clean(name)}", value)
     end
-    if block.nil? && (Proc === args.last || Method === args.last) && SEQ_BLOCK_METHODS.include?(name)
-        block = args.pop.to_proc
+    value
+end
+def __store(object, key, value)
+    case object
+    when nil, true, false, Numeric, Symbol, String then value
+    when Array then Integer === key ? value : __prop_set(object, key, value)
+    else __prop_set(object, key, value)
     end
-    return __apply(found, args, named, block) if found
-    return __foreign_send(args[0], name, *args.drop(1)) if Math == object && Numeric === args[0]
-    __invoke(__prop(object, name), *args, **named, &block)
+rescue *SEQ_TOLERATED
+    value
 end
-def __thrown(value)
-    Exception === value || (Class === value && value <= Exception) ? value : SeqThrown.new(value)
+v22 = nil
+v3 = { "k" => 1 }
+v4 = v3
+v7 = (((v4 ||= {})["k"] = 2) rescue __store(v4, "k", 2))
+v9 = (v3["zz"] rescue __prop(v3, "zz"))
+v10 = v9
+puts(v10)
+v37 = nil
+v34 = ("zz".to_s + v37.to_s)
+v40 = (v34 < 5 rescue __js_op(:<, v34, 5))
+if v40
+    v35 = nil
+    v42 = (v35.respond_to?(:call) ? v35.call(v37) : nil)
 end
-def __caught(error)
-    SeqThrown === error ? error.value : error
+v50 = ->(*) do
+    v51 = __copy(1)
+    v51 = (v51 + 5 rescue __php_op(:+, v51, 5))
+    v49 = __copy(v51)
+    return v51
 end
-return
-begin
-    v3 = StandardError.new("boom")
-    raise(__thrown(v3))
-rescue StandardError, SystemStackError => v6
-    v6 = __caught(v6)
-    v7 = __foreign_send(v6, "getMessage")
-    puts(v7)
-    retry
-    def area(w:, h: 2)
-        v16 = w
-        v18 = h
-        v23 = area(w: 3, h: 4)
-        puts(v23)
-        v24 = nil
-        v45 = ((-0.0) < 3)
-        v49 = (v24 < v45)
-        if v49
-            v52 = StandardError.new("again")
-            raise(v52)
-        end
-        begin
-            v41 = 0
-            v41 += 1
-        rescue StandardError => v70
-        end
-        return 3
-    end
-rescue TypeError, ArgumentError => v6
-    v6 = __caught(v6)
-    raise(__thrown(v6))
-ensure
-    puts("done")
+v35 = ->(v37 = nil, *) do
+    v34 = ("zz".to_s + v37.to_s)
+    return
+    return
+    return v22
 end
+puts(nil)
+v64 = (v3 != nil)
+v65 = (v4 != nil)
+v66 = (v64 && v65)
+v67 = ((-9223372036854775808) != nil)
+v17 = (__php_true(v66) && v67)
+puts(v17)
+v19 = (!__php_true(v3))
+puts(v19)
+puts("__FILE__")
+v22 = nil
+v23 = {}
+puts(v23)
+v27 = nil
+puts(nil)
+v31 = nil
+puts(nil)

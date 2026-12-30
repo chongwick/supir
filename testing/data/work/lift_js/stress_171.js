@@ -34,130 +34,56 @@ function __clone(value) {
     }
     return value;
 }
-function __write(...values) {
-    if (typeof process === "object" && process.stdout && process.stdout.write) {
-        for (var value of values) {
+var v10 = null;
+var v53 = null;
+var v51 = null;
+var v4 = [10, 20, 30];
+var v9 = [1, 2, 2, 3];
+var v39 = 0;
+var v49 = (v39++);
+var v46 = (v49 == 4);
+if (v46) {
+    function f() {
+        v51 = 5;
+        var v56 = v53();
+        return v56;
+    }
+    while (((v10 = 0) < 5)) {
+        var v18 = (v10++);
+        while ((v39 < 3)) {
             try {
-                process.stdout.write(String(value));
-            } catch (error) {
-                console.log(value);
+                var v29 = 0;
+                var v35 = (++v29);
             }
-        }
-    } else {
-        console.log(...values);
-    }
-}
-function __cmp(left, right) {
-    return left < right ? -1 : left > right ? 1 : 0;
-}
-function __array(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (Array.isArray(value)) {
-        return value;
-    }
-    if (typeof value !== "object") {
-        return [value];
-    }
-    if (typeof value[Symbol.iterator] !== "function") {
-        return Object.values(value);
-    }
-    var items = [];
-    for (var item of value) {
-        if (items.push(item) >= 65536) {
-            break;
+            catch (__e34) {
+                var v61 = __e34;
+            }
+            v53 = () => {
+                return v51;
+            };
+            v51 = 0;
+            var v58 = f();
+            console.log(v51);
         }
     }
-    return items;
 }
-var v1 = 1;
-var v2 = v1;
-v1 += 4;
-v1 = "now a string";
-console.log(v1, v2);
-var v7 = 12;
-var v8 = 5;
-var v9 = (v7 + v8);
-console.log(v9);
-var v11 = (v7 - v8);
-console.log(v11);
-var v13 = (v7 * v8);
-console.log(v13);
-var v15 = (v7 / v8);
-console.log(v15);
-var v17 = (v7 % v8);
-console.log(v17);
-var v19 = (v7 ** v8);
-console.log(v19);
-var v21 = (String(v7) + String(v8));
-console.log(v21);
-var v23 = (v7 == v8);
+v10 = 0;
+var v23 = [v4, 40];
 console.log(v23);
-var v25 = (v7 != v8);
-console.log(v25);
-var v27 = (v7 === v8);
-console.log(v27);
-var v29 = (v7 !== v8);
-console.log(v29);
-var v31 = (v7 < v8);
-console.log(v31);
-var v33 = (v7 <= v8);
-console.log(v33);
-var v35 = (v7 > v8);
-console.log(v35);
-var v37 = (v7 >= v8);
-console.log(v37);
-var v39 = __cmp(v7, v8);
-console.log(v39);
-var v41 = (v39 && v8);
-console.log(v41);
-var v43 = (v7 || v8);
-console.log(v43);
-var v45 = (!v7 !== !v8);
-console.log(v45);
-var v46 = null;
-var v47 = (v7 <= v8);
-console.log(v47);
-var v49 = (v7 | v8);
-console.log(v49);
-var v51 = (v7 | v8);
-console.log(v51);
-var v53 = (v7 << v8);
-console.log(v53);
-var v55 = (v7 >> v8);
-console.log(v55);
-var v57 = (v7 >>> v8);
-console.log(v57);
-var v59 = (v7 ?? v8);
-console.log(v59);
-var v61 = (!v7);
-console.log(v61);
-var v63 = (~v7);
-console.log(v63);
-var v65 = (-v46);
-console.log(v65);
-var v67 = (+v7);
-console.log(v67);
-var v69 = (++v7);
-__write(v69);
-var v71 = (--v7);
-console.log(v71);
-var v73 = (v7++);
-console.log(v73);
-var v75 = (v7--);
-console.log(v75);
-var v79 = (v7 ? "yes" : "no");
-console.log(v79);
-var v81 = Math.trunc(Number(v7));
-console.log(v81);
-var v83 = Number(v7);
-console.log(v83);
-var v85 = String(v7);
-console.log(v85);
-var v87 = Boolean(v7);
-console.log(v87);
-var v89 = __array(v7);
-console.log(v89);
-var v91 = Object(v7);
-console.log(v91);
+var v24 = null;
+var v20 = (v4?.[v24]);
+console.log(v20);
+var v15 = (v10 == 1);
+if (v15) {
+    v29 = 0;
+    var v37 = (v39 < v9);
+    if (v37) {
+        var v40 = (new Error(v39));
+        throw v40;
+    }
+    v39 = 0;
+    console.log(v29);
+}
+var v26 = [40];
+console.log(v26);
+console.log(v9, v10);

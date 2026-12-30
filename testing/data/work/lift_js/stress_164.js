@@ -47,31 +47,47 @@ function __write(...values) {
         console.log(...values);
     }
 }
-var v4 = null;
-var v17 = null;
-var v13 = null;
-var v15 = null;
-var v9 = (-Infinity);
-for (; ((v17 = ((v15 = 0) < (v13 = 0))) < (v4 = 20)); (v9--)) {
-    for (var __again14 = false; ; __again14 = true) {
-        if (__again14) {
-            __write(v13);
-            var v12 = null;
-            var v8 = (v12++);
-        }
-        if (!v17) {
-            break;
-        }
-        v13 += v15;
+function __push(target, value) {
+    if (Array.isArray(target)) {
+        target.push(value);
+    } else {
+        target[Object.keys(target).length] = value;
     }
-    var v1 = 0;
-    v1 >>>= v9;
-    if (v4) {
-        continue;
+    return value;
+}
+function __values(value) {
+    if (value === null || value === undefined) {
+        return [];
     }
+    if (value instanceof Map) {
+        return value.values();
+    }
+    if (typeof value[Symbol.iterator] === "function") {
+        return value;
+    }
+    return typeof value === "object" ? Object.values(value) : [value];
 }
-if (v8) {
+var v4 = [3, 1, 2];
+var v30 = (v4 = undefined);
+var v9 = ({"a": v30, "b": 2});
+var v12 = ((v4 ??= [])[0] = 9);
+var v14 = __push((v4 ??= []), (-2147483648));
+var v45 = "world";
+var v47 = `hello ${v45} x${"none"}`;
+console.log(v47);
+var v48 = null;
+var v17 = (v9[v48] += 5);
+var v21 = (((v9 ??= [])["c"] ??= {})["d"] = Number.MAX_VALUE);
+var v24 = [...__values(v4), 0];
+var v26 = (delete v9?.["b"]);
+var v28 = (v24?.[1]);
+console.log(v28);
+var v31 = "b";
+switch (v31) {
+    case "b":
+        console.log("b");
+        break;
+    case "a":
+        __write(1);
+        console.log("none");
 }
-v1 = 0;
-__write(v13);
-v12 = null;

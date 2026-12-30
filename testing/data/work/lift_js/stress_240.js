@@ -34,66 +34,15 @@ function __clone(value) {
     }
     return value;
 }
-function __take(values, kind) {
-    var last = values[values.length - 1];
-    return typeof last === kind && last !== null ? values.pop() : undefined;
-}
-function __parent(value) {
-    if (value === null) {
-        return value;
+var v27 = null;
+var v1 = "world";
+while (((v27 = [2, []]) << 5)) {
+    var v19 = (v1 < false);
+    if (v19) {
+        break;
     }
-    try {
-        Reflect.construct(Object, [], value);
-        if (value.prototype === null || typeof value.prototype === "object") {
-            return value;
-        }
-    } catch (error) {
-        return class {};
-    }
-    return class {};
+    var v14 = 0;
+    var v22 = (v14++);
 }
-function inner() {
-    var v43 = null;
-    var p = v43;
-var v48 = undefined;
-try {
-    v48 = eval("super(p)");
-}
-catch (error) {
-if (!(error instanceof SyntaxError)) {
-    throw error;
-}
-}
-    return v48;
-}
-var v2 = null;
-var Base = class Base {
-};
-function late(v7, ...v8) {
-    var v12 = inner();
-    return v12;
-    var Sink = class Sink extends __parent(Base) {
-        ["constructor"] = 1208925819614629174706176n;
-        static async *Object(v51 = 1, ...v52) {
-            var {k: v53} = __take(v52, "object") ?? {};
-            var p = v7;
-super.x = p; var q = new.target;
-var v47 = undefined;
-            var v54 = super.constructor(v47);
-            var p = v51;
-super.x = p; var q = new.target;
-        }
-    };
-    var Base = function Base() {};
-var work = 1; var Sink = class Sink {};
-var v66 = undefined;
-    var v67 = (new Sink());
-}
-var v4 = late(1);
-console.log(v4);
-v2 = 10;
-var v17 = (9223372036854775807).map(late);
-console.log(v17);
-var v16 = [1, 2];
-var v20 = late(...v16);
-console.log(v20);
+var v3 = `hello ${v1} x${3}`;
+console.log(v3);

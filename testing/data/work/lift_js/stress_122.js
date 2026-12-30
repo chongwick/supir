@@ -37,118 +37,49 @@ function __clone(value) {
 function __cmp(left, right) {
     return left < right ? -1 : left > right ? 1 : 0;
 }
-function __array(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
-    if (Array.isArray(value)) {
-        return value;
-    }
-    if (typeof value !== "object") {
-        return [value];
-    }
-    if (typeof value[Symbol.iterator] !== "function") {
-        return Object.values(value);
-    }
-    var items = [];
-    for (var item of value) {
-        if (items.push(item) >= 65536) {
-            break;
-        }
-    }
-    return items;
+var v24 = null;
+var v51 = null;
+var v5 = [1, 2, 3, 4];
+var v6 = null;
+var v7 = null;
+var v8 = null;
+var v47 = null;
+var v49 = (v47 == 2);
+if (v49) {
 }
-console.log(0, (-7), 9223372036854775807, 1.5, (-0), Infinity, NaN, "text\n\"q\" $x #{y}", "caf\xe9 \u2603", "\x00\xff", true, false, null);
-console.log(1208925819614629174706176n);
-var v17 = 2147483647;
-var v18 = (-2147483648);
-var v19 = Number.MAX_VALUE;
-var v20 = Number.EPSILON;
-var v21 = (-Infinity);
-var v22 = "";
-var v23 = "A".repeat(65536);
-var v24 = [];
-var v25 = 12;
-var v26 = 5;
-var v27 = (v25 + v26);
-console.log(v27);
-var v29 = (v25 - v26);
-console.log(v29);
-var v30 = null;
-var v31 = (v25 * v26);
-console.log(v31);
-var v33 = (v25 / v26);
-console.log(v33);
-var v35 = (v25 % v26);
-console.log(v35);
-var v37 = (v25 ** v26);
-console.log(v37);
-var v39 = (String(v25) + String(v26));
-console.log(v39);
-var v41 = (v25 == v26);
-console.log(v41);
-var v43 = (v25 != v26);
-console.log(v43);
-var v45 = (v25 === v26);
-console.log(v45);
-var v97 = (v25 ? "yes" : "no");
-var v47 = (v25 !== v97);
-console.log(v47);
-var v49 = (v25 < v26);
-console.log(v49);
-var v51 = (v25 <= v26);
-console.log(v51);
-var v93 = (v25--);
-console.log(v93);
-var v55 = (v25 >= v26);
-console.log(v55);
-var v57 = __cmp(v19, v26);
-console.log(v57);
-var v59 = (v25 && v26);
-console.log(v59);
-var v61 = (v25 || v26);
-console.log(v61);
-var v63 = (!v25 !== !v26);
-console.log(v63);
-var v65 = (v25 & v26);
-console.log(v65);
-var v67 = (v25 | v26);
-console.log(v67);
-var v69 = (v25 ^ v26);
-console.log(v69);
-var v71 = (v25 << v26);
-console.log(v71);
-var v73 = (v25 >> v26);
-console.log(v73);
-var v75 = (v30 >>> v17);
-console.log(v75);
-var v77 = (v25 ?? v26);
-console.log(v77);
-var v79 = (!v25);
-console.log(v79);
-var v81 = (~v25);
-console.log(v81);
-var v83 = (-v25);
-console.log(v83);
-var v85 = (+v25);
-console.log(v85);
-var v87 = (++v25);
-console.log(v87);
-var v89 = (--v25);
-console.log(v89);
-var v91 = (v25++);
-console.log(v91);
-console.log(v93);
-console.log(v97);
-var v99 = Math.trunc(Number(v25));
-console.log(v99);
-var v101 = Number(v25);
-console.log(v101);
-var v103 = String(v25);
-console.log(v103);
-var v105 = Boolean(v25);
-console.log(v105);
-var v107 = __array(v25);
-console.log(v107);
-var v109 = Object(v25);
-console.log(v109);
+var v9 = ([v6, v7, ...v8] = v5);
+var v10 = ([v7, v6] = v5);
+console.log(v6, v7, v8);
+var v12 = 0;
+var v21 = 0;
+var v26 = 0;
+console.log(v21, v26);
+var v13 = 0;
+while ((v51 = 0)) {
+    __L22: while ((v24 = (v21 ^ 6))) {
+        var v25 = (v21++);
+        while ((v26 < 4)) {
+            var v31 = __cmp(v26, 2);
+            if (v31) {
+                var v45 = [1, 2, 3, 4];
+                var v36 = (v21 > v45);
+                if (v36) {
+                    break __L22;
+                }
+                continue __L22;
+            }
+            var v39 = (v26++);
+        }
+        var v40 = (v21++);
+    }
+    v45 = [1, 2, 3, 4];
+    var v46 = (v47) => {
+        var v42 = 0;
+        v42 += v47;
+    };
+    var v54 = (typeof v45?.each === "function" ? v45.each(v46) : null);
+    v12 += v54;
+    var v18 = v12;
+    var v19 = (v13++);
+}
+console.log(v12, v18);

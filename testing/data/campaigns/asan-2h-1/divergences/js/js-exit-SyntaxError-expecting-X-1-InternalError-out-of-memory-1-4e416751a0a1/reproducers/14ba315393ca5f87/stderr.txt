@@ -1,0 +1,4 @@
+InternalError: out of memory
+    at callee (/tmp/seqfuzz-work/source-2dlxlyma/program.js:91:25)
+    at anonymous (<input>:3:14)
+    at <eval> (/tmp/seqfuzz-work/source-2dlxlyma/program.js:124:18)

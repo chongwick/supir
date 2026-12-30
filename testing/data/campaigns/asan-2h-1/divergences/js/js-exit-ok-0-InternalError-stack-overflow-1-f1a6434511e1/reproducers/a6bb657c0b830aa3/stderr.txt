@@ -1,0 +1,3 @@
+InternalError: stack overflow
+    at stringify (native)
+    at <eval> (/tmp/seqfuzz-work/source-lwfk8_cf/program.js:58:73)

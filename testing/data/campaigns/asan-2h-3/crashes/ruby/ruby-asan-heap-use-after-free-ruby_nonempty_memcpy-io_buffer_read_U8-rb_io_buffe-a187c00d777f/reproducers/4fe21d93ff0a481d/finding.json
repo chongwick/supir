@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "ruby:asan:heap-use-after-free:ruby_nonempty_memcpy|io_buffer_read_U8|rb_io_buffer_get_value",
+  "summary": "AddressSanitizer: heap-use-after-free in ruby_nonempty_memcpy",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "ruby",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": null,
+  "signal": "SIGABRT",
+  "duration": 0.12118824999924982,
+  "size": 1036
+}

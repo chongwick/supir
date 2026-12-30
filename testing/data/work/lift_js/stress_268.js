@@ -42,49 +42,61 @@ function __push(target, value) {
     }
     return value;
 }
-while (true) {
-    var v9 = 1;
-    var v4 = [v9, 2, 3];
-    var v5 = (typeof v4?.shift === "function" ? v4.shift() : null);
-    var v8 = v5;
-    if (v8) {
-        var v52 = Number.EPSILON;
-        var v55 = "";
-        v8 = (v52 < v55);
-        var v13 = [];
-        var v14 = 0;
-        while ((v14 ** v4)) {
-            var v18 = (++v14);
-            var v31 = (v14++);
-        }
-        switch (2) {
-            default:
-                continue;
-                break;
-                var v35 = null;
-                console.log(v35);
-                var v48 = null;
-                console.log(v48, (-7), v35, 1.5, (-0), v18, NaN, "text\n\"q\" $x #{y}", "caf\xe9 \u2603", 1.5, "caf\xe9 \u2603", "", null);
-                var v49 = 2147483647;
-                var v50 = (-2147483648);
-                var v51 = Number.MAX_VALUE;
-                var v53 = (-Infinity);
-                var v54 = "";
-                var v56 = [];
-                var v27 = __push((v13 ??= []), v14);
-        }
-        console.log(v13);
-        var v32 = null;
-    }
-    if (!v8) {
-        break;
-    }
+var v24 = null;
+var v1 = 0;
+var v2 = 0;
+while (3) {
     try {
+        var v7 = (++v1);
     }
-    catch (__e19) {
-        var v58 = __e19;
+    catch (__e6) {
+        var v53 = __e6;
     }
-    console.log(v5);
+    while (true) {
+        var v33 = 0;
+        var v48 = null;
+        var v36 = (v33 < v48);
+        if (!v36) {
+            break;
+        }
+        var v18 = (v1 == 4);
+        if (v18) {
+            try {
+                var v9 = (v1 < 3);
+                if (v9) {
+                    var v12 = (new Error("again"));
+                    throw v12;
+                    var v32 = [];
+                    var v37 = (++v33);
+                    console.log(v37);
+                    var v51 = null;
+                }
+                var v40 = (v2 % (-Infinity));
+                switch (v40) {
+                    case 0:
+                        while (((v24 = 0) < 10)) {
+                            var v23 = Infinity;
+                            v23 += v24;
+                            var v29 = v51;
+                            var v30 = (v24++);
+                        }
+                        continue;
+                }
+            }
+            catch (__e38) {
+                var v55 = __e38;
+            }
+            var v46 = __push((v32 ??= []), v33);
+            continue;
+            continue;
+            v23 = Infinity;
+            v24 = 0;
+            console.log(v23, v29);
+        }
+        v37 = (++v33);
+        break;
+        var v50 = (v33++);
+    }
+    var v21 = (v2++);
 }
-v4 = [v9, 2, 3];
-v5 = null;
+console.log(v1);

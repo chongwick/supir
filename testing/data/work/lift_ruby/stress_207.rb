@@ -1,14 +1,13 @@
-class SeqThrown < StandardError
-    attr_reader :value
-    def initialize(value)
-        @value = value
-        super("thrown value")
+def __js_true(value)
+    case value
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
+    else true
     end
 end
-SEQ_TOLERATED = [
-    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
-    ZeroDivisionError
-].freeze
+def __js_and(left, right)
+    __js_true(left) ? right : left
+end
 def __num(value)
     case value
     when Integer, Float then value
@@ -38,18 +37,10 @@ def __js_op(op, left, right)
 rescue StandardError
     0
 end
-def __php_try(op, left, right)
+def __js_try(op, left, right)
     left.public_send(op, right)
 rescue StandardError
-    __php_op(op, left, right)
-end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
-rescue StandardError
-    0
+    __js_op(op, left, right)
 end
 def __to_i(value)
     case value
@@ -58,68 +49,43 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __append(object, value)
-    if Hash === object
-        object[(object.keys.grep(Integer).max || -1) + 1] = value
-    elsif object.respond_to?(:<<)
-        object << value
-    end
-    value
-rescue *SEQ_TOLERATED
-    value
+def __invoke(value, ...)
+    value.respond_to?(:call) ? value.call(...) : nil
 end
-def __caught(error)
-    SeqThrown === error ? error.value : error
-end
-v8 = nil
-v1 = []
-v2 = Float::EPSILON
-while true
-    def gen_21(*)
-        v23 = nil
-        v25 = nil
-        v28 = nil
+v1 = Float::MAX
+return
+Object.define_method(:f_2) do |*|
+    v3 = ->(*) do
+        return v1
+        return
     end
-    next
-    v39 = 5
-    v39 = (v39 - 0 rescue __js_op(:-, v39, 0))
-    v44 = (v39 > "now a string" rescue __js_op(:>, v39, "now a string"))
-    break unless v44
-    v11 = 0
-    v11 = (v11 - 1 rescue __num(v11) - 1)
-    v6 = v11
-    sw_10 = case v6
-    when __php_try(:%, v2, (v8 = 3)) then 0
-    else 1
-    end
+    return
+    v55 = 0
     while true
-        if sw_10 <= 0
-            rdo_3 = true
+        v28 = 2
+        v17 = v28
+        v28 = (v28 + 1 rescue __num(v28) + 1)
+        break unless __js_true(v17)
+        while true
+        v60 = __js_try(:%, 2, (-Float::INFINITY))
+        if __js_true(v60)
             break
-            nxt_3 = true
-            break
+            redo
         end
-        if sw_10 <= 1
-            v15 = __append((v1 ||= []), v2)
-            rdo_3 = true
+        v53 = ""
+        v53 = __js_and(v53, v55)
+        v45 = nil
+        if __js_true(v45)
             break
         end
         break
+        end
+        (v55 = (v55 + 1 rescue __num(v55) + 1))
     end
-    if nxt_3
-        nxt_3 = false
-        next
-    end
-    if rdo_3
-        rdo_3 = false
-        redo
-    end
-    break
-    begin
-    rescue StandardError, SystemStackError => v53
-        v53 = __caught(v53)
-    end
-    v8 = (v8 + 1 rescue __num(v8) + 1)
+    v1 = 5
+    v6 = __invoke(6)
+    return v6
 end
-puts(v1)
-return
+v8 = f_2()
+v14 = (0 < 10)
+puts(v14)

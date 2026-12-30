@@ -1,0 +1,4 @@
+InternalError: out of memory
+    at method (/tmp/seqfuzz-work/source-jejap11a/program.js:122:79)
+    at next (native)
+    at <eval> (/tmp/seqfuzz-work/source-jejap11a/program.js:150:19)

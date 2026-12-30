@@ -1,0 +1,100 @@
+{
+  "test": 12132,
+  "campaign": "asan-2h-1",
+  "generation": 1,
+  "origin_mix": "php+ruby",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "adc071f820b2cc2f"
+    },
+    {
+      "language": "php",
+      "id": "e2693c26a3a48d55"
+    },
+    {
+      "language": "js",
+      "id": "453336b4dc92ecfe"
+    },
+    {
+      "language": "ruby",
+      "id": "d61955e057c52817"
+    },
+    {
+      "language": "python",
+      "id": "56640b5710c5bc42"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "2:12132",
+  "target": {
+    "id": "adc071f820b2cc2f",
+    "language": "php",
+    "source": "php/ext/date"
+  },
+  "donors": [
+    {
+      "id": "e2693c26a3a48d55",
+      "language": "php",
+      "source": "php/Zend"
+    },
+    {
+      "id": "453336b4dc92ecfe",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "d61955e057c52817",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "56640b5710c5bc42",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "statement": 23,
+          "statement_kind": "StaticCall",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 22,
+          "kind": "MapLit",
+          "operand": 1,
+          "value": 17,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 20,
+      "js": 0,
+      "ruby": 1,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 20,
+    "js": 0,
+    "ruby": 1,
+    "python": 0
+  },
+  "nodes": 21,
+  "in_seed": false
+}

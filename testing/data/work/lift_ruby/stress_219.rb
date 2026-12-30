@@ -1,64 +1,48 @@
-def __php_true(value)
-    case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
-    else true
+def __values(object)
+    case object
+    when nil then []
+    when Hash then object.values
+    when Array then object.dup
+    when String then object.chars
+    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
     end
 end
-def __num(value)
-    case value
-    when Integer, Float then value
-    when true then 1
-    when String
-        value = value[0, 64]
-        value.include?(".") ? value.to_f : value.to_i
-    else 0
+def gen_113(*)
+    v115 = nil
+    v117 = nil
+    v120 = nil
+end
+v73 = (12 ^ 5)
+v87 = (+12)
+puts(v87)
+v88 = nil
+sw_2 = case v73
+when v88 then 0
+else 1
+end
+while true
+    if sw_2 <= 0
+        puts("b")
+        break
+        while true
+            v18 = [1, 2, 3]
+            v19 = v18.shift()
+            v22 = v19
+            if v22
+                v22 = (v19 <= 3)
+            end
+            break unless v22
+            puts(v19)
+        end
     end
-end
-def __math(op, left, right)
-    if %i[& | ^ << >>].include?(op)
-        left = __to_i(left)
-        right = __to_i(right)
-        right &= 31 if op == :<< || op == :>>
+    if sw_2 <= 1
+        v121 = gen_113()
+        for v123 in __values(v121)
+            puts("a")
+            puts(v123)
+        end
+        puts("none")
     end
-    left.public_send(op, right)
+    break
 end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
-rescue StandardError
-    0
-end
-def __to_i(value)
-    case value
-    when true then 1
-    when Float then value.finite? ? value.to_i : 0
-    else value.respond_to?(:to_i) ? value.to_i : 0
-    end
-end
-v12 = 2
-v7 = 9223372036854775807
-v10 = 0
-v12, v7 = *0
-v5 = [1, 2, 3, v10]
-v6 = nil
-v8 = nil
-v20 = (v10 < 2 rescue __php_op(:<, v10, 2))
-puts(v12, v20)
-v24 = nil
-v13 = 0
-v9 = v20
-v24, v13, *v8 = *v20
-if __php_true(v9)
-    v12 = 2
-    v17 = "only here"
-else
-    v12 = 4
-    return
-    v12 = 3
-    return
-end
-puts(v12, v7, v13)
-return
+v1 = "b"

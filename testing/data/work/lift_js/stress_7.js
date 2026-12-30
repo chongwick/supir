@@ -34,125 +34,44 @@ function __clone(value) {
     }
     return value;
 }
-function __cmp(left, right) {
-    return left < right ? -1 : left > right ? 1 : 0;
-}
-function __array(value) {
+function __values(value) {
     if (value === null || value === undefined) {
         return [];
     }
-    if (Array.isArray(value)) {
+    if (value instanceof Map) {
+        return value.values();
+    }
+    if (typeof value[Symbol.iterator] === "function") {
         return value;
     }
-    if (typeof value !== "object") {
-        return [value];
-    }
-    if (typeof value[Symbol.iterator] !== "function") {
-        return Object.values(value);
-    }
-    var items = [];
-    for (var item of value) {
-        if (items.push(item) >= 65536) {
-            break;
+    return typeof value === "object" ? Object.values(value) : [value];
+}
+var v1 = true;
+var v2 = null;
+var v12 = v2(2);
+console.log(v12);
+var v13 = null;
+console.log(v1);
+var v14 = null;
+function* gen_15() {
+    var v17 = (yield 1);
+    var v19 = (yield ["key", v17]);
+    var v4 = null;
+    var v1 = true;
+    v1 += v4;
+    var v22 = (yield* v1);
+}
+var v23 = gen_15();
+for (var v25 of __values(v23)) {
+    v2 = (v4) => {
+        v1 += v4;
+        var v7 = (v1 < 5);
+        if (v7) {
+            var v9 = v2(v14);
         }
-    }
-    return items;
-}
-var v87 = null;
-var v1 = 12;
-var v2 = 5;
-var v3 = (v1 + v2);
-console.log(v3);
-var v29 = (v1 > v2);
-var v5 = (v29 - v2);
-console.log(v5);
-var v7 = (v1 * v2);
-console.log(v7);
-var v37 = (v1 || v2);
-var v9 = (v1 / v37);
-console.log(v9);
-var v11 = (v1 ?? v2);
-console.log(v11);
-var v13 = (v1 ** v2);
-console.log(v13);
-var v15 = (String(v1) + String(v2));
-console.log(v15);
-var v17 = (v1 == v2);
-console.log(v17);
-var v19 = (v1 != v2);
-console.log(v19);
-var v51 = (v1 >>> v2);
-var v21 = (v1 === v51);
-console.log(v21);
-var v23 = (v1 !== v2);
-console.log(v23);
-var v25 = (v1 < v2);
-console.log(v25);
-var v27 = (v1 <= v2);
-console.log(v27);
-var v28 = null;
-console.log(v29);
-var v31 = (v1 >= v2);
-console.log(v31);
-var v33 = __cmp(v1, v2);
-console.log(v33);
-var v35 = (v1 && v2);
-console.log(v35);
-console.log(v37);
-var v39 = (!v1 !== !v2);
-console.log(v39);
-var v41 = (v1 & v2);
-console.log(v41);
-var v43 = (v1 | v2);
-console.log(v43);
-var v45 = (v1 ^ v2);
-console.log(v45);
-v28 = null;
-var v47 = (v1 << v2);
-console.log(v47);
-var v49 = (v1 >> v2);
-console.log(v49);
-console.log(v51);
-var v53 = (v1 ?? v2);
-console.log(v53);
-var v55 = (!v1);
-console.log(v55);
-var v57 = (~v1);
-console.log(v57);
-var v59 = (-v1);
-console.log(v59);
-var v61 = (+v1);
-console.log(v61);
-var v63 = (++v1);
-console.log(v63);
-var v65 = (--v1);
-console.log(v65);
-var v67 = (v1++);
-console.log(v67);
-var v69 = (v1--);
-console.log(v69);
-var v73 = (v1 ? "yes" : v25);
-console.log(v73);
-var v75 = Math.trunc(Number(v1));
-console.log(v75);
-var v77 = Number(v1);
-console.log(v77);
-var v79 = String(v1);
-console.log(v79);
-var v81 = Boolean(v1);
-console.log(v81);
-var v83 = __array(v1);
-console.log(v83);
-var v85 = Boolean(v1);
-console.log(v85);
-function f() {
-    v87 = 5;
-    var v89 = () => {
-        return v87;
+        return v13;
     };
-    var v92 = v89();
-    return v92;
+    var v17 = 1;
+    var v19 = v17;
+    console.log(v19);
 }
-v87 = 0;
-var v94 = f();
-console.log(v87);

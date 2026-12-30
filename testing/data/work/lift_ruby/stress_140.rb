@@ -12,20 +12,8 @@ SEQ_TOLERATED = [
     ZeroDivisionError
 ].freeze
 SEQ_METHOD = Kernel.instance_method(:method)
-SEQ_ALIASES = {
-    "getMessage" => "message", "toString" => "to_s", "__toString" => "to_s", "forEach" => "each",
-    "indexOf" => "index", "lastIndexOf" => "rindex", "toUpperCase" => "upcase", "toLowerCase" => "downcase",
-    "charAt" => "slice", "charCodeAt" => "getbyte", "includes" => "include?", "has" => "include?",
-    "hasOwnProperty" => "key?", "some" => "any?", "every" => "all?", "findIndex" => "index",
-    "trim" => "strip", "test" => "match?", "exec" => "match", "startsWith" => "start_with?",
-    "endsWith" => "end_with?", "substring" => "slice", "replaceAll" => "gsub", "add" => "push",
-    "get" => "fetch", "set" => "store", "toFixed" => "round", "valueOf" => "itself", "flatMap" => "flat_map",
-    "__invoke" => "call", "ceil" => "ceil", "random" => "rand"
-}.freeze
-SEQ_BLOCK_METHODS = %w[each any? all? index rindex flat_map map filter find reduce sort select sort_by].freeze
-def __instanceof(value, cls)
-    cls = __const(cls) if String === cls
-    Module === cls && cls === value
+def __copy(value)
+    Array === value || Hash === value ? value.dup : value
 end
 def __php_true(value)
     case value
@@ -34,20 +22,21 @@ def __php_true(value)
     else true
     end
 end
-def __regex(source, flags)
-    options = (flags.include?("i") ? 1 : 0) | (flags.include?("x") ? 2 : 0) | (flags.include?("m") ? 4 : 0)
-    Regexp.new(source, options)
-rescue RegexpError, ArgumentError
-    Regexp.new(Regexp.escape(source))
+def __num(value)
+    case value
+    when Integer, Float then value
+    when true then 1
+    when String
+        value = value[0, 64]
+        value.include?(".") ? value.to_f : value.to_i
+    else 0
+    end
 end
 def __const(name)
     path = name.to_s.delete_prefix("\\").gsub("\\", "::")
     path.split("::").any? { |part| SEQ_DENIED.include?(part) } ? nil : Object.const_get(path)
 rescue NameError, LoadError
     nil
-end
-def __klass(object)
-    Module === object ? object : object.class
 end
 def __reach(object, name)
     return nil if SEQ_EVALUATORS.include?(name) || !object.respond_to?(name)
@@ -98,77 +87,52 @@ def __prop(object, name)
     return found if found.nil?
     found.arity.between?(-1, 0) ? __apply(found, [], {}, nil) : found
 end
-def __const_name(name)
-    clean = __clean(name)
-    clean.start_with?("_") || %w[BEGIN END].include?(clean) ? "C#{clean}" : clean[0].upcase + clean[1..]
-end
-def __constant(object, name)
-    owner = __klass(object)
-    name = __const_name(name)
-    owner.const_defined?(name) ? owner.const_get(name) : nil
-end
-def __invoke(value, ...)
-    value.respond_to?(:call) ? value.call(...) : nil
-end
-def __foreign_send(object, name, *args, **named, &block)
-    found = __reach(object, name)
-    if found.nil? && SEQ_ALIASES.key?(name)
-        name = SEQ_ALIASES[name]
-        found = __reach(object, name)
+def __prop_set(object, name, value)
+    if Hash === object || (Array === object && Integer === name)
+        object[name] = value
+    elsif object.respond_to?("#{name}=")
+        object.public_send("#{name}=", value)
+    elsif !object.frozen?
+        object.instance_variable_set(:"@#{__clean(name)}", value)
     end
-    if block.nil? && (Proc === args.last || Method === args.last) && SEQ_BLOCK_METHODS.include?(name)
-        block = args.pop.to_proc
-    end
-    return __apply(found, args, named, block) if found
-    return __foreign_send(args[0], name, *args.drop(1)) if Math == object && Numeric === args[0]
-    __invoke(__prop(object, name), *args, **named, &block)
+    value
 end
-def run_71(*)
-    v73 = 7
-    return v73
+def __store(object, key, value)
+    case object
+    when nil, true, false, Numeric, Symbol, String then value
+    when Array then Integer === key ? value : __prop_set(object, key, value)
+    else __prop_set(object, key, value)
+    end
+rescue *SEQ_TOLERATED
+    value
 end
-class Base_1
-    def initialize(*)
-    end
-    def self.hello(*)
-        return "hi"
-    end
-end
-class Counter_7 < Base_1
-    attr_accessor :n
-    STEP = 8
-    @@log = nil
-    def __fields_7
-        @n = 0
-    end
-    def initialize(*)
-        __fields_7()
-        super
-    end
-    def bump(*)
-        v14 = self
-        v16 = (@n = (__php_true(@n) || __php_true(2)))
-        v75 = run_71()
-        return v75
-    end
-end
-v20 = Counter_7.new(3)
-puts(v20)
-v23 = __constant("hi", "STEP")
+v3 = { "k" => (-9223372036854775808) }
+v4 = __copy(v3)
+v7 = (((v4 ||= {})["k"] = 2) rescue __store(v4, "k", 2))
+v23 = {}
 puts(v23)
-v48 = nil
-v49 = nil
-v50 = (v48 <=> v49)
-v26 = __prop(v20, v50)
-puts(v26)
-v28 = Base_1.hello()
-puts(v28)
-v64 = __regex("a/b+\\/", "i")
-v66 = __foreign_send(v64, "test", "a/bb/")
-puts(v66)
-v67 = nil
-v30 = __instanceof(v20, v67)
-puts(v30)
-Object.define_method(:hot_47) do |v48 = nil, v49 = nil, *|
-    return v50
+v24 = nil
+v10 = __copy(v24)
+puts(v10)
+v43 = 0
+v51 = v43
+v43 = (v43 + 1 rescue __num(v43) + 1)
+v13 = (v3[v51] rescue __prop(v3, v51))
+v14 = (v13 != nil)
+puts(v14)
+v65 = (v3 != nil)
+v66 = (v4 != nil)
+v67 = (v65 && v66)
+v68 = (0 != nil)
+v17 = (__php_true(v67) && v68)
+puts(v17)
+v19 = (!__php_true(v3))
+puts(v19)
+puts("__FILE__")
+v27 = nil
+puts(9223372036854775807)
+v31 = nil
+puts(nil)
+v48 = (v43 == 2)
+if v48
 end

@@ -34,29 +34,58 @@ function __clone(value) {
     }
     return value;
 }
-var v19 = null;
-var v1 = "b";
-var v17 = (-2147483648);
-for (; (v19 = (v17 < 20)); (v17++)) {
-    var v22 = (v17 >> 2);
-    if (v22) {
-        continue;
+function __constructible(value) {
+    try {
+        Reflect.construct(Object, [], value);
+        return value;
+    } catch (error) {
+        return Object;
     }
-    var v15 = 0;
-    v15 += 2147483647;
 }
-switch (v15) {
-    case v19:
-        console.log("none");
-        var v14 = null;
-        console.log(2147483647);
-        if (2147483647) {
-            var v28 = "";
-            var v30 = null;
-            var v35 = v28(v30);
-            console.log(v15);
-            v15 = 0;
-            console.log(v14);
-        }
+function __push(target, value) {
+    if (Array.isArray(target)) {
+        target.push(value);
+    } else {
+        target[Object.keys(target).length] = value;
+    }
+    return value;
+}
+async function _9lives_1({w: v2, h: v4 = 2} = {}) {
+    var v5 = (v2 * v4);
+    return v5;
+}
+var v16 = [];
+var v9 = _9lives_1({ w: 3, h: v16 });
+console.log(v9);
+var Point_11 = class Point_11 {
+};
+var v12 = Point_11;
+var v13 = (new (__constructible(v12))());
+var v14 = __clone(v13);
+var v11 = Point_11;
+var v15 = (delete v11?.x);
+var v17 = 0;
+while (true) {
+    console.log(v16);
+    var v35 = null;
+    if (!v35) {
         break;
+    }
+    var v21 = (++v17);
+    try {
+        var v4 = null;
+        var v2 = null;
+        var v5 = (v2 * v4);
+        var v30 = __push((v4 ??= []), v5);
+    }
+    catch (__e22) {
+        var v32 = __e22;
+        switch (v21) {
+        }
+        continue;
+        break;
+    }
+    var v34 = (v17++);
 }
+console.log(v16);
+v35 = null;

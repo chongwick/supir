@@ -34,9 +34,13 @@ function __clone(value) {
     }
     return value;
 }
-function __take(values, kind) {
-    var last = values[values.length - 1];
-    return typeof last === kind && last !== null ? values.pop() : undefined;
+function __push(target, value) {
+    if (Array.isArray(target)) {
+        target.push(value);
+    } else {
+        target[Object.keys(target).length] = value;
+    }
+    return value;
 }
 function __parent(value) {
     if (value === null) {
@@ -52,84 +56,46 @@ function __parent(value) {
     }
     return class {};
 }
-var Base_1 = class Base_1 {
+var v5 = null;
+var v2 = null;
+var Base_21 = class Base_21 {
 };
-var Base = class Base {
-};
-var Counter_7 = class Counter_7 extends __parent(Base_1) {
+var Counter_27 = class Counter_27 extends __parent(Base_21) {
     n = 0;
-    static STEP = 8;
+    static STEP = (0 < 9);
     static log = null;
     bump() {
-        var v14 = this;
-        var v16 = (v14.n += 2);
-        var v17 = (v14?.n);
-        return v17;
-        var Sink = class Sink extends __parent(Base) {
-            ["constructor"] = 1;
-            constructor(v37 = 1, ...v38) {
-                var {k: v39} = __take(v38, "object") ?? {};
-                var v40 = super(v37);
-                var p = v37;
-super.x = p; var q = new.target;
-            }
-            get a() {
-                var v45 = 1;
-                var v46 = undefined;
-                var v47 = undefined;
-                var v48 = super.a(v45);
-                var v6 = 8;
-                var p = v6;
-super.x = p; var q = new.target;
-            }
-            set a(v53 = 1) {
-                var v54 = undefined;
-                var v55 = undefined;
-                var v56 = super.a(v53);
-                var p = v53;
-super.x = p; var q = new.target;
-var v63 = undefined;
-            }
-            ["constructor"](v61 = 1, ...v62) {
-                var {k: v63} = __take(v62, "object") ?? {};
-                var v64 = super.constructor(v61);
-                var p = v61;
-super.x = p; var q = new.target;
-            }
-            static hello() {
-                return "hi";
-            }
-        };
-        var work = async function* work(v68) {
-            var v69 = (await v68);
-            var v70 = (yield v69);
-            var p = v68;
-yield p; await p; return p;
-        };
-        var Base = function Base() {};
-var work = 1; var Sink = class Sink {};
-        var v77 = (new Sink());
+        var v1 = [];
+        var v2 = 0;
+        var v15 = __push((v1 ??= []), v2);
+        var v36 = (v15.n += 2);
+        var v34 = this;
+        var v37 = (v34?.n);
+        return v37;
     }
 };
-var v68 = null;
-var v69 = v68;
-var v20 = (new Counter_7(v69));
-var v21 = (typeof v20?.bump === "function" ? v20.bump() : null);
-var v82 = [v21, 2, 3, 4];
-var v83 = null;
-var v84 = null;
-var v85 = null;
-var v38 = null;
-var v86 = ([v38, v84, ...v85] = v82);
-var v87 = ([v84, v83] = v82);
-var v54 = null;
-console.log(v83, v54, v85);
-console.log("n");
-var v23 = (Counter_7?.STEP);
-console.log(v23);
-var v26 = (v20?.["n"]);
-console.log(v26);
-var v28 = (typeof Base_1?.hello === "function" ? Base_1.hello() : null);
-console.log(v28);
-var v30 = __instanceof(v20, Base_1);
-console.log(v30);
+while ((v5 = ((v2 = 0) < 9))) {
+    var v6 = (++v2);
+    try {
+        var v1 = [];
+        var v15 = __push((v1 ??= []), v2);
+        console.log(v1);
+        var v26 = null;
+        var v40 = (new Counter_27(v26));
+        var v46 = (v40?.["n"]);
+        console.log(v46);
+        var v47 = null;
+        switch (Base_21) {
+            case v47:
+                continue;
+        }
+    }
+    catch (__e7) {
+        var v17 = __e7;
+        break;
+    }
+    var v19 = (v2++);
+}
+v1 = [];
+console.log(v1);
+v26 = null;

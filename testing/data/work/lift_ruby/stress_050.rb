@@ -1,24 +1,7 @@
-SEQ_FUNCTIONS = %w[Array Float Integer String caller format printf rand sprintf srand].freeze
-SEQ_TOLERATED = [
-    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
-    ZeroDivisionError
-].freeze
-def __assert(actual, *expected)
-    expected.empty? ? !!actual : !!(actual == expected[0])
-rescue StandardError, SystemStackError
-    false
-end
 def __js_true(value)
     case value
     when nil, false, "" then false
     when Integer, Float then value != 0 && value == value
-    else true
-    end
-end
-def __php_true(value)
-    case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
     else true
     end
 end
@@ -66,84 +49,31 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __values(object)
-    case object
-    when nil then []
-    when Hash then object.values
-    when Array then object.dup
-    when String then object.chars
-    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
-    end
+def f_9(*)
+    v8 = nil
+    v15 = f_9()
+    v13 = (v15.respond_to?(:call) ? v15.call() : nil)
+    return v13
 end
-def __foreign(name, *args, **named, &block)
-    if SEQ_FUNCTIONS.include?(name)
-        begin
-            __send__(name, *args, **named)
-        rescue *SEQ_TOLERATED
-            nil
-        end
-    elsif !name.start_with?("__") && (Object.private_method_defined?(name, false) || Object.method_defined?(name, false))
-        __send__(name, *args, **named, &block)
-    end
-end
-def __invoke(value, ...)
-    value.respond_to?(:call) ? value.call(...) : nil
-end
-def fact_1(v3 = 5, *)
-    v79 = nil
-    v6 = nil
-    v33 = __invoke(1, 2)
-    v5 = (v3 << v33 rescue __php_op(:<<, v3, v33))
-    if __php_true(v5)
-        v6 = 1
-        for v44 in __values(2)
-            if __js_true(1)
-                return
-                v25 = nil
-                v30 = __invoke("key", v25)
+v2 = 0
+while (v2 < 6 rescue __php_op(:<, v2, 6))
+    while true
+        v45 = (4 - nil rescue __js_op(:-, 4, nil))
+        if __python_true(1)
+            v10 = ->(*) do
+                v8 = 0
+                return v8
             end
-            return
-            v48 = nil
-            puts(v48)
+            break
         end
-    else
-        def gen_46(*)
-            v48 = nil
-            v50 = nil
-            v53 = nil
-        end
-        def gen_34(*)
-            v36 = nil
-            v38 = nil
-            v41 = nil
-        end
-        v54 = gen_46()
-        for v56 in __values(v54)
-            v79 = ->(v81 = nil, *) do
-                v78 = 0
-                v78 = (v78 + v81 rescue __js_op(:+, v78, v81))
-                v23 = ->(v25 = nil, *) do
-                    v22 = 0
-                    v22 = (v22 + v25 rescue __js_op(:+, v22, v25))
-                    return v22
-                end
-                if __js_true(v23)
-                    v86 = (v79.respond_to?(:call) ? v79.call(v81) : nil)
-                end
-                return
-                return v78
-            end
-            puts(v56)
-        end
-        v22 = 0
-        v16 = fact_1(6)
-        v6 = (v22 * v16 rescue __php_op(:*, v22, v16))
+        v15 = f_9()
+        v13 = (v15.respond_to?(:call) ? v15.call() : nil)
+        break unless __js_true(v13)
     end
-    v78 = 0
-    return v78
+    puts(v2)
+    while __python_true([10, (-9223372036854775808), v45][1])
+        v22 = 2
+        v22 = (v22 + 1 rescue __num(v22) + 1)
+    end
+    v2 = (v2 + 2 rescue __php_op(:+, v2, 2))
 end
-v16 = fact_1(6)
-v18 = __assert(v16, 720)
-v79 = nil
-v20 = __foreign("strlen", v79)
-puts(v20)

@@ -34,70 +34,116 @@ function __clone(value) {
     }
     return value;
 }
-var v68 = null;
-var v3 = ({"k": 1});
-var v4 = v3;
-var v86 = (0 == 2);
-if (v86) {
+function __take(values, kind) {
+    var last = values[values.length - 1];
+    return typeof last === kind && last !== null ? values.pop() : undefined;
 }
-var v7 = ((v4 ??= [])["k"] = 2);
-var v9 = ((5)?.["zz"]);
-var v10 = v9;
-console.log(v10);
-var v13 = (v3?.["k"]);
-var v14 = (v13 != null);
-console.log(v14);
-var v112 = (v3 != null);
-var v113 = (v4 != null);
-var v114 = (v112 && v113);
-var v115 = (0 != null);
-var v17 = (v114 && v115);
-console.log(v17);
-var v19 = (!v3);
-console.log(v19);
-console.log("__FILE__");
-var v23 = ({});
-console.log(v23);
-var v27 = null;
-console.log(null);
-var v30 = null;
-var v102 = null;
-console.log(v9);
-var v33 = null;
-var v104 = (v102 - v33);
-if (v104) {
-    while (((v68 = 0) < 10)) {
-        var v67 = (-0);
-        v67 += v104;
-        var v73 = v67;
-        var v74 = (v68++);
+function __parent(value) {
+    if (value === null) {
+        return value;
     }
+    try {
+        Reflect.construct(Object, [], value);
+        if (value.prototype === null || typeof value.prototype === "object") {
+            return value;
+        }
+    } catch (error) {
+        return class {};
+    }
+    return class {};
 }
-var v31 = null;
-var v36 = ({"k": 1});
-var v37 = v36;
-var v40 = ((v30 ??= [])["k"] = 2);
-x = 010;
-var v64 = undefined;
-var v43 = v64;
-console.log(v43);
-v9 = null;
-var v101 = (v102) => {
-    var v97 = ("dyn" + v102);
+var Base = class Base {
 };
-var v46 = (v36?.["k"]);
-var v47 = (v46 != null);
-console.log(v47);
-var v118 = (v36 != null);
-var v119 = (v37 != null);
-var v120 = (v118 && v119);
-var v121 = (0 != null);
-var v50 = (v120 && v121);
-console.log(v50);
-console.log("dyn");
-console.log(3);
-var v56 = ({});
-console.log(v56);
-var v60 = null;
-console.log(null);
-console.log(null);
+var Sink = class Sink extends __parent(Base) {
+    ["constructor"] = 1;
+    constructor(v6 = 1, ...v7) {
+        var {k: v8} = __take(v7, "object") ?? {};
+        var v9 = super(v6);
+        var p = v6;
+super.x = p; var q = new.target;
+    }
+    get a() {
+        var v14 = 1;
+        var v15 = undefined;
+        var v16 = undefined;
+        var v17 = super.a(v14);
+        var p = v14;
+super.x = p; var q = new.target;
+    }
+    set a(v22 = 1) {
+        var v23 = undefined;
+        var v24 = undefined;
+        var v25 = super.a(v22);
+        var p = v22;
+super.x = p; var q = new.target;
+    }
+    ["constructor"](v30 = null, ...v31) {
+        var {k: v32} = __take(v31, "object") ?? {};
+        var v33 = super.constructor(v30);
+        var p = v30;
+super.x = p; var q = new.target;
+    }
+};
+var work = async function* work(v37) {
+    var v38 = (await v37);
+    var v39 = (yield v38);
+    var p = v37;
+yield p; await p; return p;
+    try {
+        var v92 = (new Error("boom"));
+        throw v92;
+    }
+    catch (__e90) {
+    if ((typeof Error === "function" && __e90 instanceof Error)) {
+        var v95 = __e90;
+        var v80 = [1, 2, 3, 4];
+        var v81 = (v82) => {
+            var v84 = (v82 == 2);
+            if (v84) {
+                return 0;
+            }
+            var v77 = 0;
+            v77 += v82;
+        };
+        var v89 = (typeof v80?.each === "function" ? v80.each(v81) : null);
+        var v96 = (typeof v89?.getMessage === "function" ? v89.getMessage() : null);
+        console.log(v96);
+    }
+    else if ((typeof TypeError === "function" && __e90 instanceof TypeError) || (typeof RangeError === "function" && __e90 instanceof RangeError)) {
+        v95 = __e90;
+        throw v95;
+    }
+    else {
+        throw __e90;
+    }
+    }
+    finally {
+        console.log("done");
+    }
+    while (true) {
+        var v6 = null;
+        if (!v6) {
+            break;
+        }
+        var v61 = 0;
+        var v66 = (v61 == 2);
+        if (v66) {
+            continue;
+        }
+        else {
+            var v56 = 0;
+            var v71 = (v56 > 3);
+            if (v71) {
+                break;
+            }
+        }
+        var v74 = (v61++);
+    }
+    switch (v39) {
+        case 1:
+            break;
+    }
+};
+var Base = function Base() {};
+var work = 1; var Sink = class Sink {};
+var v46 = (new Sink());

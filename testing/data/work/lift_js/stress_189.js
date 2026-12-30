@@ -34,13 +34,51 @@ function __clone(value) {
     }
     return value;
 }
-var v1 = (-0);
-var v14 = null;
-console.log(v14);
-do {
-    var v3 = "A".repeat(65536);
-    v1 -= v3;
-    function inner() {
-        return v14;
+var v35 = null;
+function twice_14() {
+    var v20 = (v21) => {
+        var v1 = 0;
+        var v22 = (2 * v1);
+        return v22;
+    };
+    var v41 = null;
+    return null;
+}
+var v1 = 0;
+var v6 = null;
+var v8 = (v6 == 2);
+if (v8) {
+}
+var v4 = [1, 2, 3, 4];
+var v28 = /^a.*z$/ms;
+var v13 = (typeof v4?.each === "function" ? v4.each(v28) : null);
+var v20 = (v21) => {
+    var v22 = (2 * v1);
+    return v22;
+};
+var v24 = twice_14(v20);
+console.log(v24);
+console.log("ok?");
+console.log(0);
+__L36: while (((v35 = 0) < 6)) {
+    var v39 = (v13--);
+    var v40 = 0;
+    while (v1) {
+        var v45 = (v40 == 2);
+        if (v45) {
+            continue __L36;
+        }
+        else {
+            var v5 = (v6) => {
+                var v50 = (v20 > 3);
+                if (v50) {
+                }
+                v1 = (v20 - v6);
+            };
+        }
+        var v53 = (v40++);
     }
-} while ((v1 > 0));
+    var v54 = (v35++);
+}
+console.log(null);
+var v34 = null;

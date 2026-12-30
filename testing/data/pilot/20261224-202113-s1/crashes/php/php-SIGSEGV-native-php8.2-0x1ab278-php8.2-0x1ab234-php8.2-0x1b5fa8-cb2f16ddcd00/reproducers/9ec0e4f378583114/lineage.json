@@ -1,0 +1,19 @@
+{
+  "id": "1:seed:1024",
+  "arm": "seed:php",
+  "rng_seed": "1:seed:1024",
+  "target": {
+    "id": "2e8b90e7aaf22d00",
+    "language": "php",
+    "source": "php/ext/reflection"
+  },
+  "donors": [],
+  "mutation": null,
+  "origins": {
+    "php": 9,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 9
+}

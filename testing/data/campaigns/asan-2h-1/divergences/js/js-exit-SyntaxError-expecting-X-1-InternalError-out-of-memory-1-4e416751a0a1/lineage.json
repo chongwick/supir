@@ -1,0 +1,90 @@
+{
+  "test": 9732,
+  "campaign": "asan-2h-1",
+  "generation": 2,
+  "origin_mix": "js",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "78f2b6b754adc20a"
+    },
+    {
+      "language": "js",
+      "id": "4a4683fe5805047b"
+    },
+    {
+      "language": "js",
+      "id": "b5a28d36d382e1ce"
+    },
+    {
+      "language": "js",
+      "id": "3c7fed894ee88068"
+    },
+    {
+      "language": "js",
+      "id": "ff13e899ffff1b87"
+    },
+    {
+      "language": "js",
+      "id": "8f8ec031639426e7"
+    },
+    {
+      "language": "js",
+      "id": "28bd7681c9bcbc32"
+    }
+  ],
+  "arm": "native:js",
+  "rng_seed": "2:9732",
+  "target": {
+    "id": "queue:3708",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "ff13e899ffff1b87",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "8f8ec031639426e7",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "28bd7681c9bcbc32",
+      "language": "js",
+      "source": "js/test262"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "delete_statement",
+        "target": {
+          "nid": 211,
+          "kind": "Closure",
+          "statement": 213,
+          "statement_kind": "Throw",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 76,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 76,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 76,
+  "in_seed": false
+}

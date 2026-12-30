@@ -34,17 +34,37 @@ function __clone(value) {
     }
     return value;
 }
-var v6 = null;
-var v7 = (typeof v6?.getMessage === "function" ? v6.getMessage() : null);
-console.log(v7);
-try {
-    var v3 = (new Error("boom"));
-    throw v3;
-    var Base = class Base {
-    };
+function inner() {
+    var v35 = null;
+    var v38 = (v35 + 10);
+    return v38;
 }
-catch (__e1) {
-    var v72 = __e1;
+function late(v35, ...v36) {
+    var v40 = inner();
+    return v40;
 }
-throw v6;
-console.log("done");
+var v44 = [1, 2];
+var v48 = late(...v44);
+console.log(v48);
+var v49 = null;
+var v4 = [v49, v48, 5];
+var v9 = [1, 2, 2, 3];
+var v10 = (-Infinity);
+while (true) {
+    var v35 = null;
+    var v38 = (v35 + 10);
+    var v13 = (v10 < v38);
+    if (!v13) {
+        break;
+    }
+    var v18 = (v10++);
+    var v15 = (v10 == (-0));
+    if (v15) {
+        break;
+    }
+}
+console.log(5);
+console.log(2);
+var v26 = [4];
+console.log(v26);
+console.log(10, v10);

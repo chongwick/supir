@@ -34,30 +34,61 @@ function __clone(value) {
     }
     return value;
 }
-function __missing() {
-    return null;
+function __native(name) {
+    return function (...values) {
+        var names = values.map((_, index) => "a" + index).join(", ");
+        try {
+            return new Function(names, "return %" + name + "(" + names + ");")(...values);
+        } catch (error) {
+            return undefined;
+        }
+    };
 }
-var v5 = [1, 2, 3, 4];
-var v6 = null;
-var v7 = null;
-var v8 = null;
-function fact_12(v14 = Infinity) {
-    var v17 = null;
-    var v16 = (v14 <= 6);
-    if (v16) {
-        v17 = 1;
+function __values(value) {
+    if (value === null || value === undefined) {
+        return [];
     }
-    else {
-        var v22 = (v14 - 1);
-        var v23 = fact_12(v22);
-        v17 = (v14 * v23);
+    if (value instanceof Map) {
+        return value.values();
     }
-    return v17;
+    if (typeof value[Symbol.iterator] === "function") {
+        return value;
+    }
+    return typeof value === "object" ? Object.values(value) : [value];
 }
-var v27 = fact_12(6);
-var v29 = __assert(v27, 720);
-var v9 = ([v6, v29, ...v8] = v5);
-v8 = ([v7, v6] = v5);
-console.log(2, v7, v8);
-var v31 = (typeof strlen === "function" ? strlen : __missing)("builtin");
-console.log(v31);
+var __native_OptimizeFunctionOnNextCall = __native("OptimizeFunctionOnNextCall");
+var __native_PrepareFunctionForOptimization = __native("PrepareFunctionForOptimization");
+async function run() {
+    var v39 = (await 7);
+    return v39;
+}
+function hot(v14, v15) {
+    var v16 = (v14 + v15);
+    return v16;
+}
+function* gen_1() {
+    var v3 = (yield 1);
+    var v5 = (yield ["key", v3]);
+    var v7 = [2];
+    var v8 = (yield* v7);
+}
+var v30 = /a\/b+\//gi;
+for (var v11 of __values(v30)) {
+    console.log(v11);
+    var v18 = (typeof __native_PrepareFunctionForOptimization === "function" ? __native_PrepareFunctionForOptimization(hot) : undefined);
+    var v21 = hot(1, 2);
+    var v32 = run.test("a/bb/");
+    console.log(v32);
+    var v33 = null;
+    var v22 = (typeof __native_OptimizeFunctionOnNextCall === "function" ? __native_OptimizeFunctionOnNextCall(v33) : undefined);
+    var v39 = 7;
+    var v25 = hot(1, v39);
+    console.log(v25);
+    var v28 = (typeof 1);
+    console.log(v28);
+    var v34 = Math;
+    var v35 = v34.PI;
+    console.log(v35);
+    var v41 = run();
+    var P = class P { #x = 1; };
+}

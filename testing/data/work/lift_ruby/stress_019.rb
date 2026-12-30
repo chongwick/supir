@@ -1,35 +1,58 @@
-def __php_true(value)
+def __js_true(value)
     case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
     else true
     end
 end
-def __values(object)
-    case object
-    when nil then []
-    when Hash then object.values
-    when Array then object.dup
-    when String then object.chars
-    else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
+def __num(value)
+    case value
+    when Integer, Float then value
+    when true then 1
+    when String
+        value = value[0, 64]
+        value.include?(".") ? value.to_f : value.to_i
+    else 0
     end
 end
-def gen_14(*)
-    v16 = nil
-    v18 = nil
-    v21 = nil
+def __math(op, left, right)
+    if %i[& | ^ << >>].include?(op)
+        left = __to_i(left)
+        right = __to_i(right)
+        right &= 31 if op == :<< || op == :>>
+    end
+    left.public_send(op, right)
 end
-v1 = 1
-puts(v1, 1)
-v13 = nil
-v1 = 4
-if __php_true(v1)
-    v1 = 2
-    v6 = "only here"
-elsif __php_true(nil)
-    v22 = gen_14()
-    for v24 in __values(v22)
-        puts(v13)
+def __js_op(op, left, right)
+    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
+    return "#{left}#{right}" if op == :+ && !plain
+    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
+    left = __num(left)
+    right = __num(right)
+    left = left.to_f if op == :/ || op == :% || op == :**
+    __math(op, left, right)
+rescue StandardError
+    0
+end
+def __to_i(value)
+    case value
+    when true then 1
+    when Float then value.finite? ? value.to_i : 0
+    else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v1 = false
+v8 = 3
+puts(v8)
+v1 = 5
+while true
+    v1 = (v1 - 1 rescue __js_op(:-, v1, 1))
+    v6 = (v1 > 0 rescue __js_op(:>, v1, 0))
+    puts(v6)
+    break
+    v8 = 4
+    puts("b")
+    v8 = 3
+    break unless __js_true("b")
+end
+v13 = "only here"
+puts(v13)

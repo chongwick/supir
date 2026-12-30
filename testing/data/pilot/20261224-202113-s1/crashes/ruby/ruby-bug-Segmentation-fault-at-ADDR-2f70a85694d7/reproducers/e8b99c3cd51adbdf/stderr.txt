@@ -1,0 +1,33 @@
+/tmp/seqfuzz-work/source-hf99338u/program.rb:20: warning: Ractor is experimental, and the behavior may change in future versions of Ruby! Also there are many implementation issues.
+/tmp/seqfuzz-work/source-hf99338u/program.rb:14: [BUG] Segmentation fault at 0x0000aaaadba0c000
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+
+-- Control frame information -----------------------------------------------
+c:0005 p:0022 s:0033 e:000028 METHOD /tmp/seqfuzz-work/source-hf99338u/program.rb:14
+c:0004 p:0009 s:0017 e:000016 BLOCK  /tmp/seqfuzz-work/source-hf99338u/program.rb:23
+c:0003 p:0024 s:0013 e:000012 METHOD <internal:numeric>:257
+c:0002 p:0011 s:0008 e:000007 BLOCK  /tmp/seqfuzz-work/source-hf99338u/program.rb:22 [FINISH]
+c:0001 p:---- s:0003 e:000002 DUMMY  [FINISH]
+
+-- Ruby level backtrace information ----------------------------------------
+/tmp/seqfuzz-work/source-hf99338u/program.rb:22:in 'block (2 levels) in <main>'
+<internal:numeric>:257:in 'times'
+/tmp/seqfuzz-work/source-hf99338u/program.rb:23:in 'block (3 levels) in <main>'
+/tmp/seqfuzz-work/source-hf99338u/program.rb:14:in 'foo'
+
+-- Threading information ---------------------------------------------------
+Total ractor count: 5
+Ruby thread count for this ractor: 1
+
+-- Machine register context ------------------------------------------------
+  x0: 0xfda5386eb93b93d1  x1: 0xfcf4af5e0c247a57  x2: 0x4cf5ad432745937f
+  x3: 0x87c37b91114253d5  x4: 0x0000000000000000  x5: 0x0000000000000015
+  x6: 0x0000000000000000  x7: 0x2ba628c2c9bdaa1b x18: 0x000000000023610c
+ x19: 0x0000aaaadba0c000 x20: 0x0000aaae65540698 x21: 0x0000aaaadb991ba0
+ x22: 0x0000000000000028 x23: 0x0000ffff528045a0 x24: 0x0000000000000000
+ x25: 0xcccccccccccccccd x26: 0x0000aaaadb6d8430 x27: 0x00000000000000b3
+ x28: 0x0000ffff7224dac0 x29: 0x0000ffff52804520  sp: 0x0000ffff52804520
+ fau: 0x0000aaaadba0c000
+
+-- C level backtrace information -------------------------------------------
+ILL received in SEGV handler

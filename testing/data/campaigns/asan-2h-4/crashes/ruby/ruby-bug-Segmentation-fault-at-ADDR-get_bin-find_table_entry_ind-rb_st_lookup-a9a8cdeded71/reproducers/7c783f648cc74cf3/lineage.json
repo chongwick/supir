@@ -1,0 +1,94 @@
+{
+  "test": 13017,
+  "campaign": "asan-2h-4",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "f461b8cdf04fb7f3"
+    },
+    {
+      "language": "ruby",
+      "id": "cb692a17908e5d47"
+    },
+    {
+      "language": "ruby",
+      "id": "c1b5c8a3f0f0b4b8"
+    },
+    {
+      "language": "ruby",
+      "id": "4e39e45b16cd3017"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "5:13017",
+  "target": {
+    "id": "f461b8cdf04fb7f3",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "cb692a17908e5d47",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "c1b5c8a3f0f0b4b8",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "4e39e45b16cd3017",
+      "language": "ruby",
+      "source": "ruby/bootstraptest"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 7,
+          "construct": 12,
+          "rewired": 0,
+          "construct_kind": "If",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 39,
+          "kind": "Block",
+          "index": 2,
+          "construct": 1,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 74,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 74,
+    "python": 0
+  },
+  "nodes": 74,
+  "in_seed": true
+}

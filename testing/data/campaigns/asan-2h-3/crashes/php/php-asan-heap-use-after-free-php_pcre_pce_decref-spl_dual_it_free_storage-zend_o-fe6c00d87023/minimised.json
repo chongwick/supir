@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "origin": "php",
+  "nodes": [
+    {
+      "kind": "Try",
+      "nid": 29,
+      "origin": "ruby",
+      "var": 29,
+      "operands": [],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "Finally",
+      "nid": 34,
+      "origin": "ruby",
+      "var": 34,
+      "operands": [],
+      "structural": [
+        29
+      ],
+      "attrs": {}
+    },
+    {
+      "kind": "Assign",
+      "nid": 36,
+      "origin": "ruby",
+      "var": 36,
+      "operands": [
+        0
+      ],
+      "structural": [],
+      "attrs": {
+        "op": null
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 41,
+      "origin": "php",
+      "var": 41,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "foo"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 42,
+      "origin": "php",
+      "var": 42,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "bar"
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 43,
+      "origin": "php",
+      "var": 43,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "baz"
+      }
+    },
+    {
+      "kind": "ArrayLit",
+      "nid": 44,
+      "origin": "php",
+      "var": 44,
+      "operands": [
+        1,
+        2,
+        3
+      ],
+      "structural": [],
+      "attrs": {}
+    },
+    {
+      "kind": "New",
+      "nid": 45,
+      "origin": "php",
+      "var": 45,
+      "operands": [
+        4
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "ArrayIterator",
+        "dynamic": false
+      }
+    },
+    {
+      "kind": "Literal",
+      "nid": 46,
+      "origin": "php",
+      "var": 46,
+      "operands": [],
+      "structural": [],
+      "attrs": {
+        "type": "str",
+        "value": "/f/"
+      }
+    },
+    {
+      "kind": "New",
+      "nid": 47,
+      "origin": "php",
+      "var": 47,
+      "operands": [
+        5,
+        6
+      ],
+      "structural": [],
+      "attrs": {
+        "arg_names": [],
+        "block": false,
+        "cls": "RegexIterator",
+        "dynamic": false
+      }
+    }
+  ],
+  "slots": [
+    47,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "root": {
+    "head": null,
+    "items": [
+      {
+        "head": 29,
+        "items": [],
+        "isolated": false,
+        "role": "body"
+      },
+      {
+        "head": 34,
+        "items": [
+          36
+        ],
+        "isolated": false,
+        "role": "body"
+      }
+    ],
+    "isolated": false,
+    "role": null
+  },
+  "library": []
+}

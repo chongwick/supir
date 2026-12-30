@@ -34,44 +34,24 @@ function __clone(value) {
     }
     return value;
 }
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
+var v8 = null;
+function late(v20, ...v21) {
+    function inner() {
+        var v23 = (v20 >> 10);
+        return v23;
     }
-    if (value instanceof Map) {
-        return value.values();
-    }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
-    }
-    return typeof value === "object" ? Object.values(value) : [value];
+    var v25 = inner();
+    return v25;
 }
-function* gen_1() {
-    var v3 = (yield 2147483647);
-    var v11 = null;
-    console.log(v11);
-    var v12 = null;
-    var v30 = "key";
-    var v5 = (yield [v30, v12]);
-    var v7 = [2];
-    var v8 = (yield* v7);
+var v1 = 1;
+var v3 = (v1 > 0);
+if (v3) {
+    v1 = 2;
+    var v6 = "only here";
 }
-var v9 = gen_1();
-for (var v11 of __values(v9)) {
-    console.log(v11);
-    var v12 = null;
-    var v34 = "";
-    var v39 = `hello ${3} x${3}`;
-    console.log(v39);
-    var v40 = null;
-    var v36 = [];
-    console.log(v34, (-7), 9223372036854775807, v40, 2147483647, Infinity, (-Infinity), NaN, v9, "\x00\xff", v36, "caf\xe9 \u2603", v36);
-    console.log(gen_1);
-    var v29 = 2147483647;
-    var v30 = (-2147483648);
-    var v31 = Number.MAX_VALUE;
-    var v32 = Number.EPSILON;
-    var v33 = (-Infinity);
-    var v35 = "A".repeat(65536);
-    var v37 = "world";
+else if ((v1 < (v8 = (-5)))) {
+    v1 = [];
+    v1 = NaN;
 }
+var v17 = late(v8);
+console.log(v17, v6);

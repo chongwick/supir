@@ -1,0 +1,120 @@
+{
+  "test": 9320,
+  "campaign": "asan-2h-1",
+  "generation": 2,
+  "origin_mix": "php",
+  "ancestors": [
+    {
+      "language": "php",
+      "id": "bcca7168203379a8"
+    },
+    {
+      "language": "php",
+      "id": "03b5a49935c0bf48"
+    },
+    {
+      "language": "php",
+      "id": "e8411b3c6c69d3c5"
+    },
+    {
+      "language": "php",
+      "id": "acee62704a5c38e3"
+    },
+    {
+      "language": "php",
+      "id": "deb6143bdfa47af2"
+    },
+    {
+      "language": "php",
+      "id": "2e7d7c505083e85f"
+    },
+    {
+      "language": "php",
+      "id": "ed940ad30d8dab3e"
+    }
+  ],
+  "arm": "native:php",
+  "rng_seed": "2:9320",
+  "target": {
+    "id": "queue:3221",
+    "language": "php",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "deb6143bdfa47af2",
+      "language": "php",
+      "source": "php/tests"
+    },
+    {
+      "id": "2e7d7c505083e85f",
+      "language": "php",
+      "source": "php/ext/spl"
+    },
+    {
+      "id": "ed940ad30d8dab3e",
+      "language": "php",
+      "source": "php/Zend"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "swap_operands",
+        "target": {
+          "nid": 45,
+          "kind": "BinaryOp",
+          "operands": [
+            0,
+            1
+          ],
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": null,
+          "kind": null,
+          "index": 0,
+          "construct": 2,
+          "rewired": 0,
+          "construct_kind": "Try",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "php"
+      },
+      {
+        "name": "swap_operands",
+        "target": {
+          "nid": 71,
+          "kind": "Print",
+          "operands": [
+            0,
+            1
+          ],
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 70,
+      "js": 0,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 70,
+    "js": 0,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 70,
+  "in_seed": true
+}

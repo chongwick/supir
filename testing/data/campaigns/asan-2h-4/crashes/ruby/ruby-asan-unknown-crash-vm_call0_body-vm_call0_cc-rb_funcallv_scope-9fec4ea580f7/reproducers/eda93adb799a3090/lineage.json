@@ -1,0 +1,117 @@
+{
+  "test": 14026,
+  "campaign": "asan-2h-4",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "f3522601ecf3be38"
+    },
+    {
+      "language": "ruby",
+      "id": "9abf021f473f706a"
+    },
+    {
+      "language": "ruby",
+      "id": "2caea6c881552cb4"
+    },
+    {
+      "language": "ruby",
+      "id": "4e69e97829bbf010"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "5:14026",
+  "target": {
+    "id": "f3522601ecf3be38",
+    "language": "ruby",
+    "source": "ruby/bootstraptest"
+  },
+  "donors": [
+    {
+      "id": "9abf021f473f706a",
+      "language": "ruby",
+      "source": "ruby/bootstraptest"
+    },
+    {
+      "id": "2caea6c881552cb4",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "4e69e97829bbf010",
+      "language": "ruby",
+      "source": "ruby/bootstraptest"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_controlflow",
+        "target": {
+          "nid": 2,
+          "kind": "Method",
+          "index": 0,
+          "construct": 5,
+          "rewired": 0,
+          "construct_kind": "Closure",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 20,
+          "kind": "Literal",
+          "from": "special",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 6,
+          "kind": "StaticCall",
+          "operand": 1,
+          "value": 16,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 49,
+          "kind": "Literal",
+          "from": "str",
+          "to": "special",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 20,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 20,
+    "python": 0
+  },
+  "nodes": 20,
+  "in_seed": false
+}

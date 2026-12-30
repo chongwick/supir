@@ -1,0 +1,267 @@
+==75895==AddressSanitizer: hard rss limit exhausted (2048Mb vs 2052Mb)
+==75895==Process memory map follows:
+	0x000ffffff000-0x001200000000	
+	0x001200000000-0x041200000000	
+	0x041200000000-0x201000000000	
+	0xaaaad6200000-0xaaaad961b000	/opt/seqfuzz/php/bin/php
+	0xaaaad9626000-0xaaaad9730000	/opt/seqfuzz/php/bin/php
+	0xaaaad9730000-0xaaaadae39000	/opt/seqfuzz/php/bin/php
+	0xaaaadae39000-0xaaaadae5b000	
+	0xffff18716000-0xffff66300000	
+	0xffff6632a000-0xffff66700000	
+	0xffff6672a000-0xffff66b00000	
+	0xffff66b2a000-0xffff66f00000	
+	0xffff66f2a000-0xffff67300000	
+	0xffff6731a000-0xffff67900000	
+	0xffff6792a000-0xffff67d00000	
+	0xffff67d2a000-0xffff68100000	
+	0xffff6812a000-0xffff68500000	
+	0xffff6852a000-0xffff68900000	
+	0xffff6892a000-0xffff68d00000	
+	0xffff68d2a000-0xffff69100000	
+	0xffff6912a000-0xffff69500000	
+	0xffff6951a000-0xffff69b00000	
+	0xffff69b2a000-0xffff69f00000	
+	0xffff69f2a000-0xffff6a300000	
+	0xffff6a32a000-0xffff6a700000	
+	0xffff6a72a000-0xffff6ab00000	
+	0xffff6ab2a000-0xffff6af00000	
+	0xffff6af2a000-0xffff6b300000	
+	0xffff6b31a000-0xffff6b900000	
+	0xffff6b93a000-0xffff6bb00000	
+	0xffff6bb3a000-0xffff6bd00000	
+	0xffff6bd2a000-0xffff6c100000	
+	0xffff6c12a000-0xffff6c500000	
+	0xffff6c51a000-0xffff6cb00000	
+	0xffff6cb2a000-0xffff6cf00000	
+	0xffff6cf2a000-0xffff6d300000	
+	0xffff6d32a000-0xffff6d700000	
+	0xffff6d72a000-0xffff6db00000	
+	0xffff6db2a000-0xffff6df00000	
+	0xffff6df2a000-0xffff6e300000	
+	0xffff6e32a000-0xffff6e700000	
+	0xffff6e71a000-0xffff6ed00000	
+	0xffff6ed2a000-0xffff6f100000	
+	0xffff6f12a000-0xffff6f500000	
+	0xffff6f52a000-0xffff6f900000	
+	0xffff6f92a000-0xffff6fd00000	
+	0xffff6fd2a000-0xffff70100000	
+	0xffff7012a000-0xffff70500000	
+	0xffff7052a000-0xffff70900000	
+	0xffff7091a000-0xffff70f00000	
+	0xffff70f2a000-0xffff71300000	
+	0xffff7132a000-0xffff71700000	
+	0xffff7172a000-0xffff71b00000	
+	0xffff71b2a000-0xffff71f00000	
+	0xffff71f2a000-0xffff72300000	
+	0xffff7232a000-0xffff72700000	
+	0xffff7272a000-0xffff72b00000	
+	0xffff72b1a000-0xffff73100000	
+	0xffff7312a000-0xffff73500000	
+	0xffff7352a000-0xffff73900000	
+	0xffff7392a000-0xffff73d00000	
+	0xffff73d2a000-0xffff74100000	
+	0xffff7413a000-0xffff74300000	
+	0xffff7432a000-0xffff74700000	
+	0xffff7472a000-0xffff74b00000	
+	0xffff74b2a000-0xffff74f00000	
+	0xffff74f2a000-0xffff75300000	
+	0xffff7532a000-0xffff75700000	
+	0xffff7572a000-0xffff75b00000	
+	0xffff75b1a000-0xffff76100000	
+	0xffff7612a000-0xffff76500000	
+	0xffff7652a000-0xffff76900000	
+	0xffff7692a000-0xffff76d00000	
+	0xffff76d2a000-0xffff77100000	
+	0xffff7712a000-0xffff77500000	
+	0xffff7752a000-0xffff77900000	
+	0xffff7792a000-0xffff77d00000	
+	0xffff77d1a000-0xffff78300000	
+	0xffff7832a000-0xffff78700000	
+	0xffff7872a000-0xffff78b00000	
+	0xffff78b2a000-0xffff78f00000	
+	0xffff78f2a000-0xffff79300000	
+	0xffff7932a000-0xffff79700000	
+	0xffff7972a000-0xffff79b00000	
+	0xffff79b2a000-0xffff79f00000	
+	0xffff79f1a000-0xffff7a500000	
+	0xffff7a52a000-0xffff7a900000	
+	0xffff7a92a000-0xffff7ad00000	
+	0xffff7ad2a000-0xffff7b100000	
+	0xffff7b12a000-0xffff7b500000	
+	0xffff7b52a000-0xffff7b900000	
+	0xffff7b92a000-0xffff7bd00000	
+	0xffff7bd2a000-0xffff7c100000	
+	0xffff7c11a000-0xffff7c700000	
+	0xffff7c72a000-0xffff7cb00000	
+	0xffff7cb3a000-0xffff7cd00000	
+	0xffff7cd3a000-0xffff7cf00000	
+	0xffff7cf1a000-0xffff7d500000	
+	0xffff7d52a000-0xffff7d900000	
+	0xffff7d92a000-0xffff7dd00000	
+	0xffff7dd2a000-0xffff7e100000	
+	0xffff7e12a000-0xffff7e500000	
+	0xffff7e52a000-0xffff7e900000	
+	0xffff7e92a000-0xffff7ed00000	
+	0xffff7ed2a000-0xffff7f100000	
+	0xffff7f11a000-0xffff7f700000	
+	0xffff7f72a000-0xffff7fb00000	
+	0xffff7fb2a000-0xffff7ff00000	
+	0xffff7ff2a000-0xffff80300000	
+	0xffff8032a000-0xffff80700000	
+	0xffff8072a000-0xffff80b00000	
+	0xffff80b2a000-0xffff80f00000	
+	0xffff80f2a000-0xffff81300000	
+	0xffff8131a000-0xffff81900000	
+	0xffff8192a000-0xffff81d00000	
+	0xffff81d2a000-0xffff82100000	
+	0xffff8212a000-0xffff82500000	
+	0xffff8252a000-0xffff82900000	
+	0xffff8292a000-0xffff82d00000	
+	0xffff82d2a000-0xffff83100000	
+	0xffff8312a000-0xffff83500000	
+	0xffff8351a000-0xffff83b00000	
+	0xffff83b2a000-0xffff83f00000	
+	0xffff83f2a000-0xffff84300000	
+	0xffff8432a000-0xffff84700000	
+	0xffff8472a000-0xffff84b00000	
+	0xffff84b2a000-0xffff84f00000	
+	0xffff84f2a000-0xffff85300000	
+	0xffff8533a000-0xffff85500000	
+	0xffff8552a000-0xffff85900000	
+	0xffff8592a000-0xffff85d00000	
+	0xffff85d2a000-0xffff86100000	
+	0xffff8612a000-0xffff86500000	
+	0xffff8651a000-0xffff86b00000	
+	0xffff86b2a000-0xffff86f00000	
+	0xffff86f2a000-0xffff87300000	
+	0xffff8732a000-0xffff87700000	
+	0xffff8772a000-0xffff87b00000	
+	0xffff87b2a000-0xffff87f00000	
+	0xffff87f2a000-0xffff88300000	
+	0xffff8832a000-0xffff88700000	
+	0xffff8871a000-0xffff88d00000	
+	0xffff88d2a000-0xffff89100000	
+	0xffff8912a000-0xffff89500000	
+	0xffff8952a000-0xffff89900000	
+	0xffff8992a000-0xffff89d00000	
+	0xffff89d2a000-0xffff8a100000	
+	0xffff8a13a000-0xffff8a300000	
+	0xffff8a33a000-0xffff8a500000	
+	0xffff8a53a000-0xffff8a700000	
+	0xffff8a73a000-0xffff8a900000	
+	0xffff8a93a000-0xffff8ab00000	
+	0xffff8ab3a000-0xffff8ad00000	
+	0xffff8ad3a000-0xffff8af00000	
+	0xffff8af3a000-0xffff8b100000	
+	0xffff8b13a000-0xffff8b300000	
+	0xffff8b33a000-0xffff8b500000	
+	0xffff8b53a000-0xffff8b700000	
+	0xffff8b73a000-0xffff8b900000	
+	0xffff8b93a000-0xffff8bb00000	
+	0xffff8bb3a000-0xffff8bd00000	
+	0xffff8bd3a000-0xffff8bf00000	
+	0xffff8bf3a000-0xffff8c100000	
+	0xffff8c13a000-0xffff8c300000	
+	0xffff8c33a000-0xffff8c500000	
+	0xffff8c53a000-0xffff8c700000	
+	0xffff8c73a000-0xffff8c900000	
+	0xffff8c93e000-0xffff8cb90000	
+	0xffff8cb90000-0xffff8d5b4000	/opt/seqfuzz/php/lib/php/extensions/debug-non-zts-20220829/opcache.so
+	0xffff8d5b4000-0xffff8d5ce000	/opt/seqfuzz/php/lib/php/extensions/debug-non-zts-20220829/opcache.so
+	0xffff8d5ce000-0xffff8d5d0000	/opt/seqfuzz/php/lib/php/extensions/debug-non-zts-20220829/opcache.so
+	0xffff8d5d0000-0xffff8d9eb000	/opt/seqfuzz/php/lib/php/extensions/debug-non-zts-20220829/opcache.so
+	0xffff8d9eb000-0xffff8d9f5000	
+	0xffff8da00000-0xffff8db00000	
+	0xffff8db3a000-0xffff8dd00000	
+	0xffff8dd3a000-0xffff8df00000	
+	0xffff8df3a000-0xffff8e100000	
+	0xffff8e13a000-0xffff8e300000	
+	0xffff8e33a000-0xffff8e500000	
+	0xffff8e53a000-0xffff8e700000	
+	0xffff8e73a000-0xffff8e900000	
+	0xffff8e93a000-0xffff8eb00000	
+	0xffff8eb3a000-0xffff8ed00000	
+	0xffff8ed3a000-0xffff8ef00000	
+	0xffff8ef3a000-0xffff8f100000	
+	0xffff8f13a000-0xffff8f300000	
+	0xffff8f33a000-0xffff8f500000	
+	0xffff8f53a000-0xffff8f700000	
+	0xffff8f73a000-0xffff8f900000	
+	0xffff8f93a000-0xffff8fb00000	
+	0xffff8fb3a000-0xffff8fd00000	
+	0xffff8fd3a000-0xffff8ff00000	
+	0xffff8ff3a000-0xffff90100000	
+	0xffff9013a000-0xffff90300000	
+	0xffff9033a000-0xffff90500000	
+	0xffff9053a000-0xffff90700000	
+	0xffff9071a000-0xffff909f0000	
+	0xffff909f0000-0xffff90a00000	
+	0xffff90a00000-0xffff91200000	
+	0xffff91200000-0xffff91300000	
+	0xffff9133a000-0xffff91500000	
+	0xffff9153a000-0xffff91700000	
+	0xffff9173a000-0xffff91900000	
+	0xffff9193a000-0xffff91b00000	
+	0xffff91b3a000-0xffff91d00000	
+	0xffff91d26000-0xffff91e20000	
+	0xffff91e20000-0xffff92600000	
+	0xffff92600000-0xffff92700000	
+	0xffff92702000-0xffff92716000	
+	0xffff92716000-0xffff92726000	
+	0xffff92726000-0xffff92900000	
+	0xffff92903000-0xffff929a9000	
+	0xffff929a9000-0xffff92a00000	/usr/lib/locale/C.utf8/LC_CTYPE
+	0xffff92a00000-0xffff92b01000	
+	0xffff92b01000-0xffff92b33000	
+	0xffff92b33000-0xffff92b3a000	/usr/lib/aarch64-linux-gnu/gconv/gconv-modules.cache
+	0xffff92b3a000-0xffff92d01000	
+	0xffff92d01000-0xffff92f01000	
+	0xffff92f01000-0xffff93550000	
+	0xffff93550000-0xffff9374b000	/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30
+	0xffff9374b000-0xffff93755000	/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30
+	0xffff93755000-0xffff93760000	/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30
+	0xffff93760000-0xffff93763000	/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30
+	0xffff93763000-0xffff93767000	
+	0xffff93767000-0xffff93770000	
+	0xffff93770000-0xffff93784000	/usr/lib/aarch64-linux-gnu/libgcc_s.so.1
+	0xffff93784000-0xffff9379f000	/usr/lib/aarch64-linux-gnu/libgcc_s.so.1
+	0xffff9379f000-0xffff937a0000	/usr/lib/aarch64-linux-gnu/libgcc_s.so.1
+	0xffff937a0000-0xffff937a1000	/usr/lib/aarch64-linux-gnu/libgcc_s.so.1
+	0xffff937a1000-0xffff937b0000	
+	0xffff937b0000-0xffff9393c000	/usr/lib/aarch64-linux-gnu/libc.so.6
+	0xffff9393c000-0xffff9394c000	/usr/lib/aarch64-linux-gnu/libc.so.6
+	0xffff9394c000-0xffff93950000	/usr/lib/aarch64-linux-gnu/libc.so.6
+	0xffff93950000-0xffff93952000	/usr/lib/aarch64-linux-gnu/libc.so.6
+	0xffff93952000-0xffff93960000	
+	0xffff93960000-0xffff939b4000	/usr/lib/aarch64-linux-gnu/libubsan.so.1.0.0
+	0xffff939b4000-0xffff939ce000	/usr/lib/aarch64-linux-gnu/libubsan.so.1.0.0
+	0xffff939ce000-0xffff939d0000	/usr/lib/aarch64-linux-gnu/libubsan.so.1.0.0
+	0xffff939d0000-0xffff939d3000	/usr/lib/aarch64-linux-gnu/libubsan.so.1.0.0
+	0xffff939d3000-0xffff93fe6000	
+	0xffff93fe6000-0xffff93ff0000	
+	0xffff93ff0000-0xffff94079000	/usr/lib/aarch64-linux-gnu/libonig.so.5.3.0
+	0xffff94079000-0xffff94089000	/usr/lib/aarch64-linux-gnu/libonig.so.5.3.0
+	0xffff94089000-0xffff9408b000	/usr/lib/aarch64-linux-gnu/libonig.so.5.3.0
+	0xffff9408b000-0xffff94092000	/usr/lib/aarch64-linux-gnu/libonig.so.5.3.0
+	0xffff94092000-0xffff940a0000	
+	0xffff940a0000-0xffff94122000	/usr/lib/aarch64-linux-gnu/libm.so.6
+	0xffff94122000-0xffff9413f000	/usr/lib/aarch64-linux-gnu/libm.so.6
+	0xffff9413f000-0xffff94140000	/usr/lib/aarch64-linux-gnu/libm.so.6
+	0xffff94140000-0xffff94141000	/usr/lib/aarch64-linux-gnu/libm.so.6
+	0xffff94141000-0xffff94150000	
+	0xffff94150000-0xffff94278000	/usr/lib/aarch64-linux-gnu/libasan.so.8.0.0
+	0xffff94278000-0xffff9428b000	/usr/lib/aarch64-linux-gnu/libasan.so.8.0.0
+	0xffff9428b000-0xffff94290000	/usr/lib/aarch64-linux-gnu/libasan.so.8.0.0
+	0xffff94290000-0xffff94293000	/usr/lib/aarch64-linux-gnu/libasan.so.8.0.0
+	0xffff94293000-0xffff948ba000	
+	0xffff948bc000-0xffff948bd000	
+	0xffff948bd000-0xffff948e4000	/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+	0xffff948e4000-0xffff948f4000	
+	0xffff948f4000-0xffff948f7000	
+	0xffff948f7000-0xffff948f9000	[vvar]
+	0xffff948f9000-0xffff948fb000	[vdso]
+	0xffff948fb000-0xffff948fd000	/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+	0xffff948fd000-0xffff948ff000	/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+	0xffffdf434000-0xffffdf455000	[stack]
+==75895==End of process memory map.

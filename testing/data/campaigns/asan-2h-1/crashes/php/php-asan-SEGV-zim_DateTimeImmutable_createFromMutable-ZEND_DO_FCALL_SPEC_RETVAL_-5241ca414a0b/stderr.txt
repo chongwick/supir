@@ -1,0 +1,19 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==71805==ERROR: AddressSanitizer: SEGV on unknown address 0xfffffffffffffff8 (pc 0xaaaabd50c74c bp 0xffffd2fa0fb0 sp 0xffffd2fa0fb0 T0)
+==71805==The signal is caused by a WRITE memory access.
+    #0 0xaaaabd50c74c in zim_DateTimeImmutable_createFromMutable /tmp/build/ext/date/php_date.c:2660
+    #1 0xaaaabe452d88 in ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1951
+    #2 0xaaaabe68dc3c in execute_ex /tmp/build/Zend/zend_vm_execute.h:56175
+    #3 0xaaaabe6aaa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #4 0xaaaabe34a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #5 0xaaaabe0fa6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #6 0xaaaabe9d180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #7 0xaaaabe9d3ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #8 0xffff969a7740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #9 0xffff969a7814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #10 0xaaaabd4e2bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /tmp/build/ext/date/php_date.c:2660 in zim_DateTimeImmutable_createFromMutable
+==71805==ABORTING

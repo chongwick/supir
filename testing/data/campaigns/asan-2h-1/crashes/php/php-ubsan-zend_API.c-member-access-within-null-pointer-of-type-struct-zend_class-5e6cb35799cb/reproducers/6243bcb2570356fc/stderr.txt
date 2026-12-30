@@ -1,0 +1,18 @@
+/tmp/build/Zend/zend_API.c:1672:6: runtime error: member access within null pointer of type 'struct zend_class_entry'
+    #0 0xaaaab17957ec in _object_and_properties_init /tmp/build/Zend/zend_API.c:1672
+    #1 0xaaaab17961e0 in object_init_ex /tmp/build/Zend/zend_API.c:1719
+    #2 0xaaaab092ae38 in create_date_period_datetime /tmp/build/ext/date/php_date.c:1461
+    #3 0xaaaab092b618 in initialize_date_period_properties /tmp/build/ext/date/php_date.c:1507
+    #4 0xaaaab096d0b8 in php_date_period_initialize_from_hash /tmp/build/ext/date/php_date.c:5476
+    #5 0xaaaab096d528 in zim_DatePeriod___set_state /tmp/build/ext/date/php_date.c:5496
+    #6 0xaaaab1882d88 in ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER /tmp/build/Zend/zend_vm_execute.h:1951
+    #7 0xaaaab1abdc3c in execute_ex /tmp/build/Zend/zend_vm_execute.h:56175
+    #8 0xaaaab1adaa48 in zend_execute /tmp/build/Zend/zend_vm_execute.h:60503
+    #9 0xaaaab177a8fc in zend_execute_scripts /tmp/build/Zend/zend.c:1851
+    #10 0xaaaab152a6d4 in php_execute_script /tmp/build/main/main.c:2628
+    #11 0xaaaab1e0180c in do_cli /tmp/build/sapi/cli/php_cli.c:964
+    #12 0xaaaab1e03ab0 in main /tmp/build/sapi/cli/php_cli.c:1334
+    #13 0xffffb8607740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #14 0xffffb8607814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #15 0xaaaab0912bec in _start (/opt/seqfuzz/php/bin/php+0x1702bec)
+

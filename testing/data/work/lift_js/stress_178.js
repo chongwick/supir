@@ -34,46 +34,61 @@ function __clone(value) {
     }
     return value;
 }
-function __push(target, value) {
-    if (Array.isArray(target)) {
-        target.push(value);
-    } else {
-        target[Object.keys(target).length] = value;
-    }
-    return value;
+function __method(value, name) {
+    var method = value === null || value === undefined ? undefined : value[name];
+    return typeof method === "function" ? method.bind(value) : function () { return null; };
 }
-function __values(value) {
-    if (value === null || value === undefined) {
-        return [];
+var v28 = null;
+var v26 = null;
+var v15 = null;
+var v11 = null;
+var v59 = (v60) => {
+    var v62 = (v60 == 2);
+    if (v62) {
+        return 0;
     }
-    if (value instanceof Map) {
-        return value.values();
+    var v55 = 0;
+    v55 += v60;
+};
+var v67 = __method(10, "each")(v59);
+var v25 = NaN;
+v25 += v67;
+var v31 = v25;
+console.log(v25, v31);
+var v33 = null;
+var v8 = "text\n\"q\" $x #{y}";
+console.log(0, v33, 9223372036854775807, 1.5, (-0), Infinity, NaN, v8, "caf\xe9 \u2603", v8, true, false, null);
+console.log(1208925819614629174706176n);
+var v17 = 2147483647;
+var v18 = (-2147483648);
+__L35: while ((v11 = true)) {
+    var v34 = 0;
+    var v38 = (v34++);
+    var v39 = 0;
+    while (((v15 = 1208925819614629174706176n) < 4)) {
+        var v49 = (v34 > 3);
+        if (v49) {
+            break __L35;
+        }
+        var v52 = (v39++);
     }
-    if (typeof value[Symbol.iterator] === "function") {
-        return value;
+    var v44 = (v39 == 2);
+    if (v44) {
+        continue;
+        while (((v26 = 0) < (v28 = 10))) {
+            v25 += v67;
+            var v32 = (v26++);
+        }
     }
-    return typeof value === "object" ? Object.values(value) : [value];
+    var v53 = (v34++);
 }
-console.log("done");
-try {
-    var v46 = (new Error("boom"));
-    throw v46;
-    var v49 = null;
-    throw v49;
-}
-catch (__e44) {
-    var v59 = __e44;
-}
-var v4 = [3, 1, 2];
-var v9 = ({"a": 1, "b": 2});
-var v12 = ((v4 ??= [])[0] = 9);
-var v14 = __push((v4 ??= []), 4);
-var v17 = ((v9 ??= [])["a"] += 5);
-var v21 = (((v9 ??= [])["c"] ??= {})["d"] = 7);
-var v24 = [...__values(v4), 0];
-var v26 = (delete v9?.["b"]);
-var v28 = (v24?.[1]);
-console.log(v28);
-var v30 = (v4 = undefined);
-var v50 = (typeof "a"?.getMessage === "function" ? "a".getMessage() : null);
-console.log(v50);
+var v19 = Number.MAX_VALUE;
+var v20 = Number.EPSILON;
+var v21 = (-Infinity);
+var v22 = "";
+var v23 = "A".repeat(65536);
+var v24 = [];
+v25 = NaN;
+v34 = 0;
+console.log(9223372036854775807, v39);
+v26 = 0;

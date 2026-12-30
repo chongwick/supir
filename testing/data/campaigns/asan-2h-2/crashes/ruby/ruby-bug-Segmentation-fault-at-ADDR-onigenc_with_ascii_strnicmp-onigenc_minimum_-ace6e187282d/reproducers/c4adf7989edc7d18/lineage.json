@@ -1,0 +1,92 @@
+{
+  "test": 15960,
+  "campaign": "asan-2h-2",
+  "generation": 1,
+  "origin_mix": "ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "f1ae08fb81db1997"
+    },
+    {
+      "language": "ruby",
+      "id": "c055364c7e71fb6a"
+    },
+    {
+      "language": "ruby",
+      "id": "19a0ab86b0c498ba"
+    },
+    {
+      "language": "ruby",
+      "id": "1c818159c1e6a78c"
+    }
+  ],
+  "arm": "native:ruby",
+  "rng_seed": "3:15960",
+  "target": {
+    "id": "f1ae08fb81db1997",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "c055364c7e71fb6a",
+      "language": "ruby",
+      "source": "ruby/benchmark"
+    },
+    {
+      "id": "19a0ab86b0c498ba",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "1c818159c1e6a78c",
+      "language": "ruby",
+      "source": "ruby/benchmark"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "splice_dataflow",
+        "target": {
+          "nid": 5,
+          "kind": "StrInterp",
+          "operand": 0,
+          "value": 26,
+          "value_kind": "Literal",
+          "guards": 0
+        },
+        "donor_index": 2,
+        "donor_origin": "ruby"
+      },
+      {
+        "name": "replace_body",
+        "target": {
+          "nid": 12,
+          "kind": "Catch",
+          "body_of": 20,
+          "rewired": 0,
+          "body_of_kind": "If",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "ruby"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 0,
+      "ruby": 28,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 0,
+    "ruby": 28,
+    "python": 0
+  },
+  "nodes": 28,
+  "in_seed": true
+}

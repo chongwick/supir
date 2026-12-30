@@ -1,0 +1,16 @@
+{
+  "kind": "sanitizer",
+  "signature": "php:ubsan:zend_operators.c:member access within null pointer of type 'struct zend_string':concat_function|ZEND_CONCAT_SPEC_CV_CV_HANDLER|execute_ex",
+  "summary": "ubsan: zend_operators.c: member access within null pointer of type 'struct zend_string' in concat_function",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "3 of 3",
+  "survived_big_stack": null,
+  "language": "php",
+  "mode": "interp",
+  "status": "sanitizer",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.0741779999989376,
+  "size": 5050
+}

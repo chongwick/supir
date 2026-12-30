@@ -1,3 +1,17 @@
+def __js_true(value)
+    case value
+    when nil, false, "" then false
+    when Integer, Float then value != 0 && value == value
+    else true
+    end
+end
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
+    end
+end
 def __num(value)
     case value
     when Integer, Float then value
@@ -32,14 +46,6 @@ def __js_try(op, left, right)
 rescue StandardError
     __js_op(op, left, right)
 end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
-rescue StandardError
-    0
-end
 def __to_i(value)
     case value
     when true then 1
@@ -47,79 +53,23 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v27 = nil
-v24 = nil
-v3 = nil
-v49 = proc do |v50|
-    return
-    v105 = nil
-    v102 = 0
-    v102 = (v102.to_s + v105.to_s)
-    v45 = (v102 | v50)
+v12 = nil
+v10 = nil
+while __php_true((v10 = __js_try(:-, v10, (v10 = 5))))
+    begin
+        v10 = (v10 - v10 rescue __js_op(:-, v10, v10))
+    end while __js_true((v12 = 1))
+    puts(v10)
+    v16 = nil
+    v1 = (v16 + v12 rescue __js_op(:+, v16, v12))
+    v7 = v1
+    v8 = v7
+    v7 += 1
 end
-def fact_82(v84 = 5, *)
-    v86 = []
-    v85 = (v84 <= 4 rescue __php_op(:<=, v84, 4))
-    if v85
-        v86 = 1
-    end
-    return v86
-end
-v45 = 0
-sw_2 = case v45
-when (v3 = "a") then 0
-when "b" then 1
-else 2
-end
-while true
-    if sw_2 <= 0
-        puts("a")
-    end
-    if sw_2 <= 1
-        puts("b")
-        while (v27 = __js_try(:<, (v24 = 0), ""))
-            redo
-            v105 = nil
-            v102 = 0
-            v102 = (v102.to_s + v105.to_s)
-            v102 = (v102 + 1 rescue __num(v102) + 1)
-            v29 = 0
-            while (v29 < 4 rescue __js_op(:<, v29, 4))
-                v34 = (v29 == v3)
-                if v34
-                    nxt_25 = true
-                    break
-                else
-                    v39 = (v24 > 3 rescue __js_op(:>, v24, 3))
-                    if v39
-                        brk_25 = true
-                        break
-                    end
-                end
-                v29 = (v29 + 1 rescue __num(v29) + 1)
-            end
-            if brk_25
-                brk_25 = false
-                break
-            end
-            if nxt_25
-                nxt_25 = false
-                next
-            end
-            v24 = (v24 + 1 rescue __num(v24) + 1)
-        end
-        break
-        if v27
-        end
-    end
-    if sw_2 <= 2
-        puts((-9223372036854775808))
-    end
-    break
-end
-v1 = "b"
-v39 = (0 > 3)
-v84 = nil
-v91 = (v84 - 1 rescue __php_op(:-, v84, 1))
-v92 = fact_82(v91)
-v86 = (v39 * v92 rescue __php_op(:*, v39, v92))
+v1 = 0
+v2 = 0
+v5 = (v8 == 10)
+v15 = (1 > v5 rescue __js_op(:>, 1, v5))
+puts(v10)
+v16 = nil
+puts(v15, v16)

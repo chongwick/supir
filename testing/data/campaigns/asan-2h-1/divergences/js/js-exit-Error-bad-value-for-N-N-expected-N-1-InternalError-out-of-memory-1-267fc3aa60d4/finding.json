@@ -1,0 +1,18 @@
+{
+  "kind": "divergence",
+  "signature": "js:exit:Error: bad value for N: N, expected: N 1 <> InternalError: out of memory 1",
+  "summary": "exit: Error: bad value for N: N, expected: N 1 against InternalError: out of memory 1",
+  "bare": false,
+  "backtrace": [],
+  "reproduced": "4 of 4",
+  "survived_big_stack": null,
+  "language": "js",
+  "mode": "lowmem",
+  "status": "error",
+  "exit_code": 1,
+  "signal": null,
+  "duration": 0.12092912499974773,
+  "size": 7819,
+  "count": 1,
+  "distinct": 1
+}

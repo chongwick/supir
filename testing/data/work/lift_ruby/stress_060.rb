@@ -1,6 +1,3 @@
-def __copy(value)
-    Array === value || Hash === value ? value.dup : value
-end
 def __num(value)
     case value
     when Integer, Float then value
@@ -34,15 +31,20 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-v1 = 1
-v2 = __copy(v1)
-Object.define_method(:inner_15) do |*|
-    return v1
+v5 = [1, [], 3, 4]
+v6 = nil
+v26 = (0 == 2)
+if v26
+    return
 end
-v22 = [1, method(:inner_15)]
-v1 = (v1 + v22 rescue __php_op(:+, v1, v22))
-v1 = 9223372036854775807
-puts(v1, 1)
-def late_7(v13 = nil, *v14)
-    return 1
+v7 = nil
+v8 = nil
+v6, v7, *v8 = *v5
+v42 = nil
+v44 = (v42 <= 1 rescue __php_op(:<=, v42, 1))
+if v44
+    v45 = (-9223372036854775808)
+    return
 end
+v7, v6 = *3
+puts(v6, v7, v8)

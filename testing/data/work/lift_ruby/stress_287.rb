@@ -1,3 +1,10 @@
+class SeqThrown < StandardError
+    attr_reader :value
+    def initialize(value)
+        @value = value
+        super("thrown value")
+    end
+end
 SEQ_DENIED = %w[
     ARGF Binding Dir ENV Etc Fiddle File FileTest FileUtils Gem IO Kernel ObjectSpace Open3 PTY Pathname
     Process RbConfig RubyVM Signal Socket Tempfile TracePoint
@@ -12,57 +19,17 @@ SEQ_TOLERATED = [
     ZeroDivisionError
 ].freeze
 SEQ_METHOD = Kernel.instance_method(:method)
-def __php_true(value)
-    case value
-    when nil, false, "", "0", [], {} then false
-    when Integer, Float then value != 0
-    else true
-    end
-end
-def __num(value)
-    case value
-    when Integer, Float then value
-    when true then 1
-    when String
-        value = value[0, 64]
-        value.include?(".") ? value.to_f : value.to_i
-    else 0
-    end
-end
-def __math(op, left, right)
-    if %i[& | ^ << >>].include?(op)
-        left = __to_i(left)
-        right = __to_i(right)
-        right &= 31 if op == :<< || op == :>>
-    end
-    left.public_send(op, right)
-end
-def __js_op(op, left, right)
-    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
-    return "#{left}#{right}" if op == :+ && !plain
-    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
-    left = __num(left)
-    right = __num(right)
-    left = left.to_f if op == :/ || op == :% || op == :**
-    __math(op, left, right)
-rescue StandardError
-    0
-end
-def __php_op(op, left, right)
-    return right.merge(left) if op == :+ && Hash === left && Hash === right
-    __math(op, __num(left), __num(right))
-rescue ZeroDivisionError
-    raise
-rescue StandardError
-    0
-end
-def __to_i(value)
-    case value
-    when true then 1
-    when Float then value.finite? ? value.to_i : 0
-    else value.respond_to?(:to_i) ? value.to_i : 0
-    end
-end
+SEQ_ALIASES = {
+    "getMessage" => "message", "toString" => "to_s", "__toString" => "to_s", "forEach" => "each",
+    "indexOf" => "index", "lastIndexOf" => "rindex", "toUpperCase" => "upcase", "toLowerCase" => "downcase",
+    "charAt" => "slice", "charCodeAt" => "getbyte", "includes" => "include?", "has" => "include?",
+    "hasOwnProperty" => "key?", "some" => "any?", "every" => "all?", "findIndex" => "index",
+    "trim" => "strip", "test" => "match?", "exec" => "match", "startsWith" => "start_with?",
+    "endsWith" => "end_with?", "substring" => "slice", "replaceAll" => "gsub", "add" => "push",
+    "get" => "fetch", "set" => "store", "toFixed" => "round", "valueOf" => "itself", "flatMap" => "flat_map",
+    "__invoke" => "call", "ceil" => "ceil", "random" => "rand"
+}.freeze
+SEQ_BLOCK_METHODS = %w[each any? all? index rindex flat_map map filter find reduce sort select sort_by].freeze
 def __const(name)
     path = name.to_s.delete_prefix("\\").gsub("\\", "::")
     path.split("::").any? { |part| SEQ_DENIED.include?(part) } ? nil : Object.const_get(path)
@@ -118,25 +85,6 @@ def __prop(object, name)
     return found if found.nil?
     found.arity.between?(-1, 0) ? __apply(found, [], {}, nil) : found
 end
-def __prop_set(object, name, value)
-    if Hash === object || (Array === object && Integer === name)
-        object[name] = value
-    elsif object.respond_to?("#{name}=")
-        object.public_send("#{name}=", value)
-    elsif !object.frozen?
-        object.instance_variable_set(:"@#{__clean(name)}", value)
-    end
-    value
-end
-def __store(object, key, value)
-    case object
-    when nil, true, false, Numeric, Symbol, String then value
-    when Array then Integer === key ? value : __prop_set(object, key, value)
-    else __prop_set(object, key, value)
-    end
-rescue *SEQ_TOLERATED
-    value
-end
 def __values(object)
     case object
     when nil then []
@@ -146,64 +94,46 @@ def __values(object)
     else object.respond_to?(:each) ? object : object.instance_variables.map { |name| object.instance_variable_get(name) }
     end
 end
-def __pairs(object)
-    case object
-    when Hash then object.to_a
-    when nil, Array, String then __values(object).each_with_index.map { |item, index| [index, item] }
-    else
-        return object.instance_variables.map { |name| [name.to_s.delete_prefix("@"), object.instance_variable_get(name)] } unless object.respond_to?(:each)
-        Enumerator.new do |sink|
-            index = -1
-            object.each { |item| sink.yield(index += 1, item) }
-        end
-    end
+def __invoke(value, ...)
+    value.respond_to?(:call) ? value.call(...) : nil
 end
-v43 = nil
-v3 = { "dyn" => "k" }
-v4 = v3
-v7 = (((v4 ||= {})["k"] = 2) rescue __store(v4, "k", 2))
-v13 = "k"["k"]
-v14 = (v13 != nil)
-puts(v14)
-v15 = nil
-puts(v15)
-v30 = nil
-puts(v30)
-puts(v30)
-v36 = ->(*) do
-    v70 = (v4 == 2)
-    if v70
-        v45 = (v43 > 0 rescue __js_op(:>, v43, 0))
-        if v45
-            v43 = 2
-            v48 = "only here"
-        end
-        return
+def __foreign_send(object, name, *args, **named, &block)
+    found = __reach(object, name)
+    if found.nil? && SEQ_ALIASES.key?(name)
+        name = SEQ_ALIASES[name]
+        found = __reach(object, name)
     end
-    return
-    return 0
-    v59 = [1, 2]
-    puts(0)
-    v42 = nil
-    puts(v42, v48)
-    v55 = nil
-    v63 = { "a" => v59, Float::NAN => v55 }
-    for v65, v66 in __pairs(v63)
-        v68 = nil
-        v68 = (v68 * "" rescue __php_op(:*, v68, ""))
-        puts(v65, v68)
+    if block.nil? && (Proc === args.last || Method === args.last) && SEQ_BLOCK_METHODS.include?(name)
+        block = args.pop.to_proc
     end
-    for v68 in __values(v66)
-        v68 = (v68 * "" rescue __php_op(:*, v68, ""))
-    end
+    return __apply(found, args, named, block) if found
+    return __foreign_send(args[0], name, *args.drop(1)) if Math == object && Numeric === args[0]
+    __invoke(__prop(object, name), *args, **named, &block)
 end
-v43 = 4
-v9 = (v3["zz"] rescue __prop(v3, "zz"))
-v19 = (!__php_true(v9))
-puts(v19)
-puts("__FILE__")
-v23 = {}
-puts(v23)
-v27 = nil
-v31 = nil
-puts(nil)
+def __thrown(value)
+    Exception === value || (Class === value && value <= Exception) ? value : SeqThrown.new(value)
+end
+def gen_49(*)
+    v51 = nil
+    v53 = nil
+    v56 = nil
+end
+begin
+    v3 = StandardError.new((-Float::INFINITY))
+    raise(__thrown(v3))
+    v57 = gen_49()
+    for v59 in __values(v57)
+        puts(v59)
+    end
+    v6 = nil
+    v7 = __foreign_send(v6, "getMessage")
+    puts(v7)
+    raise(__thrown(v6))
+    def twice()
+        v30 = yield(1)
+        v32 = yield(2)
+        return v32
+    end
+ensure
+    puts("done")
+end

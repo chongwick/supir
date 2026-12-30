@@ -1,0 +1,131 @@
+{
+  "test": 12079,
+  "campaign": "asan-2h-1",
+  "generation": 3,
+  "origin_mix": "js+php",
+  "ancestors": [
+    {
+      "language": "js",
+      "id": "1327c2f007a1d61e"
+    },
+    {
+      "language": "php",
+      "id": "863bf50109ea5b3b"
+    },
+    {
+      "language": "js",
+      "id": "c2495b2d3b2427a6"
+    },
+    {
+      "language": "ruby",
+      "id": "11fb8cd8fa419678"
+    },
+    {
+      "language": "python",
+      "id": "b9672c0ee8a932b3"
+    },
+    {
+      "language": "php",
+      "id": "02d667ee4011c273"
+    },
+    {
+      "language": "js",
+      "id": "29d13ab83af2822d"
+    },
+    {
+      "language": "ruby",
+      "id": "98f142d70f672d58"
+    },
+    {
+      "language": "python",
+      "id": "50387115a0029ac8"
+    },
+    {
+      "language": "php",
+      "id": "15268b1b402dc7ac"
+    },
+    {
+      "language": "js",
+      "id": "e97ded4ee8d2f1a8"
+    },
+    {
+      "language": "ruby",
+      "id": "618d674b24a22e5c"
+    },
+    {
+      "language": "python",
+      "id": "03f7cd2795d822ec"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "2:12079",
+  "target": {
+    "id": "queue:854",
+    "language": "js",
+    "source": "queue"
+  },
+  "donors": [
+    {
+      "id": "15268b1b402dc7ac",
+      "language": "php",
+      "source": "php/ext/reflection"
+    },
+    {
+      "id": "e97ded4ee8d2f1a8",
+      "language": "js",
+      "source": "js/webkit"
+    },
+    {
+      "id": "618d674b24a22e5c",
+      "language": "ruby",
+      "source": "ruby/test_ruby"
+    },
+    {
+      "id": "03f7cd2795d822ec",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_operator",
+        "target": {
+          "nid": 11,
+          "kind": "BinaryOp",
+          "from": "concat",
+          "to": "mod",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      },
+      {
+        "name": "replace_operand",
+        "target": {
+          "nid": 9,
+          "kind": "Literal",
+          "from": "str",
+          "to": "float",
+          "guards": 0
+        },
+        "donor_index": null,
+        "donor_origin": null
+      }
+    ],
+    "origins": {
+      "php": 14,
+      "js": 6,
+      "ruby": 0,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 14,
+    "js": 6,
+    "ruby": 0,
+    "python": 0
+  },
+  "nodes": 20,
+  "in_seed": true
+}

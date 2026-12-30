@@ -1,14 +1,13 @@
-class SeqThrown < StandardError
-    attr_reader :value
-    def initialize(value)
-        @value = value
-        super("thrown value")
+def __php_true(value)
+    case value
+    when nil, false, "", "0", [], {} then false
+    when Integer, Float then value != 0
+    else true
     end
 end
-SEQ_TOLERATED = [
-    TypeError, ArgumentError, NameError, IndexError, RangeError, FrozenError, RegexpError, EncodingError,
-    ZeroDivisionError
-].freeze
+def __ushr(left, right)
+    (__to_i(left) & 0xffffffff) >> (__to_i(right) & 31)
+end
 def __num(value)
     case value
     when Integer, Float then value
@@ -27,22 +26,6 @@ def __math(op, left, right)
     end
     left.public_send(op, right)
 end
-def __js_op(op, left, right)
-    plain = [left, right].all? { |value| Numeric === value || value.nil? || value == true || value == false }
-    return "#{left}#{right}" if op == :+ && !plain
-    return false if %i[< <= > >=].include?(op) && (left.nil? || right.nil?)
-    left = __num(left)
-    right = __num(right)
-    left = left.to_f if op == :/ || op == :% || op == :**
-    __math(op, left, right)
-rescue StandardError
-    0
-end
-def __js_try(op, left, right)
-    left.public_send(op, right)
-rescue StandardError
-    __js_op(op, left, right)
-end
 def __php_op(op, left, right)
     return right.merge(left) if op == :+ && Hash === left && Hash === right
     __math(op, __num(left), __num(right))
@@ -58,93 +41,128 @@ def __to_i(value)
     else value.respond_to?(:to_i) ? value.to_i : 0
     end
 end
-def __append(object, value)
-    if Hash === object
-        object[(object.keys.grep(Integer).max || -1) + 1] = value
-    elsif object.respond_to?(:<<)
-        object << value
+def __to_f(value)
+    case value
+    when true then 1.0
+    else value.respond_to?(:to_f) ? value.to_f : 0.0
     end
-    value
-rescue *SEQ_TOLERATED
-    value
 end
-def __caught(error)
-    SeqThrown === error ? error.value : error
-end
-v28 = nil
-def run_101(*)
-    v103 = (-Float::INFINITY)
-    return v103
-end
-v1 = []
-v2 = Float::NAN
-while true
-    Object.define_method(:hot_77) do |v78 = nil, v79 = nil, *|
-        return v28
+def __to_object(value)
+    case value
+    when nil then {}
+    when Hash then value
+    when Array then value.each_with_index.to_h { |item, index| [index, item] }
+    when Integer, Float, String, true, false then { "scalar" => value }
+    else value
     end
-    while true
-        nxt_3 = true
-        break
-        v56 = nil
-        v38 = __js_try(:<, v56, Float::EPSILON)
-        break unless v38
-        v40 = (0 == 2)
-        if v40
-            nxt_3 = true
-            break
-        else
-            v45 = (0 > 3)
-            if v45
-                brk_3 = true
-                break
-            end
+end
+v1 = 12
+v2 = nil
+v3 = (v1 + v2 rescue __php_op(:+, v1, v2))
+puts(v3)
+v118 = (0 == 2)
+if v118
+end
+v17 = (v1.to_s + v2.to_s)
+puts(v17)
+v7 = (v1 * v2 rescue __php_op(:*, v1, v2))
+puts(v7)
+v61 = (-v1 rescue -__num(v1))
+puts(v61)
+v62 = nil
+puts(v62)
+v35 = (v1 % v2)
+v11 = (v35 % v2 rescue __php_op(:%, v35, v2))
+puts(v11)
+v13 = (v1 ** v2 rescue __php_op(:**, v1, v2))
+puts(v13)
+v75 = __to_i(v1)
+puts(v75)
+v76 = nil
+puts(v76)
+v16 = nil
+puts(v17)
+v18 = nil
+v19 = (v1 != v2)
+puts(v19)
+v21 = (v1.eql?(v2))
+puts(v21)
+v23 = (!v35.eql?(v2))
+puts(v23)
+v24 = nil
+v25 = (2 < v2 rescue __php_op(:<, 2, v2))
+puts(v25)
+v27 = (v1 <= v3 rescue __php_op(:<=, v1, v3))
+puts(v27)
+v29 = (v1 > v2 rescue __php_op(:>, v1, v2))
+puts(v29)
+v45 = (v1 ^ v2 rescue __php_op(:^, v1, v2))
+v47 = (v45 != v2)
+puts(v47)
+v48 = nil
+puts(v48)
+v33 = (v1 <=> 0)
+puts(v33)
+puts(v35)
+v134 = nil
+v129 = 0
+v129 = (v129 + v134)
+v37 = (v1 ^ v129 rescue __php_op(:^, v1, v129))
+puts(v37)
+puts(v24)
+v41 = (v21 & v2 rescue __php_op(:&, v21, v2))
+puts(v41)
+v43 = (v1 | v2 rescue __php_op(:|, v1, v2))
+puts(v43)
+puts("no")
+puts(v18)
+v68 = nil
+v49 = (v1 >> v68)
+puts(v49)
+v51 = __ushr(v1, v2)
+puts(v51)
+v53 = (v1.nil? ? v2 : v1)
+puts(v53)
+v55 = (!__php_true(v1))
+puts(v55)
+v57 = (~v1 rescue ~__to_i(v1))
+puts(v57)
+v59 = (-v1 rescue -__num(v1))
+puts(v59)
+v1 = (v1 + 1 rescue __num(v1) + 1)
+v63 = v1
+puts(v63)
+v65 = v1
+v1 = (v1 + 1 rescue __num(v1) + 1)
+puts(v65)
+v132 = (1..4)
+v90 = [v132, 2, 3]
+v69 = v90
+v90 = (v90 - 1 rescue __num(v90) - 1)
+puts(v69)
+v73 = (__php_true(v1) ? "yes" : v16)
+puts(v73)
+v77 = __to_f(v1)
+puts(v77)
+v79 = 0.to_s
+puts(v79)
+v113 = 0
+v126 = v113
+v113 = (v113 - 1 rescue __num(v113) - 1)
+puts(v126)
+v133 = proc do |v134|
+    if v29
+        v91 = v90.shift()
+        v94 = v91
+        if v94
+            v9 = (v1 / v2 rescue __php_op(:/, v1, v2))
+            v94 = (v91 << v9)
         end
-        v35 = 0
-        v35 = (v35 + 1 rescue __num(v35) + 1)
+        next 0
     end
-    if brk_3
-        brk_3 = false
-        break
-    end
-    if nxt_3
-        nxt_3 = false
-        next
-    end
-    while true
-        v15 = __append((v1 ||= []), v2)
-        break
-        v9 = (v2 % 2 rescue __php_op(:%, v2, 2))
-        case v9
-            when 0
-                next
-        end
-        v25 = (0 < 10)
-        break unless v25
-        v54 = (1..4)
-        v63 = v54.each() do |v56|
-            v5 = (v2 < 9 rescue __php_op(:<, v2, 9))
-            if v5
-                next 0
-            end
-            v51 = 0
-            v51 = (v51 + 1)
-        end
-        v21 = 0
-        v21 = (v21 + v63 rescue __js_op(:+, v21, v63))
-        v27 = method(:run_101)
-        v22 = 0
-        v28 = v22
-        v22 = (v22 + 1 rescue __num(v22) + 1)
-    end
-    v5 = (v2 < 9 rescue __php_op(:<, v2, 9))
-    break unless v5
-    v2 = (v2 + 1 rescue __num(v2) + 1)
-    v64 = 3
-    return
-    begin
-    rescue StandardError, SystemStackError => v110
-        v110 = __caught(v110)
-    end
-    v2 = (v2 + 1 rescue __num(v2) + 1)
+    v129 = (v129 + v134)
 end
-puts(v1)
+v83 = Array(v1)
+puts(v83)
+v85 = __to_object(v1)
+puts(v85)

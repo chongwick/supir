@@ -1,0 +1,88 @@
+{
+  "test": 7104,
+  "campaign": "asan-2h-4",
+  "generation": 1,
+  "origin_mix": "js+ruby",
+  "ancestors": [
+    {
+      "language": "ruby",
+      "id": "1560834989b8d8b4"
+    },
+    {
+      "language": "php",
+      "id": "7cbcfdc239f3d368"
+    },
+    {
+      "language": "js",
+      "id": "2973728ed30c010c"
+    },
+    {
+      "language": "ruby",
+      "id": "7037211097230884"
+    },
+    {
+      "language": "python",
+      "id": "7af90acfaeafa5c0"
+    }
+  ],
+  "arm": "pooled",
+  "rng_seed": "5:7104",
+  "target": {
+    "id": "1560834989b8d8b4",
+    "language": "ruby",
+    "source": "ruby/test_ruby"
+  },
+  "donors": [
+    {
+      "id": "7cbcfdc239f3d368",
+      "language": "php",
+      "source": "php/ext/spl"
+    },
+    {
+      "id": "2973728ed30c010c",
+      "language": "js",
+      "source": "js/test262"
+    },
+    {
+      "id": "7037211097230884",
+      "language": "ruby",
+      "source": "ruby/spec"
+    },
+    {
+      "id": "7af90acfaeafa5c0",
+      "language": "python",
+      "source": "python/tests"
+    }
+  ],
+  "mutation": {
+    "operators": [
+      {
+        "name": "replace_condition",
+        "target": {
+          "nid": 28,
+          "kind": "If",
+          "value": 5,
+          "rewired": 0,
+          "value_kind": "Call",
+          "guards": 0
+        },
+        "donor_index": 1,
+        "donor_origin": "js"
+      }
+    ],
+    "origins": {
+      "php": 0,
+      "js": 3,
+      "ruby": 27,
+      "python": 0
+    }
+  },
+  "origins": {
+    "php": 0,
+    "js": 3,
+    "ruby": 27,
+    "python": 0
+  },
+  "nodes": 30,
+  "in_seed": true
+}
